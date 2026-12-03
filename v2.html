@@ -156,7 +156,7 @@ main{padding:26px 0 40px}
 .ptab{font-size:11px;padding:5px 11px;border-radius:6px;color:#5E6E7A;white-space:nowrap;transition:.15s}
 .ptab:hover{background:#F1F5F8}
 .ptab[aria-selected="true"]{background:#EBF0F5;color:var(--navy);font-weight:700}
-.plist{max-height:592px;overflow:auto;scrollbar-width:thin}
+.plist{max-height:calc(100vh - 320px);min-height:240px;overflow:auto;scrollbar-width:thin}
 .post{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:11px 18px;border-bottom:1px solid var(--line);width:100%;text-align:left;transition:background .15s}
 .post:hover{background:#FAFBFD}
 .post .b{font-size:9.5px;font-weight:700;padding:2px 7px;border-radius:4px;justify-self:start;letter-spacing:.01em}
@@ -594,8 +594,10 @@ let cpTab = 'all';
 let query = '';
 
 function timeRank(w){
+  if(w.includes('방금')) return 0;
   if(w.includes('분')) return 1;
   if(w.includes('시간')) return 60;
+  if(w.includes('어제')) return 900;
   return 600;
 }
 function visiblePosts(){
@@ -634,7 +636,6 @@ qInput.addEventListener('input', ()=>{
   renderNewsFiltered();
   sb.classList.toggle('on', !!query);
   sq.textContent = '“'+query+'”';
-  document.getElementById('featured').scrollIntoView({behavior:'smooth',block:'start'});
 });
 function renderNewsFiltered(){
   if(!query){ renderNews(); scount.textContent = '0'; return; }

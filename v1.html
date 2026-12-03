@@ -98,7 +98,7 @@ main{padding-bottom:8px}
 
 .side{display:grid;gap:16px}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
-.weekly{padding:6px 20px 10px}
+.weekly{padding:6px 20px 10px;display:flex;flex-direction:column}
 .weekly h2{margin:14px 0 4px;font-size:13.5px;font-weight:700;display:flex;align-items:center;justify-content:space-between}
 .weekly h2 span{font-family:var(--latin);font-size:10.5px;color:var(--muted);font-weight:500}
 .wrow{display:flex;align-items:baseline;gap:14px;padding:11px 2px;border-bottom:1px solid var(--line);transition:background .15s}
@@ -107,7 +107,7 @@ main{padding-bottom:8px}
 .wrow .k{font-size:10.5px;color:var(--muted);white-space:nowrap;width:64px;flex:none}
 .wrow .t{font-size:12.8px;color:var(--ink-2);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .wrow .d{font-family:var(--latin);font-size:10.5px;color:var(--gold)}
-.wmore{display:block;text-align:center;padding:11px 0 4px;font-size:11.5px;color:var(--sage);border-top:1px solid var(--line);margin-top:4px}
+.wmore{display:block;text-align:center;padding:11px 0 4px;font-size:11.5px;color:var(--sage);border-top:1px solid var(--line);margin-top:auto}
 .wmore:hover{color:var(--sage-deep)}
 .quote{padding:20px 22px;background:var(--gold-soft);border:1px solid #E6D9BE;border-radius:var(--r)}
 .quote .eyebrow{color:#8A6E33}
@@ -674,12 +674,12 @@ function postHTML(bkey, i){
   const b = BOARDS[bkey], p = b.posts[i];
   return `<div class="sheet-head">
     <div><div class="kicker">${b.name}</div><h2 id="mTitle">${p.title}</h2>
-    <div class="meta"><span>회원 작성</span><span>${p.time}</span><span>댓글 ${p.comments.length}</span></div></div>
+    <div class="meta"><span>회원 작성</span><span>${p.time}</span><span>답글 ${p.replies}</span></div></div>
     <button class="x" data-close aria-label="닫기">✕</button>
   </div>
   <div class="sheet-body">
     <p>${p.body}</p>
-    <h3>댓글 ${p.comments.length}</h3>
+    <h3 id="cmtHead">댓글 ${p.comments.length}</h3>
     <ul class="cmt" id="cmtList">
       ${p.comments.map(c=>`<li><div class="who">${c.who}<span>${c.time}</span></div>${c.text}</li>`).join('') || '<li style="background:none;padding-left:0;color:#93A29B">아직 댓글이 없습니다. 첫 답변을 남겨 보세요.</li>'}
     </ul>
@@ -713,6 +713,8 @@ document.addEventListener('submit', e=>{
   const li = document.createElement('li');
   li.innerHTML = `<div class="who">나<span>방금</span></div>${input.value.replace(/</g,'&lt;')}`;
   list.appendChild(li);
+  const head = document.getElementById('cmtHead');
+  if(head) head.textContent = '댓글 ' + list.children.length;
   input.value='';
   input.placeholder='댓글이 추가되었습니다 (미리보기)';
 });
