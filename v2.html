@@ -62,15 +62,15 @@ input,textarea,select{font:inherit;color:inherit}
 .hnav a:hover{color:var(--navy)}
 .hnav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--navy);transform:scaleX(0);transform-origin:left;transition:transform .22s}
 .hnav a:hover::after{transform:scaleX(1)}
-.hright{margin-left:auto;display:flex;align-items:center;gap:8px}
-.search{position:relative;display:flex;align-items:center}
+.hright{display:flex;align-items:center;gap:8px;flex:none}
+.search{position:relative;display:flex;align-items:center;margin-left:auto}
 .search input{width:190px;height:38px;border:1px solid var(--line-2);border-radius:999px;background:#F7F9FB;padding:0 14px 0 36px;font-size:12.5px;transition:.2s}
 .search input::placeholder{color:#93A1AC}
 .search input:focus{outline:none;width:230px;background:#fff;border-color:var(--navy);box-shadow:0 0 0 3px rgba(30,52,72,.08)}
 .search svg{position:absolute;left:13px;width:14px;height:14px;stroke:#7C8B97;fill:none;stroke-width:1.8;pointer-events:none}
 .btn-ghost{height:38px;padding:0 16px;border:1px solid var(--line-2);border-radius:8px;font-size:12.5px;color:#3B4A56;background:#fff;display:inline-flex;align-items:center;transition:.15s}
 .btn-ghost:hover{border-color:var(--navy);color:var(--navy)}
-.btn-amber{height:38px;padding:0 18px;border-radius:8px;background:var(--amber);color:#fff;font-size:12.5px;font-weight:700;display:inline-flex;align-items:center;transition:.15s}
+.btn-amber{height:38px;padding:0 18px;border-radius:8px;background:var(--amber);color:#fff;font-size:12.5px;font-weight:700;display:inline-flex;align-items:center;white-space:nowrap;flex:none;transition:.15s}
 .btn-amber:hover{background:#A5762F}
 .menu-btn{display:none;width:38px;height:38px;border:1px solid var(--line-2);border-radius:8px;place-items:center;background:#fff}
 .menu-btn i,.menu-btn i::before,.menu-btn i::after{display:block;width:15px;height:1.6px;background:var(--navy);position:relative}
@@ -265,11 +265,14 @@ main{padding:26px 0 40px}
 @media (max-width:760px){
   .strip .left{display:none}
   .strip .right{margin:0 auto}
-  .hd .wrap{height:auto;padding:14px 0;flex-wrap:wrap;gap:12px}
-  .brand{flex:1;min-width:0}
-  .search{order:3;width:100%}
+  .hd .wrap{height:auto;padding:13px 0;flex-wrap:wrap;gap:10px}
+  .brand{flex:1 1 auto;min-width:0;order:1}
+  .brand span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hnav{order:4}
+  .search{order:3;flex:1 1 100%;margin-left:0}
   .search input,.search input:focus{width:100%}
-  .hnav.open{top:auto;position:static;box-shadow:none;padding:0}
+  .hright{order:2;margin-left:auto}
+  .hnav.open{position:static;flex:1 1 100%;box-shadow:none;padding:6px 0 2px;border-bottom:1px solid var(--line)}
   .duo{grid-template-columns:1fr}
   .feat-top{padding:20px}
   .feat-body{padding:16px 20px}
@@ -280,8 +283,8 @@ main{padding:26px 0 40px}
   .wrap{width:calc(100% - 28px)}
   body{padding-bottom:64px}
   .brand b{font-size:22px;letter-spacing:.22em}
-  .brand span{font-size:10px}
-  .hd .wrap{gap:8px}
+  .brand span{display:none}
+  .hd .wrap{gap:8px;padding:12px 0}
   .btn-amber{height:34px;padding:0 12px;font-size:11.5px}
   .menu-btn{width:34px;height:34px}
   .mini .art{width:72px;height:72px}
@@ -325,11 +328,11 @@ main{padding:26px 0 40px}
       <a href="#community" data-cptab="jobs">구인구직</a>
       <a href="#community" data-cptab="market">중고장터</a>
     </nav>
+    <form class="search" role="search" id="searchForm">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path></svg>
+      <input type="search" id="q" placeholder="통합 검색" aria-label="통합 검색" autocomplete="off">
+    </form>
     <div class="hright">
-      <form class="search" role="search" id="searchForm">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path></svg>
-        <input type="search" id="q" placeholder="통합 검색" aria-label="통합 검색" autocomplete="off">
-      </form>
       <button class="btn-ghost" data-modal="login">로그인</button>
       <button class="btn-amber" data-modal="join">회원가입</button>
       <button class="menu-btn" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="hnav"><i></i></button>
