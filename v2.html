@@ -251,7 +251,7 @@ main{padding:26px 0 40px}
 }
 @media (max-width:1080px){
   .hnav{display:none}
-  .layout{grid-template-columns:1fr}
+  .layout{grid-template-columns:minmax(0,1fr)}
   .side{position:static}
   .plist{max-height:none}
   .menu-btn{display:grid}
@@ -273,7 +273,7 @@ main{padding:26px 0 40px}
   .search input,.search input:focus{width:100%}
   .hright{order:2;margin-left:auto}
   .hnav.open{position:static;flex:1 1 100%;box-shadow:none;padding:6px 0 2px;border-bottom:1px solid var(--line)}
-  .duo{grid-template-columns:1fr}
+  .duo{grid-template-columns:minmax(0,1fr)}
   .feat-top{padding:20px}
   .feat-body{padding:16px 20px}
   .nrow{grid-template-columns:44px 1fr auto;padding:10px 16px;gap:10px}

@@ -240,7 +240,7 @@ main{padding-bottom:8px}
     background:var(--cream);border-bottom:1px solid var(--line);padding:10px 24px 18px;box-shadow:0 20px 30px -26px rgba(0,0,0,.4)}
   .nav.open a{padding:11px 2px;border-bottom:1px solid var(--line);font-size:14px}
   .nav.open a::after{display:none}
-  .hero{grid-template-columns:1fr;padding-top:24px}
+  .hero{grid-template-columns:minmax(0,1fr);padding-top:24px}
   .cover{padding:26px 24px 24px}
   .site-head{position:sticky}
 }
@@ -254,8 +254,8 @@ main{padding-bottom:8px}
   .cover h1{font-size:25px}
   .cover .cover-foot{flex-direction:column;align-items:flex-start}
   .btn-gold{width:100%;justify-content:center}
-  .grid-2{grid-template-columns:1fr}
-  .bgrid{grid-template-columns:1fr}
+  .grid-2{grid-template-columns:minmax(0,1fr)}
+  .bgrid{grid-template-columns:minmax(0,1fr)}
   .bcol{border-right:0;border-bottom:1px solid var(--line)}
   .bcol:last-child{border-bottom:0}
   .sec-head{gap:10px}
