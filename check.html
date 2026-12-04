@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>check — 1440 / 390 렌더 확인</title>
+<style>
+  body{margin:0;background:#2A2F33;font:12px/1.4 -apple-system,'Noto Sans KR',sans-serif;color:#D8E0E5}
+  .row{display:flex;gap:16px;padding:12px;align-items:flex-start}
+  figure{margin:0}
+  figcaption{font-size:11px;padding:0 0 6px;letter-spacing:.05em;color:#9FB0BA;font-family:monospace}
+  iframe{border:1px solid #465057;background:#fff;display:block}
+  .d iframe{width:1440px;height:900px}
+  .m iframe{width:390px;height:844px}
+</style>
+</head>
+<body>
+<div class="row">
+  <figure class="d"><figcaption id="dcap">v2 · 1440×900</figcaption><iframe id="d" src="v2.html" title="데스크톱"></iframe></figure>
+  <figure class="m"><figcaption id="mcap">v2 · 390×844</figcaption><iframe id="m" src="v2.html" title="모바일"></iframe></figure>
+</div>
+<script>
+  const p = new URLSearchParams(location.search);
+  const y = Number(p.get('y') || 0);     // mobile scroll
+  const dy = Number(p.get('dy') || 0);   // desktop scroll
+  function apply(){
+    const d = document.getElementById('d'), m = document.getElementById('m');
+    try{ d.contentWindow.scrollTo(0, dy); }catch(e){}
+    try{ m.contentWindow.scrollTo(0, y); }catch(e){}
+    document.getElementById('dcap').textContent = 'v2 · 1440×900 · y=' + dy;
+    document.getElementById('mcap').textContent = 'v2 · 390×844 · y=' + y;
+  }
+  window.addEventListener('load', ()=>{ apply(); setTimeout(apply, 700); });
+</script>
+</body>
+</html>

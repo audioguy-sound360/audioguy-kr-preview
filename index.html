@@ -912,6 +912,10 @@ const qInput = document.getElementById('q');
 document.getElementById('searchForm').addEventListener('submit', e=>e.preventDefault());
 qInput.addEventListener('input', ()=>{
   query = qInput.value.trim();
+  if(query && cpTab!=='all'){
+    cpTab='all';
+    ptabs.querySelectorAll('.ptab').forEach(x=>x.setAttribute('aria-selected', String(x.dataset.cp==='all')));
+  }
   renderPosts();
   renderNewsFiltered();
   sb.classList.toggle('on', !!query);
