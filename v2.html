@@ -127,8 +127,8 @@ ul,ol{padding:0;list-style:none}
 .spine-vert{
   position:absolute;right:5px;top:24px;bottom:20px;width:14px;
   writing-mode:vertical-rl;text-orientation:mixed;transform:rotate(180deg);
-  font-family:var(--mono);font-size:10px;letter-spacing:.34em;opacity:.5;
-  border-right:1px solid rgba(242,238,226,.4);padding-right:6px;pointer-events:none;
+  font-family:var(--mono);font-size:10px;letter-spacing:.22em;opacity:.5;
+  border-right:1px solid rgba(242,238,226,.4);padding-right:6px;pointer-events:none;white-space:nowrap;
 }
 .hero-body{padding:clamp(22px,3vw,44px) var(--pad) 0;display:flex;flex-direction:column;min-width:0}
 .hero-kicker{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:clamp(14px,2vw,22px)}
@@ -230,6 +230,7 @@ main{padding:0 0 8px}
 .ad-box.r-leader{aspect-ratio:870/261}
 .ad-box.r-wide{aspect-ratio:900/250}
 .ad-box.r-square{aspect-ratio:270/290;width:270px;max-width:100%}
+.ad--square{max-width:270px}
 .ad-creative{position:absolute;inset:0;display:grid;grid-template-columns:140px minmax(0,1fr) 210px;align-items:stretch}
 .ad-creative.v{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) auto}
 .ac-spine{position:relative;background:var(--ac,var(--c2));color:var(--cream);display:flex;flex-direction:column;justify-content:space-between;padding:12px 12px 12px 14px}
@@ -242,7 +243,7 @@ main{padding:0 0 8px}
 .ac-side{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:10px;padding:16px 16px 16px 18px;border-left:1px solid rgba(35,33,30,.16)}
 .ac-spec{font-family:var(--mono);font-size:10px;letter-spacing:.1em;line-height:1.7;color:var(--sub);text-transform:uppercase}
 .ac-cta{border:1px solid var(--ink);background:var(--ink);color:var(--cream);font-family:var(--mono);font-size:11px;letter-spacing:.1em;padding:9px 13px;white-space:nowrap;line-height:1}
-.ac-flag{position:absolute;right:8px;top:8px;font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:var(--sub);background:rgba(242,238,226,.86);border:1px solid var(--line);padding:2px 5px;line-height:1}
+.ac-flag{display:none}
 .ad-creative.v .ac-spine{flex-direction:row;align-items:center;justify-content:space-between;padding:9px 11px}
 .ad-creative.v .ac-vert{writing-mode:horizontal-tb;transform:none;font-size:9.5px;letter-spacing:.16em;max-height:none}
 .ad-creative.v .ac-body{padding:14px 14px;gap:5px;justify-content:center;flex:1 1 auto}
@@ -426,7 +427,8 @@ footer{border-top:1px solid var(--ink);padding:24px var(--pad) 30px}
   .ac-spine{display:none}
   .ad-box.r-leader,.ad-box.r-wide{aspect-ratio:auto}
   .ad-box.r-leader .ad-creative,.ad-box.r-wide .ad-creative{position:relative;inset:auto}
-  .ad-box.r-square{aspect-ratio:1/1;width:100%}
+  .ad-box.r-square{aspect-ratio:1/1;width:100%;max-width:none}
+  .ad--square{max-width:none}
   .ac-side{grid-column:auto}
   .ac-body{padding:14px 15px}
   .ac-t{font-size:16px}
@@ -495,7 +497,7 @@ footer{border-top:1px solid var(--ink);padding:24px var(--pad) 30px}
       <div class="hr"></div>
       <h1>다시, 제작자와<br>만나는 곳.</h1>
       <div class="desc">오디오 · AI 뮤직<br>커뮤니티 매거진</div>
-      <div class="spine-vert" aria-hidden="true">AUDIOGUY · SEOUL · SINCE 2000</div>
+      <div class="spine-vert" aria-hidden="true">AUDIOGUY · SEOUL · SINCE 2000 · LISTENING ARCHIVE</div>
       <div class="foot">ISSUE 01 · 2026.12.04</div>
     </div>
 
@@ -663,7 +665,7 @@ footer{border-top:1px solid var(--ink);padding:24px var(--pad) 30px}
           </div>
 
           <!-- 광고 슬롯 B · 우측 레일 -->
-          <aside class="ad" aria-label="광고 슬롯 B — 우측 레일">
+          <aside class="ad ad--square" aria-label="광고 슬롯 B — 우측 레일">
             <div class="ad-head"><span class="lbl">AD · SLOT B</span><span class="size">SAMPLE · 270 × 290</span></div>
             <a class="ad-box r-square" href="#advertise" data-modal="advertise" aria-label="광고 문의">
               <span class="ad-creative v" style="--ac:var(--c3)">
