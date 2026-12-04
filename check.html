@@ -17,21 +17,25 @@
 </head>
 <body>
 <div class="row">
-  <figure class="d"><figcaption id="dcap">v2 · 1440×900</figcaption><iframe id="d" src="v2.html" title="데스크톱"></iframe></figure>
-  <figure class="m"><figcaption id="mcap">v2 · 390×844</figcaption><iframe id="m" src="v2.html" title="모바일"></iframe></figure>
+  <figure class="d"><figcaption id="dcap">v2 · 1440×900</figcaption><iframe id="d" title="데스크톱"></iframe></figure>
+  <figure class="m"><figcaption id="mcap">v2 · 390×844</figcaption><iframe id="m" title="모바일"></iframe></figure>
 </div>
 <script>
   const p = new URLSearchParams(location.search);
   const y = Number(p.get('y') || 0);     // mobile scroll
   const dy = Number(p.get('dy') || 0);   // desktop scroll
+  const v = p.get('v') || p.get('cb') || Date.now();  // cache-bust
+  const d = document.getElementById('d'), m = document.getElementById('m');
+  d.src = 'v2.html?v=' + v;
+  m.src = 'v2.html?v=' + v;
   function apply(){
-    const d = document.getElementById('d'), m = document.getElementById('m');
     try{ d.contentWindow.scrollTo(0, dy); }catch(e){}
     try{ m.contentWindow.scrollTo(0, y); }catch(e){}
     document.getElementById('dcap').textContent = 'v2 · 1440×900 · y=' + dy;
     document.getElementById('mcap').textContent = 'v2 · 390×844 · y=' + y;
   }
-  window.addEventListener('load', ()=>{ apply(); setTimeout(apply, 700); });
+  d.addEventListener('load', ()=>{ apply(); setTimeout(apply, 600); });
+  m.addEventListener('load', apply);
 </script>
 </body>
 </html>
