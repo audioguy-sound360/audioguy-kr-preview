@@ -984,7 +984,7 @@ function articleHTML(a){
   </div>
   <div class="sheet-bd">${a.body}
     <div class="tags">${(a.tags||[]).map(t=>`<span>${t}</span>`).join('')}</div>
-    <div class="notice">시안 미리보기입니다. 실제 사이트에서는 로그인 후 댓글·북마크가 연결됩니다.</div>
+    ${a.notice===false?'':`<div class="notice">시안 미리보기입니다. 실제 사이트에서는 로그인 후 댓글·북마크가 연결됩니다.</div>`}
   </div>`;
 }
 
@@ -1049,25 +1049,25 @@ const MODALS = {
       <h3>11월</h3><p>유통사 공동 답변 · TIDAL 식별 정책 예고 · AI 보컬 크레딧 논의</p>`
   },
   subscribe:{
-    k:'구독', title:'매일 07:30, 한 편씩', meta:'이메일 구독 (미리보기)',
+    k:'구독', title:'매일 07:30, 한 편씩', meta:'이메일 구독 (미리보기)', notice:false,
     body:`<p>AI 음악 뉴스 한 편과 칼럼 한 편을 평일 아침에 보내 드립니다.</p>
       <div class="field" style="margin-top:14px"><label for="subMail">이메일</label><input id="subMail" type="email" placeholder="you@example.com"></div>
       <div class="form-actions"><span class="hint">시안 미리보기 — 실제 발송되지 않습니다</span><button type="button" class="submit" id="subBtn">구독 신청</button></div>`
   },
   login:{
-    k:'로그인', title:'AUDIOGUY 로그인', meta:'회원 39,193명이 함께합니다',
+    k:'로그인', title:'AUDIOGUY 로그인', meta:'회원 39,193명이 함께합니다', notice:false,
     body:`<div class="field"><label for="lid">아이디 또는 이메일</label><input id="lid" placeholder="you@example.com"></div>
       <div class="field"><label for="lpw">비밀번호</label><input id="lpw" type="password" placeholder="••••••••"></div>
       <div class="form-actions"><span class="hint">시안 미리보기 — 실제 로그인되지 않습니다</span><button type="button" class="submit" data-close>로그인</button></div>`
   },
   join:{
-    k:'회원가입', title:'AUDIOGUY 회원가입', meta:'질문하고, 기록을 남기고, 아카이브에 참여하세요',
+    k:'회원가입', title:'AUDIOGUY 회원가입', meta:'질문하고, 기록을 남기고, 아카이브에 참여하세요', notice:false,
     body:`<div class="field"><label for="jmail">이메일</label><input id="jmail" type="email" placeholder="you@example.com"></div>
       <div class="field"><label for="jnick">닉네임</label><input id="jnick" placeholder="활동명"></div>
       <div class="form-actions"><span class="hint">시안 미리보기 — 실제 가입되지 않습니다</span><button type="button" class="submit" data-close>가입하기</button></div>`
   },
   advertise:{
-    k:'AD · PARTNER', title:'배너 광고 · 제휴 슬롯', meta:'2026.12.04 기준 · 시안 배치',
+    k:'AD · PARTNER', title:'배너 광고 · 제휴 슬롯', meta:'2026.12.04 기준 · 시안 배치', notice:false,
     body:`<p>개편안에는 배너 광고를 위한 자리를 세 곳 비워 두었습니다. 지금 사이트의 사운드캣·IK Multimedia 배너와 같은 위치·비율입니다.</p>
       <div class="sheet-list">
         <div><span>AD 01 · 상단 리더보드</span><span>870 × 261</span></div>
