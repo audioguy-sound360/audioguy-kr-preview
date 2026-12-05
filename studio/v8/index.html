@@ -15,49 +15,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=11.0">
+<link rel="stylesheet" href="style.css?v=12.0">
 <link rel="stylesheet" href="../assets/studio-chat.css?v=20261205z">
 </head>
 <body>
 
-<div class="verbar">
-  <span class="vb-label">스튜디오 역대 버전 미리보기 · <b>8번</b><span class="vb-desc"> · 원래 홈 화면 + 엔지니어 팀</span></span>
-  <span class="vb-nums">
-    <a href="../v1/" title="1번 · 6색 팔레트 + 19편 유튜브 청취 통합본">1</a>
-    <a href="../v2/" title="2번 · 메인 슬림화 + 세이지 그린 + 인터뷰 영상">2</a>
-    <a href="../v3/" title="3번 · 모바일 폰트 확대 + 밸런스 엔지니어 윤문">3</a>
-    <a href="../v4/" title="4번 · 최종 윤문 원고 순서 반영본">4</a>
-    <a href="../v5/" title="5번 · 1차 리뉴얼: 대표 작업 3편 + 창립자 1+5">5</a>
-    <a href="../v6/" title="6번 · 2차 슬림 리뉴얼">6</a>
-    <a href="../v7/" data-maybe title="7번 · 준비 중">7</a>
-    <a href="../v8/" class="on" aria-current="page" title="8번 · 원래 audioguyrecords.com 홈 기반 + 엔지니어 팀">8</a>
-  </span>
-  <a class="vb-latest" href="../">현재 최신(/studio/) 보기 →</a>
-</div>
-
-<script>
-/* 버전 바 높이를 히어로 높이에서 뺀다 */
-(function(){
-  function setVbh(){
-    var v=document.querySelector('.verbar');
-    if(v) document.documentElement.style.setProperty('--vbh', v.offsetHeight+'px');
-  }
-  setVbh();
-  window.addEventListener('resize', setVbh);
-  window.addEventListener('load', setVbh);
-})();
-/* 7번 시안이 아직 없으면 링크 대신 표시만 남긴다 */
-(function(){
-  document.querySelectorAll('.vb-nums a[data-maybe]').forEach(function(a){
-    fetch(a.getAttribute('href'),{method:'HEAD'}).then(function(r){
-      if(r.ok) return;
-      var s=document.createElement('span');
-      s.textContent=a.textContent; s.className='vb-off'; s.title=a.title;
-      a.replaceWith(s);
-    }).catch(function(){});
-  });
-})();
-</script>
 
 <main id="top">
 
@@ -329,7 +291,7 @@
   <section class="sec" id="contact">
     <div class="wrap">
       <div class="sec-head">
-        <h2>Visit &amp; Contact</h2>
+        <h2>Contact Us</h2>
       </div>
 
       <div class="visit">
@@ -337,7 +299,6 @@
           <dl>
             <dt>통의동 스튜디오</dt><dd>서울 종로구 효자로 23, B1<br><span>국제항운 빌딩 · 경복궁역 3-1번 출구 도보 3~4분</span></dd>
             <dt>SOUND360</dt><dd>서울 서초구 효령로 52길 57, B1<br><span>Dolby Atmos 후반 작업실</span></dd>
-            <dt>본사</dt><dd>서울 종로구 율곡로 6, 트윈트리타워 A동 17F-F</dd>
             <dt>연락</dt><dd><a href="tel:+8227343348">+82 2 734 3348</a><br><a href="mailto:audioguy@audioguyrecords.com">audioguy@audioguyrecords.com</a></dd>
             <dt>운영</dt><dd>10:00 – 22:00 · 예약제<br><span>AI 상담·예약 접수 24시간</span></dd>
           </dl>
@@ -355,41 +316,28 @@
         </div>
 
         <form class="inq" id="inq" novalidate>
-          <p class="inq-lead">일정과 편성을 알려주시면 맞춰서 안내해 드립니다. 아직 정해지지 않아도 괜찮습니다.</p>
-          <div class="f-grid">
-            <label class="f"><span>이름 / 단체 <b>*</b></span><input id="name" name="name" type="text" autocomplete="name" placeholder="홍길동 / ○○앙상블"></label>
-            <label class="f"><span>연락처 <b>*</b></span><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="010-0000-0000"></label>
-            <label class="f"><span>희망 날짜</span><input id="date" name="date" type="date"></label>
-            <label class="f"><span>희망 시간</span><input id="time" name="time" type="time"></label>
-            <label class="f"><span>이용 유형 <b>*</b></span>
-              <select id="type" name="type">
-                <option value="">선택해 주세요</option>
-                <option>스튜디오 음반 녹음</option>
-                <option>공연 실황 · 로케이션 녹음</option>
-                <option>콩쿠르·입시 제출용 녹음·촬영</option>
-                <option>편집 · 믹싱 · 마스터링</option>
-                <option>음반 제작 · 발매</option>
-                <option>기타</option>
-              </select>
-            </label>
-            <label class="f"><span>편성 / 악기</span>
-              <select id="ens" name="ens">
-                <option value="">선택해 주세요</option>
-                <option>솔로 · 듀엣</option>
-                <option>트리오 · 콰르텟</option>
-                <option>5~14인</option>
-                <option>15인 이상 합창 · 오케스트라</option>
-                <option>밴드 · 기타</option>
-              </select>
-            </label>
-            <label class="f f--full"><span>이메일</span><input id="email" name="email" type="email" autocomplete="email" placeholder="name@example.com"></label>
-            <label class="f f--full"><span>문의 내용</span><textarea id="msg" name="msg" placeholder="일정과 편성, 곡 수를 편하게 적어 주세요."></textarea></label>
+          <div class="f-rows">
+            <div class="f-row">
+              <label class="f-k" for="name">NAME</label>
+              <input class="f-v" id="name" name="name" type="text" autocomplete="name" maxlength="80" placeholder="Name or Subject" required>
+            </div>
+            <div class="f-row">
+              <label class="f-k" for="email">E-MAIL</label>
+              <input class="f-v" id="email" name="email" type="email" autocomplete="email" maxlength="80" placeholder="Email address to reply to" required>
+            </div>
+            <div class="f-row">
+              <label class="f-k" for="tel">TEL</label>
+              <input class="f-v" id="tel" name="tel" type="tel" autocomplete="tel" maxlength="30" placeholder="+82(0)10-xxxx-xxxx" required>
+            </div>
+            <div class="f-row f-row--top">
+              <label class="f-k" for="comments">COMMENTS</label>
+              <textarea class="f-v" id="comments" name="comments" rows="5" maxlength="2000" required></textarea>
+            </div>
           </div>
 
-          <p class="err" id="err">이름, 연락처, 이용 유형을 확인해 주세요.</p>
+          <p class="err" id="err">NAME, E-MAIL, TEL, COMMENTS를 모두 적어 주세요.</p>
           <div class="f-actions">
-            <button class="btn btn--fill" type="submit">문의 보내기</button>
-            <a class="btn" href="tel:+8227343348">전화로 문의</a>
+            <button class="btn btn--fill" type="submit">SEND</button>
           </div>
 
           <div class="result" id="result" aria-live="polite">
@@ -415,7 +363,7 @@
     </div>
     <div class="f-col">
       <h5>Studio</h5>
-      <p>서울 종로구 효자로 23, B1<br>SOUND360 · 서울 서초구 효령로 52길 57, B1<br>본사 · 서울 종로구 율곡로 6, 트윈트리타워 A동 17F-F</p>
+      <p>서울 종로구 효자로 23, B1<br>SOUND360 · 서울 서초구 효령로 52길 57, B1</p>
     </div>
     <div class="f-col">
       <h5>Menu</h5>
@@ -457,7 +405,7 @@
 </section>
 
 <script src="../assets/studio-bot-client.js?v=20261205h"></script>
-<script src="../assets/studio-chat.js?v=20261206b"></script>
+<script src="../assets/studio-chat.js?v=20261206c"></script>
 <script>
 (function(){
   const MAIL = "audioguy@audioguyrecords.com";
@@ -480,51 +428,25 @@
   if (aiOpen) aiOpen.addEventListener("click", openPanel);
   document.addEventListener("keydown", function(e){ if(e.key === "Escape") closePanel(); });
 
-  /* 챗봇·URL에서 폼 자동 입력 */
+  /* 챗봇·URL에서 폼 자동 입력 → COMMENTS 로 합쳐 넣는다 */
   function fillBookingForm(p){
-    const type = document.getElementById("type");
-    const date = document.getElementById("date");
-    const time = document.getElementById("time");
-    const msg  = document.getElementById("msg");
-    const f    = document.getElementById("inq");
-    if(!type || !date || !time) return;
-    if(p.type){
-      const norm = v => String(v||"").split(" ").join("").split("·").join("").split("・").join("").split(",").join("");
-      const ALIAS = {
-        "콩쿨·입시제출용촬영녹음":"콩쿠르·입시 제출용 녹음·촬영",
-        "콩쿨·입시제출용촬영과녹음":"콩쿠르·입시 제출용 녹음·촬영",
-        "콩쿠르·입시촬영":"콩쿠르·입시 제출용 녹음·촬영",
-        "음반·음원녹음":"스튜디오 음반 녹음",
-        "음반녹음":"스튜디오 음반 녹음",
-        "공연실황·로케이션레코딩":"공연 실황 · 로케이션 녹음",
-        "로케이션레코딩":"공연 실황 · 로케이션 녹음",
-        "공연실황":"공연 실황 · 로케이션 녹음",
-        "유통·발매상담":"음반 제작 · 발매",
-        "음반제작·발매상담":"음반 제작 · 발매"
-      };
-      const want = norm(ALIAS[p.type] || p.type);
-      let matched = false;
-      for(let i=0;i<type.options.length;i++){
-        if(type.options[i].value && norm(type.options[i].text) === want){ type.selectedIndex = i; matched = true; break; }
-      }
-      if(!matched && want){
-        for(let i=0;i<type.options.length;i++){
-          const t = norm(type.options[i].text);
-          if(type.options[i].value && t && (t.indexOf(want) > -1 || want.indexOf(t) > -1)){ type.selectedIndex = i; matched = true; break; }
-        }
-      }
-      if(!matched){ type.selectedIndex = 0; }
-    }
-    if(p.date) date.value = p.date;
-    if(p.time) time.value = p.time;
-    if(p.note && msg) msg.value = msg.value ? (p.note + "\n" + msg.value) : p.note;
+    const msg = document.getElementById("comments");
+    const f   = document.getElementById("inq");
+    if(!msg) return;
+    const bits = [];
+    if(p.type) bits.push("이용 유형: " + p.type);
+    if(p.date || p.time) bits.push("희망 일시: " + [p.date, p.time].filter(Boolean).join(" "));
+    if(p.note) bits.push(p.note);
+    if(!bits.length) return;
+    const add = bits.join("\n");
+    msg.value = msg.value ? (add + "\n" + msg.value) : add;
     if(f){ f.style.boxShadow = "inset 0 0 0 2px #8A6B45"; setTimeout(function(){ f.style.boxShadow = ""; }, 2600); }
     document.getElementById("contact").scrollIntoView({behavior:"smooth", block:"start"});
   }
   document.addEventListener("studio-chat:form", function(e){ fillBookingForm(e.detail); });
   (function fromQuery(){
     const q = new URLSearchParams(location.search);
-    if(!q.get("type") && !q.get("date") && !q.get("note")) return;
+    if(!q.get("type") && !q.get("date") && !q.get("time") && !q.get("note")) return;
     setTimeout(function(){
       fillBookingForm({ type:q.get("type")||"", date:q.get("date")||"", time:q.get("time")||"", note:q.get("note")||"" });
     }, 350);
@@ -539,24 +461,22 @@
 
   f.addEventListener("submit", function(e){
     e.preventDefault();
-    const V = id => document.getElementById(id).value.trim();
-    const name = V("name"), phone = V("phone"), type = document.getElementById("type").value;
-    if(!name || !phone || !type){
+    const V = id => { const el = document.getElementById(id); return el ? el.value.trim() : ""; };
+    const name = V("name"), email = V("email"), tel = V("tel"), comments = V("comments");
+    if(!name || !email || !tel || !comments){
       err.classList.add("on");
       err.scrollIntoView({block:"center", behavior:"smooth"});
       return;
     }
     err.classList.remove("on");
-    const preferred = ((V("date") || "-") + " " + (V("time") || "")).trim();
     const lines = [
       "[AUDIOGUY 문의]",
-      "이름/단체: " + name,
-      "연락처: " + phone,
-      "이메일: " + (V("email") || "-"),
-      "이용 유형: " + type,
-      "편성/악기: " + (document.getElementById("ens").value || "-"),
-      "희망 일시: " + preferred,
-      "문의 내용: " + (V("msg") || "-")
+      "NAME: " + name,
+      "E-MAIL: " + email,
+      "TEL: " + tel,
+      "",
+      "COMMENTS",
+      comments
     ];
     const text = lines.join("\n");
     summary.textContent = text;
@@ -572,9 +492,9 @@
     head.textContent = "접수 중입니다…";
     resNote.textContent = "";
     StudioBot.inquiry({
-      name: name, phone: phone, email: V("email"), type: type,
-      ensemble: document.getElementById("ens").value,
-      preferred: preferred, options: "", message: V("msg"),
+      name: name, phone: tel, email: email, type: "",
+      ensemble: "",
+      preferred: "", options: "", message: comments,
       locale: "ko"
     }).then(function(r){
       if(r && r.ok && r.receiptId){

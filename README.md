@@ -68,7 +68,7 @@
 - 섹션 순서를 원고 구조로 맞췄다: 히어로 → 기준(OUR STANDARD) → 스튜디오 → 녹음&영상 → **연혁(HERITAGE / 03)** → 서비스(SERVICES / 04) → 팀(TEAM / 05) → 오시는 길(ACCESS / 06) → 문의(CONTACT / 07).
 - 추가·변경: 연혁 4항목(2000 / 500+ Albums / First in Korea & Asia / Global Standard), 서비스 4카드(콩쿨·음반·실황·대관/영상/후반)와 예약·결제 안내, Artist Release Program 4항목(글로벌 디지털·국내·일본 Tokyo M-Plus·Naxos), 팀 5인 `할 수 있는 언어` 표기, 주차 접이식 토글, 인터폰 안내, 네이버/Google 지도 링크, 히어로 태그 모바일 2줄 처리.
 - 사실 표기: 뵈젠도르퍼 225, 자연 잔향 2.0초, 콩쿨 27만원(부가세 포함), 음반 1세션 45만원부터(편성별 50/55/65만).
-- 문의 폼의 `id`·`option` 값은 챗봇 예약 매칭 때문에 그대로 두고 라벨만 `이용 유형`으로 바꿨다. 이메일은 실제 담당 수신함인 `sunha@audioguyrecords.com`을 유지했다(원고의 `contact@`와 다름).
+- 문의 폼의 `id`·`option` 값은 챗봇 예약 매칭 때문에 그대로 두고 라벨만 `이용 유형`으로 바꿨다. 이메일은 실제 담당 수신함인 `audioguy@audioguyrecords.com`을 유지했다(원고의 `contact@`와 다름).
 
 ### `/studio/` 1차 리뉴얼 — 외부 리뷰 반영 (2026-12-05)
 

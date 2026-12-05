@@ -280,9 +280,9 @@
       id: 'discount',
       kw: ['할인', '조정', '깎', 'discount', 'negotiable', '割引', '調整'],
       a: {
-        ko: '할인과 금액 조정, 협력사·기관 단가는 담당자가 작업 범위를 확인한 뒤 안내드립니다. 제가 임의로 약속드리지 않습니다.\n원하시는 조건과 사정을 말씀해 주시면 담당자에게 그대로 전달하겠습니다. 전화 02-734-3348, 메일 sunha@audioguyrecords.com 입니다.',
-        en: 'Discounts, price adjustments and partner or institutional rates are confirmed by the manager after reviewing the scope — I do not commit to those myself.\nTell me what you have in mind and I will pass it on: T +82 2 734 3348, sunha@audioguyrecords.com.',
-        ja: '割引・金額調整・協力社や機関の料金は、担当者が作業範囲を確認したうえでご案内します。私からはお約束できません。\nご希望の条件をお知らせいただければ、そのまま担当者へお伝えします。T +82 2 734 3348、sunha@audioguyrecords.com です。'
+        ko: '할인과 금액 조정, 협력사·기관 단가는 담당자가 작업 범위를 확인한 뒤 안내드립니다. 제가 임의로 약속드리지 않습니다.\n원하시는 조건과 사정을 말씀해 주시면 담당자에게 그대로 전달하겠습니다. 전화 02-734-3348, 메일 audioguy@audioguyrecords.com 입니다.',
+        en: 'Discounts, price adjustments and partner or institutional rates are confirmed by the manager after reviewing the scope — I do not commit to those myself.\nTell me what you have in mind and I will pass it on: T +82 2 734 3348, audioguy@audioguyrecords.com.',
+        ja: '割引・金額調整・協力社や機関の料金は、担当者が作業範囲を確認したうえでご案内します。私からはお約束できません。\nご希望の条件をお知らせいただければ、そのまま担当者へお伝えします。T +82 2 734 3348、audioguy@audioguyrecords.com です。'
       }
     },
     {
@@ -298,9 +298,9 @@
       id: 'contact',
       kw: ["상담원", "사람", "담당자", "연락처", "전화", "이메일", "문의", "contact", "phone", "email", "human", "担当者", "連絡先", "電話", "メール", "매니저", "manager", "マネージャー"],
       a: {
-        ko: "예약·견적은 스튜디오 매니저가 확인해 영업일 기준 1일 이내에 1차 회신드립니다. 바로 답이 어려우면 ‘확인 후 회신드리겠습니다’를 먼저 보내드립니다.\nAI 상담과 예약 접수는 24시간 열려 있으니 편한 시간에 남겨 주세요. 밤에 남기신 문의는 다음 영업시간에 매니저가 확인합니다.\nT 02-734-3348 · sunha@audioguyrecords.com\n스튜디오 페이지 아래 예약·견적 문의에 일정과 용도를 적어 주셔도 됩니다.",
-        en: "The studio manager reviews bookings and quotes and replies within one business day. If an answer needs time we send “we will check and come back to you” first.\nThe AI concierge and booking intake are open 24 hours — write whenever suits you, and a message left overnight is picked up at the next working hours.\nT +82 2 734 3348 · sunha@audioguyrecords.com\nYou can also use the booking form at the bottom of the studio page.",
-        ja: "ご予約・お見積りはスタジオマネージャーが確認し、1営業日以内に一次返信いたします。すぐにお答えできない場合も、確認のうえ折り返す旨を先にお送りします。\nAIコンシェルジュとご予約の受付は24時間開いています。夜間にお寄せいただいたご質問は、次の営業時間にマネージャーが確認します。\nT +82 2 734 3348 · sunha@audioguyrecords.com\nスタジオページ下部の予約・見積フォームもご利用いただけます。"
+        ko: "예약·견적은 스튜디오 매니저가 확인해 영업일 기준 1일 이내에 1차 회신드립니다. 바로 답이 어려우면 ‘확인 후 회신드리겠습니다’를 먼저 보내드립니다.\nAI 상담과 예약 접수는 24시간 열려 있으니 편한 시간에 남겨 주세요. 밤에 남기신 문의는 다음 영업시간에 매니저가 확인합니다.\nT 02-734-3348 · audioguy@audioguyrecords.com\n스튜디오 페이지 아래 예약·견적 문의에 일정과 용도를 적어 주셔도 됩니다.",
+        en: "The studio manager reviews bookings and quotes and replies within one business day. If an answer needs time we send “we will check and come back to you” first.\nThe AI concierge and booking intake are open 24 hours — write whenever suits you, and a message left overnight is picked up at the next working hours.\nT +82 2 734 3348 · audioguy@audioguyrecords.com\nYou can also use the booking form at the bottom of the studio page.",
+        ja: "ご予約・お見積りはスタジオマネージャーが確認し、1営業日以内に一次返信いたします。すぐにお答えできない場合も、確認のうえ折り返す旨を先にお送りします。\nAIコンシェルジュとご予約の受付は24時間開いています。夜間にお寄せいただいたご質問は、次の営業時間にマネージャーが確認します。\nT +82 2 734 3348 · audioguy@audioguyrecords.com\nスタジオページ下部の予約・見積フォームもご利用いただけます。"
       }
     },
     {
@@ -766,9 +766,9 @@
 
   function fallback() {
     var s = {
-      ko: '말씀하신 내용은 제가 바로 확정해 드리기 어렵습니다. 위치·주차·요금·조율·실황·애트모스 중에서 물어봐 주시거나, 담당자에게 확인해 주세요.\nAI 상담은 24시간 열려 있고, 남기신 내용은 다음 영업시간에 매니저가 확인합니다.\nT 02-734-3348 · sunha@audioguyrecords.com',
-      en: 'I cannot confirm that one directly. Try asking about location, parking, rates, tuning, live recording or Dolby Atmos — or reach the manager.\nThe concierge is open 24 hours; anything left overnight is picked up by the manager at the next working hours.\nT +82 2 734 3348 · sunha@audioguyrecords.com',
-      ja: 'その内容は私では確定できかねます。場所・駐車場・料金・調律・ライブ録音・Dolby Atmosについてお尋ねいただくか、担当者までご連絡ください。\nAI相談は24時間開いており、夜間にいただいた内容は次の営業時間にマネージャーが確認します。\nT +82 2 734 3348 · sunha@audioguyrecords.com'
+      ko: '말씀하신 내용은 제가 바로 확정해 드리기 어렵습니다. 위치·주차·요금·조율·실황·애트모스 중에서 물어봐 주시거나, 담당자에게 확인해 주세요.\nAI 상담은 24시간 열려 있고, 남기신 내용은 다음 영업시간에 매니저가 확인합니다.\nT 02-734-3348 · audioguy@audioguyrecords.com',
+      en: 'I cannot confirm that one directly. Try asking about location, parking, rates, tuning, live recording or Dolby Atmos — or reach the manager.\nThe concierge is open 24 hours; anything left overnight is picked up by the manager at the next working hours.\nT +82 2 734 3348 · audioguy@audioguyrecords.com',
+      ja: 'その内容は私では確定できかねます。場所・駐車場・料金・調律・ライブ録音・Dolby Atmosについてお尋ねいただくか、担当者までご連絡ください。\nAI相談は24時間開いており、夜間にいただいた内容は次の営業時間にマネージャーが確認します。\nT +82 2 734 3348 · audioguy@audioguyrecords.com'
     };
     say(s[lang]);
     defaultChips();
@@ -1120,7 +1120,7 @@
     introEl.appendChild(f);
 
     var meta = el('div', 'meta');
-    [['TEL', '02-734-3348'], ['EMAIL', 'sunha@audioguyrecords.com'], ['SEOUL', '종로구 효자로 23, 국제항운 B1']].forEach(function (row) {
+    [['TEL', '02-734-3348'], ['EMAIL', 'audioguy@audioguyrecords.com'], ['SEOUL', '종로구 효자로 23, 국제항운 B1']].forEach(function (row) {
       var d = el('div');
       d.appendChild(el('b', null, row[0]));
       d.appendChild(el('span', null, row[1]));

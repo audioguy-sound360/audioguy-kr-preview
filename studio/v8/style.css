@@ -40,26 +40,6 @@ button{font:inherit;color:inherit}
 
 .wrap{width:100%;max-width:var(--col);margin:0 auto;padding:0 clamp(20px,4vw,40px)}
 
-/* ---------- version bar ---------- */
-.verbar{
-  position:relative;z-index:60;background:#1E1C19;color:#F7F4EC;
-  font-size:11px;letter-spacing:.05em;line-height:1.5;
-  padding:7px 16px;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;justify-content:center;text-align:center;
-}
-.verbar b{font-weight:600}
-.vb-desc{opacity:.68}
-.vb-nums{display:flex;gap:3px;align-items:center}
-.vb-nums a{
-  display:inline-block;min-width:22px;padding:1px 5px;border:1px solid rgba(247,244,236,.34);
-  border-radius:2px;text-align:center;
-}
-.vb-nums a:hover{background:#F7F4EC;color:#1E1C19}
-.vb-nums a.on{background:#F7F4EC;color:#1E1C19;border-color:#F7F4EC;font-weight:600}
-.vb-off{display:inline-block;min-width:22px;padding:1px 5px;border:1px dashed rgba(247,244,236,.22);
-  border-radius:2px;text-align:center;opacity:.45}
-.vb-latest{text-decoration:underline;text-underline-offset:3px;opacity:.92}
-.vb-latest:hover{opacity:1}
-
 /* ---------- header (원본처럼 히어로 위에) ---------- */
 .head{position:absolute;left:0;right:0;top:0;z-index:50;padding:34px 0 0}
 .head-in{
@@ -83,7 +63,7 @@ button{font:inherit;color:inherit}
 
 /* ---------- hero : 원본 첫 화면 그대로, 홀 사진만 ---------- */
 .hero{
-  position:relative;height:calc(100svh - var(--vbh,38px));min-height:520px;max-height:1100px;
+  position:relative;height:100svh;min-height:520px;max-height:1100px;
   overflow:hidden;background:#DAD4C6;
 }
 .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 52%}
@@ -252,6 +232,25 @@ figcaption{
 .map-links a:hover{color:var(--ink);border-color:var(--ink)}
 
 .inq-lead{font-size:15px;line-height:1.85;color:var(--sub);margin-bottom:20px;word-break:keep-all}
+/* CONTACT US · 4필드 행 폼 (원본 audioguyrecords.com 구조) */
+.f-rows{border-top:1px solid var(--line)}
+.f-row{
+  display:grid;grid-template-columns:96px 1fr;gap:18px;align-items:center;
+  padding:12px 0;border-bottom:1px solid var(--line);
+}
+.f-row--top{align-items:start}
+.f-k{
+  font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--bronze);font-weight:500;line-height:1.6;padding-top:2px;
+}
+.f-v{
+  width:100%;font-family:var(--sans);font-size:15.5px;color:var(--ink);
+  background:#fff;border:1px solid var(--line-2);border-radius:0;padding:10px 12px;
+  transition:border-color .2s;appearance:none;
+}
+textarea.f-v{min-height:132px;resize:vertical;line-height:1.8}
+.f-v:focus{outline:0;border-color:var(--ink)}
+.f-v::placeholder{color:#A9A49B}
 .f-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
 .f{display:block;min-width:0}
 .f--full{grid-column:1 / -1}
@@ -271,6 +270,7 @@ figcaption{
 .err{display:none;font-size:12px;color:#9D4F39;margin-top:14px}
 .err.on{display:block}
 .f-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.inq .f-actions .btn{flex:1 1 auto}
 .btn{
   display:inline-flex;align-items:center;justify-content:center;
   font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;
@@ -330,7 +330,7 @@ figcaption{
   .m-nav a{font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;padding-bottom:4px;border-bottom:1px solid rgba(34,34,34,.25);color:var(--ink)}
   /* 모바일 첫 화면: 로고·메뉴는 사진 위가 아니라 종이 띠 위에 두고,
      홀 사진은 남은 화면 높이를 정확히 채운다(잘림·겹침 없이 한 화면). */
-  .hero{display:flex;flex-direction:column;height:calc(100svh - var(--vbh,52px));min-height:0}
+  .hero{display:flex;flex-direction:column;height:100svh;min-height:0}
   .head{position:static;padding:16px 0 0;background:#fff}
   .head-in{padding:0 clamp(20px,4vw,40px)}
   .brand img{width:132px}
@@ -351,11 +351,12 @@ figcaption{
 }
 @media (max-width:620px){
   body{font-size:17px}
-  .vb-desc{display:none}
-  .verbar{font-size:11px;padding:6px 10px;gap:3px 10px}
-  .vb-nums a{min-width:20px;padding:1px 4px}
   .rel{grid-template-columns:1fr 1fr;gap:22px 14px}
   .f-grid{grid-template-columns:1fr}
+  .f-row{grid-template-columns:74px 1fr;gap:12px;padding:10px 0}
+  .f-k{font-size:11px;letter-spacing:.08em}
+  .f-v{font-size:16px}
+  textarea.f-v{min-height:120px}
   .foot-in{grid-template-columns:1fr}
   .addr dl{grid-template-columns:1fr;gap:0}
   .addr dt{padding-bottom:2px}
