@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AUDIOGUY STUDIO — 서울 통의동, 클래식 녹음 스튜디오</title>
-<meta name="description" content="서울 통의동, 경복궁 담장 옆의 녹음 스튜디오입니다. 클래식 녹음을 해 온 톤마이스터가 세션에 함께 앉습니다. 뵈젠도르퍼 225, 자연 잔향 2.0초, 오케스트라 30인까지 들어가는 홀. 녹음한 소리는 페이지에서 바로 들어 보실 수 있습니다.">
-<meta name="theme-color" content="#23211E">
+<title>AUDIOGUY STUDIO — 서울 통의동, 클래식 음반·공연 실황 녹음</title>
+<meta name="description" content="서울 통의동의 오디오가이 스튜디오. 2000년부터 클래식·국악·재즈를 녹음해 왔습니다. 통의동 메인 홀의 음반 녹음부터 공연장과 성당의 실황 녹음까지, 톤마이스터와 엔지니어가 녹음부터 편집·믹싱·마스터링까지 함께합니다.">
+<meta name="theme-color" content="#5A7564">
 <meta property="og:type" content="website">
-<meta property="og:title" content="AUDIOGUY STUDIO — 통의동 클래식 녹음">
-<meta property="og:description" content="악보를 읽는 톤마이스터가 세션에 함께 앉습니다. 녹음한 소리는 페이지에서 바로 들어 보실 수 있습니다.">
+<meta property="og:title" content="AUDIOGUY STUDIO — 클래식 음반과 공연 실황을 녹음합니다">
+<meta property="og:description" content="서울 통의동. 통의동 메인 홀의 음반 녹음부터 공연장·성당 실황 녹음까지, 톤마이스터와 엔지니어가 함께합니다.">
 <meta property="og:image" content="assets/hero-hall.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2323211E'/%3E%3Cpath d='M16 44V20h6l10 14 10-14h6v24h-6V30L32 44 22 30v14z' fill='%23F2EEE2'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%235A7564'/%3E%3Cpath d='M16 44V20h6l10 14 10-14h6v24h-6V30L32 44 22 30v14z' fill='%23F2EEE2'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/studio.css?v=20261205z4">
+<link rel="stylesheet" href="assets/studio.css?v=20261205a1">
 <link rel="stylesheet" href="assets/studio-chat.css?v=20261205z">
 </head>
 <body>
@@ -27,15 +27,29 @@
     </a>
     <nav class="nav" aria-label="주요 메뉴">
       <a href="#studio">스튜디오</a>
-      <a href="#heritage">연혁</a>
-      <a href="./listen/">아카이브</a>
-      <a href="#services">서비스</a>
+      <a href="#services">녹음 서비스</a>
+      <a href="#works">대표 작업</a>
       <a href="#team">엔지니어</a>
-      <a href="#contact">문의</a>
+      <a href="#rates">요금·예약</a>
     </nav>
+    <div class="lang" role="group" aria-label="언어 선택">
+      <button type="button" aria-current="true" data-lang="ko">KO</button>
+      <button type="button" data-lang="en">EN</button>
+      <button type="button" data-lang="ja">JA</button>
+    </div>
     <a class="head-tel" href="tel:027343348">02·734·3348</a>
   </div>
+  <div class="m-nav" aria-label="주요 메뉴">
+    <a href="#studio">스튜디오</a>
+    <a href="#services">녹음 서비스</a>
+    <a href="#works">대표 작업</a>
+    <a href="#team">엔지니어</a>
+    <a href="#rates">요금·예약</a>
+  </div>
 </header>
+<div class="lang-note" id="langNote" role="status" aria-live="polite">
+  <div class="in" id="langNoteText"></div>
+</div>
 
 <main id="top">
 
@@ -45,61 +59,160 @@
       <div class="hero-in">
         <div class="hero-copy">
           <div class="eyebrow"><span class="bar"></span><span>ACOUSTIC RECORDING · SEOUL<span class="sep"> · </span><br class="mbr">SINCE 2000</span></div>
-          <h1>한 장의 음반은,<br><em>그날의 판단</em>으로<br>만들어집니다.</h1>
-          <p class="sub">경복궁 서쪽 담장 옆, 2초의 자연 잔향을 품은 통의동 스튜디오입니다. 2000년부터 클래식과 국악, 재즈의 소리를 기록해 온 오디오가이에서 악보를 읽는 톤마이스터가 녹음의 시작부터 마스터링까지 함께합니다.</p>
+          <h1>클래식 음반과<br>공연 실황을<br><em>녹음합니다</em></h1>
+          <p class="sub">서울 통의동의 오디오가이 스튜디오는 2000년부터 클래식·국악·재즈를 녹음해 왔습니다. 통의동 메인 홀에서의 음반 녹음부터 공연장과 성당에서의 실황 녹음까지, 톤마이스터와 엔지니어가 녹음 준비부터 편집·믹싱·마스터링까지 함께합니다.</p>
           <div class="hero-cta">
-            <a class="btn btn--fill" href="#contact">예약·견적 문의</a>
-            <a class="btn" href="#listen">대표 녹음 듣기</a>
+            <a class="btn btn--fill" href="#contact">프로젝트 문의</a>
+            <a class="btn" href="#works">대표 녹음 듣기</a>
           </div>
-          <div class="palette" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
         </div>
         <figure class="hero-figure">
           <img src="assets/hero-hall.jpg" alt="오디오가이 통의동 스튜디오 메인 홀과 뵈젠도르퍼 그랜드 피아노" fetchpriority="high">
-          <figcaption>메인 홀 · 뵈젠도르퍼 225 · 자연 잔향 2.0초</figcaption>
+          <figcaption>통의동 메인 홀 · 뵈젠도르퍼 225 · 메인 홀의 자연 잔향</figcaption>
         </figure>
       </div>
     </div>
   </section>
 
-  <div class="stats" aria-label="스튜디오 주요 수치">
-    <div class="stat"><b>2000<span style="font-size:.5em">년</span></b><span>어쿠스틱 레코딩 시작</span></div>
-    <div class="stat"><b>500<span style="font-size:.5em">+</span></b><span>음반 녹음·믹싱·마스터링</span></div>
-    <div class="stat"><b>2.0<span style="font-size:.5em">초</span></b><span>메인 홀 자연 잔향</span></div>
-    <div class="stat"><b>30<span style="font-size:.5em">인</span></b><span>오케스트라 동시 수용</span></div>
-  </div>
-
-  <!-- ================= DIFFERENTIATOR ================= -->
-  <section class="band" aria-label="클래식 전문 톤마이스터">
+  <!-- ================= 01 대표 작업 ================= -->
+  <section class="sec" id="works">
     <div class="wrap">
-      <div class="l">
-        <div class="tag">OUR STANDARD · 오디오가이의 기준</div>
-        <h2>소리를 받기 전에,<br><em>악보와 앙상블</em>을<br>먼저 듣습니다.</h2>
+      <div class="sec-head">
+        <h2>오디오가이가 녹음한 음악</h2>
+        <a class="side" href="./listen/">분야별 아카이브 19편 →</a>
       </div>
-      <div class="r">
-        <p>좋은 녹음은 장비만으로 만들어지지 않습니다. 마이크를 몇 미터 뒤에 세울지, 연주자를 어느 자리에 앉힐지 — 그 자리의 판단 하나하나가 지금 들리는 소리를 만듭니다. 클래식 전문 톤마이스터와 어쿠스틱 전담 엔지니어들이 악보와 해석을 함께 읽으며 담는 일과 다듬는 일을 끝까지 이끕니다.</p>
-        <div class="pts">
-          <div class="pt"><b>01 / 악보</b><span>마이크를 세우기 전에 악보와 연주자의 프레이징을 먼저 살핍니다.</span></div>
-          <div class="pt"><b>02 / 테이크</b><span>공간의 울림과 편성에 맞춰 마이크의 자리와 베스트 테이크를 음악적으로 함께 고릅니다.</span></div>
-          <div class="pt"><b>03 / 공간</b><span>자연스러운 스테레오에서 바이노럴, 돌비 애트모스(Dolby Atmos) 공간음향까지 한결같은 기준으로 완성합니다.</span></div>
+
+      <div class="works">
+        <article class="work">
+          <button class="frame" type="button" data-yt="ZWd7zvubDA4" aria-label="이유화 — 아르보 패르트 ‘Spiegel im Spiegel’ 재생">
+            <img src="https://i.ytimg.com/vi/ZWd7zvubDA4/maxresdefault.jpg" alt="이유화 아르보 패르트 피아노 뮤직 음반 커버" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/ZWd7zvubDA4/hqdefault.jpg'">
+            <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+          </button>
+          <div class="body">
+            <h3>이유화 — 아르보 패르트</h3>
+            <p class="sub">《Arvo Pärt Piano Music》 중 ‘Spiegel im Spiegel’</p>
+            <dl>
+              <dt>녹음 장소</dt><dd>통의동 메인 홀 · Audioguy Studio</dd>
+              <dt>담당 작업</dt><dd>녹음 · 마스터링 (DXD)</dd>
+            </dl>
+            <a class="go" href="https://audioguyrecords.com/bbs/board.php?bo_table=label&amp;wr_id=16" target="_blank" rel="noopener">음반 보기 ↗</a>
+          </div>
+        </article>
+
+        <article class="work">
+          <button class="frame" type="button" data-yt="YyImz59G0rc" aria-label="인천시립교향악단 — 베토벤 교향곡 1번 4악장 재생">
+            <img src="https://i.ytimg.com/vi/YyImz59G0rc/maxresdefault.jpg" alt="인천시립교향악단 베토벤 교향곡 1번 실황 녹음" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/YyImz59G0rc/hqdefault.jpg'">
+            <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+          </button>
+          <div class="body">
+            <h3>인천시립교향악단 — 베토벤</h3>
+            <p class="sub">교향곡 1번 C장조 Op.21 중 4악장</p>
+            <dl>
+              <dt>녹음 장소</dt><dd>인천문화예술회관 대공연장 · 공연 실황</dd>
+              <dt>담당 작업</dt><dd>현장 녹음 (마이크 4대 세팅)</dd>
+            </dl>
+            <a class="go" href="https://www.youtube.com/watch?v=YyImz59G0rc" target="_blank" rel="noopener">YouTube에서 보기 ↗</a>
+          </div>
+        </article>
+
+        <article class="work">
+          <button class="frame" type="button" data-yt="qz1Gx9Umpeo" aria-label="정회천 — 최옥산제 함동정월류 가야금 산조 재생">
+            <img src="https://i.ytimg.com/vi/qz1Gx9Umpeo/maxresdefault.jpg" alt="정회천 가야금 독주 LP" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/qz1Gx9Umpeo/hqdefault.jpg'">
+            <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+          </button>
+          <div class="body">
+            <h3>정회천 — 가야금 산조</h3>
+            <p class="sub">최옥산제 함동정월류 가야금 산조 · 북 김명환</p>
+            <dl>
+              <dt>녹음 장소</dt><dd>1987년 현장 녹음 (릴테이프 아카이브)</dd>
+              <dt>담당 작업</dt><dd>음원 복원 · LP 마스터링 (2021)</dd>
+            </dl>
+            <a class="go" href="https://www.youtube.com/watch?v=qz1Gx9Umpeo" target="_blank" rel="noopener">YouTube에서 보기 ↗</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 02 녹음·제작 서비스 ================= -->
+  <section class="sec" id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>녹음·제작 서비스</h2>
+        <a class="side" href="#rates">요금 보기 →</a>
+      </div>
+      <div class="body-pad" style="padding-bottom:clamp(28px,3.4vw,44px)">
+        <p class="lead" style="max-width:50em">음반을 만드는 녹음과 공연이 열리는 자리에서의 녹음, 그리고 그 뒤의 편집·믹싱·마스터링까지 한 팀이 맡습니다. 용도가 분명한 콩쿠르·입시 녹음과 홀 대관은 아래에서 바로 안내드립니다.</p>
+
+        <div class="core">
+          <article>
+            <div class="hd"><span class="k">01</span><h3>스튜디오 음반 녹음</h3></div>
+            <p>통의동 메인 홀에서 클래식·국악·재즈 음반을 녹음합니다. 뵈젠도르퍼 225와 홀의 자연 잔향을 그대로 담고, 세션 전에 악보와 편성을 살핀 뒤 마이크 자리와 테이크를 정합니다. DXD로 기록하고 편집·믹싱·마스터링까지 같은 팀이 이어갑니다.</p>
+          </article>
+
+          <article>
+            <div class="hd"><span class="k">02</span><h3>공연 실황 · 현장 녹음</h3></div>
+            <p>공연장과 성당으로 직접 나가, 연주가 열리는 자리에서 녹음합니다. 현장의 공기와 잔향을 옮겨 담되 리허설과 본 공연을 모두 기록해 가장 완성도 높은 연주로 엮습니다.</p>
+            <ol class="steps">
+              <li><b>공연장 사전 협의</b>대관·음향 담당자와 마이크 위치, 전원, 녹음 가능 시간을 미리 정하고 리허설 전날 답사합니다.</li>
+              <li><b>리허설 · 본 공연 녹음</b>리허설에서 마이크와 레벨을 확정하고, 본 공연은 무대를 방해하지 않는 자리에서 받습니다.</li>
+              <li><b>영상팀 협업</b>촬영이 함께 있으면 카메라 동선과 조명을 확인하고, 영상에 맞는 믹스를 따로 준비합니다.</li>
+              <li><b>후반 작업</b>테이크를 골라 편집하고 공연장의 잔향에 맞춰 믹싱·마스터링합니다. 필요하면 Dolby Atmos로 확장합니다.</li>
+            </ol>
+          </article>
+
+          <article>
+            <div class="hd"><span class="k">03</span><h3>편집 · 믹싱 · 마스터링</h3></div>
+            <p>녹음이 끝난 뒤의 작업도 같은 팀이 맡습니다. 프레이징과 곡의 흐름을 살려 테이크를 잇고, 홀의 잔향과 악기 사이의 균형을 정리합니다. 스테레오와 바이노럴, Dolby Atmos까지 결과물에 맞춰 마무리합니다.</p>
+          </article>
+        </div>
+
+        <div class="shortcuts">
+          <article class="sc">
+            <h3>콩쿠르·입시 제출용 녹음·촬영</h3>
+            <p>클래식 전용 마이크 녹음과 고정 카메라 촬영을 한 번에 진행합니다. 여러 테이크 중 연주자가 고른 베스트 테이크로 음원과 영상을 합본해 1건으로 납품합니다.</p>
+            <div class="links">
+              <a class="btn btn--fill" href="#rates">요금 보기</a>
+              <a class="btn" href="#contact">예약 문의</a>
+            </div>
+          </article>
+          <article class="sc">
+            <h3>홀 대관</h3>
+            <p>공연과 리허설을 위한 통의동 메인 홀 대관입니다. 3시간 기준으로 예약하고, 녹음·촬영·후반 작업은 필요한 만큼 따로 더할 수 있습니다.</p>
+            <div class="links">
+              <a class="btn btn--fill" href="#rates">요금 보기</a>
+              <a class="btn" href="#contact">대관 문의</a>
+            </div>
+          </article>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ================= STUDIO ================= -->
+  <!-- ================= 03 공간 ================= -->
   <section class="sec" id="studio">
     <div class="wrap">
-      <div class="sec-head"><h2>소리가 머무는 공간, 통의동 메인 홀</h2><span class="idx">STUDIO / 01</span></div>
+      <div class="sec-head"><h2>통의동 메인 홀과 뵈젠도르퍼 225</h2></div>
       <div class="body-pad two">
         <div>
-          <p class="lead">같은 연주도 어떤 방에서 담느냐에 따라 전혀 다르게 들립니다. 마이크를 고르기 전에 어떤 공간과 어떤 피아노를 놓을지가 먼저라는 생각으로 통의동 메인 홀을 만들었습니다. 2초의 자연 잔향과 공들여 관리하는 뵈젠도르퍼 225의 울림을 있는 그대로 담습니다.</p>
+          <p class="lead">같은 연주도 어떤 방에서 담느냐에 따라 전혀 다르게 들립니다. 마이크를 고르기 전에 어떤 공간과 어떤 피아노를 놓을지가 먼저라는 생각으로 통의동 메인 홀을 만들었습니다. 274㎡의 홀과 92건반 뵈젠도르퍼 225, 그리고 7.1.4 Dolby Atmos 컨트롤룸에서 녹음과 후반 작업을 한자리에서 마칩니다.</p>
           <table class="specs">
-            <tr><th>Main Hall</th><td>274㎡ · 최대 30인 오케스트라 수용 · 2초 자연 잔향</td></tr>
-            <tr><th>Piano</th><td>Bösendorfer 225 · 상시 정기 조율 유지 · 전속 조율사</td></tr>
+            <tr><th>Main Hall</th><td>274㎡ · 최대 30인 오케스트라 수용 · 메인 홀의 자연 잔향</td></tr>
+            <tr><th>Piano</th><td>Bösendorfer 225 · 92건반 · 정기 조율 유지 · 전속 조율사</td></tr>
             <tr><th>Control Room</th><td>7.1.4 Dolby Atmos · 바이노럴 모니터링 · Pyramix 레코딩 시스템</td></tr>
-            <tr><th>Microphones</th><td>DPA · Neumann · Schoeps 등 클래식 전용 마이크 컬렉션</td></tr>
-            <tr><th>Recording</th><td>스튜디오 녹음 · 콘서트홀 및 성당 실황 · 국내외 현장 녹음</td></tr>
+            <tr><th>Recording</th><td>DXD · 스테레오 · 바이노럴 · Dolby Atmos</td></tr>
           </table>
+          <p class="small" style="margin-top:16px">통의동 컨트롤룸은 7.1.4 Dolby Atmos입니다. 서초 SOUND360의 9.1.6 룸과는 별개의 공간입니다.</p>
+
+          <details class="gear">
+            <summary><span>+</span> 대표 장비 보기</summary>
+            <dl class="rows">
+              <dt>마이크</dt><dd>DPA 4011 · Neumann U89 · Schoeps · Gefell 빈티지 무지향성 · MBHO</dd>
+              <dt>레코딩</dt><dd>Pyramix · DXD 352.8kHz / 24bit · RME UFX+</dd>
+              <dt>모니터링</dt><dd>7.1.4 Dolby Atmos · 바이노럴(인공두부) 모니터링</dd>
+              <dt>피아노</dt><dd>Bösendorfer 225 · 전속 조율사 정기 관리</dd>
+            </dl>
+          </details>
         </div>
         <div class="gal">
           <figure class="wide"><img src="assets/hero-mics.jpg" alt="피아노 앞에 세팅된 바이노럴 마이크와 인공두부 마이크" loading="lazy"><figcaption>바이노럴 · 스페이스드 페어 · 메인 홀</figcaption></figure>
@@ -111,221 +224,244 @@
     </div>
   </section>
 
-  <!-- ================= LISTEN / WATCH ================= -->
-  <section class="sec" id="listen">
+  <!-- ================= 03 엔지니어 ================= -->
+  <section class="sec" id="team">
     <div class="wrap">
-      <div class="sec-head"><h2>통의동에서 담긴 소리</h2><span class="idx">ARCHIVE / 02</span></div>
+      <div class="sec-head"><h2>엔지니어</h2></div>
 
-      <div class="vintro">
+      <div class="team-intro">
         <div>
-          <p class="lead">메인 홀의 자연 잔향부터 성악과 오케스트라 실황까지, 실제 녹음과 영상으로 먼저 들어 보실 수 있습니다. 세션에 함께 앉는 엔지니어 두 사람의 인터뷰도 함께 두었습니다. 카드를 누르면 이 자리에서 바로 열립니다.</p>
-          <p class="sub-note">피아노, 성악, 오케스트라, 합창까지 분야별 녹음은 아카이브에 모아 두었습니다. 스튜디오에서 담은 것과 콘서트홀 실황이 섞여 있으니, 소리가 어떻게 다른지 견주어 들어 보셔도 좋습니다.</p>
+          <div class="kicker">클래식 톤마이스터 팀</div>
+          <h3>악보를 읽고,<br>연주를 듣는<br><em>다섯 사람</em>.</h3>
         </div>
-        <div class="side">
-          <b>이렇게 들으시면 됩니다</b>
-          <p>카드를 누르면 그 자리에서 영상이 열립니다. 영상 가운데 재생 표시를 한 번 더 누르면 소리가 나고, 오른쪽 아래 스피커 표시로 소리 크기를 맞추시면 됩니다. 인터뷰 영상은 재생 버튼을 누르면 바로 시작됩니다.</p>
+        <div>
+          <p>클래식·국악·재즈 현장을 이해하는 톤마이스터와 엔지니어가 함께합니다. 어떤 곡을 어떻게 담을지는 세션마다 이 사람들이 상의해서 정합니다. <b>영어·일본어로 상담할 수 있습니다.</b> 프로필의 상담 가능 언어를 참고해 주세요.</p>
         </div>
       </div>
 
-          <!-- FEATURED -->
-          <div class="vfeat" aria-label="먼저 들어 볼 녹음">
-          <article class="vcard" data-cat="piano">
-            <button class="frame" type="button" data-yt="ZWd7zvubDA4" aria-label="아르보 패르트 ‘Spiegel im Spiegel’ — 재생">
-              <img src="https://i.ytimg.com/vi/ZWd7zvubDA4/maxresdefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/ZWd7zvubDA4/hqdefault.jpg'"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-            </button>
-            <div class="body">
-              <span class="badge">먼저 들어 볼 녹음</span><span class="cat"><i></i>피아노</span>
-              <h3>아르보 패르트 ‘Spiegel im Spiegel’</h3>
-              <p class="perf">피아노 이유화 · 오디오가이 레이블 《Arvo Pärt Piano Music》</p>
-              <p class="note">뵈젠도르퍼 225와 메인 홀의 자연 잔향을 A/B 스테레오 마이킹으로 담아낸 솔로 레코딩입니다.</p>
-              <a class="go" href="https://www.youtube.com/watch?v=ZWd7zvubDA4" target="_blank" rel="noopener">YouTube에서 보기 ↗</a>
-            </div>
-          </article>
-          <article class="vcard" data-cat="voice">
-            <button class="frame" type="button" data-yt="Jye7sOafTIw" aria-label="바흐 〈마태수난곡〉 중 ‘Erbarme dich, mein Gott’ — 재생">
-              <img src="https://i.ytimg.com/vi/Jye7sOafTIw/maxresdefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/Jye7sOafTIw/hqdefault.jpg'"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-            </button>
-            <div class="body">
-              <span class="badge">먼저 들어 볼 녹음</span><span class="cat"><i></i>성악</span>
-              <h3>바흐 〈마태수난곡〉 중 ‘Erbarme dich, mein Gott’</h3>
-              <p class="perf">카운터테너 정민호 · 오르간 아렌트 흐로스펠트 · 콩프레리 무지카</p>
-              <p class="note">성악 고유의 호흡과 홀의 울림을 과장 없이 기록한 보컬 레코딩입니다. 통의동 스튜디오에서 성악과 오르간, 바로크 바이올린을 한자리에서 담았습니다.</p>
-              <a class="go" href="https://www.youtube.com/watch?v=Jye7sOafTIw" target="_blank" rel="noopener">YouTube에서 보기 ↗</a>
-            </div>
-          </article>
-          <article class="vcard" data-cat="orch">
-            <button class="frame" type="button" data-yt="YyImz59G0rc" aria-label="베토벤 교향곡 1번 C장조 Op.21 — 4악장 — 재생">
-              <img src="https://i.ytimg.com/vi/YyImz59G0rc/maxresdefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/YyImz59G0rc/hqdefault.jpg'"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-            </button>
-            <div class="body">
-              <span class="badge">먼저 들어 볼 녹음</span><span class="cat"><i></i>오케스트라</span>
-              <h3>베토벤 교향곡 1번 C장조 Op.21 — 4악장</h3>
-              <p class="perf">인천시립교향악단</p>
-              <p class="note">대편성 앙상블의 다이내믹과 콘서트홀의 공기를 그대로 옮겨 담은 실황 레코딩입니다.</p>
-              <a class="go" href="https://www.youtube.com/watch?v=YyImz59G0rc" target="_blank" rel="noopener">YouTube에서 보기 ↗</a>
-            </div>
-          </article>
+      <!-- 안범현 -->
+      <article class="member feature c2">
+        <div class="m-photo"><img src="assets/team-ahn.jpg" alt="안범현 톤마이스터 프로필 사진"></div>
+        <div class="m-body">
+          <div class="m-top">
+            <div class="m-name">안범현<span>Beomhyun “Andy” Ahn</span></div>
+            <div class="m-role">톤마이스터 · 스튜디오 총괄</div>
+            <div class="m-lang" aria-label="상담 가능 언어"><span class="k">상담 가능 언어</span><i>한국어</i><i>English</i></div>
           </div>
+          <p class="m-bio">클래식과 오페라 실황을 맡는 톤마이스터입니다. 뉴욕대(NYU)에서 톤마이스터 전문 자격 석사를 마치고 뉴욕 Dolan Studio와 Atlantic Music Festival에서 클래식 녹음과 아카이빙을 익혔습니다.</p>
+          <div class="m-proj">
+            <div class="k">대표 작업</div>
+            <ul>
+              <li>국립오페라단 오페라 실황 (2025–2026)</li>
+              <li>인천시립교향악단 취임·정기연주회</li>
+              <li>한경아르떼필하모닉 ‘더 클래식’ 시리즈</li>
+            </ul>
+          </div>
+          <div class="m-media">
+            <div class="frame">
+              <video id="ivAhn" preload="none" poster="assets/videos/interview-ahn.jpg" playsinline>
+                <source src="assets/videos/interview-ahn.mp4" type="video/mp4">
+                브라우저가 영상을 재생할 수 없습니다.
+              </video>
+              <button class="ivplay" type="button" data-video="ivAhn" aria-label="안범현 톤마이스터 인터뷰 재생">
+                <i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></i>
+              </button>
+            </div>
+            <div class="cap">
+              <b>인터뷰 · 2분 33초</b>
+              <span>스튜디오에서 어떻게 듣고 판단하는지 짧게 이야기했습니다.</span>
+              <a href="https://www.instagram.com/audioguyrecords/reel/DXS3HR2id4C/" target="_blank" rel="noopener">인스타그램 원본 릴스 ↗</a>
+            </div>
+          </div>
+        </div>
+      </article>
 
-          <!-- INTERVIEWS — page-inline video -->
-          <div class="ivband" aria-label="엔지니어 인터뷰">
-            <div class="ivcopy">
-              <div class="k">엔지니어 인터뷰 · 두 편</div>
-              <h3>소리를 담는 사람이<br><em>어떻게 듣는지</em>.</h3>
-              <p>결국 스튜디오를 만드는 것은 사람입니다. 악보를 읽고 세션을 이끄는 톤마이스터와, 녹음 현장을 만드는 엔지니어. 두 사람이 자기 일을 어떻게 말하는지, 짧은 인터뷰 두 편으로 먼저 보세요.</p>
-              <p class="tiny">오디오가이 인스타그램에 올린 인터뷰를 웹에서 바로 볼 수 있게 옮겨 두었습니다. 원본 릴스는 카드 아래 링크에서 보실 수 있습니다.</p>
+      <!-- 장혜진 -->
+      <article class="member c4">
+        <div class="m-photo"><img src="assets/team-jang.jpg" alt="장혜진 사운드 엔지니어 프로필 사진"></div>
+        <div class="m-body">
+          <div class="m-top">
+            <div class="m-name">장혜진<span>Hyejin Jang</span></div>
+            <div class="m-role">녹음 엔지니어</div>
+            <div class="m-lang" aria-label="상담 가능 언어"><span class="k">상담 가능 언어</span><i>한국어</i></div>
+          </div>
+          <p class="m-bio">라이브와 스튜디오를 모두 다루는 녹음 엔지니어입니다. 실용음악을 전공하고 라이브 PA와 스튜디오 녹음을 두루 거쳤으며, 국악과 발레 음악까지 장르를 넘나들며 녹음합니다.</p>
+          <div class="m-proj">
+            <div class="k">대표 작업</div>
+            <ul>
+              <li>도쿄필하모닉 내한공연 녹음·믹싱 (2024)</li>
+              <li>국립국악원 국악인 프로젝트</li>
+              <li>세종문화회관 발레 음악 (피아니스트 김태형)</li>
+            </ul>
+          </div>
+          <div class="m-media">
+            <div class="frame">
+              <video id="ivJang" preload="none" poster="assets/videos/interview-jang.jpg" playsinline>
+                <source src="assets/videos/interview-jang.mp4" type="video/mp4">
+                브라우저가 영상을 재생할 수 없습니다.
+              </video>
+              <button class="ivplay" type="button" data-video="ivJang" aria-label="장혜진 엔지니어 인터뷰 재생">
+                <i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></i>
+              </button>
             </div>
-            <div class="ivpair">
-              <article class="ivcard">
-                <div class="frame">
-                  <video id="ivAhn" preload="none" poster="assets/videos/interview-ahn.jpg" playsinline>
-                    <source src="assets/videos/interview-ahn.mp4" type="video/mp4">
-                    브라우저가 영상을 재생할 수 없습니다.
-                  </video>
-                  <button class="ivplay" type="button" data-video="ivAhn" aria-label="안범현 톤마이스터 인터뷰 재생">
-                    <i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></i>
-                  </button>
-                </div>
-                <div class="meta">
-                  <b>안범현 톤마이스터</b>
-                  <span>톤마이스터 · 스튜디오 총괄 · 2분 33초</span>
-                  <a href="https://www.instagram.com/audioguyrecords/reel/DXS3HR2id4C/" target="_blank" rel="noopener">인스타그램 원본 릴스 ↗</a>
-                </div>
-              </article>
-              <article class="ivcard">
-                <div class="frame">
-                  <video id="ivJang" preload="none" poster="assets/videos/interview-jang.jpg" playsinline>
-                    <source src="assets/videos/interview-jang.mp4" type="video/mp4">
-                    브라우저가 영상을 재생할 수 없습니다.
-                  </video>
-                  <button class="ivplay" type="button" data-video="ivJang" aria-label="장혜진 엔지니어 인터뷰 재생">
-                    <i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></i>
-                  </button>
-                </div>
-                <div class="meta">
-                  <b>장혜진 엔지니어</b>
-                  <span>녹음 엔지니어 · 1분 15초</span>
-                  <a href="https://www.instagram.com/audioguyrecords/reel/DXByP0lgEvD/" target="_blank" rel="noopener">인스타그램 원본 릴스 ↗</a>
-                </div>
-              </article>
+            <div class="cap">
+              <b>인터뷰 · 1분 15초</b>
+              <span>녹음 현장에서 무엇을 먼저 보는지 이야기했습니다.</span>
+              <a href="https://www.instagram.com/audioguyrecords/reel/DXByP0lgEvD/" target="_blank" rel="noopener">인스타그램 원본 릴스 ↗</a>
             </div>
           </div>
+        </div>
+      </article>
 
-          <div class="more-cta">
-            <p>여기에 담지 못한 녹음은 분야별 아카이브에 모아 두었습니다. 피아노, 성악, 오케스트라, 합창, 실내악과 국악, Dolby Atmos 작업까지 19편입니다.</p>
-            <div style="display:flex;gap:10px;flex-wrap:wrap">
-              <a class="btn btn--sage" href="./listen/">분야별 녹음 더 들어보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg></a>
-              <a class="btn" href="https://www.youtube.com/@audioguy5395" target="_blank" rel="noopener">유튜브 채널 @audioguy5395 ↗</a>
-            </div>
+      <!-- 오정석 -->
+      <article class="member c6">
+        <div class="m-photo"><img src="assets/team-oh.jpg" alt="오정석 녹음 엔지니어 프로필 사진"></div>
+        <div class="m-body">
+          <div class="m-top">
+            <div class="m-name">오정석<span>Jeongseok Oh</span></div>
+            <div class="m-role">녹음 엔지니어</div>
+            <div class="m-lang" aria-label="상담 가능 언어"><span class="k">상담 가능 언어</span><i>한국어</i></div>
           </div>
+          <p class="m-bio">피아노와 실내악, 밴드 녹음을 맡습니다. 사운드엔지니어링을 전공하고 전 고양시 음악창작소 음향감독을 지냈습니다.</p>
+          <div class="m-proj">
+            <div class="k">대표 작업</div>
+            <ul>
+              <li>아트팜엘케이 피아노 음원 1–3 (2026)</li>
+              <li>광주음악창작소 이관우 콰르텟</li>
+              <li>더늠공작소 · 해드리오 공진단</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- 박시현 -->
+      <article class="member c5">
+        <div class="m-photo"><img src="assets/team-park.jpg" alt="박시현 공간음향·녹음 엔지니어 프로필 사진"></div>
+        <div class="m-body">
+          <div class="m-top">
+            <div class="m-name">박시현<span>Sihyun Park</span></div>
+            <div class="m-role">공간음향 · 녹음 엔지니어</div>
+            <div class="m-lang" aria-label="상담 가능 언어"><span class="k">상담 가능 언어</span><i>한국어</i><i>日本語</i><i>English</i></div>
+          </div>
+          <p class="m-bio">공간음향과 Dolby Atmos 작업을 맡습니다. 미국 Belmont University에서 오디오 엔지니어링 석사를 마치고 공간음향과 청각 장면 분석 연구로 AES·ASA 논문에 공동저자로 참여했습니다.</p>
+          <div class="m-proj">
+            <div class="k">대표 작업</div>
+            <ul>
+              <li>프란츠 리스트 체임버 오케스트라 라이브 LP 커팅</li>
+              <li>Inter BEE 2026 · 리토뮤직 공간음향</li>
+              <li>앙상블 하날 · 신기류 공진단</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- 황수찬 -->
+      <article class="member c1">
+        <div class="m-photo"><img src="assets/team-hwang.jpg" alt="황수찬 녹음 엔지니어 프로필 사진"></div>
+        <div class="m-body">
+          <div class="m-top">
+            <div class="m-name">황수찬<span>Suchan Hwang</span></div>
+            <div class="m-role">녹음 엔지니어</div>
+            <div class="m-lang" aria-label="상담 가능 언어"><span class="k">상담 가능 언어</span><i>한국어</i></div>
+          </div>
+          <p class="m-bio">실내악과 성악 실황을 맡습니다. 추계예술대에서 작곡을 전공했고 더하우스콘서트 사운드 엔지니어로 실내악·성악 실황을 다뤄 왔습니다.</p>
+          <div class="m-proj">
+            <div class="k">대표 작업</div>
+            <ul>
+              <li>더하우스콘서트 신년음악회·정기공연 실황</li>
+              <li>김대선 성악 음반 (2026)</li>
+              <li>선율국악예술단 · 정가앙상블 온</li>
+            </ul>
+          </div>
+        </div>
+      </article>
     </div>
   </section>
 
-  <!-- ================= HERITAGE ================= -->
-  <section class="sec" id="heritage">
+  <!-- ================= 04 요금 ================= -->
+  <section class="sec" id="rates">
     <div class="wrap">
-      <div class="sec-head"><h2>2000년부터 이어온 어쿠스틱 레코딩의 기준</h2><span class="idx">HERITAGE / 03</span></div>
-      <div class="body-pad">
-        <p class="lead" style="max-width:54em">오디오가이는 지난 25년간 한국 클래식·국악·재즈 음반의 현장과 함께 걸어왔습니다. 유행을 따르기보다 시간이 흘러도 자연스럽게 들리는 소리를 남기려 한 기록이 지금의 스튜디오를 만들었습니다.</p>
-        <div class="her">
-          <article>
-            <div class="y">2000</div>
-            <h3>어쿠스틱 전문 스튜디오 및 레이블 설립</h3>
-            <p>클래식, 국악, 재즈 등 순수 어쿠스틱 음악에 집중하는 레코딩 스튜디오이자 음반사로 출발했습니다.</p>
-          </article>
-          <article>
-            <div class="y">500+ Albums</div>
-            <h3>대한민국 어쿠스틱 음악의 기록</h3>
-            <p>대한민국 공식 애국가 녹음을 비롯해 국내외 오케스트라, 합창단, 솔리스트들과 500장 이상의 음반을 제작했습니다.</p>
-          </article>
-          <article>
-            <div class="y">First in Korea &amp; Asia</div>
-            <h3>공간음향의 시작</h3>
-            <p>국내 최초 바이노럴 음반 제작, 아시아 최초 돌비 애트모스(Dolby Atmos) 뮤직 스튜디오 인증을 통해 어쿠스틱 레코딩의 폭을 넓혀 왔습니다.</p>
-          </article>
-          <article>
-            <div class="y">Global Standard</div>
-            <h3>세계 무대와 나란히</h3>
-            <p>미국 레코딩 아카데미(Recording Academy) 정회원이자 국내외 주요 공연장·성당 현장 녹음 파트너로 활동하고 있습니다.</p>
-          </article>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= SERVICES ================= -->
-  <section class="sec" id="services">
-    <div class="wrap">
-      <div class="sec-head"><h2>서비스 &amp; 요금 안내</h2><span class="idx">SERVICES / 04</span></div>
+      <div class="sec-head"><h2>요금</h2><a class="side" href="#contact">예약 문의 →</a></div>
       <div class="body-pad">
         <p class="lead" style="max-width:52em">용도와 편성 규모에 따라 기준이 다릅니다. 최종 견적은 일정과 편성, 후반 작업 범위를 확인한 뒤 안내해 드립니다.</p>
-        <p class="vat">※ 아래 요금은 모두 부가세 별도입니다. (콩쿨·입시 촬영녹음만 부가세 포함)</p>
+        <p class="vat">모든 요금은 VAT 별도입니다. 콩쿠르·입시 제출용 녹음·촬영만 VAT 포함입니다.</p>
 
         <div class="svc">
           <article class="k1">
-            <div class="svc-head"><span class="no">01</span><h3>콩쿨·입시 촬영녹음</h3></div>
-            <div class="price">1시간 270,000원 <small>부가세 포함 · 추가 1시간 250,000원</small></div>
-            <p>클래식 전용 마이크 녹음과 고정 카메라(1대) 영상 촬영을 함께 진행합니다. 여러 테이크를 녹음한 뒤 연주자가 직접 고른 베스트 테이크의 음원과 영상을 합본해 1건으로 납품합니다.</p>
+            <div class="svc-head"><span class="no">01</span><h3>콩쿠르·입시 제출용 녹음·촬영</h3></div>
+            <div class="price">1시간 270,000원 <small>VAT 포함 · 추가 1시간 250,000원 · 후반 작업 포함(합본 1건)</small></div>
+            <p>클래식 전용 마이크 녹음과 고정 카메라(1대) 촬영을 함께 진행합니다. 여러 테이크를 녹음한 뒤 연주자가 직접 고른 베스트 테이크의 음원과 영상을 합본해 1건으로 납품합니다.</p>
             <ul>
               <li>음원+영상 합본 1건 기본 제공 (추가 컷·편집본은 사전 협의)</li>
-              <li>제출 마감일이나 희망 수령일이 있으면 예약하실 때 미리 알려 주세요</li>
+              <li>제출 마감일이나 희망 수령일이 있으면 예약할 때 미리 알려 주세요</li>
             </ul>
           </article>
 
           <article class="k2">
-            <div class="svc-head"><span class="no">02</span><h3>음반·음원 녹음</h3></div>
-            <div class="price">1세션 450,000원부터 <small>3시간 · 솔로·듀오 기준 · 부가세 별도 · 후반 작업 별도</small></div>
-            <p>클래식·국악·재즈 등 어쿠스틱 음악 전문 레코딩입니다. 편집·믹싱·마스터링까지 같은 팀에서 이어서 진행할 수 있습니다.</p>
+            <div class="svc-head"><span class="no">02</span><h3>스튜디오 음반 녹음</h3></div>
+            <div class="price">1세션 450,000원부터 <small>3시간 · 솔로·듀오 기준 · VAT 별도 · 후반 작업 별도</small></div>
+            <p>클래식·국악·재즈 등 어쿠스틱 음악 전문 녹음입니다. 편집·믹싱·마스터링까지 같은 팀에서 이어서 진행할 수 있습니다.</p>
             <ul>
-              <li>편성별 1세션: 트리오·콰르텟 500,000원 · 5~15인 550,000원 · 15인 이상·합창 650,000원</li>
+              <li>편성별 1세션: 솔로·듀오 450,000원 · 트리오·콰르텟 500,000원 · 5~14인 550,000원 · 15인 이상·합창 650,000원</li>
               <li>피아노 지정 조율 200,000원 (정기 조율은 기본 포함)</li>
               <li>악보·MR·클릭 파일은 세션 전 미리 보내 주세요</li>
-              <li>후반 작업 기한은 녹음 후 최대 2개월입니다</li>
             </ul>
           </article>
 
           <article class="k3">
             <div class="svc-head"><span class="no">03</span><h3>공연 실황 · 현장 녹음</h3></div>
-            <div class="price">1일 3,100,000원부터 <small>규모 및 후반 범위에 따라 협의</small></div>
-            <p>콘서트홀과 성당, 연주자가 서는 현장의 공기까지 함께 담습니다. 톤마이스터와 엔지니어 2명이 한 팀으로 출장해 공간의 울림에 맞춰 마이크를 세우고, 리허설과 본 공연을 모두 담아 가장 완성도 높은 연주로 엮어냅니다.</p>
+            <div class="price">1일 3,100,000원부터 <small>톤마이스터·엔지니어 2인 출장 · VAT 별도 · 후반 작업 별도</small></div>
+            <p>콘서트홀과 성당, 연주자가 서는 현장의 공기까지 함께 담습니다. 리허설과 본 공연을 모두 기록하고, 가장 완성도 높은 연주로 엮어냅니다.</p>
             <ul>
-              <li>25년간 국내외 주요 콘서트홀·성당 현장 녹음 경험</li>
-              <li>공연장 대관·실황 녹음·영상 촬영 결합 가능 (후반 작업 별도 견적)</li>
+              <li>규모와 후반 범위에 따라 견적을 조정합니다</li>
+              <li>공연장 대관·영상 촬영과 함께 진행할 수 있습니다</li>
             </ul>
           </article>
 
           <article class="k4">
-            <div class="svc-head"><span class="no">04</span><h3>대관 · 영상 · 후반 작업</h3></div>
-            <div class="price">3시간 600,000원부터 <small>공연·리허설 대관 · 1시간 추가 200,000원 · 부가세 별도</small></div>
-            <p>공연과 리허설을 위한 홀 대관, 고정 카메라 영상 촬영, 편집·믹싱·마스터링과 Dolby Atmos 공간음향 믹싱까지 함께 진행할 수 있습니다.</p>
+            <div class="svc-head"><span class="no">04</span><h3>홀 대관</h3></div>
+            <div class="price">3시간 600,000원부터 <small>공연·리허설 대관 · 1시간 추가 200,000원 · VAT 별도</small></div>
+            <p>통의동 메인 홀을 공연과 리허설을 위해 대관합니다. 피아노는 정기 조율 상태로 제공되고, 녹음·촬영·후반 작업은 필요한 만큼 더할 수 있습니다.</p>
             <ul>
-              <li>영상 촬영(고정 1대) 400,000원 · 대관료 별도</li>
-              <li>뮤직비디오형 촬영 곡당 600,000원부터</li>
-              <li>편집·믹싱·마스터링 음원·음반용 350,000원/곡 · 유튜브용 250,000원/곡</li>
-              <li>Dolby Atmos 공간음향 믹싱 1,200,000원/곡</li>
-              <li>CD·LP 디자인·제작 / 심야·주말 / 테이크 추가는 별도 협의</li>
+              <li>녹음·영상 촬영·후반 작업은 별도 견적입니다</li>
+              <li>심야·주말 대관은 사전 협의해 주세요</li>
             </ul>
           </article>
         </div>
 
         <div class="opts">
-          <h3>예약 및 결제 안내</h3>
+          <h3>추가 선택 (모두 VAT 별도)</h3>
           <div class="opt-grid">
-            <div><b>예약 확정</b><span>총 견적의 50% 예약금 입금 확인 후 확정 · 잔금은 당일 결제</span></div>
-            <div><b>증빙</b><span>세금계산서·현금영수증 발행, 카드·간편결제 문의 가능</span></div>
-            <div><b>일정 변경</b><span>이용일 7일 전까지 1회 무료 변경</span></div>
-            <div><b>취소 및 환불</b><span>7일 전 100% · 6~2일 전 50% · 전일 및 당일 취소 불가 (공연 대관 기준)</span></div>
+            <div><b>편집·믹싱·마스터링 (음반·음원용)</b><span>350,000원 / 곡</span></div>
+            <div><b>편집·믹싱·마스터링 (유튜브용)</b><span>250,000원 / 곡</span></div>
+            <div><b>영상 촬영 (고정 1대)</b><span>400,000원 · 대관료 별도</span></div>
+            <div><b>뮤직비디오형 촬영</b><span>600,000원 / 곡부터</span></div>
+            <div><b>Dolby Atmos 공간음향 믹싱</b><span>1,200,000원 / 곡</span></div>
+            <div><b>CD·LP 디자인·제작</b><span>별도 협의</span></div>
+            <div><b>심야·주말</b><span>별도 협의</span></div>
+            <div><b>테이크 추가</b><span>별도 협의</span></div>
           </div>
+        </div>
+
+        <div class="opts">
+          <h3>예약과 결제</h3>
+          <div class="opt-grid">
+            <div><b>예약 확정</b><span>총 견적의 50% 예약금 입금 후 확정 · 잔금은 당일 결제</span></div>
+            <div><b>증빙</b><span>세금계산서·현금영수증 발행, 카드·간편결제 문의</span></div>
+            <div><b>일정 변경</b><span>이용일 7일 전까지 1회 무료</span></div>
+            <div><b>취소·환불 (공연·리허설 대관 기준)</b><span>7일 전 100% · 6~2일 전 50% · 전일 및 당일 불가</span></div>
+          </div>
+          <p class="small" style="margin-top:14px">녹음·공연 실황·콩쿠르 녹음은 일정이 확정될 때 취소·변경 기준을 함께 안내드립니다.</p>
         </div>
 
         <!-- ARTIST RELEASE PROGRAM -->
         <div class="arp" id="release">
           <div class="arp-head">
             <div>
-              <div class="k">음반 발매 프로그램</div>
+              <div class="k">음반 제작·발매 상담</div>
               <h3>녹음이 끝난 뒤에 할 일까지.</h3>
             </div>
-            <p>녹음이 끝난 뒤의 유통과 발매도 같은 팀에서 이어갑니다. 앨범의 성격에 맞춰 디지털 음원부터 국내·일본·해외 피지컬 음반까지 함께 설계합니다.</p>
+            <p>녹음 뒤의 유통과 발매도 같은 팀에서 이어갑니다. 앨범의 성격에 맞춰 디지털 음원부터 국내·일본·해외 피지컬 음반까지 함께 설계합니다.</p>
           </div>
           <div class="arp-grid">
             <article>
@@ -348,9 +484,9 @@
             </article>
             <article>
               <div class="n">선택 04</div>
-              <h4>해외 피지컬 발매 연계</h4>
-              <p>클래식 세계 최대 유통망 낙소스(Naxos)를 통한 해외 피지컬 음반 발매까지 옵션으로 연결해 드립니다.</p>
-              <div class="who">CD · LP · 해외 · with Naxos</div>
+              <h4>해외 피지컬 유통 상담</h4>
+              <p>해외 피지컬 음반은 유통사와 제공 범위를 확인한 뒤 상담으로 안내합니다. 앨범 단위로 조건을 정리해 드립니다.</p>
+              <div class="who">CD · LP · 해외 · 상담</div>
             </article>
           </div>
           <p class="arp-note">유통·발매는 앨범 단위 별도 견적으로 진행됩니다. 녹음 문의 시 원하시는 범위를 함께 적어 주시면 한 번에 안내해 드립니다.</p>
@@ -359,167 +495,176 @@
     </div>
   </section>
 
-  <!-- ================= TEAM ================= -->
-  <section class="sec" id="team">
+  <!-- ================= 문의 ================= -->
+  <section class="sec" id="contact">
     <div class="wrap">
-      <div class="sec-head"><h2>오디오가이 엔지니어 팀</h2><span class="idx">TEAM / 05</span></div>
+      <div class="sec-head"><h2>프로젝트 문의</h2></div>
+      <div class="body-pad contact">
+        <div class="c-side">
+          <h2>일정과 편성을 알려주시면<br>맞춰서 바로<br>안내해 드립니다.</h2>
+          <p>세부 편성이나 옵션이 아직 정해지지 않으셨어도 괜찮습니다. 대략적인 일정과 용도만 남겨 주시면 담당자가 확인한 뒤 빠르게 답해 드립니다. 급한 일정은 전화(02-734-3348)로 바로 연락해 주세요.</p>
+          <dl>
+            <dt>전화</dt><dd><a href="tel:027343348">02-734-3348</a></dd>
+            <dt>메일</dt><dd><a href="mailto:sunha@audioguyrecords.com">sunha@audioguyrecords.com</a></dd>
+            <dt>운영 시간</dt><dd>10:00–19:00 (예약제)</dd>
+            <dt>주소</dt><dd>서울 종로구 효자로 23, 국제항운 B1</dd>
+          </dl>
+          <p class="small" style="margin-top:18px">영어·일본어로 상담할 수 있습니다. 엔지니어별 상담 가능 언어는 위 프로필에 적어 두었습니다.</p>
+        </div>
 
-      <div class="team-intro">
-        <div>
-          <div class="kicker">클래식 톤마이스터 팀</div>
-          <h3>악보를 읽고,<br>연주를 듣는<br><em>다섯 사람</em>.</h3>
-        </div>
-        <div>
-          <p>클래식·국악·재즈 현장을 깊이 이해하는 톤마이스터와 엔지니어들이 함께합니다. 스튜디오의 성격은 결국 사람에게서 나오므로, 어떤 곡을 어떻게 담을지는 세션마다 이 사람들이 상의해서 정합니다.</p>
-          <p style="margin-top:12px">해외에서 문의하실 때를 위해 엔지니어마다 할 수 있는 언어를 적어 두었습니다. 인스타그램이나 메일로 연락하실 때 참고하시면 됩니다.</p>
-        </div>
+        <form class="inq" id="inq" novalidate>
+          <div class="f-row">
+            <div class="f-field">
+              <label for="name">이름 / 단체명 <b>*</b></label>
+              <input id="name" name="name" type="text" autocomplete="name" placeholder="홍길동 / ○○앙상블">
+            </div>
+            <div class="f-field">
+              <label for="phone">연락처 <b>*</b></label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="010-0000-0000">
+            </div>
+            <div class="f-field">
+              <label for="date">희망 날짜</label>
+              <input id="date" name="date" type="date">
+            </div>
+            <div class="f-field">
+              <label for="time">희망 시간</label>
+              <input id="time" name="time" type="time">
+            </div>
+            <div class="f-field">
+              <label for="type">이용 유형 <b>*</b></label>
+              <select id="type" name="type">
+                <option value="">선택해 주세요</option>
+                <option>콩쿠르·입시 제출용 녹음·촬영</option>
+                <option>스튜디오 음반 녹음</option>
+                <option>공연 실황 · 현장 녹음</option>
+                <option>홀 대관</option>
+                <option>음반 제작·발매 상담</option>
+                <option>기타</option>
+              </select>
+            </div>
+            <div class="f-field">
+              <label for="ens">편성 / 악기</label>
+              <select id="ens" name="ens">
+                <option value="">선택해 주세요</option>
+                <option>솔로 · 듀엣</option>
+                <option>트리오 · 콰르텟</option>
+                <option>5~14인</option>
+                <option>15인 이상 합창 · 오케스트라</option>
+                <option>밴드 · 기타</option>
+              </select>
+            </div>
+            <div class="f-field full">
+              <label for="email">이메일</label>
+              <input id="email" name="email" type="email" autocomplete="email" placeholder="name@example.com">
+            </div>
+            <div class="f-field full">
+              <label for="msg">문의 내용</label>
+              <textarea id="msg" name="msg" placeholder="대략적인 일정과 편성, 곡 수를 편하게 적어 주세요."></textarea>
+              <span class="hint">악보와 MR 파일은 상담 후 메일로 보내 주시면 됩니다.</span>
+            </div>
+          </div>
+
+          <details class="more">
+            <summary><span>+</span> 추가 선택 (조율 · 영상 · 후반 · 발매)</summary>
+            <fieldset class="f-group">
+              <legend>옵션</legend>
+              <div class="checks">
+                <label><input type="checkbox" name="opt" value="피아노 지정 조율 (200,000원)">피아노 지정 조율</label>
+                <label><input type="checkbox" name="opt" value="영상 촬영">영상 촬영</label>
+                <label><input type="checkbox" name="opt" value="후반 작업 (편집·믹싱·마스터링)">후반 작업</label>
+                <label><input type="checkbox" name="opt" value="Dolby Atmos 믹싱">Dolby Atmos</label>
+                <label><input type="checkbox" name="opt" value="카드·간편결제 희망">카드·간편결제 희망</label>
+              </div>
+            </fieldset>
+
+            <fieldset class="f-group">
+              <legend>발매 연계 희망</legend>
+              <div class="checks">
+                <label><input type="checkbox" name="release" value="글로벌 디지털 유통">글로벌 디지털 유통</label>
+                <label><input type="checkbox" name="release" value="국내 피지컬 (CD/LP)">국내 피지컬</label>
+                <label><input type="checkbox" name="release" value="일본 피지컬·프로모션 (Tokyo M-Plus)">일본 피지컬 (Tokyo M-Plus)</label>
+                <label><input type="checkbox" name="release" value="해외 피지컬 유통 상담">해외 피지컬 유통 상담</label>
+              </div>
+            </fieldset>
+          </details>
+
+          <p class="err" id="err">이름, 연락처, 이용 유형을 확인해 주세요.</p>
+          <div class="f-actions">
+            <button class="btn btn--fill" type="submit">문의 보내기</button>
+            <a class="btn" href="tel:027343348">전화로 문의</a>
+          </div>
+          <p class="f-note">‘문의 보내기’를 누르면 담당자에게 접수되고 접수번호가 나옵니다. 접수가 늦어지면 같은 내용을 메일로 보내실 수 있게 함께 준비해 드립니다.</p>
+
+          <div class="result" id="result" aria-live="polite">
+            <h4>문의 내용이 정리되었습니다.</h4>
+            <pre id="summary"></pre>
+            <p class="f-note" id="resNote" style="margin:10px 0 0"></p>
+            <div class="f-actions">
+              <a class="btn btn--fill" id="mailto" href="#">메일 앱으로 보내기</a>
+              <button class="btn" type="button" id="copy">내용 복사</button>
+            </div>
+          </div>
+        </form>
       </div>
-
-      <!-- 안범현 -->
-      <article class="member feature c2">
-        <div class="m-photo"><img src="assets/team-ahn.jpg" alt="안범현 톤마이스터 프로필 사진"></div>
-        <div class="m-body">
-          <div class="m-top">
-            <div class="m-name">안범현<span>Beomhyun “Andy” Ahn</span></div>
-            <div class="m-role">톤마이스터 · 스튜디오 총괄</div>
-            <div class="m-lang" aria-label="할 수 있는 언어"><span class="k">할 수 있는 언어</span><i>한국어</i><i>English</i></div>
-          </div>
-          <p class="m-bio">뉴욕대(NYU)에서 톤마이스터 전문 자격 석사를 마치고, The New School에서 현대음악을 공부했습니다. 뉴욕의 Dolan Studio와 Atlantic Music Festival에서 클래식 녹음과 아카이빙을 익혔으며, 국립오페라단·인천시립교향악단·한경아르떼필하모닉 등 다수의 클래식 무대를 녹음했습니다.</p>
-          <div class="m-proj">
-            <div class="k">주요 작업</div>
-            <ul>
-              <li>국립오페라단 오페라 실황 (2025–2026)</li>
-              <li>인천시립교향악단 취임연주회·정기연주회</li>
-              <li>한경아르떼필하모닉 ‘더 클래식’ 시리즈</li>
-              <li>야나첵 스트링 콰르텟 · KUNIKO 프로젝트</li>
-            </ul>
-          </div>
-          <div class="m-credits">
-            <span class="k">주요 녹음 (2025–2026)</span>
-            <ul>
-              <li>국립오페라단</li><li>인천시립교향악단</li><li>한경아르떼필하모닉</li>
-              <li>인천시립합창단</li><li>고양시립합창단</li><li>KUNIKO 프로젝트</li>
-              <li>야나첵 스트링 콰르텟</li><li>David Chesky</li><li>American Composers Orchestra</li>
-              <li>Atlantic Music Festival</li><li>NYU Orchestra</li><li>Dante Certification</li>
-            </ul>
-          </div>
-          <div class="m-ig">
-            <q>좋은 소리보다, 연주자와 함께 음악을 이해해 가는 과정.</q>
-            <a href="https://www.instagram.com/audioguyrecords/reel/DXS3HR2id4C/" target="_blank" rel="noopener">인스타그램 인터뷰 보기 ↗</a>
-          </div>
-        </div>
-      </article>
-
-      <!-- 장혜진 -->
-      <article class="member c4">
-        <div class="m-photo"><img src="assets/team-jang.jpg" alt="장혜진 사운드 엔지니어 프로필 사진"></div>
-        <div class="m-body">
-          <div class="m-top">
-            <div class="m-name">장혜진<span>Hyejin Jang</span></div>
-            <div class="m-role">녹음 엔지니어</div>
-            <div class="m-lang" aria-label="할 수 있는 언어"><span class="k">할 수 있는 언어</span><i>한국어</i></div>
-          </div>
-          <p class="m-bio">실용음악 전공. 라이브 PA와 스튜디오 녹음을 두루 거쳤으며, 도쿄필하모닉 내한공연, 국립국악원, 세종문화회관 발레 음악 등 장르를 넘나드는 현장 경험을 쌓아 왔습니다. 2024년부터 오디오가이 스튜디오와 현장 녹음을 맡고 있습니다.</p>
-          <div class="m-proj">
-            <div class="k">주요 작업</div>
-            <ul>
-              <li>도쿄필하모닉 내한공연 녹음·믹싱 (2024)</li>
-              <li>국립국악원 국악인 프로젝트</li>
-              <li>세종문화회관 발레 음악 (피아니스트 김태형)</li>
-              <li>광주음악창작소 제작지원 (2024–2025)</li>
-            </ul>
-          </div>
-          <div class="m-credits">
-            <span class="k">이력</span>
-            <ul><li>Pro Tools 101 · SJA</li><li>고양시립합창단 정기연주회</li><li>이윤석 하모니카 리사이틀</li></ul>
-          </div>
-          <div class="m-ig">
-            <q>소리는 기술로 담지만, 음악은 이해해야 담을 수 있습니다.</q>
-            <a href="https://www.instagram.com/audioguyrecords/reel/DXByP0lgEvD/" target="_blank" rel="noopener">인스타그램 인터뷰 보기 ↗</a>
-          </div>
-        </div>
-      </article>
-
-      <!-- 오정석 -->
-      <article class="member c6">
-        <div class="m-photo"><img src="assets/team-oh.jpg" alt="오정석 녹음 엔지니어 프로필 사진"></div>
-        <div class="m-body">
-          <div class="m-top">
-            <div class="m-name">오정석<span>Jeongseok Oh</span></div>
-            <div class="m-role">녹음 엔지니어</div>
-            <div class="m-lang" aria-label="할 수 있는 언어"><span class="k">할 수 있는 언어</span><i>한국어</i></div>
-          </div>
-          <p class="m-bio">사운드엔지니어링 전공. 전 고양시 음악창작소 음향감독을 지냈으며, 현재 오디오가이 스튜디오에서 피아노·실내악·밴드 녹음을 담당합니다.</p>
-          <div class="m-proj">
-            <div class="k">주요 작업</div>
-            <ul>
-              <li>아트팜엘케이 피아노 음원 1–3 (2026)</li>
-              <li>광주음악창작소 이관우 콰르텟</li>
-              <li>더늠공작소 · 해드리오 공진단</li>
-              <li>김민성 밴드</li>
-            </ul>
-          </div>
-        </div>
-      </article>
-
-      <!-- 박시현 -->
-      <article class="member c5">
-        <div class="m-photo"><img src="assets/team-park.jpg" alt="박시현 공간음향·녹음 엔지니어 프로필 사진"></div>
-        <div class="m-body">
-          <div class="m-top">
-            <div class="m-name">박시현<span>Sihyun Park</span></div>
-            <div class="m-role">공간음향 · 녹음 엔지니어</div>
-            <div class="m-lang" aria-label="할 수 있는 언어"><span class="k">할 수 있는 언어</span><i>한국어</i><i>日本語</i><i>English</i></div>
-          </div>
-          <p class="m-bio">미국 Belmont University 오디오 엔지니어링 석사. 공간음향과 청각 장면 분석 연구로 AES·ASA 논문에 공동저자로 참여했습니다. 일본 현지 스튜디오 및 Inter BEE 현장 경험을 바탕으로 영어·일본어 세션 소통을 지원합니다.</p>
-          <div class="m-proj">
-            <div class="k">주요 작업</div>
-            <ul>
-              <li>프란츠 리스트 체임버 오케스트라 라이브 LP 커팅</li>
-              <li>Inter BEE 2026 · 리토뮤직 공간음향</li>
-              <li>앙상블 하날 · 신기류 공진단</li>
-              <li>카와구치 스튜디오 녹음 (뮤직IP)</li>
-            </ul>
-          </div>
-          <div class="m-credits">
-            <span class="k">이력</span>
-            <ul><li>AES · ASA 공동저자</li><li>Dolby Atmos</li><li>Pro Tools · Cubase</li></ul>
-          </div>
-        </div>
-      </article>
-
-      <!-- 황수찬 -->
-      <article class="member c1">
-        <div class="m-photo"><img src="assets/team-hwang.jpg" alt="황수찬 녹음 엔지니어 프로필 사진"></div>
-        <div class="m-body">
-          <div class="m-top">
-            <div class="m-name">황수찬<span>Suchan Hwang</span></div>
-            <div class="m-role">녹음 엔지니어</div>
-            <div class="m-lang" aria-label="할 수 있는 언어"><span class="k">할 수 있는 언어</span><i>한국어</i></div>
-          </div>
-          <p class="m-bio">추계예술대 작곡과 졸업. 더하우스콘서트 사운드 엔지니어로 실내악·성악 실황을 다뤄 왔으며, 작곡을 전공한 감각으로 편곡과 악기 배치를 이해하며 녹음합니다.</p>
-          <div class="m-proj">
-            <div class="k">주요 작업</div>
-            <ul>
-              <li>더하우스콘서트 신년음악회·정기공연 실황</li>
-              <li>김대선 성악 음반 (2026)</li>
-              <li>광주음악창작소 빅보스마칭밴드</li>
-              <li>선율국악예술단 · 정가앙상블 온</li>
-            </ul>
-          </div>
-          <div class="m-credits">
-            <span class="k">이력</span>
-            <ul><li>추계예술대 작곡</li><li>더하우스콘서트</li><li>공연 실황</li></ul>
-          </div>
-        </div>
-      </article>
     </div>
   </section>
 
-  <!-- ================= LOCATION ================= -->
+  <!-- ================= 05 기록 ================= -->
+  <section class="sec" id="heritage">
+    <div class="wrap">
+      <div class="sec-head"><h2>오디오가이의 기록</h2></div>
+      <div class="body-pad">
+        <p class="lead" style="max-width:54em">2000년에 통의동에서 스튜디오와 레이블을 열고, 클래식·국악·재즈 음반을 만들어 왔습니다. 자체 발매와 외부 제작 참여를 합쳐 500장이 넘는 음반을 남겼고, 그 기록은 지금의 녹음 기준이 되었습니다.</p>
+        <div class="her">
+          <article>
+            <div class="y">2000</div>
+            <h3>스튜디오와 레이블 설립</h3>
+            <p>클래식·국악·재즈 등 어쿠스틱 음악만 다루는 스튜디오이자 음반사로 통의동에서 시작했습니다.</p>
+          </article>
+          <article>
+            <div class="y">500+ Albums</div>
+            <h3>음반 제작</h3>
+            <p>오디오가이 레이블 발매작과 외부 제작 참여를 합친 수입니다. 국내외 오케스트라·합창단·솔리스트와 함께했습니다.</p>
+          </article>
+          <article>
+            <div class="y">Recording Academy</div>
+            <h3>최정훈 대표</h3>
+            <p>미국 레코딩 아카데미(Recording Academy) 정회원으로 활동하고 있습니다.</p>
+          </article>
+          <article>
+            <div class="y">DSD · Atmos</div>
+            <h3>기록의 형식</h3>
+            <p>2002년부터 DSD로 기록해 왔고, 스테레오에서 바이노럴, Dolby Atmos까지 같은 기준으로 완성합니다.</p>
+          </article>
+        </div>
+
+        <div class="rel">
+          <a class="rel-card" href="https://audioguyrecords.com/bbs/board.php?bo_table=label" target="_blank" rel="noopener">
+            <span class="k">AUDIOGUY RECORDS</span>
+            <b>오디오가이 레코즈</b>
+            <span class="d">SACD · CD · LP 발매작 60여 종</span>
+            <span class="go">음반 목록 보기 ↗</span>
+          </a>
+          <div class="rel-card">
+            <span class="k">SOUND360</span>
+            <b>Dolby Atmos 후반 작업</b>
+            <span class="d">서초 SOUND360의 9.1.6 룸에서 대편성 공간음향 작업을 진행합니다.</span>
+          </div>
+          <a class="rel-card" href="#contact">
+            <span class="k">AUDIOGUYSMUSIC</span>
+            <b>디지털 유통</b>
+            <span class="d">국내외 플랫폼 공급과 정산까지 상담합니다.</span>
+            <span class="go">상담 문의 →</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 오시는 길 ================= -->
   <section class="sec" id="location">
     <div class="wrap">
-      <div class="sec-head"><h2>오시는 길</h2><span class="idx">ACCESS / 06</span></div>
+      <div class="sec-head"><h2>오시는 길</h2></div>
       <div class="body-pad loc">
         <div>
           <p class="lead">경복궁역 3-1번 출구에서 청와대 방향으로 도보 3~4분(약 200m), 왼쪽 국제항운 빌딩 지하 1층입니다. 건물 외부 간판이 작으니 ‘국제항운’ 표지를 확인해 주세요. 지하 1층 입구 인터폰에서 ‘오디오가이’를 누르시면 문을 열어드립니다.</p>
@@ -568,118 +713,6 @@
       </div>
     </div>
   </section>
-
-  <!-- ================= CONTACT ================= -->
-  <section class="sec" id="contact">
-    <div class="wrap">
-      <div class="sec-head"><h2>예약 · 견적 문의</h2><span class="idx">CONTACT / 07</span></div>
-      <div class="body-pad contact">
-        <div class="c-side">
-          <h2>일정과 용도를 알려주시면<br>맞춰서 바로<br>안내해 드립니다.</h2>
-          <p>세부 편성이나 옵션이 아직 정해지지 않으셨어도 괜찮습니다. 대략적인 일정과 용도만 남겨 주시면 담당자가 확인한 뒤 빠르게 답해 드립니다. 급한 일정은 전화(02-734-3348)로 바로 연락해 주세요.</p>
-          <dl>
-            <dt>전화</dt><dd><a href="tel:027343348">02-734-3348</a></dd>
-            <dt>메일</dt><dd><a href="mailto:sunha@audioguyrecords.com">sunha@audioguyrecords.com</a></dd>
-            <dt>홈페이지</dt><dd>audioguystudio.com</dd>
-            <dt>운영 시간</dt><dd>10:00–19:00 (예약제)</dd>
-            <dt>주소</dt><dd>서울 종로구 효자로 23, 국제항운 B1</dd>
-          </dl>
-          <p class="small" style="margin-top:18px">해외 문의는 영어와 일본어로도 받습니다. 엔지니어마다 할 수 있는 언어는 위 팀 소개에 적어 두었습니다.</p>
-        </div>
-
-        <form class="inq" id="inq" novalidate>
-          <div class="f-row">
-            <div class="f-field">
-              <label for="name">이름 / 단체명 <b>*</b></label>
-              <input id="name" name="name" type="text" autocomplete="name" placeholder="홍길동 / ○○앙상블">
-            </div>
-            <div class="f-field">
-              <label for="phone">연락처 <b>*</b></label>
-              <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="010-0000-0000">
-            </div>
-            <div class="f-field full">
-              <label for="email">이메일</label>
-              <input id="email" name="email" type="email" autocomplete="email" placeholder="name@example.com">
-            </div>
-            <div class="f-field">
-              <label for="type">이용 유형 <b>*</b></label>
-              <select id="type" name="type">
-                <option value="">선택해 주세요</option>
-                <option>콩쿨·입시 제출용 촬영과 녹음</option>
-                <option>음반·음원 녹음</option>
-                <option>공연 실황 · 현장 녹음</option>
-                <option>공연·리허설 대관</option>
-                <option>유통·발매 상담</option>
-                <option>기타</option>
-              </select>
-            </div>
-            <div class="f-field">
-              <label for="ens">편성 / 악기</label>
-              <select id="ens" name="ens">
-                <option value="">선택해 주세요</option>
-                <option>솔로 · 듀엣</option>
-                <option>트리오 · 콰르텟</option>
-                <option>5~15인</option>
-                <option>15인 이상 합창 · 오케스트라</option>
-                <option>밴드 · 기타</option>
-              </select>
-            </div>
-            <div class="f-field">
-              <label for="date">희망 날짜</label>
-              <input id="date" name="date" type="date">
-            </div>
-            <div class="f-field">
-              <label for="time">희망 시간</label>
-              <input id="time" name="time" type="time">
-            </div>
-            <div class="f-field full">
-              <label for="msg">문의 내용</label>
-              <textarea id="msg" name="msg" placeholder="대략적인 희망 날짜, 편성, 곡 수 등을 편하게 적어 주세요. 악보와 MR 파일은 상담 후 메일로 보내 주시면 됩니다."></textarea>
-              <span class="hint">MR·악보·클릭 파일은 상담한 뒤 메일로 보내 주시면 됩니다.</span>
-            </div>
-          </div>
-
-          <fieldset class="f-group">
-            <legend>옵션</legend>
-            <div class="checks">
-              <label><input type="checkbox" name="opt" value="피아노 지정 조율 (200,000원)">피아노 지정 조율</label>
-              <label><input type="checkbox" name="opt" value="영상 촬영">영상 촬영</label>
-              <label><input type="checkbox" name="opt" value="후반 작업 (편집·믹싱·마스터링)">후반 작업</label>
-              <label><input type="checkbox" name="opt" value="Dolby Atmos 믹싱">Dolby Atmos</label>
-              <label><input type="checkbox" name="opt" value="카드·간편결제 희망">카드·간편결제 희망</label>
-            </div>
-          </fieldset>
-
-          <fieldset class="f-group">
-            <legend>녹음 후 연계 희망</legend>
-            <div class="checks">
-              <label><input type="checkbox" name="release" value="글로벌 디지털 유통">글로벌 디지털 유통</label>
-              <label><input type="checkbox" name="release" value="국내 피지컬 (CD/LP)">국내 피지컬</label>
-              <label><input type="checkbox" name="release" value="일본 피지컬·프로모션 (Tokyo M-Plus)">일본 피지컬 (Tokyo M-Plus)</label>
-              <label><input type="checkbox" name="release" value="해외 피지컬 (Naxos)">해외 피지컬 (Naxos)</label>
-            </div>
-          </fieldset>
-
-          <p class="err" id="err">이름, 연락처, 이용 유형을 확인해 주세요.</p>
-          <div class="f-actions">
-            <button class="btn btn--fill" type="submit">견적·예약 문의 보내기</button>
-            <a class="btn" href="tel:027343348">전화로 문의</a>
-          </div>
-          <p class="f-note">‘견적·예약 문의 보내기’를 누르면 담당자에게 바로 접수되고 접수번호가 나옵니다. 접수가 늦어지면 같은 내용을 메일로 보내실 수 있게 함께 준비해 드립니다.</p>
-
-          <div class="result" id="result" aria-live="polite">
-            <h4>문의 내용이 정리되었습니다.</h4>
-            <pre id="summary"></pre>
-            <p class="f-note" id="resNote" style="margin:10px 0 0"></p>
-            <div class="f-actions">
-              <a class="btn btn--fill" id="mailto" href="#">메일 앱으로 보내기</a>
-              <button class="btn" type="button" id="copy">내용 복사</button>
-            </div>
-          </div>
-        </form>
-      </div>
-    </div>
-  </section>
 </main>
 
 <footer>
@@ -703,13 +736,13 @@
     <div>
       <h5>메뉴</h5>
       <ul>
+        <li><a href="#works">대표 작업</a></li>
+        <li><a href="#services">녹음 서비스</a></li>
         <li><a href="#studio">스튜디오</a></li>
-        <li><a href="#heritage">연혁</a></li>
-        <li><a href="#services">서비스 &amp; 요금</a></li>
-        <li><a href="#listen">녹음 &amp; 영상</a></li>
+        <li><a href="#team">엔지니어</a></li>
+        <li><a href="#rates">요금·예약</a></li>
         <li><a href="./listen/">분야별 녹음 아카이브</a></li>
-        <li><a href="#team">엔지니어 팀</a></li>
-        <li><a href="#contact">예약·견적 문의</a></li>
+        <li><a href="#heritage">오디오가이의 기록</a></li>
       </ul>
     </div>
   </div>
@@ -737,7 +770,7 @@
 <script src="assets/studio-chat.js?v=20261205z"></script>
 <script>
 /* ============================================================
-   AI 상담 위젯 + 예약·견적 폼
+   AI 상담 위젯 + 예약·견적 폼 + 언어 안내
    지식베이스: work/audioguy-studio-ai-cs-kb.md
    챗봇 엔진: assets/studio-chat.js (chat/ 단독 페이지와 공유)
    ============================================================ */
@@ -745,7 +778,6 @@
   const MAIL = "sunha@audioguyrecords.com";
   const panel = document.getElementById("cb");
   const btn = document.getElementById("cbBtn");
-  const TEL_FULL = "02-734-3348";
 
   function openPanel(){ panel.classList.add("open"); btn.setAttribute("aria-expanded","true"); }
   function closePanel(){ panel.classList.remove("open"); btn.setAttribute("aria-expanded","false"); }
@@ -761,6 +793,27 @@
   btn.addEventListener("click", function(){ panel.classList.contains("open") ? closePanel() : openPanel(); });
   document.addEventListener("keydown", function(e){ if(e.key === "Escape") closePanel(); });
 
+  /* ---------- 언어 선택: 영문·일문 페이지는 준비 중, 상담은 다국어로 ---------- */
+  const NOTE = {
+    en: "English and Japanese pages are in preparation. The AI concierge and our engineers can answer in English — please write to sunha@audioguyrecords.com or use the chat.",
+    ja: "英語・日本語ページは準備中です。AI 상담과 엔지니어가 영어·일본어로 상담할 수 있습니다. sunha@audioguyrecords.com 또는 채팅으로 문의해 주세요."
+  };
+  const koNote = "영문·일문 페이지는 준비 중입니다. AI 상담과 엔지니어 상담은 영어·일본어로도 가능합니다.";
+  const note = document.getElementById("langNote");
+  const noteText = document.getElementById("langNoteText");
+  document.querySelectorAll(".lang button").forEach(function(b){
+    b.addEventListener("click", function(){
+      document.querySelectorAll(".lang button").forEach(function(x){ x.removeAttribute("aria-current"); });
+      b.setAttribute("aria-current","true");
+      const l = b.dataset.lang;
+      if(l === "ko"){ note.classList.remove("on"); return; }
+      noteText.textContent = l === "ja" ? NOTE.ja : NOTE.en;
+      note.classList.add("on");
+      clearTimeout(window.__langT);
+      window.__langT = setTimeout(function(){ note.classList.remove("on"); }, 9000);
+    });
+  });
+
   /* ---------- 예약·견적 폼: 챗봇 흐름 / URL 파라미터에서 자동 입력 ---------- */
   function fillBookingForm(p){
     const type = document.getElementById("type");
@@ -774,7 +827,19 @@
       /* 문구가 바뀌어도 챗봇이 보낸 유형이 폼에 그대로 들어가도록, 공백·가운뎃점을 빼고 맞춘다 */
       const norm = v => String(v || "").split(" ").join("").split("·").join("").split("・").join("").split(",").join("");
       /* 이전 문구로 만들어진 링크·챗봇 응답도 같은 유형으로 받아 준다 */
-      const ALIAS = {"콩쿨·입시 제출용 촬영녹음":"콩쿨·입시 제출용 촬영과 녹음","공연 실황 · 로케이션 레코딩":"공연 실황 · 현장 녹음","콩쿨 촬영 요금":"콩쿨·입시 제출용 촬영과 녹음","로케이션 레코딩":"공연 실황 · 현장 녹음"};
+      const ALIAS = {
+        "콩쿨·입시 제출용 촬영녹음":"콩쿠르·입시 제출용 녹음·촬영",
+        "콩쿨·입시 제출용 촬영과 녹음":"콩쿠르·입시 제출용 녹음·촬영",
+        "콩쿠르·입시 촬영":"콩쿠르·입시 제출용 녹음·촬영",
+        "콩쿨 촬영 요금":"콩쿠르·입시 제출용 녹음·촬영",
+        "음반·음원 녹음":"스튜디오 음반 녹음",
+        "음반 녹음":"스튜디오 음반 녹음",
+        "공연 실황 · 로케이션 레코딩":"공연 실황 · 현장 녹음",
+        "로케이션 레코딩":"공연 실황 · 현장 녹음",
+        "공연·리허설 대관":"홀 대관",
+        "대관":"홀 대관",
+        "유통·발매 상담":"음반 제작·발매 상담"
+      };
       const want = norm(ALIAS[p.type] || p.type);
       let matched = false;
       for(let i=0;i<type.options.length;i++){
@@ -844,14 +909,14 @@
       "이메일: " + (V("email") || "-"),
       "이용 유형: " + type,
       "편성/악기: " + (document.getElementById("ens").value || "-"),
-      "희망 일시: " + ((V("date") || "-") + " " + (V("time") || "")).trim(),
+      "희망 일시: " + preferred,
       "옵션: " + (opts.length ? opts.join(", ") : "-"),
       "녹음 후 연계: " + (rel.length ? rel.join(", ") : "-"),
       "문의 내용: " + (V("msg") || "-")
     ];
     const text = lines.join("\n");
     summary.textContent = text;
-    mailto.href = "mailto:" + MAIL + "?subject=" + encodeURIComponent("[AUDIOGUY STUDIO] 예약·견적 문의 — " + name) + "&body=" + encodeURIComponent(text);
+    mailto.href = "mailto:" + MAIL + "?subject=" + encodeURIComponent("[AUDIOGUY STUDIO] 프로젝트 문의 — " + name) + "&body=" + encodeURIComponent(text);
     result.classList.add("on");
     result.scrollIntoView({block:"center", behavior:"smooth"});
 
@@ -908,15 +973,10 @@
 </script>
 
 <script>
-/* preview helper: open a section directly, e.g. index.html?s=team */
-(function(){var m=location.search.match(/[?&]s=([a-z-]+)/);if(!m)return;var t=document.getElementById(m[1]);if(t){setTimeout(function(){t.scrollIntoView();},250);}})();
-</script>
-
-<script>
-/* 녹음 & 영상 — 카드에서 바로 재생 */
+/* 카드·인터뷰에서 바로 재생 */
 (function(){
   document.addEventListener('click', function(e){
-    var f = e.target.closest && e.target.closest('.vcard .frame');
+    var f = e.target.closest && e.target.closest('.work .frame');
     if(!f || f.dataset.loaded) return;
     var id = f.dataset.yt;
     if(!id) return;
@@ -932,7 +992,6 @@
     f.style.cursor = 'default';
   });
 
-  /* 엔지니어 인터뷰 — 페이지 안에서 바로 재생 */
   Array.prototype.forEach.call(document.querySelectorAll('.ivplay'), function(btn){
     btn.addEventListener('click', function(){
       var v = document.getElementById(btn.dataset.video);
@@ -945,5 +1004,6 @@
   });
 })();
 </script>
+
 </body>
 </html>
