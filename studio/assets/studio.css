@@ -586,3 +586,9 @@ footer{border-top:4px solid var(--sage)}
 .vcard[data-cat="chamber"] .cat{color:var(--c5)}
 .vcard[data-cat="gugak"] .cat{color:var(--c6)}
 .vcard[data-cat="atmos"] .cat{color:var(--ink)}
+
+/* ---------- fixes ---------- */
+.svc article .svc-head .no{color:rgba(251,248,238,.82) !important}
+.arp-grid h4{color:var(--ink)}
+.arp-grid p{color:var(--ink-soft)}
+.arp-grid .n{color:var(--c5)}
