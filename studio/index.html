@@ -14,8 +14,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/studio.css?v=20261205w">
-<link rel="stylesheet" href="assets/studio-chat.css?v=20261205w">
+<link rel="stylesheet" href="assets/studio.css?v=20261205x">
+<link rel="stylesheet" href="assets/studio-chat.css?v=20261205x">
 </head>
 <body>
 
@@ -679,7 +679,7 @@
 </section>
 
 <script src="assets/studio-bot-client.js?v=20261205h"></script>
-<script src="assets/studio-chat.js?v=20261205w"></script>
+<script src="assets/studio-chat.js?v=20261205x"></script>
 <script>
 /* ============================================================
    AI 상담 위젯 + 예약·견적 폼
@@ -716,11 +716,20 @@
     if(!type || !date || !time) return;
 
     if(p.type){
+      /* 문구가 바뀌어도 챗봇이 보낸 유형이 폼에 그대로 들어가도록, 공백·가운뎃점을 빼고 맞춘다 */
+      const norm = v => String(v || "").split(" ").join("").split("·").join("").split("・").join("").split(",").join("");
+      const want = norm(p.type);
       let matched = false;
       for(let i=0;i<type.options.length;i++){
-        if(type.options[i].text === p.type){ type.selectedIndex = i; matched = true; break; }
+        if(type.options[i].value && norm(type.options[i].text) === want){ type.selectedIndex = i; matched = true; break; }
       }
-      if(!matched && p.type) type.value = p.type;
+      if(!matched && want){
+        for(let i=0;i<type.options.length;i++){
+          const t = norm(type.options[i].text);
+          if(type.options[i].value && t && (t.indexOf(want) > -1 || want.indexOf(t) > -1)){ type.selectedIndex = i; matched = true; break; }
+        }
+      }
+      if(!matched){ type.selectedIndex = 0; }
     }
     if(p.date) date.value = p.date;
     if(p.time) time.value = p.time;

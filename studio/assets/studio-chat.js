@@ -325,7 +325,7 @@
       label: { ko: '콩쿨·입시 제출용 영상', en: 'audition / competition video', ja: 'コンクール・入試用映像' },
       setup: { ko: '30분', en: '30 minutes', ja: '30分' },
       min: { ko: '', en: '', ja: '' },
-      form: '콩쿨·입시 제출용 촬영녹음',
+      form: '콩쿨·입시 제출용 촬영과 녹음',
       kw: ['콩쿨', '입시', '제출', '오디션', 'audition', 'competition', 'コンクール', '入試', 'オーディション']
     },
     album: {
@@ -339,7 +339,7 @@
       label: { ko: '공연 실황·로케이션', en: 'live / location recording', ja: 'ライブ・ロケーション録音' },
       setup: { ko: '1시간 이상', en: '1 hour or more', ja: '1時間以上' },
       min: { ko: '', en: '', ja: '' },
-      form: '공연 실황 · 로케이션 레코딩',
+      form: '공연 실황 · 현장 녹음',
       kw: ['실황', '로케이션', '출장', 'live', 'location', 'ライブ', 'ロケーション', '出張']
     },
     hall: {
