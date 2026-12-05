@@ -95,7 +95,7 @@ button{font:inherit;color:inherit}
 .hero::after{
   content:"";position:absolute;inset:0;pointer-events:none;
   background:
-    linear-gradient(90deg,rgba(20,18,15,.52) 0%,rgba(20,18,15,.30) 30%,rgba(20,18,15,.06) 52%,rgba(20,18,15,0) 68%),
+    linear-gradient(90deg,rgba(20,18,15,.38) 0%,rgba(20,18,15,.18) 30%,rgba(20,18,15,.03) 50%,rgba(20,18,15,0) 66%),
     linear-gradient(180deg,rgba(20,18,15,.26) 0%,rgba(20,18,15,0) 22%,rgba(20,18,15,.10) 46%,rgba(20,18,15,.55) 86%,rgba(20,18,15,.66) 100%);
 }
 .hero-copy{
