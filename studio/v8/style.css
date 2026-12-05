@@ -332,6 +332,9 @@ figcaption{
   .brand img{width:132px}
   .hero{height:calc(84svh - var(--vbh,52px));min-height:480px}
   .hero-img{object-position:56% 48%}
+  /* 모바일에서는 상단 로고·메뉴가 사진 위에서 읽히도록 옅은 흰 그라데이션 */
+  .hero::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(180deg,rgba(255,255,255,.72) 0%,rgba(255,255,255,.34) 13%,rgba(255,255,255,0) 28%)}
   .wide img{max-height:none}
   .gal3{grid-template-columns:1fr 1fr}
   .gal3 figure:first-child{grid-column:1 / -1}
