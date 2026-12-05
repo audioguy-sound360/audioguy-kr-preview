@@ -418,7 +418,7 @@ figcaption{
   .hero{height:calc(88svh - var(--vbh,52px));min-height:540px}
   .eyebrow{font-size:10px;letter-spacing:.16em;line-height:1.7}
   .eyebrow .loc{display:none}
-  .hero-img{object-position:52% 48%}
+  .hero-img{object-position:62% 48%}
   .hero::after{background:linear-gradient(180deg,rgba(20,18,15,.34) 0%,rgba(20,18,15,0) 24%,rgba(20,18,15,.06) 46%,rgba(20,18,15,.58) 86%,rgba(20,18,15,.68) 100%)}
   .two,.two--rev{grid-template-columns:1fr;gap:22px}
   .ed{grid-template-columns:1fr;gap:26px}
