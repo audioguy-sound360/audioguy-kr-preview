@@ -21,7 +21,8 @@
   --line:#EEEEEE;
   --line-2:#DDDDDD;
   --sans:'Montserrat','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
-  --col:1080px;
+  /* PC 판 폭: 원본 1080px → 1320px (모바일은 화면 폭을 그대로 쓰므로 영향 없음) */
+  --col:1320px;
 }
 
 *{box-sizing:border-box}
@@ -38,12 +39,12 @@ ul{margin:0;padding:0;list-style:none}
 button{font:inherit;color:inherit}
 ::selection{background:#FFD200;color:#222}
 
-.wrap{width:100%;max-width:var(--col);margin:0 auto;padding:0 clamp(20px,4vw,40px)}
+.wrap{width:100%;max-width:var(--col);margin:0 auto;padding:0 clamp(20px,4vw,48px)}
 
 /* ---------- header (원본처럼 히어로 위에) ---------- */
 .head{position:absolute;left:0;right:0;top:0;z-index:50;padding:34px 0 0}
 .head-in{
-  max-width:var(--col);margin:0 auto;padding:0 clamp(20px,4vw,40px);
+  max-width:var(--col);margin:0 auto;padding:0 clamp(20px,4vw,48px);
   display:flex;align-items:center;gap:40px;
 }
 .brand{flex:0 0 auto;display:block}
@@ -318,6 +319,95 @@ textarea.f-v{min-height:132px;resize:vertical;line-height:1.8}
   display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
   margin-top:clamp(30px,4vw,48px);padding-top:16px;border-top:1px solid var(--line);
   font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--sub-2);
+}
+
+/* ============================================================
+   PC (861px 이상) : 원본보다 넓은 판과 큰 글자
+   · 모바일(<=860px) 규격은 그대로 두고 PC에서만 키운다.
+   · 1080px 이하 그리드 규칙은 아래 responsive 블록이 덮어쓴다.
+   ============================================================ */
+@media (min-width:861px){
+  .head{padding-top:38px}
+  .head-in{gap:48px}
+  .brand img{width:176px}
+  .nav{gap:48px}
+  .nav a{font-size:19px}
+  .head-tel{font-size:13px}
+
+  .sec{padding:clamp(64px,7.4vw,118px) 0}
+  .sec-head{margin-bottom:clamp(30px,3.6vw,54px)}
+  .sec-head h2{font-size:clamp(24px,1.95vw,30px);letter-spacing:.03em}
+  .sec-head--sub{margin:clamp(48px,5.4vw,76px) 0 clamp(16px,2vw,24px)}
+  .sec-head--sub h2{font-size:clamp(21px,1.7vw,25px)}
+
+  p.lead{max-width:1040px;font-size:clamp(18px,1.5vw,22px);line-height:2}
+  p.lead--sub{font-size:clamp(17px,1.32vw,20px)}
+  p.en{max-width:1040px;font-size:15.5px;line-height:2}
+  p.lead + p.en{margin-top:22px}
+  p.lead br + span{font-size:13.5px}
+
+  .disc{max-width:1160px;margin-top:clamp(32px,3.8vw,50px)}
+  .disc li{padding:16px 24px;font-size:14px}
+  .note{margin-top:22px;font-size:16.5px}
+  .note span{font-size:14px}
+
+  figcaption{margin-top:12px;font-size:13px}
+  .tall{max-width:720px;margin-bottom:clamp(34px,3.8vw,50px)}
+  .wide{margin-bottom:clamp(34px,3.8vw,50px)}
+  .blk{max-width:1040px;margin-top:clamp(30px,3.6vw,48px)}
+  .blk h3{font-size:17px;letter-spacing:.08em;margin-bottom:12px}
+  .blk p{font-size:clamp(19px,1.28vw,21px);line-height:2}
+  .blk .en{font-size:15.5px;margin-top:12px}
+  .gal3{gap:16px;margin-top:clamp(34px,4vw,56px)}
+  .gal4{gap:14px;margin-top:clamp(24px,3vw,38px)}
+
+  .vids{gap:32px}
+  .vid{padding:16px 16px 20px}
+  .vid h3{font-size:21px}
+  .vid p{font-size:15.5px}
+  .vsub{font-size:13.5px;margin-top:12px}
+
+  .team{gap:clamp(42px,3.6vw,66px) clamp(24px,2.6vw,46px);margin-top:clamp(34px,4vw,56px)}
+  .tm h3{margin-top:20px;font-size:18px}
+  .tm h3 span{font-size:12px;margin-top:5px}
+  .tm .role{font-size:15.5px;margin-top:9px}
+  .tm .lang{font-size:13px;margin-top:6px}
+  .tm .bio{max-width:344px;margin-top:12px;font-size:15.5px}
+
+  .iv-three{gap:28px;margin-top:clamp(24px,2.6vw,34px)}
+  .iv-card .cap{margin-top:12px}
+  .iv-card .cap b{font-size:13.5px}
+  .iv-card .cap a{font-size:12px}
+
+  .visit{gap:clamp(42px,4.6vw,88px);margin-top:clamp(28px,3.4vw,48px)}
+  .addr dt{font-size:12.5px;padding:14px 0}
+  .addr dd{font-size:16.5px;padding:13px 0}
+  .addr dd span{font-size:14px;margin-top:5px}
+  .map-links{margin-top:22px;gap:20px}
+  .map-links a{font-size:13px}
+  .inq-lead{font-size:16.5px;margin-bottom:24px}
+  .f-row{grid-template-columns:112px 1fr;gap:22px;padding:13px 0}
+  .f-k{font-size:12.5px}
+  .f-v{font-size:17px;padding:11px 14px}
+  textarea.f-v{min-height:150px}
+  .f span{font-size:14px}
+  .f-actions{margin-top:22px}
+  .btn{font-size:13.5px;padding:15px 26px}
+  .f-note{font-size:14px}
+  .ai-cta{padding:clamp(24px,2.6vw,32px)}
+  .ai-cta .ai-k{font-size:12px}
+  .ai-cta .ai-t{font-size:20px;margin-top:10px}
+  .ai-cta .ai-d{font-size:15.5px;margin-top:10px}
+
+  .foot-in{grid-template-columns:1.3fr 1.1fr .7fr 1fr;gap:clamp(24px,3vw,52px)}
+  .f-brand .flogo{width:150px}
+  .f-brand p{margin-top:16px;font-size:13.5px}
+  .f-col h5{font-size:11px;margin-bottom:14px}
+  .f-col p,.f-col li{font-size:13.5px}
+  .sns{gap:10px 18px;font-size:11.5px}
+  .f-bot{font-size:11px;padding-top:18px}
+
+  .hbtn{font-size:13px;padding:12px 20px}
 }
 
 /* ---------- responsive ---------- */
