@@ -60,7 +60,7 @@ ul,ol{padding:0;list-style:none}
 .site-head{position:sticky;top:0;z-index:60;background:rgba(247,249,247,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--sage)}
 .head-in{max-width:var(--max);margin:0 auto;padding:0 var(--pad);height:64px;display:flex;align-items:center;gap:30px}
 .brand{display:flex;align-items:center;gap:11px;white-space:nowrap}
-.brand .mk{width:26px;height:26px;flex:0 0 auto}
+.brand .mk{width:34px;height:22px;object-fit:contain;flex:0 0 auto}
 .brand b{font-family:var(--mono);font-weight:700;font-size:14.5px;letter-spacing:.24em;display:block;line-height:1.1}
 .brand small{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;color:var(--sub);margin-top:3px}
 .nav{display:flex;gap:24px;margin-left:auto;font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase}
@@ -101,7 +101,8 @@ ul,ol{padding:0;list-style:none}
 .stat{padding:24px var(--pad);border-right:1px solid var(--line)}
 .stat:last-child{border-right:0}
 .stat b{display:block;font-family:var(--mono);font-size:clamp(24px,2.6vw,34px);font-weight:600;color:var(--gold-d);line-height:1.1;letter-spacing:-.01em}
-.stat span{display:block;margin-top:6px;font-size:12.5px;color:var(--sub)}
+.stat b span{display:inline;font-size:.52em;margin-left:2px}
+.stat > span{display:block;margin-top:6px;font-size:12.5px;color:var(--sub)}
 @media(max-width:760px){.stats{grid-template-columns:1fr 1fr}.stat:nth-child(2){border-right:0}.stat:nth-child(1),.stat:nth-child(2){border-bottom:1px solid var(--line)}}
 
 /* ---------- differentiator band ---------- */
@@ -205,8 +206,10 @@ ul,ol{padding:0;list-style:none}
 .m-bio{margin-top:10px;font-size:13.2px;color:#414E49;line-height:1.8}
 .m-proj{margin-top:12px}
 .m-proj .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--sub);text-transform:uppercase}
-.m-proj ul{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.m-proj li{font-size:11.8px;color:#2E3B36;border-bottom:1px solid var(--gold-l);padding-bottom:2px}
+.m-proj ul{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;margin-top:7px}
+.m-proj li{font-size:11.8px;color:#2E3B36;position:relative;padding-left:11px;line-height:1.55}
+.m-proj li::before{content:"";position:absolute;left:0;top:.72em;width:4px;height:1px;background:var(--gold-d)}
+@media(max-width:760px){.m-proj ul{grid-template-columns:1fr}}
 .m-credits{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
 .m-credits span{font-family:var(--mono);font-size:9.5px;letter-spacing:.04em;color:var(--sub);background:var(--cream);border:1px solid var(--line);padding:2px 7px}
 .m-flag{margin-top:10px;font-size:11.5px;color:var(--sub);font-style:normal;border-top:1px dashed var(--line-2);padding-top:8px}
@@ -224,7 +227,7 @@ ul,ol{padding:0;list-style:none}
 .credits th,.credits td{padding:12px 18px;border-bottom:1px solid var(--line);font-size:13px;text-align:left;vertical-align:top}
 .credits thead th{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--sub);font-weight:500;background:var(--cream)}
 .credits tbody tr:last-child td{border-bottom:0}
-.credits td:first-child{color:var(--sage-d);font-weight:500;width:11em}
+.credits td:first-child{color:var(--sage-d);font-weight:500;width:12.5em;white-space:nowrap}
 .credits td:last-child{font-family:var(--mono);font-size:11.5px;color:var(--sub);white-space:nowrap}
 @media(max-width:640px){.credits td:first-child{width:auto}.credits th,.credits td{padding:10px 12px}}
 
@@ -323,11 +326,7 @@ footer li{font-size:11.5px;color:#C6D5CE}
 <header class="site-head">
   <div class="head-in">
     <a class="brand" href="#top" aria-label="AUDIOGUY STUDIO 홈">
-      <svg class="mk" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-        <rect x="0.5" y="0.5" width="39" height="39" stroke="#2F5D50"/>
-        <path d="M9 28.5V13h4l7 9.4L27 13h4v15.5h-3.6V18.8L20 27.6l-7.4-8.8v9.7z" fill="#2F5D50"/>
-        <path d="M9 31.5h22" stroke="#C3A46B"/>
-      </svg>
+      <img class="mk" src="assets/logo-mark.png" alt="" width="34" height="22">
       <span><b>AUDIOGUY</b><small>STUDIO · 통의동</small></span>
     </a>
     <nav class="nav" aria-label="주요 메뉴">
@@ -767,7 +766,7 @@ footer li{font-size:11.5px;color:#C6D5CE}
           <div class="f-row">
             <div class="f-field">
               <label for="name">이름 / 단체 <b>*</b></label>
-              <input id="name" name="name" type="text" autocomplete="name" placeholder="홍길동 / ○○앙산블">
+              <input id="name" name="name" type="text" autocomplete="name" placeholder="홍길동 / ○○앙상블">
             </div>
             <div class="f-field">
               <label for="phone">연락처 <b>*</b></label>
@@ -860,11 +859,7 @@ footer li{font-size:11.5px;color:#C6D5CE}
   <div class="f-in">
     <div>
       <div class="brand" style="margin-bottom:12px">
-        <svg class="mk" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-          <rect x="0.5" y="0.5" width="39" height="39" stroke="#C3A46B"/>
-          <path d="M9 28.5V13h4l7 9.4L27 13h4v15.5h-3.6V18.8L20 27.6l-7.4-8.8v9.7z" fill="#F7F9F7"/>
-          <path d="M9 31.5h22" stroke="#C3A46B"/>
-        </svg>
+        <img class="mk" src="assets/logo-mark.png" alt="" width="34" height="22">
         <span><b>AUDIOGUY</b><small>STUDIO · 통의동</small></span>
       </div>
       <p>2000년부터 어쿠스틱 음악을 기록해 온 레코딩 스튜디오이자 레이블. 클래식·국악·재즈의 소리를 그대로 담습니다.</p>
@@ -911,7 +906,7 @@ footer li{font-size:11.5px;color:#C6D5CE}
   <div class="cb-log" id="cbLog" aria-live="polite"></div>
   <div class="cb-quick" id="cbQuick" aria-label="빠른 질문"></div>
   <form class="cb-form" id="cbForm">
-    <input id="cbInput" type="text" placeholder="위치, 주차, 요금, 조율, 유통…" autocomplete="off" aria-label="질문 입력">
+    <input id="cbInput" type="text" placeholder="질문을 입력하세요" autocomplete="off" aria-label="질문 입력">
     <button type="submit">보내기</button>
   </form>
 </section>
@@ -968,15 +963,26 @@ footer li{font-size:11.5px;color:#C6D5CE}
     log.appendChild(m); log.scrollTop = log.scrollHeight;
   }
 
-  function reply(q){
-    const s = q.toLowerCase().replace(/\s+/g," ");
+  function match(s){
+    const t = s.toLowerCase().replace(/\s+/g," ");
     let best=null, score=0;
     intents.forEach(it=>{
       let sc=0;
-      it.k.forEach(k=>{ if(s.includes(k.toLowerCase())) sc += k.length>=3?3:2; });
+      it.k.forEach(k=>{ if(t.includes(k.toLowerCase())) sc += k.length>=3?3:2; });
       if(sc>score){ score=sc; best=it; }
     });
-    if(best && score>0) return best;
+    return score>0?best:null;
+  }
+
+  function reply(q){
+    const parts = q.split(/(?:[?？!！]|그리고|근데|또한|혹시)/).map(x=>x.trim()).filter(x=>x.length>1);
+    const picked=[];
+    parts.forEach(p=>{ const r=match(p); if(r && !picked.includes(r)) picked.push(r); });
+    if(!picked.length){ const r=match(q); if(r) picked.push(r); }
+    if(picked.length){
+      const chosen = picked.slice(0,2);
+      return { a: chosen.map(x=>x.a).join("\n\n"), link: chosen.length===1?chosen[0].link:null };
+    }
     return { a:"말씀하신 내용을 바로 확인하기 어렵습니다. 위치·주차·요금·조율·실황 녹음·유통·발매 중 하나로 물어봐 주시거나, 담당자에게 직접 문의해 주세요.\nT 02-734-3348 · sunha@audioguyrecords.com" };
   }
 
