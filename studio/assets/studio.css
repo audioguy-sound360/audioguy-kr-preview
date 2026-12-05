@@ -1090,7 +1090,7 @@ a.rel-card:hover{border-color:var(--ink);border-top-color:var(--ink)}
 .member.founder .m-photo{background:var(--ink);padding:0;border-right:1px solid var(--line);display:block}
 .member.founder .m-photo img{width:100%;height:100%;object-fit:cover;border-radius:0;border:0;filter:none;min-height:230px}
 .member.founder .m-name{font-size:22px}
-.member.founder .m-role{color:#8A6817}
+.member.founder .m-role{color:#8A6817;text-transform:none;letter-spacing:.04em;font-size:12px}
 .member.founder .m-proj ul{grid-template-columns:1fr 1fr;gap:4px 20px}
 .team-sub{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin:26px 0 12px;padding-bottom:10px;border-bottom:1px solid var(--line-2)}
 .team-sub b{font-size:14px;letter-spacing:-.01em}
