@@ -1085,6 +1085,28 @@ a.rel-card:hover{border-color:var(--ink);border-top-color:var(--ink)}
   .vlinks .go{font-size:13px;letter-spacing:.02em}
 }
 
+/* ---------- founder + team divider ---------- */
+.member.founder{grid-template-columns:300px minmax(0,1fr);background:var(--paper);border-left:6px solid var(--c3)}
+.member.founder .m-photo{background:var(--ink);padding:0;border-right:1px solid var(--line);display:block}
+.member.founder .m-photo img{width:100%;height:100%;object-fit:cover;border-radius:0;border:0;filter:none;min-height:230px}
+.member.founder .m-name{font-size:22px}
+.member.founder .m-role{color:#8A6817}
+.member.founder .m-proj ul{grid-template-columns:1fr 1fr;gap:4px 20px}
+.team-sub{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin:26px 0 12px;padding-bottom:10px;border-bottom:1px solid var(--line-2)}
+.team-sub b{font-size:14px;letter-spacing:-.01em}
+.team-sub span{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:var(--sub)}
+
+@media(max-width:760px){
+  .member.founder{grid-template-columns:1fr;border-left-width:6px}
+  .member.founder .m-photo{border-right:0;border-bottom:1px solid var(--line)}
+  .member.founder .m-photo img{min-height:0;aspect-ratio:3/2;height:auto}
+  .member.founder .m-name{font-size:23px}
+  .member.founder .m-proj ul{grid-template-columns:1fr;gap:6px}
+  .team-sub{margin:22px 0 10px}
+  .team-sub b{font-size:17px}
+  .team-sub span{font-size:12px;letter-spacing:.1em}
+}
+
 @media(max-width:400px){
   .work h3{font-size:20px}
   .core .hd h3{font-size:21px}
