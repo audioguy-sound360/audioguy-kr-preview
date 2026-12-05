@@ -64,7 +64,11 @@ button{font:inherit;color:inherit}
   max-width:1400px;margin:0 auto;padding:0 clamp(20px,4vw,44px);
   display:flex;align-items:center;gap:clamp(16px,4vw,60px);
 }
-.brand img{display:block;width:clamp(104px,9vw,132px);height:auto;filter:none}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--grotesk);color:var(--ink)}
+.brand .mk{width:31px;height:auto;display:block;flex:0 0 auto}
+.brand b{display:block;font-size:14.5px;font-weight:600;letter-spacing:.2em;line-height:1}
+.brand small{display:block;font-size:8px;letter-spacing:.24em;color:rgba(30,28,25,.6);margin-top:5px;line-height:1}
+.brand:hover b{opacity:.78}
 .nav{margin-left:auto;display:flex;gap:clamp(14px,2.2vw,32px);align-items:center}
 .nav a{
   font-family:var(--grotesk);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;
@@ -90,22 +94,24 @@ button{font:inherit;color:inherit}
 }
 .hero::after{
   content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(180deg,rgba(20,18,15,.30) 0%,rgba(20,18,15,0) 26%,rgba(20,18,15,0) 52%,rgba(20,18,15,.52) 88%,rgba(20,18,15,.62) 100%);
+  background:
+    linear-gradient(90deg,rgba(20,18,15,.52) 0%,rgba(20,18,15,.30) 30%,rgba(20,18,15,.06) 52%,rgba(20,18,15,0) 68%),
+    linear-gradient(180deg,rgba(20,18,15,.26) 0%,rgba(20,18,15,0) 22%,rgba(20,18,15,.10) 46%,rgba(20,18,15,.55) 86%,rgba(20,18,15,.66) 100%);
 }
 .hero-copy{
   position:absolute;inset:0;z-index:2;max-width:1400px;margin:0 auto;
-  padding:0 clamp(20px,4vw,44px) clamp(58px,7vw,86px);
+  padding:0 clamp(20px,4vw,44px) clamp(76px,9vw,104px);
   display:flex;flex-direction:column;justify-content:flex-end;
 }
-.hero-in{max-width:660px;color:var(--cream)}
+.hero-in{max-width:600px;color:var(--cream)}
 .eyebrow{
   font-family:var(--grotesk);font-size:11px;letter-spacing:.22em;text-transform:uppercase;
   color:rgba(247,244,236,.86);margin-bottom:clamp(12px,1.6vw,18px);
 }
 .hero h1{
-  font-family:var(--grotesk);font-weight:500;letter-spacing:-.035em;line-height:.98;
-  font-size:clamp(38px,5.6vw,78px);color:var(--cream);
-  text-shadow:0 1px 28px rgba(20,18,15,.28);
+  font-family:var(--grotesk);font-weight:400;letter-spacing:-.03em;line-height:1.02;
+  font-size:clamp(33px,4.4vw,58px);color:var(--cream);
+  text-shadow:0 1px 26px rgba(20,18,15,.30);
 }
 .hero h1 em{
   font-family:var(--serif);font-style:italic;font-weight:300;letter-spacing:-.01em;
@@ -367,7 +373,10 @@ figcaption{
 /* ---------- footer ---------- */
 .foot{background:var(--ink);color:var(--cream);padding:clamp(44px,5.4vw,72px) 0 26px}
 .foot-in{display:grid;grid-template-columns:1.3fr 1.2fr .7fr .9fr;gap:clamp(24px,3.4vw,48px)}
-.f-brand img{width:118px;height:auto;display:block;filter:brightness(0) invert(1) opacity(.94)}
+.f-brand .fbrand-row{display:flex;align-items:center;gap:10px;color:var(--cream)}
+.f-brand .mk{width:31px;height:auto;display:block}
+.f-brand .fbrand-row b{display:block;font-family:var(--grotesk);font-size:14.5px;font-weight:600;letter-spacing:.2em;line-height:1}
+.f-brand .fbrand-row small{display:block;font-family:var(--grotesk);font-size:8px;letter-spacing:.24em;color:rgba(244,240,231,.55);margin-top:5px;line-height:1}
 .f-brand p{font-size:12.5px;line-height:1.9;color:rgba(244,240,231,.62);margin-top:16px}
 .f-col h5{
   font-family:var(--grotesk);font-size:10px;letter-spacing:.22em;text-transform:uppercase;
