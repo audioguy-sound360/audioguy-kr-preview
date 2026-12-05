@@ -83,7 +83,7 @@
 .sc--full .sc-quick{padding:10px max(16px,calc((100% - 860px) / 2));gap:12px}
 .sc--full .sc-chipbox{gap:8px}
 .sc--full .sc-chip{font-size:12.5px;padding:8px 12px}
-.sc--full .sc-form{padding:0 max(16px,calc((100% - 860px) / 2))}
+.sc--full .sc-form{padding:0 max(16px,calc((100% - 860px) / 2));padding-bottom:env(safe-area-inset-bottom,0)}
 .sc--full .sc-form input{font-size:14px;padding:16px 4px}
 .sc--full .sc-form button{padding:0 20px;font-size:11.5px}
 
