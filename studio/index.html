@@ -295,33 +295,9 @@ footer li{font-size:11.5px;color:#C6D5CE}
 .f-bot span{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:#93AAA0}
 @media(max-width:760px){.f-in{grid-template-columns:1fr;gap:22px}}
 
-/* ---------- chatbot ---------- */
-.cb-btn{position:fixed;right:22px;bottom:22px;z-index:90;width:58px;height:58px;border-radius:50%;background:var(--sage);color:#fff;border:1px solid var(--sage);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .18s,background .18s}
-.cb-btn:hover{background:var(--sage-d);transform:translateY(-2px)}
-.cb-btn svg{width:26px;height:26px}
-.cb-btn .dot{position:absolute;right:3px;top:3px;width:11px;height:11px;background:var(--gold);border-radius:50%;border:2px solid var(--cream)}
-.cb{position:fixed;right:22px;bottom:92px;z-index:95;width:min(384px,calc(100vw - 32px));height:min(600px,calc(100vh - 120px));background:var(--paper);border:1px solid var(--sage);display:flex;flex-direction:column;transform:translateY(10px);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s}
-.cb.open{opacity:1;transform:none;pointer-events:auto}
-.cb-head{background:var(--sage);color:#fff;padding:13px 16px;display:flex;align-items:center;gap:10px}
-.cb-head .av{width:30px;height:30px;border:1px solid rgba(255,255,255,.45);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:11px;color:var(--gold-l)}
-.cb-head b{font-size:13px;font-weight:500;display:block;line-height:1.3}
-.cb-head span{font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:#C9DAD2;display:block}
-.cb-head button{margin-left:auto;background:none;border:0;color:#DCE8E2;font-size:20px;line-height:1;cursor:pointer;padding:4px}
-.cb-log{flex:1;overflow:auto;padding:16px 14px;background:var(--cream);display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
-.msg{max-width:86%;padding:10px 13px;font-size:12.8px;line-height:1.72;border:1px solid var(--line);background:var(--paper);color:#2C3934;white-space:pre-wrap}
-.msg.bot{border-left:2px solid var(--gold)}
-.msg.me{align-self:flex-end;background:var(--sage);color:#fff;border-color:var(--sage)}
-.msg .m-link{display:inline-block;margin-top:6px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--gold-d);border-bottom:1px solid var(--gold)}
-.cb-quick{display:flex;gap:6px;padding:8px 12px;overflow-x:auto;background:var(--paper);border-top:1px solid var(--line);scrollbar-width:none}
-.cb-quick::-webkit-scrollbar{display:none}
-.cb-quick button{flex:0 0 auto;font-size:11px;border:1px solid var(--line-2);background:var(--cream);padding:5px 9px;cursor:pointer;color:#3A4843;white-space:nowrap}
-.cb-quick button:hover{border-color:var(--sage);color:var(--sage)}
-.cb-form{display:flex;border-top:1px solid var(--line);background:var(--paper)}
-.cb-form input{flex:1;border:0;padding:13px 14px;font-family:inherit;font-size:12.8px;background:transparent;color:var(--ink)}
-.cb-form input:focus{outline:none}
-.cb-form button{border:0;background:var(--sage);color:#fff;padding:0 16px;cursor:pointer;font-family:var(--mono);font-size:11px;letter-spacing:.1em}
-@media(max-width:520px){.cb{right:12px;left:12px;width:auto;bottom:84px;height:min(70vh,560px)}.cb-btn{right:14px;bottom:14px}}
+/* AI concierge widget styles live in assets/studio-chat.css (shared with /chat/) */
 </style>
+<link rel="stylesheet" href="assets/studio-chat.css">
 </head>
 <body>
 
@@ -448,8 +424,8 @@ footer li{font-size:11.5px;color:#C6D5CE}
           <article>
             <span class="no">02 / ALBUM</span>
             <h3>음반·음원 녹음</h3>
-            <div class="price">1프로 450,000원 <small>3시간 · VAT 별도 · 후반 별도</small></div>
-            <p>클래식·국악·재즈 등 어쿠스틱 음악의 음반 녹음. 트리오 이상, 악기 4대부터는 1프로 600,000원이 적용됩니다. 편집·믹싱·마스터링은 별도 견적이며, 원하시면 같은 팀이 이어서 작업합니다.</p>
+            <div class="price">1프로 450,000원 <small>솔로·듀엣 3시간 · VAT 별도 · 후반 별도</small></div>
+            <p>클래식·국악·재즈 등 어쿠스틱 음악의 음반 녹음. 트리오·콰르텟은 1프로 500,000원, 5~15인은 550,000원, 15인 이상 합창은 650,000원입니다. 편집·믹싱·마스터링은 별도 견적이며, 원하시면 같은 팀이 이어서 작업합니다.</p>
             <ul>
               <li>1프로 = 3시간 (2023년 11월부터 기준 변경)</li>
               <li>MR·악보·클릭 파일은 사전에 전달해 주세요</li>
@@ -882,7 +858,7 @@ footer li{font-size:11.5px;color:#C6D5CE}
   </div>
 </footer>
 
-<!-- ================= CHATBOT ================= -->
+<!-- ================= AI CONCIERGE ================= -->
 <button class="cb-btn" id="cbBtn" aria-label="AI 상담 열기" aria-expanded="false" aria-controls="cb">
   <span class="dot" aria-hidden="true"></span>
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
@@ -891,168 +867,136 @@ footer li{font-size:11.5px;color:#C6D5CE}
   </svg>
 </button>
 
-<section class="cb" id="cb" role="dialog" aria-label="AUDIOGUY AI 상담" aria-modal="false">
-  <div class="cb-head">
-    <div class="av" aria-hidden="true">AG</div>
-    <div><b>AUDIOGUY 상담</b><span>STUDIO · 통의동</span></div>
-    <button id="cbClose" aria-label="상담 닫기">×</button>
-  </div>
-  <div class="cb-log" id="cbLog" aria-live="polite"></div>
-  <div class="cb-quick" id="cbQuick" aria-label="빠른 질문"></div>
-  <form class="cb-form" id="cbForm">
-    <input id="cbInput" type="text" placeholder="질문을 입력하세요" autocomplete="off" aria-label="질문 입력">
-    <button type="submit">보내기</button>
-  </form>
+<section class="cb" id="cb" role="dialog" aria-label="AUDIOGUY AI 상담">
+  <div class="cb-mount" id="cbMount"></div>
 </section>
 
+<script src="assets/studio-chat.js"></script>
 <script>
 /* ============================================================
-   상담 지식 — work/audioguy-studio-ai-cs-kb.md 기준
-   확정되지 않은 항목은 단정하지 않고 담당자 확인으로 안내
+   AI 상담 위젯 + 예약·견적 폼
+   지식베이스: work/audioguy-studio-ai-cs-kb.md
+   챗봇 엔진: assets/studio-chat.js (chat/ 단독 페이지와 공유)
    ============================================================ */
 (function(){
-  const TEL = "02-734-3348", MAIL = "sunha@audioguyrecords.com";
-
-  const intents = [
-    { k:["안녕","하이","hello","hi","반가"], a:"안녕하세요. 오디오가이 통의동 스튜디오 상담입니다.\n위치, 주차, 요금, 조율, 실황 녹음, 유통·발매 중 궁금하신 것을 편하게 물어보세요." },
-    { k:["위치","주소","어디","오시는","가는","찾아","경복궁","효자로","지하철"], a:"서울 종로구 효자로 23, 국제항운 빌딩 B1입니다.\n3호선 경복궁역 3-1번 출구에서 청와대 방향으로 200m, 도보 3~4분입니다. 건물 외부 간판이 작으니 '국제항운' 표지를 확인해 주세요." , link:["네이버 지도에서 보기","https://map.naver.com/p/search/%EC%98%A4%EB%94%94%EC%98%A4%EA%B0%80%EC%9D%B4%20%ED%9A%A8%EC%9E%90%EB%A1%9C%2023"]},
-    { k:["주차","차","주차장","차단문"], a:"평일 18시 이전에는 2대까지 가능합니다(오디오가이 전용 1 + 건물 공용 1).\n주말에는 지하 주차장 차단문이 내려가 있어 완전히 열린 뒤 진입해 주세요. 개방 후 약 20초 뒤 자동으로 닫히고, 주차 관리인은 없습니다.\n관객 차량은 건물 주차가 어려워 경복궁 공영주차장 등 인근 유료주차장을 이용해 주세요." },
-    { k:["콩쿨","입시","제출","촬영","영상","27","270"], a:"콩쿨·입시 제출용 촬영녹음은 1시간 270,000원(VAT 포함), 추가 1시간은 250,000원입니다.\n마이킹 녹음과 고정 카메라 1대 촬영을 함께 진행하고, 여러 번 녹음한 뒤 고르신 테이크 1건을 음원+영상 합본으로 납품합니다.\n영상 추가나 편집본 추가는 사전에 협의해 주세요." },
-    { k:["음반","음원","레코딩","녹음비","가격","요금","얼마","비용","단가","45","450"], a:"음반·음원 녹음은 1프로(3시간) 450,000원(VAT 별도)입니다. 트리오 이상, 악기 4대부터는 600,000원입니다.\n편집·믹싱·마스터링은 별도이며, 유튜브용은 1곡 250,000원, 음원·음반용은 1곡 350,000원입니다.\n최종 금액은 편성과 후반 범위를 확인한 뒤 견적으로 확정합니다." },
-    { k:["조율","피아노","튜닝","뵈젠","건반"], a:"스튜디오 피아노는 정기 조율을 상시 유지하므로 기본 녹음에서는 별도 조율 비용이 없습니다.\n녹음 전 지정 조율을 원하시면 전속 조율사가 200,000원에 진행합니다.\n사용하시는 피아노는 뵈젠도르퍼 임페리얼 92건반입니다." },
-    { k:["실황","로케이션","출장","공연","오케스트라","합창","리허설"], a:"공연 실황·로케이션 녹음은 톤마이스터 + 엔지니어 2명이 팀으로 출장합니다.\n리허설과 본 공연을 함께 녹음한 뒤 좋은 부분을 패치해 완성하고, 공연장 음향에 맞춰 마이크를 현장에서 설계합니다.\n로케이션은 1일 3,100,000원부터이며 규모와 후반 범위에 따라 견적이 달라집니다." },
-    { k:["대관","빌리","공간","홀","rent"], a:"공연·리허설 대관은 3시간 600,000원부터, 1시간 추가는 200,000원입니다(VAT 별도).\n대관자와 관계자는 대관 시작 30분 전부터 입장할 수 있고, 준비·리허설·관객 입장·정리까지 대관 시간 안에 진행해 주셔야 합니다.\n홀 내부 음식물 반입은 어렵고, 라운지에서 취식해 주세요." },
-    { k:["예약금","결제","입금","계좌","카드","간편","세금계산서","현금영수증","증빙"], a:"예약금은 총액의 50%이며, 입금 확인 후 일정이 확정됩니다. 잔금은 당일 또는 이전에 결제합니다.\n계좌는 하나은행 292-910014-07004, 예금주 오디오가이(주)입니다.\n세금계산서는 사업자등록증과 수신 이메일, 현금영수증은 휴대전화번호나 사업자번호를 주시면 발행합니다. 카드·간편결제 가능 여부는 담당자가 확인해 안내드립니다." },
-    { k:["환불","취소","변경","연기"], a:"공연 대관 기준으로 공연일 7일 전까지 100% 환불, 6~2일 전 50%, 하루 전~당일은 환불이 어렵습니다.\n예약 변경은 공연일 7일 전까지 1회 가능하며, 변경하실 날짜의 예약 현황에 따라 어려울 수 있습니다. 일반 녹음 건의 취소 규정은 담당자에게 확인해 주세요." },
-    { k:["결과물","납품","언제","수정","보관","피드백","마스터"], a:"음반 후반 작업은 녹음 후 최대 2개월 안에 마스터링까지 완료합니다.\n모니터 음원을 받으신 뒤 48시간 안에 타임코드나 마디와 함께 수정을 요청해 주시면 되고, 편집·믹싱 수정은 전체 기준 최대 3회입니다.\n녹음 데이터는 작업 완료 후 최대 6개월 보관하며, 이후 보관은 보장되지 않습니다.\n녹음이 끝나면 1영업일 이내에 담당 엔지니어가 감사 인사와 후반작업 예상 일정을 메일로 안내드리고, 일정이 바뀌면 먼저 알려드립니다." },
-    { k:["테이크","여러번","추가금","추가","연장","할증","심야","주말"], a:"기본은 고르신 OK 테이크 1건을 음원+영상 합본으로 납품하는 것입니다.\n영상이나 편집본을 추가로 원하시면 추가금이 발생하며, 금액은 건별로 사전 협의해 안내드립니다. 평일 21시 이후와 주말 할증도 사전에 함께 안내드리니 예약 시 말씀해 주세요." },
-    { k:["유통","발매","디지털","피지컬","lp","cd","낙소스","naxos","앨범","스트리밍"], a:"녹음 이후 유통·발매도 연결할 수 있습니다.\n① 글로벌 디지털 음원 유통(Spotify·Apple Music·Melon 등) ② 국내·일본 피지컬(CD/LP) 발매 ③ 낙소스(Naxos)를 통한 해외 피지컬 발매까지 앨범 단위로 협의해 진행합니다.\n수수료율·제작비·정산 조건은 앨범별로 정해지므로, 녹음 견적과 함께 원하시는 범위를 알려 주시면 한 번에 안내드립니다." },
-    { k:["언어","영어","일본어","english","japanese","외국","해외"], a:"해외 문의도 가능합니다.\n안범현 톤마이스터는 한국어·English, 박시현 엔지니어는 한국어·日本語·English로 소통합니다. 장혜진·오정석·황수찬 엔지니어는 한국어로 진행합니다.\n메일은 sunha@audioguyrecords.com 으로 보내 주세요." },
-    { k:["장비","마이크","콘솔","사양","7.1","atmos","돌비","스피커","pyramix"], a:"메인 홀은 274㎡, 최대 30인 오케스트라를 수용하며 자연 잔향은 2.7초입니다.\n7.1.4 Dolby Atmos와 바이노럴 모니터링, Pyramix 레코딩 시스템을 운영하고, DPA·Neumann·Schoeps 등 클래식 전용 마이크를 현장에 맞춰 배치합니다." },
-    { k:["톤마이스터","엔지니어","팀","누가","실장","경력","안범현"], a:"세션은 클래식 전문 톤마이스터가 직접 맡습니다.\n안범현 실장은 NYU 톤마이스터 석사로, 2025–2026년 국립오페라단·인천시립교향악단·한경아르떼필하모닉 등 39건의 클래식 무대를 녹음했습니다. 악보와 연주 해석을 이해하고 테이크와 마이킹을 음악적으로 디렉팅합니다." },
-    { k:["상담","사람","담당","연락","전화","문의","예약"], a:"예약·견적은 담당자(박선하 실장)가 확인해 영업일 기준 1일 이내에 1차 회신드립니다. 바로 답이 어려우면 ‘확인 후 회신드리겠습니다’를 먼저 안내드립니다.\n전화 02-734-3348, 메일 sunha@audioguyrecords.com 으로 연락 주세요. 페이지 아래 문의 폼에 일정과 용도를 적어 주셔도 됩니다." },
-    { k:["절차","진행","과정","당일","루틴","어떻게"], a:"예약은 ① 희망 일시 2~3개 후보 접수 → ② 담당자 확인·견적 → ③ 예약금 입금(총액 50%) → ④ 일정 확정 순서입니다.\n녹음 당일에는 담당 엔지니어가 직접 맞이해 인사하고, 원하시는 사운드와 음악적 방향을 확인한 뒤 시작합니다. 녹음이 끝나면 후반작업 진행 방식과 예상 일정을 안내드립니다." },
-    { k:["고맙","감사","thanks","thank"], a:"감사합니다. 편하게 더 궁금한 점이 있으면 언제든 물어보세요." }
-  ];
-
-  const quick = ["위치·주차","콩쿨 촬영 요금","음반 녹음 요금","피아노 조율","공연 실황","유통·발매","예약 절차","환불 규정"];
-
-  const log = document.getElementById("cbLog");
+  const MAIL = "sunha@audioguyrecords.com";
   const panel = document.getElementById("cb");
   const btn = document.getElementById("cbBtn");
-  const form = document.getElementById("cbForm");
-  const input = document.getElementById("cbInput");
-  const quickBox = document.getElementById("cbQuick");
-  let started = false;
+  const TEL_FULL = "02-734-3348";
 
-  function el(tag, cls, text){ const n=document.createElement(tag); if(cls) n.className=cls; if(text!=null) n.textContent=text; return n; }
+  function openPanel(){ panel.classList.add("open"); btn.setAttribute("aria-expanded","true"); }
+  function closePanel(){ panel.classList.remove("open"); btn.setAttribute("aria-expanded","false"); }
 
-  function add(text, who, link){
-    const m = el("div","msg "+(who==="me"?"me":"bot"));
-    m.textContent = text;
-    if(link){
-      const a = el("a","m-link",link[0]); a.href=link[1]; a.target="_blank"; a.rel="noopener";
-      m.appendChild(document.createElement("br")); m.appendChild(a);
-    }
-    log.appendChild(m); log.scrollTop = log.scrollHeight;
-  }
-
-  function match(s){
-    const t = s.toLowerCase().replace(/\s+/g," ");
-    let best=null, score=0;
-    intents.forEach(it=>{
-      let sc=0;
-      it.k.forEach(k=>{ if(t.includes(k.toLowerCase())) sc += k.length>=3?3:2; });
-      if(sc>score){ score=sc; best=it; }
-    });
-    return score>0?best:null;
-  }
-
-  function reply(q){
-    const parts = q.split(/(?:[?？!！]|그리고|근데|또한|혹시)/).map(x=>x.trim()).filter(x=>x.length>1);
-    const picked=[];
-    parts.forEach(p=>{ const r=match(p); if(r && !picked.includes(r)) picked.push(r); });
-    if(!picked.length){ const r=match(q); if(r) picked.push(r); }
-    if(picked.length){
-      const chosen = picked.slice(0,2);
-      return { a: chosen.map(x=>x.a).join("\n\n"), link: chosen.length===1?chosen[0].link:null };
-    }
-    return { a:"말씀하신 내용을 바로 확인하기 어렵습니다. 위치·주차·요금·조율·실황 녹음·유통·발매 중 하나로 물어봐 주시거나, 담당자에게 직접 문의해 주세요.\nT 02-734-3348 · sunha@audioguyrecords.com" };
-  }
-
-  function ask(q){
-    add(q,"me");
-    setTimeout(()=>{
-      const r = reply(q);
-      add(r.a,"bot",r.link);
-    }, 260);
-  }
-
-  function open(){
-    panel.classList.add("open"); btn.setAttribute("aria-expanded","true");
-    if(!started){
-      started = true;
-      add("안녕하세요. 오디오가이 통의동 스튜디오 상담입니다.\n위치, 주차, 요금, 조율, 실황 녹음, 유통·발매를 바로 안내해 드립니다. 아래 빠른 질문을 눌러도 됩니다.","bot");
-      quick.forEach(q=>{
-        const b=el("button",null,q); b.type="button"; b.addEventListener("click",()=>{ ask(q); });
-        quickBox.appendChild(b);
-      });
-    }
-    setTimeout(()=>input.focus(),120);
-  }
-  function close(){ panel.classList.remove("open"); btn.setAttribute("aria-expanded","false"); }
-
-  btn.addEventListener("click",()=> panel.classList.contains("open")?close():open());
-  document.getElementById("cbClose").addEventListener("click",close);
-  document.addEventListener("keydown",e=>{ if(e.key==="Escape") close(); });
-  form.addEventListener("submit",e=>{
-    e.preventDefault();
-    const v=input.value.trim(); if(!v) return;
-    input.value=""; ask(v);
+  StudioChat.init({
+    mode: "widget",
+    mount: document.getElementById("cbMount"),
+    closeable: true,
+    onClose: closePanel
   });
 
-  /* ---------- 문의 폼 ---------- */
+  btn.addEventListener("click", function(){ panel.classList.contains("open") ? closePanel() : openPanel(); });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape") closePanel(); });
+
+  /* ---------- 예약·견적 폼: 챗봇 흐름 / URL 파라미터에서 자동 입력 ---------- */
+  function fillBookingForm(p){
+    const type = document.getElementById("type");
+    const date = document.getElementById("date");
+    const time = document.getElementById("time");
+    const msg  = document.getElementById("msg");
+    const f    = document.getElementById("inq");
+    if(!type || !date || !time) return;
+
+    if(p.type){
+      let matched = false;
+      for(let i=0;i<type.options.length;i++){
+        if(type.options[i].text === p.type){ type.selectedIndex = i; matched = true; break; }
+      }
+      if(!matched && p.type) type.value = p.type;
+    }
+    if(p.date) date.value = p.date;
+    if(p.time) time.value = p.time;
+    if(p.note && msg){
+      msg.value = msg.value ? (p.note + "\n" + msg.value) : p.note;
+    }
+    if(f){
+      f.style.borderColor = "#2F5D50";
+      f.style.boxShadow = "inset 0 0 0 2px #EDF2EE";
+      setTimeout(function(){ f.style.borderColor = ""; f.style.boxShadow = ""; }, 2800);
+    }
+    const contact = document.getElementById("contact");
+    if(contact) contact.scrollIntoView({behavior:"smooth", block:"start"});
+  }
+
+  document.addEventListener("studio-chat:form", function(e){ fillBookingForm(e.detail); });
+
+  (function fromQuery(){
+    const q = new URLSearchParams(location.search);
+    if(!q.get("type") && !q.get("date") && !q.get("note")) return;
+    setTimeout(function(){
+      fillBookingForm({
+        type: q.get("type") || "",
+        date: q.get("date") || "",
+        time: q.get("time") || "",
+        note: q.get("note") || ""
+      });
+    }, 350);
+  })();
+
+  /* ---------- 문의 폼 요약 ---------- */
   const f = document.getElementById("inq");
   const err = document.getElementById("err");
   const result = document.getElementById("result");
   const summary = document.getElementById("summary");
   const mailto = document.getElementById("mailto");
 
-  f.addEventListener("submit",e=>{
+  f.addEventListener("submit", function(e){
     e.preventDefault();
     const V = id => document.getElementById(id).value.trim();
-    const name=V("name"), phone=V("phone"), type=document.getElementById("type").value;
-    if(!name || !phone || !type){ err.classList.add("on"); err.scrollIntoView({block:"center",behavior:"smooth"}); return; }
+    const name = V("name"), phone = V("phone"), type = document.getElementById("type").value;
+    if(!name || !phone || !type){
+      err.classList.add("on");
+      err.scrollIntoView({block:"center", behavior:"smooth"});
+      return;
+    }
     err.classList.remove("on");
-    const opts=[...f.querySelectorAll('input[name="opt"]:checked')].map(i=>i.value);
-    const rel=[...f.querySelectorAll('input[name="release"]:checked')].map(i=>i.value);
-    const lines=[
+    const opts = [...f.querySelectorAll('input[name="opt"]:checked')].map(i => i.value);
+    const rel  = [...f.querySelectorAll('input[name="release"]:checked')].map(i => i.value);
+    const lines = [
       "[AUDIOGUY STUDIO 문의]",
-      "이름/단체: "+name,
-      "연락처: "+phone,
-      "이메일: "+(V("email")||"-"),
-      "녹음 유형: "+type,
-      "편성/악기: "+(document.getElementById("ens").value||"-"),
-      "희망 일시: "+((V("date")||"-")+" "+(V("time")||"")).trim(),
-      "옵션: "+(opts.length?opts.join(", "):"-"),
-      "녹음 후 연계: "+(rel.length?rel.join(", "):"-"),
-      "문의 내용: "+(V("msg")||"-")
+      "이름/단체: " + name,
+      "연락처: " + phone,
+      "이메일: " + (V("email") || "-"),
+      "녹음 유형: " + type,
+      "편성/악기: " + (document.getElementById("ens").value || "-"),
+      "희망 일시: " + ((V("date") || "-") + " " + (V("time") || "")).trim(),
+      "옵션: " + (opts.length ? opts.join(", ") : "-"),
+      "녹음 후 연계: " + (rel.length ? rel.join(", ") : "-"),
+      "문의 내용: " + (V("msg") || "-")
     ];
-    const text=lines.join("\n");
-    summary.textContent=text;
-    mailto.href="mailto:"+MAIL+"?subject="+encodeURIComponent("[AUDIOGUY STUDIO] 예약·견적 문의 — "+name)+"&body="+encodeURIComponent(text);
+    const text = lines.join("\n");
+    summary.textContent = text;
+    mailto.href = "mailto:" + MAIL + "?subject=" + encodeURIComponent("[AUDIOGUY STUDIO] 예약·견적 문의 — " + name) + "&body=" + encodeURIComponent(text);
     result.classList.add("on");
-    result.scrollIntoView({block:"center",behavior:"smooth"});
+    result.scrollIntoView({block:"center", behavior:"smooth"});
   });
 
-  document.getElementById("copy").addEventListener("click",async(e)=>{
-    const t=summary.textContent;
-    try{ await navigator.clipboard.writeText(t); e.target.textContent="복사되었습니다"; }
-    catch{ const r=document.createRange(); r.selectNodeContents(summary); const s=getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand("copy"); e.target.textContent="복사되었습니다"; }
-    setTimeout(()=>{ e.target.textContent="내용 복사"; },1800);
+  document.getElementById("copy").addEventListener("click", async function(e){
+    const t = summary.textContent;
+    try {
+      await navigator.clipboard.writeText(t);
+      e.target.textContent = "복사되었습니다";
+    } catch(_) {
+      const r = document.createRange();
+      r.selectNodeContents(summary);
+      const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+      document.execCommand("copy");
+      e.target.textContent = "복사되었습니다";
+    }
+    setTimeout(function(){ e.target.textContent = "내용 복사"; }, 1800);
   });
 })();
 </script>
+
 <script>
 /* preview helper: open a section directly, e.g. index.html?s=team */
 (function(){var m=location.search.match(/[?&]s=([a-z-]+)/);if(!m)return;var t=document.getElementById(m[1]);if(t){setTimeout(function(){t.scrollIntoView();},250);}})();
