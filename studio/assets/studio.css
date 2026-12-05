@@ -130,7 +130,7 @@ ul,ol{padding:0;list-style:none}
 /* ---------- studio specs ---------- */
 .specs{width:100%;border-collapse:collapse;margin-top:20px}
 .specs th,.specs td{border-bottom:1px solid var(--line);padding:13px 0;text-align:left;vertical-align:top;font-size:14px}
-.specs th{width:8.6em;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--sub);font-weight:500;padding-right:16px}
+.specs th{width:11em;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--sub);font-weight:500;padding-right:16px;white-space:nowrap}
 .specs td{color:var(--ink-soft);overflow-wrap:anywhere}
 .gal{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .gal figure{margin:0;position:relative;overflow:hidden;background:#E5E0D2}
