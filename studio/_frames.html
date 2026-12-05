@@ -9,9 +9,10 @@
   figure{margin:0}
   figcaption{color:#ddd;font:11px/1.6 monospace;margin-bottom:6px}
   iframe{border:1px solid #555;background:#fff;display:block}
-  #d{width:1440px}
   .d iframe{width:1440px;height:900px}
   .m iframe{width:390px;height:844px}
+  #probe{position:fixed;right:8px;bottom:8px;max-width:760px;max-height:60vh;overflow:auto;
+    background:#111;color:#9f9;font:11px/1.5 monospace;padding:8px 10px;white-space:pre-wrap;z-index:9}
 </style>
 </head>
 <body>
@@ -19,11 +20,12 @@
   <figure class="d"><figcaption id="dcap">desktop</figcaption><iframe id="d" title="desktop"></iframe></figure>
   <figure class="m"><figcaption id="mcap">mobile</figcaption><iframe id="m" title="mobile"></iframe></figure>
 </div>
+<div id="probe">probe…</div>
 <script>
   const p = new URLSearchParams(location.search);
   const y = Number(p.get('y') || 0);
   const dy = Number(p.get('dy') || 0);
-  const page = p.get('page') === 'listen' ? './listen/' : './';
+  const page = p.get('page') === 'listen' ? './listen/' : (p.get('page') === 'chat' ? './chat/' : './');
   if(p.get('only') === 'm'){ document.querySelector('.d').style.display = 'none'; }
   if(p.get('only') === 'd'){ document.querySelector('.m').style.display = 'none'; }
   const v = Date.now();
@@ -36,8 +38,39 @@
     document.getElementById('dcap').textContent = 'DESKTOP 1440×900 · y=' + dy;
     document.getElementById('mcap').textContent = 'MOBILE 390×844 · y=' + y;
   }
-  d.addEventListener('load', ()=>{ apply(); setTimeout(apply, 500); });
-  m.addEventListener('load', apply);
+
+  function measure(frame, label){
+    const w = frame.contentWindow, doc = w.document;
+    const vw = doc.documentElement.clientWidth;
+    const lines = [];
+    lines.push(label + ' viewport=' + vw + ' scrollW=' + doc.documentElement.scrollWidth);
+    const list = [];
+    doc.querySelectorAll('body *').forEach(el=>{
+      const r = el.getBoundingClientRect();
+      if(r.width <= 0) return;
+      const cs = w.getComputedStyle(el);
+      if(cs.position === 'fixed' || cs.visibility === 'hidden' || cs.display === 'none') return;
+      if(r.right > vw + 1 || r.left < -1){
+        list.push((el.tagName.toLowerCase()) + (el.className ? '.' + String(el.className).split(' ').filter(Boolean).slice(0,2).join('.') : '') +
+          ' [' + Math.round(r.left) + '…' + Math.round(r.right) + ' w' + Math.round(r.width) + ']');
+      }
+    });
+    lines.push('overflow(' + list.length + '): ' + (list.slice(0,12).join(' | ') || 'none'));
+    const pick = ['body','.lead','.hero p.sub','.svc p','.svc li','.svc .price','.svc .price small','.vcard h3','.vcard .perf','.m-bio','.f-field label','.f-field input','.checks label','footer p','.stat > span','.specs td','.specs th','.arc-note','.flchip','.sc-msg','.sc-chip'];
+    lines.push('fonts: ' + pick.map(s=>{const e=doc.querySelector(s); return e ? s+'='+w.getComputedStyle(e).fontSize : null;}).filter(Boolean).join(', '));
+    return lines.join('\n');
+  }
+
+  function probe(){
+    const out = [];
+    try{ if(m.offsetParent) out.push(measure(m,'MOBILE390')); }catch(e){ out.push('mobile err '+e.message); }
+    try{ if(d.offsetParent) out.push(measure(d,'DESKTOP1440')); }catch(e){ out.push('desktop err '+e.message); }
+    document.getElementById('probe').textContent = out.join('\n\n');
+  }
+
+  d.addEventListener('load', ()=>{ apply(); setTimeout(probe, 800); });
+  m.addEventListener('load', ()=>{ apply(); setTimeout(probe, 800); });
+  setTimeout(probe, 2500);
 </script>
 </body>
 </html>
