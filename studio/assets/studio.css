@@ -1270,10 +1270,11 @@ a.rel-card:hover{border-color:var(--ink);border-top-color:var(--ink)}
 #team .ivcard .meta b{font-size:13.5px;line-height:1.4}
 #team .ivcard .meta span{font-size:9.5px;margin-top:4px}
 #team .ivcard .meta a{margin-top:8px;white-space:nowrap}
+#team .ivband > *{min-width:0}
 @media(max-width:900px){
-  #team .ivband{grid-template-columns:1fr;align-items:start}
-  #team .ivpair{width:100%}
-  #team .ivcard{flex:1 1 0}
+  #team .ivband{grid-template-columns:minmax(0,1fr);align-items:start}
+  #team .ivpair{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;width:100%;min-width:0}
+  #team .ivcard{width:100%}
 }
 @media(max-width:768px){
   #team .ivband h3{font-size:22px}
