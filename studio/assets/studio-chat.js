@@ -21,7 +21,12 @@
       introP: '위치·주차·요금·조율·실황 녹음·유통까지 바로 안내해 드립니다. 예약은 녹음 용도와 희망 일시를 여쭌 뒤, 예약·견적 폼으로 연결해 드립니다.',
       facts: ['경복궁역 3-1번 출구 도보 3~4분', '콩쿨 촬영 1시간 27만원 (VAT 포함)', '음반 1프로 45만원부터 (VAT 별도)'],
       quickLabel: '빠른 질문',
-      switched: '한국어로 안내드릴게요.'
+      switched: '한국어로 안내드릴게요.',
+      slotHead: '기준으로 비어 있는 시간입니다. 원하시는 시간을 눌러 주세요.',
+      closedDay: '은(는) 종일 일정이 있어 예약을 받기 어렵습니다.',
+      fullDay: '은(는) 남은 빈 시간이 없습니다.',
+      altDays: '가까운 빈 날짜입니다.',
+      calNote: '캘린더상 비어 있는 시간이며 최종 확정은 아닙니다.'
     },
     en: {
       title: 'AUDIOGUY AI Concierge', sub: 'STUDIO · Seoul',
@@ -31,7 +36,12 @@
       introP: 'I can answer questions about location, parking, rates, piano tuning, live recording and release. For a booking I ask what the session is for and when you would like to come, then take you to the booking form.',
       facts: ['3–4 min from Gyeongbokgung Stn. Exit 3-1', 'Audition video KRW 270,000 / hour (VAT incl.)', 'Album recording from KRW 450,000 per 3-hour pro'],
       quickLabel: 'Quick questions',
-      switched: 'I will continue in English.'
+      switched: 'I will continue in English.',
+      slotHead: 'is free on the calendar. Tap a time to use it.',
+      closedDay: 'is blocked by an all-day schedule, so a booking is not possible.',
+      fullDay: 'has no free slot left.',
+      altDays: 'The nearest open dates:',
+      calNote: 'Calendar-free times only — not yet confirmed.'
     },
     ja: {
       title: 'AUDIOGUY AI コンシェルジュ', sub: 'STUDIO · 通義洞',
@@ -41,7 +51,12 @@
       introP: '場所・駐車場・料金・調律・ライブ録音・リリースについてご案内します。ご予約は録音の用途とご希望日時を伺い、予約・見積フォームへご案内します。',
       facts: ['景福宮駅3-1番出口から徒歩3〜4分', 'コンクール収録 1時間270,000ウォン（VAT込）', 'アルバム録音 1プロ450,000ウォンから（VAT別）'],
       quickLabel: 'よくある質問',
-      switched: '日本語でご案内します。'
+      switched: '日本語でご案内します。',
+      slotHead: 'はカレンダー上空いています。ご希望の時間をお選びください。',
+      closedDay: 'は終日予定が入っており、ご予約を承ることができません。',
+      fullDay: 'は空き時間がありません。',
+      altDays: '直近の空き日です。',
+      calNote: 'カレンダー上の空き時間で、確定ではありません。'
     }
   };
 
@@ -357,9 +372,9 @@
     },
     date: {
       q: {
-        ko: '네, {purpose} 기준으로 세팅 {setup} 텀을 잡겠습니다.\n희망 날짜가 언제쯤이세요? ‘이번 주말’, ‘다음 주 화요일’, ‘12월 20일’처럼 말씀하셔도 됩니다.\n(지금은 시안이라 캘린더와 실시간 연동되지 않습니다. 실제 가능 여부는 담당자가 확인해 회신드립니다.)',
-        en: 'Understood — for {purpose} I will allow {setup} of set-up time.\nWhat date would you like? You can say “this weekend”, “next Tuesday” or “20 December”.\n(This is a preview, so the calendar is not connected live; the manager will confirm actual availability.)',
-        ja: '承知しました。{purpose}としてセッティング{setup}を見込みます。\nご希望の日はいつ頃でしょうか。「今週末」「来週の火曜日」「12月20日」のようにお伝えください。\n（現在はプレビューのためカレンダーとは連動していません。空き状況は担当者が確認してご連絡します。）'
+        ko: '네, {purpose} 기준으로 세팅 {setup} 텀을 잡겠습니다.\n희망 날짜가 언제쯤이세요? ‘이번 주말’, ‘다음 주 화요일’, ‘12월 20일’처럼 말씀하셔도 됩니다.\n(오디오가이 일정의 실제 빈 시간을 바로 확인해 드립니다.)',
+        en: 'Understood — for {purpose} I will allow {setup} of set-up time.\nWhat date would you like? You can say “this weekend”, “next Tuesday” or “20 December”.\n(I check the AUDIOGUY calendar and show the times that are actually free.)',
+        ja: '承知しました。{purpose}としてセッティング{setup}を見込みます。\nご希望の日はいつ頃でしょうか。「今週末」「来週の火曜日」「12月20日」のようにお伝えください。\n（オーディオガイのカレンダーから実際の空き時間をお示しします。）'
       },
       choices: [
         { key: 'thisweekend', ko: '이번 주말', en: 'This weekend', ja: '今週末' },
@@ -396,9 +411,9 @@
       ja: '承知しました。ご予約はいつでもやり直せます。ほかにご質問があればお知らせください。'
     },
     done: {
-      ko: '예약·견적 폼에 용도와 희망 일시를 입력했습니다. 이름과 연락처만 채워 주세요.\n담당자가 영업일 1일 이내에 가능한 시간과 견적을 회신드립니다.',
-      en: 'I have filled the purpose and preferred time into the booking form — please add your name and contact number.\nThe manager will reply within one business day with availability and a quote.',
-      ja: '予約・見積フォームに用途とご希望日時を入力しました。お名前とご連絡先だけご記入ください。\n担当者が1営業日以内に空き状況とお見積りをご連絡します。'
+      ko: '예약·견적 폼에 용도와 희망 일시를 입력했습니다. 이름과 연락처를 채워 접수해 주세요.\n접수번호가 발급되고, 담당자가 영업일 1일 이내에 가능한 시간과 견적을 회신드립니다.',
+      en: 'I have filled the purpose and preferred time into the booking form — please add your name and contact number and send it.\nYou will get a receipt number, and the manager replies within one business day with availability and a quote.',
+      ja: '予約・見積フォームに用途とご希望日時を入力しました。お名前とご連絡先をご記入のうえ送信してください。\n受付番号が発行され、担当者が1営業日以内に空き状況とお見積りをご連絡します。'
     },
     formBtn: { ko: '예약·견적 폼으로 이동', en: 'Open the booking form', ja: '予約・見積フォームへ' },
     redate: { ko: '날짜 다시 고르기', en: 'Change the date', ja: '日付を選び直す' }
@@ -418,6 +433,51 @@
   var state = { step: null, purpose: null, date: null, time: null };
   var dom = {};
   var introEl = null;
+
+  /* Backend (Cloudflare Worker) — see assets/studio-bot-client.js.
+     Live calendar slots, AI replies, inquiry receipt. When it is absent or
+     fails, every path falls back to the local rule engine below. */
+  var backend = null;
+
+  function botReady() { return !!(backend && backend.url && global.StudioBot); }
+
+  /* 세션 상담(short)과 음반(long)의 세팅 텀 차이는 서버가 계산한다 */
+  function availType() {
+    return (state.purpose === 'album' || state.purpose === 'hall') ? 'long' : 'short';
+  }
+
+  function fetchAvailability(type, cb) {
+    if (!botReady()) { cb(null); return; }
+    var t = type || availType();
+    global.StudioBot.availability(t, 30).then(function (d) {
+      if (!d || !d.ok || !d.types) { cb(null); return; }
+      cb(d.types[t] || d.types.short || d.types.long || null);
+    }).catch(function () { cb(null); });
+  }
+
+  function parseISO(str) {
+    var p = String(str).split('-');
+    return new Date(+p[0], +p[1] - 1, +p[2]);
+  }
+  function slotTime(s) {
+    var p = String(s || '').split(':');
+    return { h: +p[0] || 0, mi: +p[1] || 0 };
+  }
+  function dayOf(days, iso) {
+    for (var i = 0; i < days.length; i++) { if (days[i].date === iso) return days[i]; }
+    return null;
+  }
+  function openDays(days, n) {
+    var out = [];
+    for (var i = 0; i < (days || []).length && out.length < (n || 4); i++) {
+      if (days[i].slots && days[i].slots.length) out.push(days[i]);
+    }
+    return out;
+  }
+  function dayLabel(day) {
+    return day.date.slice(5).replace('-', '/') + '(' + day.dow + ') ' +
+      (day.slots && day.slots[0] ? day.slots[0].label : '');
+  }
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -659,6 +719,17 @@
     if (it.action === 'form') { fillForm(); return; }
     if (it.action === 'redate') { state.step = 'date'; state.date = null; askDate(); return; }
     if (it.action === 'datepick') { showDatePicker(); return; }
+    if (it.action === 'day' && it.day) {
+      me(fmtDate(parseISO(it.day.date)));
+      setDate(parseISO(it.day.date));
+      return;
+    }
+    if (it.action === 'slot' && it.slot) {
+      me(it.slot.label);
+      setTime(slotTime(it.slot.start));
+      return;
+    }
+    if (it.action === 'reserve' && it.day) { reserveSlot(it.day, it.slot); return; }
     if (it.send) handle(it.send);
   }
 
@@ -674,7 +745,7 @@
       var parts = inp.value.split('-');
       var d = new Date(+parts[0], +parts[1] - 1, +parts[2]);
       me(fmtDate(d));
-      setDate(d, true);
+      setDate(d);
     });
     try { inp.focus(); } catch (e) {}
   }
@@ -742,17 +813,60 @@
   }
 
   function askDate() {
-    chips(FLOW.date.choices.map(function (c) {
+    var base = FLOW.date.choices.map(function (c) {
       if (c.key === 'calendar') return { label: c[lang], action: 'datepick' };
       return { label: c[lang], send: c[lang] };
-    }));
+    });
+    chips(base);
+    if (!botReady()) return;
+    var p = state.purpose;
+    fetchAvailability(availType(), function (days) {
+      if (!days || state.step !== 'date' || state.purpose !== p) return;
+      var open = openDays(days, 4);
+      if (!open.length) return;
+      chips(base.concat(open.map(function (x) { return { label: dayLabel(x), action: 'day', day: x }; })));
+    });
   }
 
+  function timeChoiceChips() {
+    return FLOW.time.choices.map(function (c) { return { label: c[lang], send: c[lang] }; });
+  }
+
+  function timeSlotChips(day) {
+    var items = day.slots.slice(0, 4).map(function (s) {
+      return { label: s.label, action: 'slot', slot: s };
+    });
+    items.push({ label: FLOW.redate[lang], action: 'redate' });
+    return items;
+  }
+
+  /* 날짜를 정하면 서버 캘린더(30분·1시간 세팅 텀)에서 실제 빈 시간을 가져온다 */
   function setDate(d) {
     state.date = d;
     state.step = 'time';
-    say(FLOW.time.q[lang]);
-    chips(FLOW.time.choices.map(function (c) { return { label: c[lang], send: c[lang] }; }));
+    var iso = isoDate(d);
+    if (!botReady()) { say(FLOW.time.q[lang]); chips(timeChoiceChips()); return; }
+    fetchAvailability(availType(), function (days) {
+      if (state.step !== 'time' || !state.date || isoDate(state.date) !== iso) return;
+      var day = days ? dayOf(days, iso) : null;
+      if (day && day.slots && day.slots.length) {
+        say(fmtDate(d) + ' ' + UI[lang].slotHead);
+        chips(timeSlotChips(day));
+        return;
+      }
+      if (day && day.status !== 'past') {
+        var alt = openDays(days, 3).filter(function (x) { return x.date >= iso; });
+        say(fmtDate(d) + (day.status === 'closed' ? UI[lang].closedDay : UI[lang].fullDay) +
+          (alt.length ? '\n' + UI[lang].altDays : ''));
+        chips(alt.length
+          ? alt.map(function (x) { return { label: dayLabel(x), action: 'day', day: x }; })
+            .concat([{ label: FLOW.redate[lang], action: 'redate' }])
+          : FLOW.date.choices.map(function (c) { return { label: c[lang], send: c[lang] }; }));
+        return;
+      }
+      say(FLOW.time.q[lang]);
+      chips(timeChoiceChips());
+    });
   }
 
   function setTime(tm) {
@@ -774,9 +888,9 @@
       ja: '・用途：' + p.label.ja + '\n・セッティング：' + p.setup.ja + p.min.ja + '\n・ご希望日時：' + fmtDate(state.date) + ' ' + fmtTime(state.time)
     }[lang];
     var note = {
-      ko: '지금은 시안이라 Google Calendar와 실시간 연동되어 있지 않아 실제 예약 가능 여부는 바로 확인되지 않습니다. 실서비스에서는 30분/1시간 세팅 텀을 기준으로 캘린더의 빈 시간을 자동 계산해 후보 시간을 바로 보여 드립니다.',
-      en: 'This preview is not connected to Google Calendar live, so actual availability is not shown here. In service, the 30-minute / 1-hour set-up buffer will be calculated against the calendar and free slots shown immediately.',
-      ja: '現在はプレビューのためGoogleカレンダーと連動しておらず、実際の空き状況は表示されません。本番では30分／1時間のセッティング枠を基準に、カレンダーの空き時間を自動計算して候補を表示します。'
+      ko: '표시된 시간은 캘린더상 비어 있는 시간이며 최종 확정은 아닙니다. 접수 후 담당자가 일정을 확인해 확정해 드립니다.',
+      en: 'The times shown are free on the calendar but not yet confirmed — the manager confirms the date after you send the form.',
+      ja: '表示された時間はカレンダー上の空き時間で、確定ではありません。送信後、担当者が日程を確認して確定します。'
     }[lang];
     var tail = {
       ko: '아래 버튼을 누르면 예약·견적 폼에 용도와 희망 일시가 입력됩니다. 담당자가 영업일 1일 이내에 가능한 시간과 견적을 회신드립니다.',
@@ -790,16 +904,7 @@
     ]);
   }
 
-  function fillForm() {
-    var p = P[state.purpose];
-    var payload = {
-      type: p.form,
-      date: isoDate(state.date),
-      time: pad2(state.time.h) + ':' + pad2(state.time.mi),
-      note: 'AI 상담 — ' + p.form + ' / 세팅 ' + p.setup.ko + ' 텀 / 희망 ' + fmtDate(state.date) + ' ' + fmtTime(state.time),
-      purpose: state.purpose,
-      lang: lang
-    };
+  function emitForm(payload) {
     var ev;
     try { ev = new CustomEvent('studio-chat:form', { detail: payload }); }
     catch (e) { ev = document.createEvent('CustomEvent'); ev.initCustomEvent('studio-chat:form', true, true, payload); }
@@ -808,6 +913,32 @@
     if (typeof opts.onForm === 'function') { opts.onForm(payload); return; }
     say(FLOW.done[lang]);
     defaultChips();
+  }
+
+  function fillForm() {
+    var p = P[state.purpose];
+    emitForm({
+      type: p.form,
+      date: isoDate(state.date),
+      time: pad2(state.time.h) + ':' + pad2(state.time.mi),
+      note: 'AI 상담 — ' + p.form + ' / 세팅 ' + p.setup.ko + ' 텀 / 희망 ' + fmtDate(state.date) + ' ' + fmtTime(state.time),
+      purpose: state.purpose,
+      lang: lang
+    });
+  }
+
+  /* 백엔드가 준 실제 빈 시간 칩 → 폼에 그대로 입력 */
+  function reserveSlot(day, slot) {
+    var p = state.purpose && P[state.purpose] ? P[state.purpose] : null;
+    emitForm({
+      type: p ? p.form : '',
+      date: day.date,
+      time: slot ? slot.start : '',
+      note: 'AI 상담 — 희망 일시: ' + day.date + '(' + day.dow + ') ' + (slot ? slot.label : '') +
+        ' / 캘린더상 빈 시간, 담당자 확인 필요',
+      purpose: state.purpose || '',
+      lang: lang
+    });
   }
 
   function flowInput(text) {
@@ -835,6 +966,7 @@
       reprompt();
       return;
     }
+    if (!FLOW[state.step] || !FLOW[state.step].retry) { confirmMessage(); return; }
     say(FLOW[state.step].retry[lang]);
     if (state.step === 'date') askDate();
     else if (state.step === 'time') chips(FLOW.time.choices.map(function (c) { return { label: c[lang], send: c[lang] }; }));
@@ -858,6 +990,7 @@
      8. Router
      ---------------------------------------------------------- */
   function handle(raw) {
+    if (busy) return;
     var text = String(raw == null ? '' : raw).replace(/\s+/g, ' ').trim();
     if (!text) return;
     me(text);
@@ -867,11 +1000,23 @@
     if (lg !== lang) {
       lang = lg;
       syncLangButtons();
-      say(UI[lang].switched);
+      if (!botReady()) say(UI[lang].switched);
     }
 
+    /* 예약 멀티턴이 진행 중이면 그 흐름을 먼저 처리한다 */
     if (state.step) { flowInput(text); return; }
 
+    /* 「예약 잡기」는 실시간 캘린더 흐름으로 */
+    if (schedSignal(text).strong) { startFlow(); return; }
+
+    /* 그 밖의 상담은 백엔드(AI·FAQ·가용 시간)로 */
+    if (botReady()) { askBackend(text); return; }
+
+    localAnswer(text);
+  }
+
+  /* 백엔드가 없거나 응답하지 않을 때의 기존 규칙 엔진 */
+  function localAnswer(text) {
     var sig = schedSignal(text);
     var hits = matchIntents(text);
     if (sig.strong || (sig.medium && hits.length === 0)) {
@@ -881,6 +1026,37 @@
     }
     if (hits.length) { answerIntents(hits); return; }
     fallback();
+  }
+
+  var busy = false;
+
+  function askBackend(text) {
+    busy = true;
+    var t = el('div', 'sc-typing');
+    t.appendChild(el('i')); t.appendChild(el('i')); t.appendChild(el('i'));
+    dom.log.appendChild(t); scrollLog();
+
+    function done() {
+      if (t.parentNode) t.parentNode.removeChild(t);
+      busy = false;
+    }
+
+    global.StudioBot.chat(text, { locale: lang, page: location.pathname }).then(function (d) {
+      if (!d || !d.ok) { done(); localAnswer(text); return; }
+      if (d.lang && UI[d.lang] && d.lang !== lang) { lang = d.lang; syncLangButtons(); }
+      var open = openDays(d.availability, 5);
+      say(d.reply, open.length ? { note: UI[lang].calNote } : null);
+
+      var items = open.map(function (day) {
+        return { label: dayLabel(day), action: 'reserve', day: day, slot: day.slots[0] };
+      });
+      (d.quickReplies || []).forEach(function (q) { items.push({ label: q, send: q }); });
+      if (items.length) chips(items); else defaultChips();
+      done();
+    }).catch(function () {
+      done();
+      localAnswer(text);
+    });
   }
 
   /* ----------------------------------------------------------
@@ -959,6 +1135,9 @@
     opts = options || {};
     opts.mode = opts.mode || 'widget';
     lang = opts.lang && UI[opts.lang] ? opts.lang : 'ko';
+
+    backend = (opts.backend && opts.backend.url) ? { url: String(opts.backend.url).replace(/\/+$/, '') } : null;
+    if (botReady() && global.StudioBot.configure) global.StudioBot.configure({ baseUrl: backend.url });
 
     var root = el('div', 'sc' + (opts.mode === 'full' ? ' sc--full' : ''));
     root.setAttribute('role', 'region');
@@ -1039,6 +1218,7 @@
       close: function () { if (typeof opts.onClose === 'function') opts.onClose(); },
       reset: function () {
         state = { step: null, purpose: null, date: null, time: null };
+        if (botReady() && global.StudioBot.reset) global.StudioBot.reset();
         dom.log.innerHTML = '';
         if (opts.mode === 'full') {
           dom.log.classList.add('is-empty');

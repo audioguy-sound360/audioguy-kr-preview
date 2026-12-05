@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/studio-chat.css?v=20261205g">
+<link rel="stylesheet" href="../assets/studio-chat.css?v=20261205h">
 <style>
 :root{
   --sage:#2F5D50; --sage-d:#22463C; --sage-l:#EDF2EE;
@@ -103,7 +103,8 @@ a{color:inherit;text-decoration:none}
   <div id="chatMount"></div>
 </main>
 
-<script src="../assets/studio-chat.js?v=20261205g"></script>
+<script src="../assets/studio-bot-client.js?v=20261205h"></script>
+<script src="../assets/studio-chat.js?v=20261205h"></script>
 <script>
 (function(){
   var mount = document.getElementById('chatMount');
@@ -111,7 +112,8 @@ a{color:inherit;text-decoration:none}
   var chat = StudioChat.init({
     mode: 'full',
     mount: mount,
-    langHost: document.getElementById('langHost')
+    langHost: document.getElementById('langHost'),
+    backend: { url: 'https://audioguy-studio-bot.audioguy.workers.dev' }
   });
 
   /* booking flow -> /studio/ with the form prefilled, then scroll to it */
