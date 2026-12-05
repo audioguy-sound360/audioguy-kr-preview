@@ -372,7 +372,7 @@ textarea.f-v{min-height:132px;resize:vertical;line-height:1.8}
   .studio-txt .blk{max-width:none;margin:clamp(26px,2.8vw,40px) 0 0;text-align:left}
   .studio-txt .blk h3{margin-bottom:10px}
   .studio-txt .blk p{font-size:clamp(18px,1.3vw,19.5px)}
-  .studio-txt .blk .en{font-size:15px;margin-top:10px}
+  .studio-txt .blk .en{font-size:15px;margin:10px 0 0;max-width:none;text-align:left}
 
   /* LOCATION : 한글·영문 문단을 좌우 2단으로 (원본 studio.php의 두 칸 배치) */
   .loc-txt{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,3.6vw,60px);align-items:start;margin-top:clamp(4px,0.6vw,10px)}
