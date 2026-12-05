@@ -227,7 +227,7 @@
       kw: ['장비', '마이크', '사양', '스피커', 'pyramix', 'atmos', '돌비', '바이노럴', 'equipment', 'microphone', 'spec', 'dolby', '機材', 'マイク', '仕様', 'ドルビー'],
       a: {
         ko: '메인 홀은 274㎡로 최대 30인 오케스트라를 수용하며, 홀의 자연 잔향을 그대로 담습니다.\n7.1.4 Dolby Atmos와 바이노럴 모니터링, Pyramix 레코딩 시스템을 운영하며 DPA·Neumann·Schoeps 등 클래식 전용 마이크를 현장에 맞춰 배치합니다.',
-        en: 'The main hall is 274 m² and holds up to a 30-piece orchestra, recorded with the hall's natural reverb.\nWe run 7.1.4 Dolby Atmos, binaural monitoring and a Pyramix recording system, with classical microphones from DPA, Neumann and Schoeps placed for each session.',
+        en: 'The main hall is 274 m² and holds up to a 30-piece orchestra, recorded with the hall’s natural reverb.\nWe run 7.1.4 Dolby Atmos, binaural monitoring and a Pyramix recording system, with classical microphones from DPA, Neumann and Schoeps placed for each session.',
         ja: 'メインホールは274㎡、最大30名のオーケストラを収容し、ホールの自然な残響をそのまま収録します。\n7.1.4 Dolby Atmosとバイノーラルモニタリング、Pyramix録音システムを運用し、DPA・Neumann・Schoepsなどクラシック用マイクを現場に合わせて配置します。'
       }
     },
