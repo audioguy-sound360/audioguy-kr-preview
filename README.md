@@ -43,3 +43,13 @@
 
 모든 데이터는 디자인 검토용 샘플이며 실제 회원·게시물 데이터가 아닙니다.
 © 2026 AUDIOGUY Inc.
+
+## `/studio/` — AUDIOGUY STUDIO (통의동) 시안
+
+`audioguystudio.com` 시안. 같은 6색 편집 시스템(위 2안과 동일 토큰)을 쓴다.
+단일 `studio/index.html` + `studio/assets/`, AI 상담은 `studio/chat/` 단독 페이지와 같은 엔진.
+
+- 섹션: 히어로 → 톤마이스터 원칙 → 스튜디오 → 서비스·요금(+Artist Release Program) → **녹음 & 영상** → 엔지니어 5인(+인스타 인터뷰 링크) → 오시는 길 → 문의 폼 → AI 상담 위젯
+- 녹음 & 영상: 유튜브 `@audioguy5395` 채널의 실제 녹음 19건(피처드 2 + 목록 17)을 성악·합창 / 기악·실내악 / 공연 실황 / 국악·전통 / Dolby Atmos / 콩쿨·입시로 나눠 카드에서 바로 재생. 썸네일은 `maxresdefault` → 실패 시 `hqdefault` 폴백.
+- 안범현 톤마이스터의 경력·크레딧은 팀 카드 한 곳에만 둔다(중복 제거).
+- 챗봇 백엔드(`audioguy-studio-bot.audioguy.workers.dev`) 연동은 그대로다.
