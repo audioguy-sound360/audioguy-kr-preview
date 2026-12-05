@@ -27,14 +27,14 @@
 .sc-x:hover{color:#fff}
 
 /* ---------- language switch ---------- */
-.sc-lang{display:flex;gap:0;border:1px solid var(--sc-line2);flex:0 0 auto}
+.sc-lang{display:flex;gap:0;border:1px solid var(--sc-line2,#C3CCC6);flex:0 0 auto;background:#fff}
 .sc-head .sc-lang{border-color:rgba(255,255,255,.4);margin-left:auto}
-.sc-lang button{background:transparent;border:0;border-right:1px solid var(--sc-line2);padding:4px 8px;cursor:pointer;
-  font-family:var(--sc-mono);font-size:10px;letter-spacing:.08em;color:var(--sc-sub)}
+.sc-lang button{background:transparent;border:0;border-right:1px solid var(--sc-line2,#C3CCC6);padding:4px 8px;cursor:pointer;
+  font-family:var(--sc-mono,"Space Grotesk",ui-monospace,monospace);font-size:10px;letter-spacing:.08em;color:var(--sc-sub,#5F6B66)}
 .sc-lang button:last-child{border-right:0}
-.sc-lang button.on{background:var(--sc-sage);color:#fff}
+.sc-lang button.on{background:var(--sc-sage,#2F5D50);color:#fff}
 .sc-head .sc-lang button{border-right-color:rgba(255,255,255,.28);color:#CBDCD4}
-.sc-head .sc-lang button.on{background:#EADFC6;color:var(--sc-sage-d)}
+.sc-head .sc-lang button.on{background:#EADFC6;color:var(--sc-sage-d,#22463C)}
 .sc-head .sc-lang + .sc-x{margin-left:6px}
 
 /* ---------- log ---------- */
@@ -55,7 +55,9 @@
 @keyframes sc-blink{0%,60%,100%{opacity:.25;transform:translateY(0)}30%{opacity:1;transform:translateY(-2px)}}
 
 /* ---------- quick replies ---------- */
-.sc-quick{flex:0 0 auto;display:flex;flex-wrap:wrap;gap:6px;padding:9px 12px;background:#fff;border-top:1px solid var(--sc-line)}
+.sc-quick{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:9px 12px;background:#fff;border-top:1px solid var(--sc-line)}
+.sc-quick-lbl{font-family:var(--sc-mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--sc-sub);white-space:nowrap}
+.sc-chipbox{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 auto;min-width:0}
 .sc-chip{background:var(--sc-cream);border:1px solid var(--sc-line2);padding:6px 10px;cursor:pointer;
   font-size:11.5px;color:#33413B;line-height:1.35;text-align:left;transition:border-color .15s,color .15s,background .15s}
 .sc-chip:hover{border-color:var(--sc-sage);color:var(--sc-sage);background:var(--sc-sage-l)}
@@ -78,11 +80,24 @@
 .sc--full{height:100%;background:var(--sc-cream)}
 .sc--full .sc-log{padding:22px max(16px,calc((100% - 860px) / 2)) 14px;gap:12px;background:var(--sc-cream)}
 .sc--full .sc-msg{font-size:14px;line-height:1.8;max-width:min(88%,620px);padding:12px 15px}
-.sc--full .sc-quick{padding:10px max(16px,calc((100% - 860px) / 2));gap:8px}
+.sc--full .sc-quick{padding:10px max(16px,calc((100% - 860px) / 2));gap:12px}
+.sc--full .sc-chipbox{gap:8px}
 .sc--full .sc-chip{font-size:12.5px;padding:8px 12px}
 .sc--full .sc-form{padding:0 max(16px,calc((100% - 860px) / 2))}
 .sc--full .sc-form input{font-size:14px;padding:16px 4px}
 .sc--full .sc-form button{padding:0 20px;font-size:11.5px}
+
+/* a defined column on wide screens, so the empty start reads as a page */
+@media(min-width:900px){
+  .sc--full{background:#fff}
+  .sc--full .sc-log,.sc--full .sc-quick,.sc--full .sc-form{
+    max-width:860px;margin:0 auto;width:100%;
+    border-left:1px solid var(--sc-line);border-right:1px solid var(--sc-line);
+  }
+  .sc--full .sc-log{padding:30px 32px 20px}
+  .sc--full .sc-quick{padding:12px 32px}
+  .sc--full .sc-form{padding:0 32px}
+}
 
 /* intro block */
 .sc-intro{padding:6px 0 16px;border-bottom:1px solid var(--sc-line)}
@@ -109,8 +124,9 @@
 .cb.open{opacity:1;transform:none;pointer-events:auto}
 .cb-mount{display:flex;flex:1 1 auto;min-height:0}
 /* the widget keeps one scrollable row of quick replies to save height */
-.cb .sc-quick{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
-.cb .sc-quick::-webkit-scrollbar{display:none}
+.cb .sc-quick{padding:8px 12px}
+.cb .sc-chipbox{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.cb .sc-chipbox::-webkit-scrollbar{display:none}
 .cb .sc-chip{white-space:nowrap}
 @media(max-width:560px){
   .cb{right:10px;left:10px;bottom:84px;width:auto;height:min(76dvh,640px)}

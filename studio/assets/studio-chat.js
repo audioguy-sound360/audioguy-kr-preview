@@ -20,6 +20,7 @@
       introH: '무엇을 도와드릴까요?',
       introP: '위치·주차·요금·조율·실황 녹음·유통까지 바로 안내해 드립니다. 예약은 녹음 용도와 희망 일시를 여쭌 뒤, 예약·견적 폼으로 연결해 드립니다.',
       facts: ['경복궁역 3-1번 출구 도보 3~4분', '콩쿨 촬영 1시간 27만원 (VAT 포함)', '음반 1프로 45만원부터 (VAT 별도)'],
+      quickLabel: '빠른 질문',
       switched: '한국어로 안내드릴게요.'
     },
     en: {
@@ -29,6 +30,7 @@
       introH: 'How can I help you?',
       introP: 'I can answer questions about location, parking, rates, piano tuning, live recording and release. For a booking I ask what the session is for and when you would like to come, then take you to the booking form.',
       facts: ['3–4 min from Gyeongbokgung Stn. Exit 3-1', 'Audition video KRW 270,000 / hour (VAT incl.)', 'Album recording from KRW 450,000 per 3-hour pro'],
+      quickLabel: 'Quick questions',
       switched: 'I will continue in English.'
     },
     ja: {
@@ -38,6 +40,7 @@
       introH: 'どのようなご用件でしょうか。',
       introP: '場所・駐車場・料金・調律・ライブ録音・リリースについてご案内します。ご予約は録音の用途とご希望日時を伺い、予約・見積フォームへご案内します。',
       facts: ['景福宮駅3-1番出口から徒歩3〜4分', 'コンクール収録 1時間270,000ウォン（VAT込）', 'アルバム録音 1プロ450,000ウォンから（VAT別）'],
+      quickLabel: 'よくある質問',
       switched: '日本語でご案内します。'
     }
   };
@@ -633,12 +636,12 @@
   }
 
   function chips(items) {
-    dom.quick.innerHTML = '';
+    dom.chipBox.innerHTML = '';
     (items || []).forEach(function (it) {
       var b = el('button', 'sc-chip' + (it.primary ? ' sc-chip--primary' : ''), it.label);
       b.type = 'button';
       b.addEventListener('click', function () { onChip(it); });
-      dom.quick.appendChild(b);
+      dom.chipBox.appendChild(b);
     });
   }
 
@@ -654,12 +657,12 @@
   }
 
   function showDatePicker() {
-    dom.quick.innerHTML = '';
+    dom.chipBox.innerHTML = '';
     var inp = el('input', 'sc-date');
     inp.type = 'date';
     inp.min = isoDate(new Date());
     inp.setAttribute('aria-label', 'date');
-    dom.quick.appendChild(inp);
+    dom.chipBox.appendChild(inp);
     inp.addEventListener('change', function () {
       if (!inp.value) return;
       var parts = inp.value.split('-');
@@ -885,6 +888,7 @@
     }
     if (dom.input) { dom.input.placeholder = UI[lang].ph; dom.input.setAttribute('aria-label', UI[lang].ph); }
     if (dom.send) dom.send.textContent = UI[lang].send;
+    if (dom.quickLbl) dom.quickLbl.textContent = UI[lang].quickLabel;
     if (opts.mode === 'full') renderIntro();
     else if (dom.title) { dom.title.textContent = UI[lang].title; dom.sub.textContent = UI[lang].sub; }
     try {
@@ -977,6 +981,12 @@
     }
 
     dom.quick = el('div', 'sc-quick');
+    if (opts.mode === 'full') {
+      dom.quickLbl = el('span', 'sc-quick-lbl', UI[lang].quickLabel);
+      dom.quick.appendChild(dom.quickLbl);
+    }
+    dom.chipBox = el('span', 'sc-chipbox');
+    dom.quick.appendChild(dom.chipBox);
     root.appendChild(dom.quick);
 
     var form = el('form', 'sc-form');
