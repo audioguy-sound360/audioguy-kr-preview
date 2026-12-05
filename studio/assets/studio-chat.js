@@ -456,6 +456,11 @@
       if (sc) scored.push({ it: it, sc: sc });
     });
     scored.sort(function (a, b) { return b.sc - a.sc; });
+    var ids = scored.map(function (x) { return x.it.id; });
+    // a specific priced item already carries the price: drop the generic overview
+    var specific = ['audition', 'album', 'quartet', 'hall', 'live', 'post', 'piano', 'release'];
+    var hasSpecific = ids.some(function (id) { return specific.indexOf(id) !== -1; });
+    if (hasSpecific) scored = scored.filter(function (x) { return x.it.id !== 'price'; });
     return scored.slice(0, 3).map(function (x) { return x.it; });
   }
 
@@ -554,7 +559,11 @@
     var m = t.match(/(\d{1,2})\s*(?::|시|時|h|点)\s*(\d{1,2})?/);
     if (!m) m = t.match(/\b(\d{1,2})\s*(am|pm)\b/);
     var h = null, mi = 0;
-    if (m) { h = +m[1]; mi = m[2] ? +m[2] : 0; if (/am|pm/.test(m[2] || '')) { if (m[2] === 'pm' && h < 12) h += 12; if (m[2] === 'am' && h === 12) h = 0; } }
+    if (m) {
+      h = +m[1];
+      if (m[2] && /^\d+(\.\d+)?$/.test(m[2])) mi = +m[2];
+      else if (/am|pm/.test(m[2] || '')) { if (m[2] === 'pm' && h < 12) h += 12; if (m[2] === 'am' && h === 12) h = 0; }
+    }
     if (h === null) {
       if (pm) return { h: 14, mi: 0 };
       if (am) return { h: 10, mi: 0 };
@@ -874,7 +883,7 @@
       btns[i].classList.toggle('on', btns[i].getAttribute('data-lang') === lang);
       btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-lang') === lang ? 'true' : 'false');
     }
-    if (dom.input) dom.input.placeholder = UI[lang].ph;
+    if (dom.input) { dom.input.placeholder = UI[lang].ph; dom.input.setAttribute('aria-label', UI[lang].ph); }
     if (dom.send) dom.send.textContent = UI[lang].send;
     if (opts.mode === 'full') renderIntro();
     else if (dom.title) { dom.title.textContent = UI[lang].title; dom.sub.textContent = UI[lang].sub; }
@@ -990,7 +999,11 @@
 
     syncLangButtons();
 
-    say(KB_BY_ID.greet.a[lang]);
+    if (opts.mode === 'full') {
+      /* the intro block already carries the greeting */
+    } else {
+      say(KB_BY_ID.greet.a[lang]);
+    }
     defaultChips();
 
     var api = {
@@ -1000,7 +1013,7 @@
         state = { step: null, purpose: null, date: null, time: null };
         dom.log.innerHTML = '';
         if (opts.mode === 'full') { introEl = el('div', 'sc-intro'); dom.log.appendChild(introEl); renderIntro(); }
-        say(KB_BY_ID.greet.a[lang]);
+        else { say(KB_BY_ID.greet.a[lang]); }
         defaultChips();
       },
       setLang: function (l) { setLang(l, true); defaultChips(); },

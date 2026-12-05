@@ -108,6 +108,10 @@
   transform:translateY(10px);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s}
 .cb.open{opacity:1;transform:none;pointer-events:auto}
 .cb-mount{display:flex;flex:1 1 auto;min-height:0}
+/* the widget keeps one scrollable row of quick replies to save height */
+.cb .sc-quick{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.cb .sc-quick::-webkit-scrollbar{display:none}
+.cb .sc-chip{white-space:nowrap}
 @media(max-width:560px){
   .cb{right:10px;left:10px;bottom:84px;width:auto;height:min(76dvh,640px)}
   .cb-btn{right:14px;bottom:14px}
