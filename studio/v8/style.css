@@ -344,7 +344,7 @@ textarea.f-v{min-height:132px;resize:vertical;line-height:1.8}
 
   p.lead{max-width:1040px;font-size:clamp(18px,1.5vw,22px);line-height:2}
   p.lead--sub{font-size:clamp(17px,1.32vw,20px)}
-  p.en{max-width:1040px;font-size:15.5px;line-height:2}
+  p.en{max-width:1040px;font-size:16.5px;line-height:2}
   p.lead + p.en{margin-top:22px}
   p.lead br + span{font-size:13.5px}
 
@@ -359,7 +359,7 @@ textarea.f-v{min-height:132px;resize:vertical;line-height:1.8}
   .blk{max-width:1040px;margin-top:clamp(30px,3.6vw,48px)}
   .blk h3{font-size:17px;letter-spacing:.08em;margin-bottom:12px}
   .blk p{font-size:clamp(19px,1.4vw,21px);line-height:2}
-  .blk .en{font-size:15.5px;margin-top:12px}
+  .blk .en{font-size:16px;margin-top:12px}
   .gal3{gap:16px;margin-top:clamp(34px,4vw,56px)}
   .gal4{gap:14px;margin-top:clamp(24px,3vw,38px)}
 
@@ -372,13 +372,13 @@ textarea.f-v{min-height:132px;resize:vertical;line-height:1.8}
   .studio-txt .blk{max-width:none;margin:clamp(26px,2.8vw,40px) 0 0;text-align:left}
   .studio-txt .blk h3{margin-bottom:10px}
   .studio-txt .blk p{font-size:clamp(18px,1.3vw,19.5px)}
-  .studio-txt .blk .en{font-size:15px;margin:10px 0 0;max-width:none;text-align:left}
+  .studio-txt .blk .en{font-size:15.5px;margin:10px 0 0;max-width:none;text-align:left}
 
   /* LOCATION : 한글·영문 문단을 좌우 2단으로 (원본 studio.php의 두 칸 배치) */
   .loc-txt{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,3.6vw,60px);align-items:start;margin-top:clamp(4px,0.6vw,10px)}
   .loc-txt p.lead,.loc-txt p.en{max-width:none;text-align:left;margin-top:0}
   .loc-txt p.lead{font-size:clamp(18px,1.34vw,20px)}
-  .loc-txt p.en{font-size:15.5px}
+  .loc-txt p.en{font-size:16px}
 
   .vids{gap:32px}
   .vid{padding:16px 16px 20px}
