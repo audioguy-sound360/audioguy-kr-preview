@@ -127,6 +127,8 @@ p.lead br + span{display:inline-block;margin-top:6px;font-size:12.5px;letter-spa
 
 /* ---------- figures ---------- */
 figure img{width:100%;height:auto}
+/* STUDIO 2단·LOCATION 2단은 PC 블록에서만 그리드로 바뀐다(모바일은 지금처럼 세로) */
+.studio-2,.studio-txt,.loc-txt{display:block}
 figcaption{
   margin-top:10px;text-align:center;font-size:12px;letter-spacing:.08em;
   text-transform:uppercase;color:var(--sub-2);
@@ -356,10 +358,27 @@ textarea.f-v{min-height:132px;resize:vertical;line-height:1.8}
   .wide{margin-bottom:clamp(34px,3.8vw,50px)}
   .blk{max-width:1040px;margin-top:clamp(30px,3.6vw,48px)}
   .blk h3{font-size:17px;letter-spacing:.08em;margin-bottom:12px}
-  .blk p{font-size:clamp(19px,1.28vw,21px);line-height:2}
+  .blk p{font-size:clamp(19px,1.4vw,21px);line-height:2}
   .blk .en{font-size:15.5px;margin-top:12px}
   .gal3{gap:16px;margin-top:clamp(34px,4vw,56px)}
   .gal4{gap:14px;margin-top:clamp(24px,3vw,38px)}
+
+  /* STUDIO : 글 왼쪽 · 피아노 오른쪽 (원본 studio.php와 같은 2단) */
+  .studio-2{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:clamp(40px,4.6vw,80px);align-items:start}
+  .studio-2 .tall{grid-column:2;grid-row:1;max-width:none;margin:0}
+  .studio-2 .tall img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 46%}
+  .studio-txt{grid-column:1;grid-row:1}
+  .studio-txt p.lead{max-width:none;text-align:left;font-size:clamp(18px,1.36vw,20px);line-height:1.95}
+  .studio-txt .blk{max-width:none;margin:clamp(26px,2.8vw,40px) 0 0;text-align:left}
+  .studio-txt .blk h3{margin-bottom:10px}
+  .studio-txt .blk p{font-size:clamp(18px,1.3vw,19.5px)}
+  .studio-txt .blk .en{font-size:15px;margin-top:10px}
+
+  /* LOCATION : 한글·영문 문단을 좌우 2단으로 (원본 studio.php의 두 칸 배치) */
+  .loc-txt{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,3.6vw,60px);align-items:start;margin-top:clamp(4px,0.6vw,10px)}
+  .loc-txt p.lead,.loc-txt p.en{max-width:none;text-align:left;margin-top:0}
+  .loc-txt p.lead{font-size:clamp(18px,1.34vw,20px)}
+  .loc-txt p.en{font-size:15.5px}
 
   .vids{gap:32px}
   .vid{padding:16px 16px 20px}
