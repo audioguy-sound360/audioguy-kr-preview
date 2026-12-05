@@ -342,8 +342,8 @@ textarea.f-v{min-height:132px;resize:vertical;line-height:1.8}
   .sec-head--sub{margin:clamp(48px,5.4vw,76px) 0 clamp(16px,2vw,24px)}
   .sec-head--sub h2{font-size:clamp(21px,1.7vw,25px)}
 
-  p.lead{max-width:1040px;font-size:clamp(18px,1.5vw,22px);line-height:2}
-  p.lead--sub{font-size:clamp(17px,1.32vw,20px)}
+  p.lead{max-width:1040px;font-size:clamp(20px,1.5vw,22px);line-height:2}
+  p.lead--sub{font-size:clamp(18.5px,1.4vw,20px)}
   p.en{max-width:1040px;font-size:16.5px;line-height:2}
   p.lead + p.en{margin-top:22px}
   p.lead br + span{font-size:13.5px}
