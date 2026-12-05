@@ -163,9 +163,9 @@
       id: 'piano',
       kw: ['조율', '피아노', '뵈젠', '건반', 'tuning', 'piano', 'bösendorfer', 'bosendorfer', '調律', 'ピアノ', 'ベーゼンドルファー'],
       a: {
-        ko: '스튜디오 피아노는 뵈젠도르퍼 임페리얼 92건반이고, 정기 조율을 상시 유지하므로 기본 녹음에서는 별도 조율 비용이 없습니다.\n녹음 전 지정 조율을 원하시면 전속 조율사가 200,000원에 진행합니다.\n연 1회 이틀간 전체 조정 기간에는 스튜디오 사용이 제한되니, 일정을 잡을 때 함께 확인해 드립니다.',
-        en: 'Our piano is a Bösendorfer Imperial with 92 keys, kept under regular tuning, so a standard session has no extra tuning cost.\nFor a tuning dedicated to your recording, our resident technician does it for KRW 200,000.\nOnce a year the piano is adjusted over two days and the studio is unavailable — we check this with you when you book.',
-        ja: 'スタジオのピアノはベーゼンドルファー・インペリアル92鍵で、定期調律を常時維持しているため通常の録音では調律費はかかりません。\n録音前の指定調律をご希望の場合は、専属調律者が200,000ウォンで承ります。\n年に一度2日間の全体調整期間はスタジオをご利用いただけませんので、日程調整の際にご案内します。'
+        ko: '스튜디오 피아노는 뵈젠도르퍼 225이고, 정기 조율을 상시 유지하므로 기본 녹음에서는 별도 조율 비용이 없습니다.\n녹음 전 지정 조율을 원하시면 전속 조율사가 200,000원에 진행합니다.\n연 1회 이틀간 전체 조정 기간에는 스튜디오 사용이 제한되니, 일정을 잡을 때 함께 확인해 드립니다.',
+        en: 'Our piano is a Bösendorfer 225, kept under regular tuning, so a standard session has no extra tuning cost.\nFor a tuning dedicated to your recording, our resident technician does it for KRW 200,000.\nOnce a year the piano is adjusted over two days and the studio is unavailable — we check this with you when you book.',
+        ja: 'スタジオのピアノはベーゼンドルファー225で、定期調律を常時維持しているため通常の録音では調律費はかかりません。\n録音前の指定調律をご希望の場合は、専属調律者が200,000ウォンで承ります。\n年に一度2日間の全体調整期間はスタジオをご利用いただけませんので、日程調整の際にご案内します。'
       }
     },
     {
@@ -226,9 +226,9 @@
       id: 'specs',
       kw: ['장비', '마이크', '사양', '스피커', 'pyramix', 'atmos', '돌비', '바이노럴', 'equipment', 'microphone', 'spec', 'dolby', '機材', 'マイク', '仕様', 'ドルビー'],
       a: {
-        ko: '메인 홀은 274㎡로 최대 30인 오케스트라를 수용하고 자연 잔향은 2.7초입니다.\n7.1.4 Dolby Atmos와 바이노럴 모니터링, Pyramix 레코딩 시스템을 운영하며 DPA·Neumann·Schoeps 등 클래식 전용 마이크를 현장에 맞춰 배치합니다.',
-        en: 'The main hall is 274 m², holds up to a 30-piece orchestra and has 2.7 seconds of natural reverb.\nWe run 7.1.4 Dolby Atmos, binaural monitoring and a Pyramix recording system, with classical microphones from DPA, Neumann and Schoeps placed for each session.',
-        ja: 'メインホールは274㎡、最大30名のオーケストラを収容し、自然残響は2.7秒です。\n7.1.4 Dolby Atmosとバイノーラルモニタリング、Pyramix録音システムを運用し、DPA・Neumann・Schoepsなどクラシック用マイクを現場に合わせて配置します。'
+        ko: '메인 홀은 274㎡로 최대 30인 오케스트라를 수용하고 자연 잔향은 2.0초입니다.\n7.1.4 Dolby Atmos와 바이노럴 모니터링, Pyramix 레코딩 시스템을 운영하며 DPA·Neumann·Schoeps 등 클래식 전용 마이크를 현장에 맞춰 배치합니다.',
+        en: 'The main hall is 274 m², holds up to a 30-piece orchestra and has 2.0 seconds of natural reverb.\nWe run 7.1.4 Dolby Atmos, binaural monitoring and a Pyramix recording system, with classical microphones from DPA, Neumann and Schoeps placed for each session.',
+        ja: 'メインホールは274㎡、最大30名のオーケストラを収容し、自然残響は2.0秒です。\n7.1.4 Dolby Atmosとバイノーラルモニタリング、Pyramix録音システムを運用し、DPA・Neumann・Schoepsなどクラシック用マイクを現場に合わせて配置します。'
       }
     },
     {
