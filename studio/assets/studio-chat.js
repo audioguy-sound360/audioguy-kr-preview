@@ -18,7 +18,7 @@
       ph: '질문을 입력하세요', send: '보내기', close: '상담 닫기',
       introK: 'AI CONCIERGE · 통의동 스튜디오',
       introH: '무엇을 도와드릴까요?',
-      introP: '위치·주차·요금·조율·실황 녹음·유통까지 바로 안내해 드립니다. 예약은 녹음 용도와 희망 일시를 여쭌 뒤, 예약·견적 폼으로 연결해 드립니다.',
+      introP: '위치·주차·요금·조율·실황 녹음·유통까지 바로 안내해 드립니다. 예약은 녹음 용도와 희망 일시를 여쭌 뒤, 예약·견적 문의로 연결해 드립니다.',
       facts: ['경복궁역 3-1번 출구 도보 3~4분', '콩쿨 촬영 1시간 27만원 (VAT 포함)', '음반 1프로 45만원부터 (VAT 별도)'],
       quickLabel: '빠른 질문',
       switched: '한국어로 안내드릴게요.',
@@ -68,7 +68,7 @@
       id: 'greet',
       kw: ['안녕하세요', '안녕', '반가', 'hello', 'good morning', 'good afternoon', 'こんにちは', 'はじめまして'],
       a: {
-        ko: '안녕하세요. 오디오가이 통의동 스튜디오 AI 상담입니다.\n위치·주차·요금·조율·실황 녹음·유통까지 바로 안내해 드리고, 예약은 녹음 용도와 희망 일시를 여쭌 뒤 예약·견적 폼으로 연결해 드립니다.\n아래 버튼을 누르시거나 궁금한 점을 입력해 주세요.',
+        ko: '안녕하세요. 오디오가이 통의동 스튜디오 AI 상담입니다.\n위치·주차·요금·조율·실황 녹음·유통까지 바로 안내해 드리고, 예약은 녹음 용도와 희망 일시를 여쭌 뒤 예약·견적 문의로 연결해 드립니다.\n아래 버튼을 누르시거나 궁금한 점을 입력해 주세요.',
         en: 'Hello — this is the AI concierge for AUDIOGUY STUDIO in Tongui-dong, Seoul.\nI can help with location, parking, rates, piano tuning, live recording and release, and I can start a booking by asking what the session is for and when you would like to come.\nTap a button below or type your question.',
         ja: 'こんにちは。オーディオガイ通義洞スタジオのAIコンシェルジュです。\n場所・駐車場・料金・調律・ライブ録音・リリースについてご案内します。ご予約は用途とご希望日時を伺ってから予約・見積フォームへご案内します。\n下のボタンか、ご質問をご入力ください。'
       }
@@ -298,7 +298,7 @@
       id: 'contact',
       kw: ['상담원', '사람', '담당자', '연락처', '전화', '이메일', '문의', 'contact', 'phone', 'email', 'human', '担当者', '連絡先', '電話', 'メール'],
       a: {
-        ko: '예약·견적은 담당자 박선하 실장이 확인해 영업일 기준 1일 이내에 1차 회신드립니다. 바로 답이 어려우면 ‘확인 후 회신드리겠습니다’를 먼저 보내드립니다.\nT 02-734-3348 · sunha@audioguyrecords.com\n스튜디오 페이지 아래 예약·견적 폼에 일정과 용도를 적어 주셔도 됩니다.',
+        ko: '예약·견적은 담당자 박선하 실장이 확인해 영업일 기준 1일 이내에 1차 회신드립니다. 바로 답이 어려우면 ‘확인 후 회신드리겠습니다’를 먼저 보내드립니다.\nT 02-734-3348 · sunha@audioguyrecords.com\n스튜디오 페이지 아래 예약·견적 문의에 일정과 용도를 적어 주셔도 됩니다.',
         en: 'Park Sunha, our COO, handles bookings and quotes and replies within one business day. If an answer needs time we send “we will check and come back to you” first.\nT +82 2 734 3348 · sunha@audioguyrecords.com\nYou can also use the booking form at the bottom of the studio page.',
         ja: 'ご予約・お見積りは担当のパク・ソンハ（COO）が確認し、1営業日以内に一次返信いたします。すぐにお答えできない場合も、確認のうえ折り返す旨を先にお送りします。\nT +82 2 734 3348 · sunha@audioguyrecords.com\nスタジオページ下部の予約・見積フォームもご利用いただけます。'
       }
@@ -411,11 +411,11 @@
       ja: '承知しました。ご予約はいつでもやり直せます。ほかにご質問があればお知らせください。'
     },
     done: {
-      ko: '예약·견적 폼에 용도와 희망 일시를 입력했습니다. 이름과 연락처를 채워 접수해 주세요.\n접수번호가 발급되고, 담당자가 영업일 1일 이내에 가능한 시간과 견적을 회신드립니다.',
+      ko: '예약·견적 문의에 용도와 희망 일시를 입력했습니다. 이름과 연락처를 채워 접수해 주세요.\n접수번호가 발급되고, 담당자가 영업일 1일 이내에 가능한 시간과 견적을 회신드립니다.',
       en: 'I have filled the purpose and preferred time into the booking form — please add your name and contact number and send it.\nYou will get a receipt number, and the manager replies within one business day with availability and a quote.',
       ja: '予約・見積フォームに用途とご希望日時を入力しました。お名前とご連絡先をご記入のうえ送信してください。\n受付番号が発行され、担当者が1営業日以内に空き状況とお見積りをご連絡します。'
     },
-    formBtn: { ko: '예약·견적 폼으로 이동', en: 'Open the booking form', ja: '予約・見積フォームへ' },
+    formBtn: { ko: '예약·견적 문의로 이동', en: 'Open the booking form', ja: '予約・見積フォームへ' },
     redate: { ko: '날짜 다시 고르기', en: 'Change the date', ja: '日付を選び直す' }
   };
 
@@ -893,7 +893,7 @@
       ja: '表示された時間はカレンダー上の空き時間で、確定ではありません。送信後、担当者が日程を確認して確定します。'
     }[lang];
     var tail = {
-      ko: '아래 버튼을 누르면 예약·견적 폼에 용도와 희망 일시가 입력됩니다. 담당자가 영업일 1일 이내에 가능한 시간과 견적을 회신드립니다.',
+      ko: '아래 버튼을 누르면 예약·견적 문의에 용도와 희망 일시가 입력됩니다. 담당자가 영업일 1일 이내에 가능한 시간과 견적을 회신드립니다.',
       en: 'Press the button below and the booking form opens with the purpose and preferred time filled in. The manager replies within one business day with availability and a quote.',
       ja: '下のボタンを押すと、用途とご希望日時が入力された予約・見積フォームが開きます。担当者が1営業日以内に空き状況とお見積りをご連絡します。'
     }[lang];

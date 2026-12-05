@@ -20,7 +20,6 @@
   <figure class="d"><figcaption id="dcap">desktop</figcaption><iframe id="d" aria-hidden="true"></iframe></figure>
   <figure class="m"><figcaption id="mcap">mobile</figcaption><iframe id="m" aria-hidden="true"></iframe></figure>
 </div>
-<div id="probe">probe…</div>
 <script>
   const p = new URLSearchParams(location.search);
   const y = Number(p.get('y') || 0);
@@ -65,7 +64,7 @@
     const out = [];
     try{ if(m.offsetParent) out.push(measure(m,'MOBILE390')); }catch(e){ out.push('mobile err '+e.message); }
     try{ if(d.offsetParent) out.push(measure(d,'DESKTOP1440')); }catch(e){ out.push('desktop err '+e.message); }
-    document.getElementById('probe').textContent = out.join('\n\n');
+    window.__probe = out.join('\n\n');
   }
 
   d.addEventListener('load', ()=>{ apply(); setTimeout(probe, 800); });
@@ -75,7 +74,7 @@
     const h = new URLSearchParams(location.hash.slice(1));
     if(h.get('y') !== null) m.contentWindow.scrollTo(0, Number(h.get('y')));
     if(h.get('dy') !== null) d.contentWindow.scrollTo(0, Number(h.get('dy')));
-    document.getElementById('probe').textContent += '';
+
   });
 </script>
 </body>
