@@ -59,7 +59,7 @@ ul,ol{padding:0;list-style:none}
 .brand .mk{width:34px;height:22px;object-fit:contain;flex:0 0 auto}
 .brand b{font-family:var(--mono);font-weight:700;font-size:14.5px;letter-spacing:.24em;display:block;line-height:1.1}
 .brand small{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;color:var(--sub);margin-top:3px}
-.nav{display:flex;gap:24px;margin-left:auto;font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase}
+.nav{display:flex;gap:22px;margin-left:auto;font-family:var(--mono);font-size:12.5px;letter-spacing:.08em}
 .nav a{padding:4px 0;border-bottom:1px solid transparent;transition:border-color .2s}
 .nav a:hover{border-color:var(--ink)}
 .head-tel{font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;padding:8px 14px;border:1px solid var(--ink);color:var(--ink);white-space:nowrap}
@@ -205,6 +205,7 @@ ul,ol{padding:0;list-style:none}
 .vintro{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);padding:clamp(28px,3.6vw,44px) 0 clamp(20px,2.6vw,30px);align-items:start}
 .vintro p{font-size:14.5px;color:var(--ink-soft);line-height:1.95}
 .vintro .side{border-left:1px solid var(--line);padding-left:clamp(18px,2.4vw,28px)}
+.vintro .sub-note{margin-top:14px;font-size:13.5px;color:var(--sub);line-height:1.85}
 .vintro .side b{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:var(--sub);font-weight:500;display:block;margin-bottom:8px}
 .vintro .side p{font-size:12.5px;color:var(--sub);line-height:1.85}
 @media(max-width:800px){.vintro{grid-template-columns:1fr}.vintro .side{border-left:0;border-top:1px solid var(--line);padding:16px 0 0}}
@@ -597,3 +598,228 @@ footer{border-top:4px solid var(--sage)}
 .ivcard .frame{position:relative;display:block}
 .ivcard video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#111}
 .ivcard .ivplay{z-index:2}
+
+/* ============================================================
+   MOBILE TYPE SCALE — 2026-12-05
+   폰에서 읽기 불편하다는 피드백으로, 768px 이하에서만 글자를
+   한 단계씩 올린다. 기준: 본문 17px 이상, 보조·캡션·라벨·칩
+   14px 이상, 12.5px 아래로는 내려가지 않는다.
+   데스크톱 값은 그대로 둔다.
+   ============================================================ */
+@media(max-width:768px){
+  /* base -------------------------------------------------- */
+  html{-webkit-text-size-adjust:100%}
+  body{line-height:1.85}
+  .lbl{font-size:13.5px;letter-spacing:.14em}
+  .lead{font-size:17.5px;line-height:1.88}
+  .small{font-size:15px;line-height:1.8}
+
+  /* header ------------------------------------------------ */
+  .brand b{font-size:16px;letter-spacing:.2em}
+  .brand small{font-size:11.5px;letter-spacing:.16em;margin-top:2px}
+  .head-tel{font-size:14px;padding:9px 13px;letter-spacing:.04em}
+
+  /* section heads ----------------------------------------- */
+  .sec-head{padding:26px 0 15px;gap:14px}
+  .sec-head h2{font-size:clamp(26px,6.6vw,32px);line-height:1.3}
+  .sec-head .idx{font-size:12.5px;letter-spacing:.12em}
+
+  /* hero -------------------------------------------------- */
+  .eyebrow{gap:10px;margin-bottom:18px}
+  .eyebrow .bar{width:32px}
+  .eyebrow span{font-size:13px;letter-spacing:.14em}
+  .hero-copy{padding:30px 0 24px}
+  .hero h1{font-size:clamp(32px,9.2vw,42px);line-height:1.3;letter-spacing:-.03em}
+  .hero p.sub{margin-top:18px;font-size:17px;line-height:1.9}
+  .hero-cta{gap:10px;margin-top:26px}
+  .btn{font-size:15px;letter-spacing:.06em;padding:14px 22px;gap:8px}
+  .hero-figure figcaption{font-size:12.5px;letter-spacing:.06em;padding:16px 14px 12px;line-height:1.5}
+
+  /* stat strip -------------------------------------------- */
+  .stat{padding:20px 18px 22px}
+  .stat b{font-size:clamp(30px,8vw,38px)}
+  .stat > span{margin-top:7px;font-size:15px;line-height:1.55}
+
+  /* toneister band ---------------------------------------- */
+  .band{padding:38px 0 42px}
+  .band .tag{font-size:13px;letter-spacing:.12em;padding:6px 11px;margin-bottom:16px}
+  .band h2{font-size:clamp(27px,7vw,34px);line-height:1.42}
+  .band .r p{font-size:17px;line-height:1.9}
+  .band .pts{gap:16px;margin-top:22px}
+  .band .pt{padding-top:14px}
+  .band .pt b{font-size:13px;letter-spacing:.12em}
+  .band .pt span{margin-top:7px;font-size:16px;line-height:1.72}
+
+  /* studio specs: label above value ----------------------- */
+  .specs{margin-top:16px}
+  .specs,.specs tbody,.specs tr,.specs th,.specs td{display:block}
+  .specs th,.specs td{width:auto;border-bottom:0;padding:0}
+  .specs th{font-size:13px;letter-spacing:.1em;padding:16px 0 3px}
+  .specs td{font-size:16.5px;line-height:1.7;padding:0 0 15px;border-bottom:1px solid var(--line)}
+  .specs tr:first-child th{padding-top:4px}
+  .gal figcaption{font-size:12.5px;letter-spacing:.04em;padding:24px 12px 10px;line-height:1.45}
+  .addr{padding:20px 18px;margin-top:20px}
+  .addr h3{font-size:18px;margin-bottom:9px}
+  .addr p{font-size:16px;line-height:1.85}
+  .addr .steps li{font-size:15.5px}
+  .addr .steps i{font-size:12px}
+  .addr .fine{font-size:15px;line-height:1.8}
+
+  /* services ---------------------------------------------- */
+  .svc{margin-top:22px}
+  .svc article .svc-head{padding:18px 18px 16px}
+  .svc-head .no{font-size:12.5px;letter-spacing:.14em;margin-bottom:6px}
+  .svc-head h3{font-size:22px;line-height:1.4}
+  .svc article .price,.svc article p,.svc article ul{margin-left:18px;margin-right:18px}
+  .svc article .price{font-size:clamp(25px,7.2vw,30px);padding-top:16px;line-height:1.28}
+  .svc .price small{font-size:15px;margin-top:7px;line-height:1.6}
+  .svc p{font-size:16.5px;line-height:1.85}
+  .svc ul{gap:8px;margin-top:4px}
+  .svc li{font-size:15.5px;line-height:1.65;padding-left:14px}
+  .svc li::before{top:.82em;width:6px}
+  .svc article{padding-bottom:22px}
+
+  .opts{margin-top:28px;padding-top:22px}
+  .opts h3{font-size:14px;letter-spacing:.1em;margin-bottom:12px}
+  .opt-grid div{padding:16px 16px 17px}
+  .opt-grid b{font-size:16px;line-height:1.5;padding-left:13px}
+  .opt-grid span{font-size:14.5px;line-height:1.6;margin-top:5px;padding-left:13px}
+
+  /* artist release ---------------------------------------- */
+  .arp{padding:22px 18px 24px;margin-top:34px}
+  .arp-head{gap:12px;margin-bottom:18px}
+  .arp-head .k{font-size:13px;letter-spacing:.12em}
+  .arp-head h3{font-size:25px;line-height:1.4;margin-top:7px}
+  .arp-head p{font-size:16.5px;line-height:1.85}
+  .arp-grid{gap:12px}
+  .arp-grid article{padding:20px 18px 22px}
+  .arp-grid .n{font-size:13px;letter-spacing:.12em}
+  .arp-grid h4{font-size:19px;margin:7px 0 8px;line-height:1.45}
+  .arp-grid p{font-size:16px;line-height:1.82}
+  .arp-grid .who{font-size:13px;letter-spacing:.02em;margin-top:12px;line-height:1.55}
+  .arp-note{font-size:15px;line-height:1.8;margin-top:16px}
+
+  /* listen ------------------------------------------------ */
+  .vintro{gap:18px;padding:24px 0 18px}
+  .vintro p{font-size:17px;line-height:1.9}
+  .vintro .sub-note{font-size:16px;line-height:1.85}
+  .vintro .side{padding:16px 0 0}
+  .vintro .side b{font-size:13px;letter-spacing:.1em;margin-bottom:7px}
+  .vintro .side p{font-size:16px;line-height:1.8}
+  .vfeat{gap:16px}
+  .vcard .body{padding:16px 18px 20px;gap:8px}
+  .vcard .cat{font-size:13px;letter-spacing:.1em;gap:8px}
+  .vcard h3{font-size:19px;line-height:1.5}
+  .vfeat .vcard h3{font-size:21px}
+  .vcard .perf{font-size:15.5px;line-height:1.6}
+  .vfeat .vcard .perf{font-size:16px}
+  .vfeat .vcard .note{font-size:15.5px;line-height:1.78}
+  .vcard .go{font-size:13px;letter-spacing:.04em;padding-bottom:2px}
+  .vcard .badge{font-size:12.5px;letter-spacing:.12em;padding:4px 8px}
+  .vcard .dur{font-size:12.5px}
+  .more-cta{margin-top:24px;padding-top:20px;gap:16px}
+  .more-cta p{font-size:15.5px;line-height:1.78}
+  .btn--sage{font-size:15px;padding:15px 22px}
+
+  /* interview band ---------------------------------------- */
+  .ivband{padding:22px 18px 24px;gap:20px}
+  .ivband .k{font-size:13px;letter-spacing:.12em}
+  .ivband h3{font-size:24px;line-height:1.42;margin-top:8px}
+  .ivband .ivcopy p{font-size:16.5px;line-height:1.85;margin-top:12px}
+  .ivband .ivcopy .tiny{font-size:14.5px;line-height:1.75;margin-top:12px}
+  .ivcard .meta{padding:13px 15px 15px}
+  .ivcard .meta b{font-size:17px}
+  .ivcard .meta span{font-size:12.5px;letter-spacing:.06em;margin-top:5px;line-height:1.5}
+  .ivcard .meta a{font-size:12.5px;letter-spacing:.02em;margin-top:10px;line-height:1.5}
+
+  /* team -------------------------------------------------- */
+  .team-intro{padding:28px 0;gap:18px}
+  .team-intro h3{font-size:clamp(27px,7vw,32px);line-height:1.4}
+  .team-intro p{font-size:17px;line-height:1.88}
+  .team-intro .kicker{font-size:13px;letter-spacing:.12em;margin-bottom:12px}
+  .member{grid-template-columns:1fr}
+  .member + .member{margin-top:12px}
+  .m-photo{border-right:0;border-bottom:1px solid var(--line);padding:16px 18px;justify-content:flex-start}
+  .m-photo img{width:96px;height:96px}
+  .m-body{padding:18px 18px 20px}
+  .m-top{gap:8px 12px}
+  .m-name{font-size:22px}
+  .m-name span{font-size:14px;margin-left:5px;letter-spacing:.02em}
+  .m-role{font-size:13px;letter-spacing:.08em}
+  .m-lang{margin-left:0;width:100%;margin-top:8px;gap:6px}
+  .m-lang i{font-size:12.5px;letter-spacing:.02em;padding:3px 9px}
+  .m-bio{margin-top:12px;font-size:16px;line-height:1.88}
+  .m-proj{margin-top:14px}
+  .m-proj .k{font-size:13px;letter-spacing:.1em}
+  .m-proj ul{grid-template-columns:1fr;gap:6px;margin-top:8px}
+  .m-proj li{font-size:15.5px;line-height:1.55;padding-left:13px}
+  .m-credits{margin-top:16px;padding-top:12px}
+  .m-credits .k{font-size:13px;letter-spacing:.1em;margin-bottom:9px}
+  .m-credits li{font-size:12.5px;letter-spacing:.01em;padding:4px 9px}
+  .m-ig{margin-top:16px;gap:12px}
+  .m-ig q{font-size:16px;line-height:1.75;padding-left:13px;flex:1 1 100%}
+  .m-ig a{font-size:13px;letter-spacing:.02em;padding:8px 12px;white-space:normal}
+
+  /* location ---------------------------------------------- */
+  .loc{gap:20px}
+  .map .card{padding:13px 14px;gap:12px;flex-wrap:wrap}
+  .map .card b{font-size:15px;line-height:1.5}
+  .map .card span{font-size:12.5px;line-height:1.5}
+  .map .card a{font-size:12.5px;letter-spacing:.02em}
+  .map svg .lb-kr{font-size:19px}
+  .map svg .lb-en{font-size:15px}
+  .map svg .lb-ag{font-size:13px}
+
+  /* contact ----------------------------------------------- */
+  .contact{gap:22px}
+  .c-side{padding:24px 20px}
+  .c-side h2{font-size:26px;line-height:1.45}
+  .c-side p{font-size:16px;line-height:1.85}
+  .c-side dt{font-size:13px;letter-spacing:.1em;margin-top:18px}
+  .c-side dd{font-size:16px;margin-top:3px}
+  form.inq{padding:20px 18px 22px}
+  .f-row{gap:14px}
+  .f-field{gap:7px}
+  .f-field label,.f-group legend{font-size:13px;letter-spacing:.08em}
+  .f-field input,.f-field select,.f-field textarea{font-size:16px;padding:12px 13px}
+  .f-field textarea{min-height:120px}
+  .f-field .hint{font-size:13.5px;line-height:1.6}
+  .f-group{margin-top:20px}
+  .checks{gap:8px}
+  .checks label{font-size:15px;padding:9px 12px;gap:8px}
+  .checks input{width:17px;height:17px}
+  .f-note{font-size:14px;line-height:1.75}
+  .f-actions{gap:10px;margin-top:18px}
+  .f-actions .btn{flex:1 1 auto;justify-content:center}
+  .result{padding:16px}
+  .result h4{font-size:16px}
+  .result pre{font-size:13.5px;line-height:1.7}
+  .err{font-size:14px}
+
+  /* footer ------------------------------------------------ */
+  .f-in{padding:38px var(--pad) 26px;gap:26px}
+  footer p{font-size:15px;line-height:1.85}
+  footer h5{font-size:13px;letter-spacing:.1em;margin-bottom:11px}
+  footer ul{gap:7px}
+  footer li{font-size:14px}
+  .f-bot{padding:15px var(--pad) 24px;gap:12px}
+  .f-bot span{font-size:11.5px;letter-spacing:.06em}
+
+  /* archive filter bar ------------------------------------ */
+  .flbar .wrap{padding-top:14px;padding-bottom:14px;gap:12px}
+  .flchips{gap:8px;row-gap:8px}
+  .flchips .lead-chip{font-size:12.5px;letter-spacing:.1em;width:100%;margin:0 0 2px}
+  .flchip{font-size:14px;letter-spacing:.02em;padding:10px 14px;gap:8px}
+  .flchip .n{font-size:12.5px}
+}
+
+/* 아주 좁은 화면(≤400px): 가로 여백을 줄여 줄바꿈을 잡는다 */
+@media(max-width:400px){
+  :root{--pad:16px}
+  .hero h1{font-size:clamp(30px,8.8vw,36px)}
+  .svc article .price{font-size:24px}
+  .stat{padding:18px 15px 20px}
+  .stat > span{font-size:14.5px}
+  .m-name{font-size:21px}
+  .head-tel{font-size:13px;padding:8px 11px}
+}

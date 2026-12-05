@@ -146,3 +146,46 @@
   .cb{right:0;left:0;bottom:0;width:auto;height:100dvh;border:0}
   .cb-btn{right:14px;bottom:14px}
 }
+
+/* ============================================================
+   MOBILE TYPE — 2026-12-05
+   AI 상담 위젯·단독 페이지도 폰에서 한 단계 크게. 입력창은
+   iOS가 화면을 확대하지 않도록 16px로 둔다.
+   ============================================================ */
+@media(max-width:768px){
+  .sc{font-size:15px}
+  .sc-head{padding:12px 14px;gap:10px}
+  .sc-av{width:34px;height:34px;font-size:11.5px}
+  .sc-id b{font-size:15px}
+  .sc-id small{font-size:10.5px;letter-spacing:.1em}
+  .sc-lang button{font-size:12.5px;padding:6px 10px}
+  .sc-log{padding:14px 14px 10px;gap:12px}
+  .sc-msg{max-width:92%;padding:12px 14px;font-size:15px;line-height:1.75}
+  .sc-msg a.sc-link{font-size:13px}
+  .sc-msg .sc-note{font-size:13.5px;line-height:1.65}
+  .sc-quick{padding:10px 12px}
+  .sc-quick-lbl{font-size:12px;letter-spacing:.1em}
+  .sc-chip{font-size:14.5px;padding:9px 13px;line-height:1.4}
+  .sc-date{font-size:15px;padding:8px 10px}
+  .sc-form input{font-size:16px;padding:15px 14px}
+  .sc-form button{font-size:13px;padding:0 18px;letter-spacing:.06em}
+
+  /* 단독 페이지 */
+  .sc--full .sc-log{padding:16px 15px 12px;gap:12px}
+  .sc--full .sc-msg{font-size:16.5px;line-height:1.8;padding:13px 15px;max-width:min(92%,620px)}
+  .sc--full .sc-quick{padding:10px 14px}
+  .sc--full .sc-chip{font-size:15px;padding:9px 13px}
+  .sc--full .sc-form{padding:0 14px}
+  .sc--full .sc-form input{font-size:16px;padding:17px 2px}
+  .sc--full .sc-form button{font-size:13px;padding:0 18px}
+  .sc-intro .k{font-size:12.5px;letter-spacing:.14em}
+  .sc-intro h1{font-size:clamp(25px,7.2vw,32px);line-height:1.34}
+  .sc-intro p{font-size:16px;line-height:1.82}
+  .sc-intro .facts span{font-size:12px;letter-spacing:.02em;padding:4px 9px}
+  .sc-intro .meta{margin-top:16px;padding-top:12px;gap:7px}
+  .sc-intro .meta div{font-size:14.5px;gap:10px;line-height:1.5}
+  .sc-intro .meta b{font-size:12px;letter-spacing:.1em;min-width:52px}
+}
+@media(max-width:420px){
+  .cb .sc-msg{font-size:15px}
+}
