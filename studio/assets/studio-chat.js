@@ -18,8 +18,8 @@
       ph: '질문을 입력하세요', send: '보내기', close: '상담 닫기',
       introK: 'AI CONCIERGE · 통의동 스튜디오',
       introH: '무엇을 도와드릴까요?',
-      introP: '위치·주차·요금·조율·실황 녹음·유통까지 바로 안내해 드립니다. 예약은 녹음 용도와 희망 일시를 여쭌 뒤, 예약·견적 문의로 연결해 드립니다.',
-      facts: ['경복궁역 3-1번 출구 도보 3~4분', '콩쿨 촬영 1시간 27만원 (VAT 포함)', '음반 1프로 45만원부터 (VAT 별도)'],
+      introP: '위치·주차·요금·조율·실황 녹음·유통까지 바로 안내해 드립니다. 예약은 녹음 용도와 희망 일시를 여쭌 뒤, 예약·견적 문의로 연결해 드립니다.\nAI 상담과 예약 접수는 24시간 열려 있습니다. 녹음·촬영 운영은 매일 10:00~22:00입니다.',
+      facts: ['경복궁역 3-1번 출구 도보 3~4분', '콩쿨 촬영 1시간 27만원 (VAT 포함)', '음반 1세션 45만원부터 (VAT 별도)', 'AI 상담·예약 접수 24시간'],
       quickLabel: '빠른 질문',
       switched: '한국어로 안내드릴게요.',
       slotHead: '기준으로 비어 있는 시간입니다. 원하시는 시간을 눌러 주세요.',
@@ -33,8 +33,8 @@
       ph: 'Type your question', send: 'Send', close: 'Close',
       introK: 'AI CONCIERGE · TONGUI-DONG STUDIO',
       introH: 'How can I help you?',
-      introP: 'I can answer questions about location, parking, rates, piano tuning, live recording and release. For a booking I ask what the session is for and when you would like to come, then take you to the booking form.',
-      facts: ['3–4 min from Gyeongbokgung Stn. Exit 3-1', 'Audition video KRW 270,000 / hour (VAT incl.)', 'Album recording from KRW 450,000 per 3-hour pro'],
+      introP: 'I can answer questions about location, parking, rates, piano tuning, live recording and release. For a booking I ask what the session is for and when you would like to come, then take you to the booking form.\nThe concierge and booking intake are open 24 hours; sessions run 10:00–22:00 daily.',
+      facts: ['3–4 min from Gyeongbokgung Stn. Exit 3-1', 'Audition video KRW 270,000 / hour (VAT incl.)', 'Album recording from KRW 450,000 per session', 'Concierge 24 hours'],
       quickLabel: 'Quick questions',
       switched: 'I will continue in English.',
       slotHead: 'is free on the calendar. Tap a time to use it.',
@@ -48,8 +48,8 @@
       ph: 'ご質問を入力してください', send: '送信', close: '閉じる',
       introK: 'AI CONCIERGE · 通義洞スタジオ',
       introH: 'どのようなご用件でしょうか。',
-      introP: '場所・駐車場・料金・調律・ライブ録音・リリースについてご案内します。ご予約は録音の用途とご希望日時を伺い、予約・見積フォームへご案内します。',
-      facts: ['景福宮駅3-1番出口から徒歩3〜4分', 'コンクール収録 1時間270,000ウォン（VAT込）', 'アルバム録音 1プロ450,000ウォンから（VAT別）'],
+      introP: '場所・駐車場・料金・調律・ライブ録音・リリースについてご案内します。ご予約は録音の用途とご希望日時を伺い、予約・見積フォームへご案内します。\nAIコンシェルジュとご予約の受付は24時間開いています。録音・撮影の運用は毎日10:00〜22:00です。',
+      facts: ['景福宮駅3-1番出口から徒歩3〜4分', 'コンクール収録 1時間270,000ウォン（VAT込）', 'アルバム録音 1セッション450,000ウォンから（VAT別）', 'AI相談・予約受付 24時間'],
       quickLabel: 'よくある質問',
       switched: '日本語でご案内します。',
       slotHead: 'はカレンダー上空いています。ご希望の時間をお選びください。',
@@ -68,9 +68,9 @@
       id: 'greet',
       kw: ['안녕하세요', '안녕', '반가', 'hello', 'good morning', 'good afternoon', 'こんにちは', 'はじめまして'],
       a: {
-        ko: '안녕하세요. 오디오가이 통의동 스튜디오 AI 상담입니다.\n위치·주차·요금·조율·실황 녹음·유통까지 바로 안내해 드리고, 예약은 녹음 용도와 희망 일시를 여쭌 뒤 예약·견적 문의로 연결해 드립니다.\n아래 버튼을 누르시거나 궁금한 점을 입력해 주세요.',
-        en: 'Hello — this is the AI concierge for AUDIOGUY STUDIO in Tongui-dong, Seoul.\nI can help with location, parking, rates, piano tuning, live recording and release, and I can start a booking by asking what the session is for and when you would like to come.\nTap a button below or type your question.',
-        ja: 'こんにちは。オーディオガイ通義洞スタジオのAIコンシェルジュです。\n場所・駐車場・料金・調律・ライブ録音・リリースについてご案内します。ご予約は用途とご希望日時を伺ってから予約・見積フォームへご案内します。\n下のボタンか、ご質問をご入力ください。'
+        ko: '안녕하세요. 오디오가이 통의동 스튜디오 AI 상담입니다. AI 상담과 예약 접수는 24시간 열려 있고, 녹음·촬영 운영은 매일 10:00~22:00입니다.\n위치·주차·요금·조율·실황 녹음·유통까지 바로 안내해 드리고, 예약은 녹음 용도와 희망 일시를 여쭌 뒤 예약·견적 문의로 연결해 드립니다.\n아래 버튼을 누르시거나 궁금한 점을 입력해 주세요.',
+        en: 'Hello — this is the AI concierge for AUDIOGUY STUDIO in Tongui-dong, Seoul. The concierge and booking intake are open 24 hours; sessions run 10:00–22:00 daily.\nI can help with location, parking, rates, piano tuning, live recording and release, and I can start a booking by asking what the session is for and when you would like to come.\nTap a button below or type your question.',
+        ja: 'こんにちは。オーディオガイ通義洞スタジオのAIコンシェルジュです。AI相談とご予約の受付は24時間開いており、録音・撮影の運用は毎日10:00〜22:00です。\n場所・駐車場・料金・調律・ライブ録音・リリースについてご案内します。ご予約は用途とご希望日時を伺ってから予約・見積フォームへご案内します。\n下のボタンか、ご質問をご入力ください。'
       }
     },
     {
@@ -89,74 +89,65 @@
     },
     {
       id: 'parking',
-      kw: ['주차', '주차장', '차단문', '차 가져', 'parking', 'car', '駐車', '駐車場'],
+      kw: ["주차", "주차장", "차단문", "차 가져", "parking", "car", "駐車", "駐車場"],
       a: {
-        ko: '주차는 평일 18시 이전까지 2대 가능합니다. 오디오가이 전용 1대와 건물 공용 1대이고, 공용 자리는 빈자리가 있을 때만 쓸 수 있습니다.\n주말에는 지하 주차장 차단문이 내려가 있습니다. 완전히 열린 뒤 진입해 주세요. 개방 후 약 20초 뒤 자동으로 닫히고 주차 관리인은 없습니다.\n관객 차량은 건물 주차가 어려워 경복궁 공영주차장 등 인근 유료주차장을 이용해 주세요. 공연 관계자 차량은 사전에 협의해 주시면 안내드립니다.',
-        en: 'Parking is available for up to two cars on weekdays before 18:00 — one dedicated AUDIOGUY space and one shared building space when free.\nAt weekends the basement barrier is down: enter only after it is fully open. It closes automatically about 20 seconds later and there is no attendant.\nAudience cars cannot use the building; please use a nearby paid car park such as the Gyeongbokgung public parking. Vehicles for performers can be arranged in advance.',
-        ja: '駐車場は平日18時まで2台までご利用いただけます（オーディオガイ専用1台＋建物共用1台、共用は空きがある場合）。\n週末は地下駐車場の遮断機が下りています。完全に開いてからご進入ください。開いて約20秒で自動的に閉まり、管理人はいません。\nお客様のお車は建物に駐車できませんので、景福宮公営駐車場など近隣の有料駐車場をご利用ください。出演関係者のお車は事前にご相談ください。'
+        ko: "주차는 평일 18시 이전 1~2대(오디오가이 전용 1대 + 건물 공용 빈자리 1대)입니다. 평일 18시 이후에는 6~7대, 주말에는 5~6대까지 가능합니다.\n18시 이후와 주말에는 지하 주차장 차단문이 내려가 있습니다. 도착 직전에 전화 주시면 열어 드리니, 문이 완전히 열린 뒤 진입해 주세요. 열린 뒤 약 20초 뒤 자동으로 닫히고 주차 관리인은 없습니다.\n자리가 없으면 경복궁 공영주차장 등 인근 유료주차장을 이용해 주세요. 공연 관객 차량은 건물 주차가 어렵고, 녹음하시는 분과 동행 차량만 받습니다.",
+        en: "Parking: up to two cars on weekdays before 18:00 (one dedicated AUDIOGUY space plus one shared building space when free), six to seven cars after 18:00 on weekdays, and five to six at weekends.\nAfter 18:00 and at weekends the basement barrier is down — call just before you arrive and we open it. Enter only once it is fully open; it closes automatically about 20 seconds later and there is no attendant.\nIf the car park is full, use a nearby paid car park such as the Gyeongbokgung public parking. Audience cars cannot use the building; only the client recording and one accompanying vehicle.",
+        ja: "駐車場は平日18時まで1〜2台（オーディオガイ専用1台＋建物共用の空き1台）、平日18時以降は6〜7台、週末は5〜6台までご利用いただけます。\n18時以降と週末は地下駐車場の遮断機が下りています。到着直前に電話をいただければ開けますので、完全に開いてからご進入ください。開いて約20秒で自動的に閉まり、管理人はいません。\n満車の場合は景福宮公営駐車場など近隣の有料駐車場をご利用ください。ご観客のお車は建物に駐車できず、録音される方と同乗のお車のみとなります。"
       }
     },
     {
       id: 'hours',
-      kw: ['영업시간', '몇 시까지', '운영시간', '상담 시간', 'hours', 'open', '営業時間', '何時まで'],
+      kw: ["영업시간", "몇 시까지", "운영시간", "상담 시간", "24시간", "야간", "새벽", "hours", "open", "24 hours", "営業時間", "何時まで", "24時間"],
       a: {
-        ko: '예약제로 운영하며 상담은 10:00–19:00입니다.\n녹음은 예약하신 시간에 맞춰 진행되고, 대관자·공연 관계자는 대관 시작 30분 전부터 입장하실 수 있습니다. 그 이전에는 입장이나 대기가 어렵습니다.',
-        en: 'We work by appointment; office hours for enquiries are 10:00–19:00.\nSessions run at the booked time, and performers may enter 30 minutes before a hall booking — earlier entry or waiting is not possible.',
-        ja: '完全予約制で、お問い合わせ対応は10:00〜19:00です。\n録音はご予約の時間に合わせて行い、ホール利用の方は開始30分前から入場いただけます。それ以前の入場・待機はご遠慮いただいています。'
+        ko: "상담과 예약 접수는 AI 상담이라 24시간 연중무휴로 받습니다. 밤이나 새벽에 남기신 문의도 다음 영업시간에 스튜디오 매니저가 확인해 연락드립니다.\n녹음·촬영 운영은 매일 10:00~22:00이고 주말·공휴일도 같습니다. 당일 예약은 녹음 시작 2시간 전까지 받습니다.\n심야·조조처럼 운영 시간 밖의 녹음은 일정과 인력에 따라 협의로 진행하니, 원하시는 시간을 남겨 주시면 매니저가 확인해 드립니다.",
+        en: "Consultation and booking requests run 24 hours a day, every day, because the concierge is an AI. A message left at night or early in the morning is picked up by the studio manager at the next working hours.\nRecording and filming sessions run 10:00–22:00 daily, weekends and public holidays included. Same-day bookings are accepted up to two hours before the start.\nSessions outside those hours (late night or early morning) are arranged case by case; leave the time you want and the manager will confirm.",
+        ja: "ご相談・ご予約の受付はAIコンシェルジュが24時間年中無休で承ります。夜間・早朝にお寄せいただいたご質問も、次の営業時間にスタジオマネージャーが確認してご連絡します。\n録音・撮影の運用は毎日10:00〜22:00（週末・祝日も同じ）です。当日予約は録音開始2時間前まで承ります。\n深夜・早朝など運用時間外の録音は、日程と人員により個別にご相談となります。ご希望の時間をお知らせください。"
       }
     },
     {
       id: 'audition',
-      kw: ['콩쿨', '입시', '제출용', '오디션', 'audition', 'competition', 'コンクール', '入試', 'オーディション'],
+      kw: ["콩쿨", "입시", "제출용", "오디션", "audition", "competition", "コンクール", "入試", "オーディション"],
       a: {
-        ko: '콩쿨·입시 제출용 촬영녹음은 1시간 270,000원(VAT 포함), 추가 1시간 250,000원입니다.\n마이킹 녹음과 고정 카메라 1대 촬영을 함께 진행하고, 여러 번 녹음·촬영한 뒤 고르신 OK 테이크 1건을 음원+영상 합본 1건으로 납품합니다. 영상이나 편집본을 더 원하시면 사전 협의 후 추가금이 있습니다.\n결과물을 받고 싶은 날짜가 있으면 예약 시 함께 알려 주세요. 당일 납품도 협의해 진행합니다.',
-        en: 'Audition and competition video recording is KRW 270,000 for the first hour (VAT included) and 250,000 for each additional hour.\nWe record through microphones and film with one fixed camera at the same time. After several takes you choose one OK take, delivered as a single file with audio and video combined. Extra videos or edited versions are quoted in advance.\nIf you have a deadline, tell us when you book — same-day delivery can be arranged.',
-        ja: 'コンクール・入試用の収録は1時間270,000ウォン（VAT込）、延長1時間は250,000ウォンです。\nマイク録音と固定カメラ1台での撮影を同時に行い、複数テイクから選んでいただいたOKテイク1本を、音源と映像をまとめた1ファイルで納品します。映像や編集版の追加は事前にお見積りします。\nお受け取りのご希望日があればご予約時にお知らせください。当日納品もご相談いただけます。'
+        ko: "콩쿨·입시 제출용 촬영녹음은 첫 1시간 270,000원(부가세 포함)이고 1시간에 3곡까지입니다. 같은 날 1시간 추가는 250,000원, 30분 추가는 130,000원입니다(30분 단독은 어렵고 1시간 30분은 400,000원). 3곡을 넘으면 곡당 50,000원이 더해집니다.\n고정 카메라 1대 영상과 마이크 녹음을 함께 하고, 곡별로 나눈 영상이 기본입니다. 같은 곡의 추가 테이크 영상은 1건당 50,000원, 전체를 한 파일로 합치는 것은 50,000원입니다. 제출용에는 리버브를 넣지 않고 스튜디오 울림을 앰비언스 마이크로 넉넉히 담습니다.\n합창·앙상블 제출용은 첫 1시간 440,000원, 1시간 추가 350,000원, 30분 추가 200,000원이고 튠·후보정은 곡당 150,000원(부가세 별도)입니다.\n녹음 뒤 2시간 안에 전체 테이크 음원을 보내 드리고, 고르신 테이크는 24시간 안에 영상과 합쳐 납품합니다. 제출 마감이 5일 안이면 말씀해 주세요.",
+        en: "Audition and competition recording starts at KRW 270,000 for the first hour (VAT included) and covers up to three pieces in that hour. Each additional hour the same day is 250,000 and 30 minutes is 130,000 (30 minutes alone is not possible; 1 hour 30 minutes is 400,000). Beyond three pieces, 50,000 is added per piece.\nWe record through microphones and film with one fixed camera; the default delivery is one video per piece. An extra take of the same piece is 50,000 per video, and joining everything into one file is 50,000. Submission videos carry no reverb — the hall's natural sound is captured with ambience microphones.\nFor choirs and ensembles the first hour is 440,000, each extra hour 350,000, 30 minutes 200,000, and tuning/correction is 150,000 per piece (VAT excluded).\nAll takes are sent within two hours of the session, and the take you choose is delivered as a combined audio and video file within 24 hours. If your deadline is within five days, tell us when you book.",
+        ja: "コンクール・入試用の収録は最初の1時間270,000ウォン（VAT込）で、1時間に3曲までです。同日の延長1時間は250,000ウォン、30分延長は130,000ウォン（30分のみは不可、1時間30分は400,000ウォン）。3曲を超える場合は1曲につき50,000ウォンです。\n固定カメラ1台の映像とマイク録音を同時に行い、曲ごとに分けた映像が基本です。同じ曲の追加テイク映像は1本50,000ウォン、全体を1ファイルにまとめる場合は50,000ウォンです。提出用にはリバーブをかけず、ホールの響きをアンビエンスマイクで十分に収録します。\n合唱・アンサンブルの場合は最初の1時間440,000ウォン、延長1時間350,000ウォン、30分延長200,000ウォン、チューン・補正は1曲150,000ウォン（VAT別）です。\n録音後2時間以内に全テイクの音源をお送りし、お選びいただいたテイクは24時間以内に映像と合わせて納品します。提出締切が5日以内の場合はご予約時にお知らせください。"
       }
     },
     {
       id: 'album',
-      kw: ['음반', '음원 녹음', '앨범', '레코딩', 'album', 'recording session', 'cd 녹음', 'アルバム', '音源録音', 'レコーディング'],
+      kw: ["음반", "음원 녹음", "앨범", "레코딩", "album", "recording session", "cd 녹음", "アルバム", "音源録音", "レコーディング", "콰르텟", "사중주", "현악"],
       a: {
-        ko: '음반·음원 녹음은 1프로(3시간) 기준으로 솔로·듀엣 450,000원, 트리오·콰르텟 500,000원, 5~15인 550,000원, 15인 이상 합창 650,000원입니다(VAT 별도).\n1시간 추가는 150,000원, 1일(10시간)은 1,200,000원입니다. 편집·믹싱·마스터링은 별도 견적입니다.\nMR·악보·클릭 파일은 예약 후 메일로 미리 보내 주세요.',
-        en: 'Album and audio recording is quoted per “1 pro” (3 hours): KRW 450,000 for solo/duet, 500,000 for trio/quartet, 550,000 for 5–15 players and 650,000 for a choir of 15 or more (VAT excluded).\nEach additional hour is 150,000 and a full day (10 hours) is 1,200,000. Editing, mixing and mastering are quoted separately.\nPlease send MR, scores and click files by email before the session.',
-        ja: 'アルバム・音源録音は1プロ（3時間）単位で、ソロ・デュオ450,000ウォン、トリオ・カルテット500,000ウォン、5〜15名550,000ウォン、15名以上の合唱650,000ウォン（VAT別）です。\n延長1時間は150,000ウォン、1日（10時間）は1,200,000ウォンです。編集・ミックス・マスタリングは別途お見積りです。\nMR・スコア・クリックは事前にメールでお送りください。'
-      }
-    },
-    {
-      id: 'quartet',
-      kw: ['4중주', '사중주', '현악', '스트링', 'quartet', 'string', '四重奏', '弦楽'],
-      a: {
-        ko: '현악 4중주는 1프로(3시간) 500,000원에 VAT 50,000원을 더해 550,000원입니다. 2시간으로 진행하시면 400,000원에 VAT 포함 440,000원입니다.\n세팅비와 악기비는 별도로 받지 않습니다. 조율은 단원들이 직접 하시고 별도 청구가 없습니다.',
-        en: 'For a string quartet, 1 pro (3 hours) is KRW 500,000 plus 10% VAT — 550,000 in total. Two hours is 400,000 plus VAT, 440,000.\nThere is no separate set-up or instrument fee, and the players tune among themselves at no extra charge.',
-        ja: '弦楽四重奏は1プロ（3時間）500,000ウォン＋VAT50,000ウォンで合計550,000ウォンです。2時間の場合は400,000ウォン＋VATで440,000ウォンです。\nセッティング費・楽器費は別途いただきません。調弦は演奏者の皆さまで行っていただき、追加料金はありません。'
+        ko: "스튜디오 음반·음원 녹음은 1세션(녹음 3시간, 세팅 30분 별도) 기준으로 솔로·듀오 450,000원, 트리오·콰르텟 500,000원, 5~15인 앙상블 550,000원, 15인 이상·합창 650,000원입니다(부가세 별도).\n1일(10시간, 세팅 포함)은 1,500,000원이라 세션을 여러 개 쓰시면 1일과 비교해 더 싼 쪽을 권해 드립니다. 1시간 단위로는 받지 않고 기본이 3시간이며, 꼭 2시간만 필요하시면 매니저가 안내드립니다.\n음반 제작 패키지 기준은 4,000,000원(부가세 별도)이고, 곡 수·편성·후반 범위에 따라 스튜디오 매니저가 견적서로 확정합니다. 피아노 지정 조율은 200,000원(부가세 별도)입니다.\nMR·악보·클릭 파일은 예약 후 메일로 미리 보내 주세요.",
+        en: "Studio album and audio recording is quoted per session (three hours of recording; 30 minutes of set-up is separate): KRW 450,000 for solo/duet, 500,000 for trio/quartet, 550,000 for an ensemble of 5–15 and 650,000 for 15 or more or a choir (VAT excluded).\nA full day (10 hours, set-up included) is 1,500,000, so if you need several sessions we compare it with the day rate and recommend the cheaper one. We do not book by the single hour — three hours is the minimum — and if you really need only two hours the manager will advise.\nThe album production package starts from a 4,000,000 basis (VAT excluded); the manager confirms it in a written quote according to the number of pieces, ensemble and post-production scope. A dedicated piano tuning is 200,000 (VAT excluded).\nPlease send MR, scores and click files by email before the session.",
+        ja: "スタジオのアルバム・音源録音は1セッション（録音3時間、セッティング30分は別）単位で、ソロ・デュオ450,000ウォン、トリオ・カルテット500,000ウォン、5〜15名のアンサンブル550,000ウォン、15名以上・合唱650,000ウォン（VAT別）です。\n1日（10時間、セッティング込）は1,500,000ウォンですので、セッションを複数お使いの場合は1日料金と比べて安い方をご案内します。1時間単位の受付はなく基本は3時間ですが、どうしても2時間のみの場合はマネージャーがご案内します。\nアルバム制作パッケージは4,000,000ウォン（VAT別）を基準とし、曲数・編成・後処理の範囲に応じてスタジオマネージャーが見積書で確定します。ピアノの指定調律は200,000ウォン（VAT別）です。\nMR・スコア・クリックはご予約後にメールでお送りください。"
       }
     },
     {
       id: 'hall',
-      kw: ['대관', '홀 대여', '공연장', '리허설', 'hall rental', 'venue', 'ホール利用', '貸切', 'リハーサル'],
+      kw: ["대관", "홀 대여", "공연장", "리허설", "hall rental", "venue", "ホール利用", "貸切", "リハーサル"],
       a: {
-        ko: '공연·리허설 대관은 3시간 600,000원부터, 1시간 추가 200,000원입니다(VAT 별도). 리허설만 하시면 1시간 150,000원, 조명 대여는 1일 50,000원입니다.\n대관자와 관계자는 시작 30분 전부터 입장할 수 있고, 준비·리허설·관객 입장·정리까지 대관 시간 안에 마쳐 주셔야 합니다. 홀 안에서는 음식물·음료 반입이 어렵고 라운지에서 취식해 주세요.\n기물 파손 시에는 배상 책임이 있습니다.',
-        en: 'Hall rental for concerts and rehearsals starts at KRW 600,000 for 3 hours, with each additional hour 200,000 (VAT excluded). Rehearsal only is 150,000 per hour and lighting rental is 50,000 per day.\nPerformers may enter 30 minutes before the booking; set-up, rehearsal, audience entry and clean-up must finish within the booked time. Food and drink are not allowed in the hall — please use the lounge.\nDamage to the facility or equipment is charged to the hirer.',
-        ja: 'コンサート・リハーサルでのホール利用は3時間600,000ウォンから、延長1時間200,000ウォン（VAT別）です。リハーサルのみは1時間150,000ウォン、照明レンタルは1日50,000ウォンです。\n利用者・関係者は開始30分前から入場でき、セッティング・リハーサル・入場・後片付けまで利用時間内にお願いしています。ホール内での飲食はご遠慮いただき、ラウンジをご利用ください。\n施設・備品の破損はご負担いただきます。'
+        ko: "공연·리허설 대관은 최소 3시간 600,000원(부가세 별도)이고 1시간 추가 200,000원, 1일(10시간) 1,200,000원입니다. 평일·주말 요금이 같고, 6시간 이상이면 1일 대관이 같거나 더 쌉니다.\n피아노 1대(뵈젠도르퍼 225) 사용이 포함됩니다. 실황녹음 + 고정 카메라 1대는 400,000원, 사회자·멘트 마이크는 50,000원(엔지니어 상주), 지정 조율은 200,000원입니다.\n대관 시간에 설치·리허설·관객 입장·공연·철수까지 모두 포함되고, 입장은 30분 전부터입니다. 의자는 최대 100석, 권장 60석입니다.\n홀 안에는 음식물·음료를 반입할 수 없고 라운지에서 드셔야 하며, 시설·기물 파손은 배상 책임이 있습니다.",
+        en: "Hall rental for concerts and rehearsals starts at KRW 600,000 for three hours (VAT excluded), with each additional hour 200,000 and a full day (10 hours) 1,200,000. Weekday and weekend rates are the same, and from six hours the day rate is equal or cheaper.\nOne piano (Bösendorfer 225) is included. Live recording with one fixed camera is 400,000, an MC microphone is 50,000 (engineer on site) and a dedicated tuning is 200,000.\nSet-up, rehearsal, audience entry, the performance and load-out all count within the booked time; entry is from 30 minutes before. Seating is up to 100, 60 recommended.\nNo food or drink in the hall — please use the lounge. Damage to the facility or equipment is charged to the hirer.",
+        ja: "コンサート・リハーサルでのホール利用は最低3時間600,000ウォン（VAT別）、延長1時間200,000ウォン、1日（10時間）1,200,000ウォンです。平日・週末とも同じ料金で、6時間以上なら1日利用が同額かお得です。\nピアノ1台（ベーゼンドルファー225）の使用が含まれます。ライブ録音＋固定カメラ1台は400,000ウォン、司会・マイクは50,000ウォン（エンジニア常駐）、指定調律は200,000ウォンです。\n設営・リハーサル・入場・本番・撤収まですべて利用時間内に含まれ、入場は30分前からです。椅子は最大100席、推奨60席です。\nホール内での飲食はできません（ラウンジをご利用ください）。施設・備品の破損はご負担いただきます。"
       }
     },
     {
       id: 'live',
-      kw: ['실황', '로케이션', '출장', '라이브', 'live recording', 'location recording', 'on location', 'ライブ録音', 'ロケーション', '出張'],
+      kw: ["실황", "로케이션", "출장", "라이브", "live recording", "location recording", "on location", "ライブ録音", "ロケーション", "出張"],
       a: {
-        ko: '공연 실황·로케이션 녹음은 톤마이스터와 엔지니어 2명이 팀으로 출장합니다. 리허설과 본 공연을 함께 녹음한 뒤 좋은 부분을 패치해 완성하고, 공연장 울림에 맞춰 마이크를 현장에서 설계합니다.\n로케이션은 1일 3,100,000원부터이고 규모와 후반 범위에 따라 달라집니다. 공연음향(PA)은 1일 1,100,000원입니다.\n스튜디오 공연과 함께 하시면 실황녹음·영상촬영(고정 카메라 1대) 400,000원이 추가됩니다.',
-        en: 'For live and location recording a tonmeister and two engineers travel as a team. We record the rehearsal and the concert, patch the best passages and design the microphone set-up for the hall on site.\nLocation recording starts at KRW 3,100,000 per day, depending on scale and post-production; concert PA is 1,100,000 per day.\nCombined with a concert in our hall, live audio and one fixed-camera video add KRW 400,000.',
-        ja: 'ライブ・ロケーション録音は、トーンマイスターとエンジニア2名のチームで伺います。リハーサルと本番を録音し、良い部分をパッチして仕上げ、ホールの響きに合わせてマイクを現地で設計します。\nロケーションは1日3,100,000ウォンからで、規模と後処理の範囲により変わります。コンサートPAは1日1,100,000ウォンです。\n当スタジオでの公演と合わせる場合、ライブ録音＋固定カメラ1台の映像撮影を400,000ウォンで追加できます。'
+        ko: "공연 실황·로케이션 녹음은 톤마이스터와 엔지니어가 팀으로 출장합니다. 리허설과 본 공연을 함께 녹음하고 좋은 부분을 패치해 완성하며, 공연장 울림에 맞춰 마이크를 현장에서 설계합니다.\n기준 금액은 오케스트라·합창 3,300,000원, 독주회·실내악 2,000,000원이고 리허설 녹음과 편집·믹싱·마스터링이 포함됩니다(부가세 별도). 공연장·편성·선택 사항에 따라 톤마이스터 견적서로 최종 금액이 정해집니다.\n클래식 공연 음향(PA)도 같은 팀이 녹음과 함께 진행하고, PA만 원하시는 경우에도 견적으로 안내드립니다. 생중계 믹싱이 포함되어도 비용은 같습니다.\n스튜디오 공연과 함께 하시면 실황녹음과 고정 카메라 1대 촬영이 400,000원으로 추가됩니다.",
+        en: "For live and location recording a tonmeister and engineers travel as a team. We record the rehearsal and the concert, patch the best passages and design the microphones for the hall on site.\nThe base fee is KRW 3,300,000 for orchestra or choir and 2,000,000 for a recital or chamber ensemble, including the rehearsal recording, editing, mixing and mastering (VAT excluded). The tonmeister's written quote confirms the final amount according to venue, forces and options.\nConcert PA for classical music is handled by the same team alongside the recording, and PA-only requests also go through a quote. Live-stream mixing is included at no extra cost.\nCombined with a concert in our hall, live recording with one fixed camera is added for 400,000.",
+        ja: "ライブ・ロケーション録音は、トーンマイスターとエンジニアのチームで伺います。リハーサルと本番を録音し、良い部分をパッチして仕上げ、ホールの響きに合わせてマイクを現地で設計します。\n基準料金はオーケストラ・合唱3,300,000ウォン、独奏会・室内楽2,000,000ウォンで、リハーサル録音と編集・ミックス・マスタリングを含みます（VAT別）。会場・編成・オプションによりトーンマイスターの見積書で最終金額が決まります。\nクラシックのコンサートPAも同じチームが録音と併せて行い、PAのみのご依頼もお見積りでご案内します。ライブ配信ミックスを含めても料金は同じです。\n当スタジオでの公演と合わせる場合、ライブ録音＋固定カメラ1台の撮影を400,000ウォンで追加できます。"
       }
     },
     {
       id: 'post',
-      kw: ['믹싱', '마스터링', '편집', '후반', '보컬튠', 'mixing', 'mastering', 'editing', 'post-production', 'ミックス', 'マスタリング', '編集', '後処理'],
+      kw: ["믹싱", "마스터링", "편집", "후반", "보컬튠", "mixing", "mastering", "editing", "post-production", "ミックス", "マスタリング", "編集", "後処理"],
       a: {
-        ko: '후반 작업은 1곡 기준으로 유튜브 업로드용 편집·믹싱·마스터링이 250,000원, 음원·음반용이 350,000원입니다(VAT 별도).\n음반 단위는 피아노 솔로·듀오 이상 믹싱 1,500,000원, 마스터링 1,200,000원이고, 보컬 튠은 1곡 100,000원, Dolby Atmos 믹싱은 1곡 1,200,000원입니다.\n엔지니어와 함께 들으며 수정하는 방문 믹싱도 일정을 협의해 진행합니다.',
-        en: 'Post-production per song: editing, mixing and mastering for YouTube is KRW 250,000; for album or streaming release 350,000 (VAT excluded).\nAt album level, mixing is 1,500,000 and mastering 1,200,000; vocal tuning is 100,000 per song and Dolby Atmos mixing 1,200,000 per song.\nAn attended mixing session, listening together with the engineer, can be arranged.',
-        ja: '後処理は1曲単位で、YouTube用の編集・ミックス・マスタリングが250,000ウォン、音源・アルバム用が350,000ウォン（VAT別）です。\nアルバム単位ではミックス1,500,000ウォン、マスタリング1,200,000ウォン、ボーカルチューンは1曲100,000ウォン、Dolby Atmosミックスは1曲1,200,000ウォンです。\nエンジニアと一緒に聴きながら仕上げる訪問ミックスも承ります。'
+        ko: "후반 작업은 곡당 편집·믹싱 350,000원, 마스터링 150,000원(둘을 합치면 500,000원), 유튜브용 믹싱·마스터링 250,000원, 보컬 튠 100,000원입니다(부가세 별도).\n음반 단위는 러닝타임 60분 이내 피아노 솔로의 편집·믹싱·마스터링이 1,500,000원, 앙상블·성악 등은 편집·믹싱 1,500,000원 + 마스터링 1,200,000원입니다. 60분을 넘거나 곡 수가 많으면 곡당 금액과 음반 묶음을 비교해 더 싼 쪽으로 견적합니다.\n다른 곳에서 녹음한 음원의 편집·믹싱·마스터링만 맡기셔도 단가는 같습니다. Dolby Atmos(공간음향) 제작은 SOUND360 담당 매니저가 곡 수와 소스 상태에 맞춰 견적서를 보내 드립니다.",
+        en: "Post-production per piece: editing and mixing KRW 350,000, mastering 150,000 (500,000 together), YouTube mixing and mastering 250,000, vocal tuning 100,000 (VAT excluded).\nAt album level, editing, mixing and mastering for a piano solo within 60 minutes is 1,500,000; for ensemble or vocal albums, editing and mixing is 1,500,000 plus mastering 1,200,000. Beyond 60 minutes or with many pieces we compare the per-piece and album rates and quote the cheaper one.\nWe also take editing, mixing and mastering of material recorded elsewhere at the same rates. Dolby Atmos production is quoted by the SOUND360 manager according to the number of pieces and the state of the sources.",
+        ja: "後処理は1曲単位で、編集・ミックス350,000ウォン、マスタリング150,000ウォン（合わせて500,000ウォン）、YouTube用ミックス・マスタリング250,000ウォン、ボーカルチューン100,000ウォン（VAT別）です。\nアルバム単位では、60分以内のピアノソロの編集・ミックス・マスタリングが1,500,000ウォン、アンサンブル・声楽などは編集・ミックス1,500,000ウォン＋マスタリング1,200,000ウォンです。60分を超える場合や曲数が多い場合は、1曲単価とアルバム一括を比べて安い方でお見積りします。\n他で録音した音源の編集・ミックス・マスタリングのみのご依頼も単価は同じです。Dolby Atmos（空間音響）制作は、SOUND360担当マネージャーが曲数とソースの状態に合わせて見積書をお送りします。"
       }
     },
     {
@@ -170,65 +161,74 @@
     },
     {
       id: 'takes',
-      kw: ['테이크', '추가금', '추가 영상', '영상 추가', '편집본', '수정', 'take', 'extra video', 'revision', 'テイク', '追加料金', '修正'],
+      kw: ["테이크", "추가금", "추가 영상", "영상 추가", "편집본", "수정", "take", "extra video", "revision", "テイク", "追加料金", "修正"],
       a: {
-        ko: '기본 제공은 고르신 OK 테이크 1건을 음원+영상으로 합본해 1건 납품하는 것입니다.\n추가 영상이나 편집본은 유상이고, 금액은 건별로 사전 협의해 안내드립니다. 현장에서 임의로 정하지 않습니다.\n사운드(음원) 수정은 3회까지 무상으로 진행합니다.',
-        en: 'By default you receive one OK take of your choice, delivered as one file with audio and video combined.\nAdditional videos or edited versions are chargeable and quoted in advance — we do not set those fees on the day.\nSound (audio) revisions are included free of charge up to three times.',
-        ja: '基本は、お選びいただいたOKテイク1本を音源＋映像の1ファイルにまとめて納品します。\n映像や編集版の追加は有料で、事前にお見積りします（当日その場で金額を決めることはありません）。\n音源の修正は3回まで無償で対応します。'
+        ko: "콩쿨·입시 촬영은 곡별로 나눈 영상이 기본입니다. 같은 곡의 추가 테이크 영상은 1건당 50,000원, 전체를 한 파일로 합치는 것은 50,000원입니다. 현장에서 금액을 임의로 정하지 않습니다.\n음반 후반은 작업본을 받은 뒤 48시간 안에 요청하시면 편집·믹싱 수정 3회까지 포함이고, 그 뒤 요청은 추가 금액이 청구될 수 있습니다.",
+        en: "For audition filming the default is one video per piece. An extra take of the same piece is 50,000 per video and joining everything into one file is 50,000 — we never set these amounts on the day.\nFor album post-production, revisions requested within 48 hours of receiving the working file are included up to three times for editing and mixing; later requests may be charged.",
+        ja: "コンクール撮影は曲ごとに分けた映像が基本です。同じ曲の追加テイク映像は1本50,000ウォン、全体を1ファイルにまとめる場合は50,000ウォンです。当日その場で金額を決めることはありません。\nアルバムの後処理は、作業版をお受け取り後48時間以内のご依頼であれば編集・ミックスの修正3回まで含まれ、それ以降は追加料金となる場合があります。"
       }
     },
     {
       id: 'delivery',
-      kw: ['납품', '결과물', '언제 받', '피드백', '보관', '수정 몇', 'delivery', 'deadline', 'feedback', 'storage', '納品', '成果物', 'フィードバック', '保管'],
+      kw: ["납품", "결과물", "언제 받", "피드백", "보관", "수정 몇", "delivery", "deadline", "feedback", "storage", "納品", "成果物", "フィードバック", "保管"],
       a: {
-        ko: '녹음이 끝나면 1영업일 이내에 담당 엔지니어가 감사 인사와 후반 일정을 메일로 안내드리고, 일정이 바뀌면 먼저 알려드립니다.\n모니터 음원을 받으신 뒤 48시간 안에 타임코드나 마디와 함께 수정을 요청해 주세요. 편집·믹싱 수정은 최대 3회이고, 음반 후반은 녹음 후 2개월 안에 마스터링까지 마칩니다.\n녹음 데이터는 작업 완료 후 6개월 보관하며 이후 보관은 보장되지 않습니다. 최종 파일은 별도로 백업해 주세요.',
-        en: 'Within one business day after the session, the engineer in charge sends a thank-you note with the post-production schedule; if anything changes we tell you before you ask.\nAfter you receive the monitor mix, send revision requests within 48 hours with timecodes or bar numbers. Editing and mixing revisions are up to three, and album post-production is completed, mastering included, within two months of recording.\nRecording data is kept for six months after completion and not guaranteed afterwards — please back up final files.',
-        ja: '録音終了後1営業日以内に、担当エンジニアがお礼と後処理の予定をメールでご案内します。日程が変わる場合はこちらから先にお知らせします。\nモニター音源を受け取られてから48時間以内に、タイムコードや小節番号とあわせて修正をご依頼ください。編集・ミックスの修正は最大3回、アルバムの後処理は録音から2か月以内にマスタリングまで仕上げます。\n録音データは作業完了後6か月保管し、それ以降は保証いたしかねます。最終ファイルは別途バックアップをお願いします。'
+        ko: "콩쿨·입시는 녹음 뒤 2시간 안에 전체 테이크 음원을 보내 드립니다(연속 녹음 날은 늦어도 22시). 3일 안에 곡별 테이크 번호를 알려 주시면 24시간 안에 영상과 소리를 합쳐 납품합니다.\n음반은 담당 엔지니어가 녹음 뒤 1영업일 안에 감사 인사와 후반 일정을 메일로 안내드리고, 녹음 뒤 최대 1개월 안에 마스터링까지 마칩니다.\n작업본을 받으신 뒤 48시간 안에 마디·타임코드와 함께 수정을 요청해 주세요. 편집·믹싱 수정은 3회까지 포함이고, 그 뒤 요청은 추가 금액이 청구될 수 있습니다.\n녹음 원본 데이터는 녹음일부터 6개월 보관하며 이후 보관은 보장되지 않으니 최종 파일은 따로 백업해 주세요.",
+        en: "For auditions, all takes are sent within two hours of the session (by 22:00 at the latest on a day of back-to-back recording). Tell us the take number per piece within three days and the combined video and audio is delivered within 24 hours.\nFor albums, the engineer in charge emails a thank-you and the post-production schedule within one business day, and mastering is completed within one month of recording.\nAfter you receive the working file, send revisions within 48 hours with bar numbers or timecodes. Editing and mixing revisions are included up to three times; later requests may be charged.\nOriginal session data is kept for six months from the recording date and not guaranteed after that — please back up the final files.",
+        ja: "コンクールの場合は録音後2時間以内に全テイクの音源をお送りします（連続録音の日は遅くとも22時）。3日以内に曲ごとのテイク番号をお知らせいただければ、24時間以内に映像と音を合わせて納品します。\nアルバムの場合は、担当エンジニアが録音後1営業日以内にお礼と後処理の予定をメールでご案内し、録音から最大1か月以内にマスタリングまで仕上げます。\n作業版をお受け取り後48時間以内に、小節番号やタイムコードとともに修正をご依頼ください。編集・ミックスの修正は3回まで含まれ、それ以降は追加料金となる場合があります。\n録音の元データは録音日から6か月保管し、それ以降は保証いたしかねます。最終ファイルは別途バックアップをお願いします。"
       }
     },
     {
       id: 'payment',
-      kw: ['예약금', '입금', '계좌', '세금계산서', '현금영수증', '카드', '결제', 'deposit', 'payment', 'account', 'invoice', 'card', '予約金', '振込', '税金計算書', '領収書', 'カード', '支払'],
+      kw: ["예약금", "입금", "계좌", "세금계산서", "현금영수증", "카드", "결제", "deposit", "payment", "account", "invoice", "card", "予約金", "振込", "税金計算書", "領収書", "カード", "支払"],
       a: {
-        ko: '예약금은 총액의 50%이고, 입금 확인 후 일정이 확정됩니다. 잔금은 당일 또는 그 이전에 결제합니다.\n계좌는 하나은행 292-910014-07004, 예금주 오디오가이(주)입니다.\n세금계산서는 사업자등록증과 받으실 이메일, 현금영수증은 휴대전화번호나 사업자번호를 주시면 발행합니다. 카드 결제는 현장 카드기를 준비하고 있으니 예약 시 담당자에게 한 번 확인해 주세요.',
-        en: 'A 50% deposit confirms the booking and the balance is paid on or before the session day.\nAccount: Hana Bank 292-910014-07004, holder AUDIOGUY Inc.\nFor a tax invoice send your business registration certificate and receiving email; for a cash receipt, your mobile or business number. A card terminal is available on site — please confirm with the manager when booking.',
-        ja: '予約金は総額の50％で、ご入金の確認をもって日程が確定します。残金は当日またはそれ以前にお支払いください。\n口座：ハナ銀行 292-910014-07004／名義 オーディオガイ(株)\n税金計算書は事業者登録証と受信メール、現金領収書は携帯番号または事業者番号をお知らせいただければ発行します。カード端末は現場に用意していますので、ご予約時に担当者にご確認ください。'
+        ko: "예약금은 총액의 50%(부가세 포함 금액 기준)이고, 입금이 확인되면 일정이 확정됩니다. 잔금은 작업·공연 일정에 따라 안내드립니다.\n카드·계좌이체 모두 가능하고, 계좌이체는 예약자 성함과 입금자명을 같게 해 주세요. 결제 방법과 계좌 안내, 확정 처리는 스튜디오 매니저가 맡아 안내드립니다.\n세금계산서는 사업자등록증(또는 고유번호증)과 받으실 이메일, 현금영수증은 국세청에 등록된 전화번호를 주시면 발행합니다.",
+        en: "A 50% deposit (on the VAT-inclusive total) confirms the booking once the payment is verified; the balance is guided by the session or concert schedule.\nCard and bank transfer are both available — for transfers please use the same name as the booking. The studio manager handles payment methods, account details and confirmation.\nFor a tax invoice send your business registration certificate (or corporate number) and receiving email; for a cash receipt, the phone number registered with the tax office.",
+        ja: "予約金は総額の50％（VAT込の金額基準）で、ご入金の確認をもって日程が確定します。残金は作業・公演の日程に応じてご案内します。\nカード・振込のどちらも可能で、振込の場合はご予約者名と同じ名義でお願いします。お支払い方法・口座のご案内・確定処理はスタジオマネージャーが担当します。\n税金計算書は事業者登録証（または固有番号証）と受信用メール、現金領収書は国税庁に登録された電話番号をお知らせいただければ発行します。"
       }
     },
     {
       id: 'cancel',
-      kw: ['환불', '취소', '변경', '연기', 'refund', 'cancellation', 'reschedule', 'change date', '返金', 'キャンセル', '変更', '延期'],
+      kw: ["환불", "취소", "변경", "연기", "refund", "cancellation", "reschedule", "change date", "返金", "キャンセル", "変更", "延期"],
       a: {
-        ko: '공연 대관 기준으로 공연일 7일 전까지 100% 환불, 6~2일 전 50%, 하루 전~당일은 환불이 어렵습니다.\n예약 변경은 공연일 7일 전까지 1회 가능하고, 변경하실 날짜의 예약 현황에 따라 어려울 수 있습니다.\n일반 녹음·촬영 건의 취소·환불은 담당자가 일정과 준비 상황을 확인해 안내드립니다.',
-        en: 'For hall rentals: full refund up to 7 days before, 50% for 6–2 days before, and no refund from the day before. A booking can be moved once up to 7 days before, subject to availability.\nFor recording and filming bookings the manager reviews the schedule and preparation status and confirms the cancellation terms with you.',
-        ja: 'ホール利用の場合、7日前まで100％返金、6〜2日前は50％、前日〜当日は返金いたしかねます。日程変更は7日前まで1回可能で、空き状況により難しい場合があります。\n録音・撮影のキャンセル規定は、担当者が日程と準備状況を確認してご案内します。'
+        ko: "날짜 변경은 7일 전까지 1회 가능하고, 변경하실 날짜의 예약 현황에 따라 어려울 수 있습니다.\n환불은 7일 전까지 100%, 6~2일 전 50%, 전일·당일은 어렵습니다. 콩쿨·스튜디오 녹음·공연대관·장소대관 모두 같은 7일 기준입니다.\n공연 실황(출장)은 견적서에 적힌 조건을 따르며, 취소·환불 처리는 스튜디오 매니저가 안내드립니다.",
+        en: "A booking can be moved once up to seven days before, subject to availability on the date you want.\nRefunds: 100% up to seven days before, 50% for six to two days before, and none from the day before or on the day. The same seven-day rule applies to auditions, studio recording, hall rental and location rental.\nFor live recording on location the terms are those written in the quote, and the studio manager handles any cancellation or refund.",
+        ja: "日程変更は7日前まで1回可能で、変更先の空き状況により難しい場合があります。\n返金は7日前まで100％、6〜2日前は50％、前日・当日はいたしかねます。コンクール・スタジオ録音・ホール利用・場所利用のいずれも同じ7日基準です。\n公演収録（出張）は見積書に記載の条件に従い、キャンセル・返金の処理はスタジオマネージャーがご案内します。"
       }
     },
     {
       id: 'surcharge',
-      kw: ['할증', '심야', '야간', '주말 할증', 'surcharge', 'night', 'evening rate', '割増', '深夜', '夜間'],
+      kw: ["할증", "심야", "야간", "주말 할증", "surcharge", "night", "evening rate", "割増", "深夜", "夜間"],
       a: {
-        ko: '평일 21시 이후와 주말에는 25~30% 수준의 할증이 적용됩니다. 최종 적용은 건별로 확정됩니다.\n콩쿨·입시 제출용이 할증에서 제외되는지, 공휴일을 어떻게 보는지는 담당자가 예약 시 함께 확인해 안내드립니다.\n저희 사정으로 일정을 옮긴 경우에는 할증을 면제해 드린 사례도 있습니다.',
-        en: 'Evening sessions after 21:00 on weekdays and weekend sessions carry a surcharge of roughly 25–30%, confirmed case by case.\nWhether audition recordings are exempt, and how public holidays are treated, is confirmed by the manager when you book. If we move the schedule for our own reasons, the surcharge is waived.',
-        ja: '平日21時以降と週末は25〜30％程度の割増をいただいています（案件ごとに確定）。\nコンクール用が対象外かどうか、祝日の扱いは、ご予約時に担当者が確認してご案内します。こちら都合で日程を変更した場合は割増を免除しています。'
+        ko: "요금표에 평일·주말 구분이 없고 별도 할증 항목도 없습니다. 운영 시간은 매일 10:00~22:00이고, AI 상담과 예약 접수는 24시간 열려 있습니다.\n심야·조조처럼 운영 시간 밖의 녹음은 일정과 인력에 따라 협의로 진행하니, 원하시는 시간을 남겨 주시면 매니저가 확인해 드립니다.",
+        en: "Our rate table does not separate weekdays from weekends and has no surcharge line. Sessions run 10:00–22:00 daily, while the AI concierge and booking intake are open 24 hours.\nRecording outside those hours (late night or early morning) is arranged case by case — leave the time you want and the manager will confirm.",
+        ja: "料金表に平日・週末の区分はなく、別途の割増項目もありません。運用は毎日10:00〜22:00、AIコンシェルジュとご予約の受付は24時間開いています。\n深夜・早朝など運用時間外の録音は、日程と人員により個別にご相談となります。ご希望の時間をお知らせください。"
       }
     },
     {
       id: 'team',
-      kw: ['엔지니어', '톤마이스터', '누가 녹음', '실장', '팀', '안범현', '박시현', 'engineer', 'tonmeister', 'who records', 'エンジニア', 'トーンマイスター', '担当'],
+      kw: ["엔지니어", "톤마이스터", "누가 녹음", "실장", "팀", "안범현", "박시현", "engineer", "tonmeister", "who records", "エンジニア", "トーンマイスター", "担当"],
       a: {
-        ko: '세션은 클래식 전문 톤마이스터가 직접 맡습니다. 안범현 톤마이스터는 NYU 톤마이스터 석사로, 2025–2026년 국립오페라단·인천시립교향악단·한경아르떼필하모닉 등 39건의 클래식 무대를 녹음했습니다.\n언어는 안범현 톤마이스터가 한국어·English, 박시현 엔지니어가 한국어·日本語·English로 소통합니다. 장혜진·오정석·황수찬 엔지니어는 한국어로 진행합니다.\n해외 문의는 sunha@audioguyrecords.com 으로 보내 주세요.',
-        en: 'Sessions are led by a classical tonmeister. Beomhyun Ahn studied tonmeister at NYU and recorded 39 classical productions in 2025–2026, including the National Opera, Incheon Philharmonic and Hankyung Arte Philharmonic.\nLanguages: Beomhyun Ahn — Korean and English; Sihyun Park — Korean, Japanese and English; Hyejin Jang, Jeongseok Oh and Suchan Hwang work in Korean.\nFor English or Japanese enquiries, write to sunha@audioguyrecords.com.',
-        ja: 'セッションはクラシック専門のトーンマイスターが担当します。アン・ボムヒョンはNYUトーンマイスター修士で、2025〜2026年に国立オペラ団・仁川市立交響楽団・ハンギョンアルテフィルハーモニックなど39件のクラシック公演を録音しました。\n言語はアン・ボムヒョンが韓国語・英語、パク・シヒョンが韓国語・日本語・英語で対応します。チャン・ヘジン、オ・ジョンソク、ファン・スチャンは韓国語での進行です。\n英語・日本語のお問い合わせは sunha@audioguyrecords.com までお願いします。'
+        ko: "세션은 클래식 전문 톤마이스터가 직접 맡습니다. 안범현 실장(톤마이스터)이 음반 녹음 디렉팅과 Dolby Atmos, 공연 실황 견적을 맡고 영어·일본어로도 상담합니다.\n현장은 장혜진 리더(스튜디오 매니저)와 황수찬·오정석·박시현 사운드 엔지니어가 진행하며, 박시현 엔지니어는 일본어 소통도 가능합니다.\n예약이 확정되면 담당 엔지니어 명함을 보내 드리고, 지난번에 함께한 엔지니어를 원하시면 우선 배정하도록 확인합니다. 교체를 원하시면 불편하셨던 점을 미리 여쭙고 다른 엔지니어로 배정합니다.",
+        en: "Sessions are led by a classical tonmeister. Beomhyun Ahn (head tonmeister) directs album sessions, Dolby Atmos and live-recording quotes, and also advises in English and Japanese.\nOn site, Hyejin Jang (studio manager) and engineers Suchan Hwang, Jeongseok Oh and Sihyun Park run the session; Sihyun Park also works in Japanese.\nOnce a booking is confirmed we send the engineer's card, and if you would like the engineer you worked with last time we prioritise that. If you would prefer someone else, tell us what was uncomfortable and we assign another engineer.",
+        ja: "セッションはクラシック専門のトーンマイスターが担当します。アン・ボムヒョン（トーンマイスターチーフ）がアルバム録音のディレクション、Dolby Atmos、公演収録の見積りを担当し、英語・日本語でもご相談を承ります。\n現場はチャン・ヘジン（スタジオマネージャー）と、ファン・スチャン・オ・ジョンソク・パク・シヒョンの各エンジニアが進行し、パク・シヒョンは日本語も対応します。\nご予約が確定すると担当エンジニアの名刺をお送りし、前回と同じエンジニアをご希望の場合は優先して手配します。交代をご希望の場合は、ご不便だった点を事前に伺って別のエンジニアを担当させます。"
       }
     },
     {
       id: 'specs',
-      kw: ['장비', '마이크', '사양', '스피커', 'pyramix', 'atmos', '돌비', '바이노럴', 'equipment', 'microphone', 'spec', 'dolby', '機材', 'マイク', '仕様', 'ドルビー'],
+      kw: ["장비", "마이크", "사양", "스피커", "pyramix", "바이노럴", "equipment", "microphone", "spec", "機材", "マイク", "仕様"],
       a: {
-        ko: '메인 홀은 274㎡로 최대 30인 오케스트라를 수용하며, 홀의 자연 잔향을 그대로 담습니다.\n7.1.4 Dolby Atmos와 바이노럴 모니터링, Pyramix 레코딩 시스템을 운영하며 DPA·Neumann·Schoeps 등 클래식 전용 마이크를 현장에 맞춰 배치합니다.',
-        en: 'The main hall is 274 m² and holds up to a 30-piece orchestra, recorded with the hall’s natural reverb.\nWe run 7.1.4 Dolby Atmos, binaural monitoring and a Pyramix recording system, with classical microphones from DPA, Neumann and Schoeps placed for each session.',
-        ja: 'メインホールは274㎡、最大30名のオーケストラを収容し、ホールの自然な残響をそのまま収録します。\n7.1.4 Dolby Atmosとバイノーラルモニタリング、Pyramix録音システムを運用し、DPA・Neumann・Schoepsなどクラシック用マイクを現場に合わせて配置します。'
+        ko: "메인 홀은 274㎡로 최대 30인 오케스트라를 수용하고, 홀의 자연 잔향을 그대로 담습니다.\n7.1.4 Dolby Atmos와 바이노럴 모니터링, Pyramix 레코딩 시스템을 운영하며 DPA·Neumann·Schoeps 등 클래식 전용 마이크를 현장에 맞춰 배치합니다.\n피아노는 뵈젠도르퍼 225이고 정기 조율을 상시 유지합니다.",
+        en: "The main hall is 274 m² and holds up to a 30-piece orchestra, recorded with the hall's natural reverb.\nWe run 7.1.4 Dolby Atmos, binaural monitoring and a Pyramix recording system, with classical microphones from DPA, Neumann and Schoeps placed for each session.\nThe piano is a Bösendorfer 225, kept under regular tuning.",
+        ja: "メインホールは274㎡、最大30名のオーケストラを収容し、ホールの自然な残響をそのまま収録します。\n7.1.4 Dolby Atmosとバイノーラルモニタリング、Pyramix録音システムを運用し、DPA・Neumann・Schoepsなどクラシック用マイクを現場に合わせて配置します。\nピアノはベーゼンドルファー225で、定期調律を常時維持しています。"
+      }
+    },
+    {
+      id: 'atmos',
+      kw: ["애트모스", "atmos", "돌비", "dolby", "공간음향", "이머시브", "immersive", "ドルビー", "アトモス", "空間音響"],
+      a: {
+        ko: "Dolby Atmos(공간음향) 제작은 SOUND360이 맡습니다. 있는 스템이나 스테레오 마스터를 7.1.4 공간음향으로 믹싱·마스터링합니다.\n금액은 곡 수와 소스 상태에 맞춰 SOUND360 담당 매니저가 견적서로 바로 보내 드립니다. 10곡·50곡·100곡처럼 곡 수가 많을수록 할인 폭이 크게 커지고, 카탈로그 단위 대량 작업도 환영합니다. SOUND360MUSIC으로 유통까지 함께하면 제작을 지원하는 조건이 있습니다.\n수정은 24시간 안에 대응하고, 오디오무버스로 서울 스튜디오와 실시간 연결해 해외에서도 들으면서 바로 고칠 수 있습니다. 곡 수·소스(스템/멀티/스테레오)·장르·유통 여부를 알려 주시면 견적 요청을 접수하겠습니다.",
+        en: "Dolby Atmos production is handled by SOUND360: existing stems or a stereo master are mixed and mastered in 7.1.4 spatial audio.\nPricing depends on the number of pieces and the state of the sources — the SOUND360 manager sends a written quote straight away. The larger the catalogue (10, 50, 100 pieces), the bigger the discount, and bulk catalogue work is welcome. Releasing through SOUND360MUSIC comes with support for the Atmos production.\nRevisions are handled within 24 hours, and Audiomovers lets you listen and adjust live with our Seoul studio from abroad. Tell me the number of pieces, sources (stems, multitrack or stereo only), genre and distribution plan and I will forward the quote request.",
+        ja: "Dolby Atmos（空間音響）制作はSOUND360が担当します。お持ちのステムやステレオマスターを7.1.4の空間音響にミックス・マスタリングします。\n料金は曲数とソースの状態に応じて、SOUND360担当マネージャーが見積書をすぐにお送りします。10曲・50曲・100曲と曲数が多いほど割引幅が大きくなり、カタログ単位の大量作業も歓迎します。SOUND360MUSICで流通まで一緒に行う場合は制作を支援する条件があります。\n修正は24時間以内に対応し、Audiomoversでソウルのスタジオとリアルタイムにつないで海外からでも聴きながら直せます。曲数・ソース（ステム／マルチ／ステレオのみ）・ジャンル・流通のご予定をお知らせいただければ、見積り依頼をお受けします。"
       }
     },
     {
@@ -269,11 +269,11 @@
     },
     {
       id: 'consent',
-      kw: ['동의서', '초상권', '개인정보', 'consent', 'release form', '同意書', '肖像権'],
+      kw: ["동의서", "초상권", "개인정보", "consent", "release form", "同意書", "肖像権"],
       a: {
-        ko: '촬영 고객께는 테이크를 고르실 때 정보활용동의서를 안내드리고, 작성본을 받아 내부에 보관합니다.\n제출용 영상의 활용 범위가 정해져 있으면 예약 시 말씀해 주세요. 필요한 내용을 담아 안내드립니다.',
-        en: 'For filmed sessions we ask you to sign a consent form for use of the footage when you choose your take, and keep a copy on file.\nIf the permitted use of your audition video is limited, tell us when you book and we will note it.',
-        ja: '撮影のお客様には、テイクをお選びいただく際に映像利用の同意書をご案内し、ご記入いただいたものを社内で保管します。\n提出用映像の利用範囲にご希望があれば、ご予約時にお知らせください。'
+        ko: "활용동의서는 매번 받지 않습니다. 오늘 연주한 영상·음원을 오디오가이 SNS 등에 소개해도 되는지 묻는 선택 서류로, 녹음이 끝난 뒤나 예약 확인 끝에 가볍게 한 번 여쭙고 원하지 않으시면 다시 권하지 않습니다.\n음원 발매와 관련해서는 아티스트 릴리즈 안내를 함께 드리며, 둘 다 선택이라 예약과 금액에는 영향이 없습니다.\n대관은 결제 전에 개인정보 수집·이용 동의를 받고, 사업자등록증·신분증 사본은 대화창이 아니라 예약 뒤 담당자가 보내는 메일로 받습니다.",
+        en: "We do not collect a consent form every time. It is an optional form asking whether we may introduce today's video or audio on AUDIOGUY's social channels; we mention it once after the session or at the end of booking and never push if you decline.\nFor releases we also explain the artist release options — both are optional and neither affects the booking or the price.\nFor hall rental we take consent for the collection and use of personal information before payment, and business registration or ID copies are collected by email after booking, not in the chat.",
+        ja: "映像利用の同意書は毎回お願いするものではありません。本日の映像・音源をオーディオガイのSNSなどで紹介してよいかを伺う任意の書類で、録音後またはご予約確認の最後に一度だけご案内し、ご希望がなければ重ねてお願いしません。\nリリースについてはアーティストリリースのご案内も合わせてお伝えします。いずれも任意で、ご予約や料金には影響しません。\nホール利用ではお支払い前に個人情報の収集・利用の同意をいただき、事業者登録証・身分証の写しはチャットではなく、ご予約後に担当者がお送りするメールで受け取ります。"
       }
     },
     {
@@ -287,20 +287,20 @@
     },
     {
       id: 'price',
-      kw: ['가격', '요금', '얼마', '비용', '단가', 'price', 'cost', 'rate', 'how much', '料金', 'いくら', '価格'],
+      kw: ["가격", "요금", "얼마", "비용", "단가", "price", "cost", "rate", "how much", "料金", "いくら", "価格"],
       a: {
-        ko: '대표 단가만 먼저 정리하면 이렇습니다.\n· 콩쿨·입시 영상 1시간 270,000원(VAT 포함), 추가 1시간 250,000원\n· 음반 녹음 1프로(3시간) 솔로·듀엣 450,000원 / 트리오·콰르텟 500,000원(VAT 별도)\n· 공연 대관 3시간 600,000원부터(VAT 별도)\n· 로케이션 실황 1일 3,100,000원부터 / 후반 1곡 250,000~350,000원\n· 피아노 지정 조율 200,000원\n용도와 편성을 알려 주시면 해당 항목만 골라 정확히 계산해 드립니다.',
-        en: 'Main rates: audition/competition video KRW 270,000 per hour (VAT included); album recording 450,000 per 3-hour pro for solo/duet, 500,000 for trio/quartet (VAT excluded); hall rental 600,000 for 3 hours (VAT excluded); location recording from 3,100,000 per day; post-production 250,000–350,000 per song; dedicated piano tuning 200,000.\nTell me the purpose and ensemble and I will price only the items you need.',
-        ja: '主な料金です。\n・コンクール・入試映像 1時間270,000ウォン（VAT込）、延長1時間250,000ウォン\n・アルバム録音 1プロ（3時間）ソロ・デュオ450,000ウォン／トリオ・カルテット500,000ウォン（VAT別）\n・ホール利用 3時間600,000ウォンから（VAT別）\n・ロケーション 1日3,100,000ウォンから／後処理1曲250,000〜350,000ウォン\n・ピアノ指定調律200,000ウォン\n用途と編成をお知らせいただければ、必要な項目だけを正確に計算します。'
+        ko: "대표 단가입니다. 평일·주말 구분 없이 같은 요금이고 별도 할증은 없습니다.\n· 콩쿨·입시 영상 1시간 270,000원(부가세 포함, 3곡까지), 추가 1시간 250,000원·30분 130,000원\n· 음반 녹음 1세션(3시간) 450,000원부터 — 트리오·콰르텟 500,000원 / 5~15인 550,000원 / 15인 이상·합창 650,000원(부가세 별도)\n· 음반 제작 패키지 기준 4,000,000원(부가세 별도)\n· 공연 대관 3시간 600,000원부터, 1일 1,200,000원(부가세 별도)\n· 공연 실황(출장) 오케스트라·합창 3,300,000원 / 독주회·실내악 2,000,000원(부가세 별도)\n· 후반 작업 곡당 250,000~350,000원, 피아노 지정 조율 200,000원\n용도와 편성을 알려 주시면 해당 항목만 골라 정확히 계산해 드립니다.",
+        en: "Main rates — the same on weekdays and weekends, with no separate surcharge:\n· Audition/competition video: 270,000 for the first hour (VAT included, up to three pieces), 250,000 per extra hour, 130,000 per 30 minutes\n· Album recording per session (3 hours) from 450,000 — trio/quartet 500,000, ensemble of 5–15 550,000, 15 or more or choir 650,000 (VAT excluded)\n· Album production package from a 4,000,000 basis (VAT excluded)\n· Hall rental from 600,000 for 3 hours, 1,200,000 for a day (VAT excluded)\n· Live recording on location: orchestra/choir 3,300,000, recital/chamber 2,000,000 (VAT excluded)\n· Post-production 250,000–350,000 per piece, dedicated piano tuning 200,000\nTell me the purpose and ensemble and I will price only the items you need.",
+        ja: "主な料金です。平日・週末とも同じ料金で、別途の割増はありません。\n・コンクール・入試映像 最初の1時間270,000ウォン（VAT込、3曲まで）、延長1時間250,000ウォン・30分130,000ウォン\n・アルバム録音 1セッション（3時間）450,000ウォンから — トリオ・カルテット500,000ウォン／5〜15名550,000ウォン／15名以上・合唱650,000ウォン（VAT別）\n・アルバム制作パッケージ 4,000,000ウォン基準（VAT別）\n・ホール利用 3時間600,000ウォンから、1日1,200,000ウォン（VAT別）\n・公演収録（出張）オーケストラ・合唱3,300,000ウォン／独奏会・室内楽2,000,000ウォン（VAT別）\n・後処理 1曲250,000〜350,000ウォン、ピアノ指定調律200,000ウォン\n用途と編成をお知らせいただければ、必要な項目だけを正確に計算します。"
       }
     },
     {
       id: 'contact',
-      kw: ['상담원', '사람', '담당자', '연락처', '전화', '이메일', '문의', 'contact', 'phone', 'email', 'human', '担当者', '連絡先', '電話', 'メール'],
+      kw: ["상담원", "사람", "담당자", "연락처", "전화", "이메일", "문의", "contact", "phone", "email", "human", "担当者", "連絡先", "電話", "メール", "매니저", "manager", "マネージャー"],
       a: {
-        ko: '예약·견적은 담당자 박선하 실장이 확인해 영업일 기준 1일 이내에 1차 회신드립니다. 바로 답이 어려우면 ‘확인 후 회신드리겠습니다’를 먼저 보내드립니다.\nT 02-734-3348 · sunha@audioguyrecords.com\n스튜디오 페이지 아래 예약·견적 문의에 일정과 용도를 적어 주셔도 됩니다.',
-        en: 'Park Sunha, our COO, handles bookings and quotes and replies within one business day. If an answer needs time we send “we will check and come back to you” first.\nT +82 2 734 3348 · sunha@audioguyrecords.com\nYou can also use the booking form at the bottom of the studio page.',
-        ja: 'ご予約・お見積りは担当のパク・ソンハ（COO）が確認し、1営業日以内に一次返信いたします。すぐにお答えできない場合も、確認のうえ折り返す旨を先にお送りします。\nT +82 2 734 3348 · sunha@audioguyrecords.com\nスタジオページ下部の予約・見積フォームもご利用いただけます。'
+        ko: "예약·견적은 스튜디오 매니저가 확인해 영업일 기준 1일 이내에 1차 회신드립니다. 바로 답이 어려우면 ‘확인 후 회신드리겠습니다’를 먼저 보내드립니다.\nAI 상담과 예약 접수는 24시간 열려 있으니 편한 시간에 남겨 주세요. 밤에 남기신 문의는 다음 영업시간에 매니저가 확인합니다.\nT 02-734-3348 · sunha@audioguyrecords.com\n스튜디오 페이지 아래 예약·견적 문의에 일정과 용도를 적어 주셔도 됩니다.",
+        en: "The studio manager reviews bookings and quotes and replies within one business day. If an answer needs time we send “we will check and come back to you” first.\nThe AI concierge and booking intake are open 24 hours — write whenever suits you, and a message left overnight is picked up at the next working hours.\nT +82 2 734 3348 · sunha@audioguyrecords.com\nYou can also use the booking form at the bottom of the studio page.",
+        ja: "ご予約・お見積りはスタジオマネージャーが確認し、1営業日以内に一次返信いたします。すぐにお答えできない場合も、確認のうえ折り返す旨を先にお送りします。\nAIコンシェルジュとご予約の受付は24時間開いています。夜間にお寄せいただいたご質問は、次の営業時間にマネージャーが確認します。\nT +82 2 734 3348 · sunha@audioguyrecords.com\nスタジオページ下部の予約・見積フォームもご利用いただけます。"
       }
     },
     {
@@ -390,7 +390,7 @@
     },
     time: {
       q: {
-        ko: '희망 시간대를 알려 주세요. 오전(10–13시), 오후(14–17시), 저녁(18–21시) 중에서 고르시거나 ‘오후 3시’처럼 적어 주세요.',
+        ko: '희망 시간대를 알려 주세요. 오전(10–13시), 오후(14–17시), 저녁(18–21시) 중에서 고르시거나 ‘오후 3시’처럼 적어 주세요. 운영은 매일 10:00~22:00이고, 심야·조조는 협의로 진행합니다.',
         en: 'What time of day would you like? Morning (10:00–13:00), afternoon (14:00–17:00) or evening (18:00–21:00) — or give a time such as “3 pm”.',
         ja: 'ご希望の時間帯をお知らせください。午前（10〜13時）、午後（14〜17時）、夜（18〜21時）からお選びいただくか、「午後3時」のようにご記入ください。'
       },
@@ -419,10 +419,11 @@
     redate: { ko: '날짜 다시 고르기', en: 'Change the date', ja: '日付を選び直す' }
   };
 
+  /* 빠른 질문 — 백엔드 /chat 의 quickReplies 와 같은 4개(확정본 v2.0.0) */
   var QUICK = {
-    ko: ['예약 잡기', '콩쿨 촬영 요금', '음반 녹음 요금', '피아노 조율', '주차·위치', '공연 실황', '유통·발매', '환불 규정'],
-    en: ['Book a session', 'Audition recording', 'Album recording', 'Piano tuning', 'Parking & location', 'Live recording', 'Release & distribution', 'Cancellation policy'],
-    ja: ['予約する', 'コンクール収録', 'アルバム録音', 'ピアノ調律', '駐車場・場所', 'ライブ録音', 'リリース・流通', 'キャンセル規定']
+    ko: ['콩쿨 녹음 1시간 얼마예요?', '다음 주 콩쿨 촬영 가능한 시간', '스튜디오 음반 녹음 견적', '돌비 애트모스 제작'],
+    en: ['Competition recording rates', 'Next week competition slots', 'Studio album recording quote', 'Dolby Atmos production'],
+    ja: ['コンクール録音の料金', '来週のコンクール収録の空き', 'スタジオ録音の見積り', 'Dolby Atmos制作']
   };
 
   /* ----------------------------------------------------------
@@ -765,9 +766,9 @@
 
   function fallback() {
     var s = {
-      ko: '말씀하신 내용은 제가 바로 확정해 드리기 어렵습니다. 위치·주차·요금·조율·실황·유통 중에서 물어봐 주시거나, 담당자에게 확인해 주세요.\nT 02-734-3348 · sunha@audioguyrecords.com',
-      en: 'I cannot confirm that one directly. Try asking about location, parking, rates, tuning, live recording or release — or reach the manager.\nT +82 2 734 3348 · sunha@audioguyrecords.com',
-      ja: 'その内容は私では確定できかねます。場所・駐車場・料金・調律・ライブ録音・リリースについてお尋ねいただくか、担当者までご連絡ください。\nT +82 2 734 3348 · sunha@audioguyrecords.com'
+      ko: '말씀하신 내용은 제가 바로 확정해 드리기 어렵습니다. 위치·주차·요금·조율·실황·애트모스 중에서 물어봐 주시거나, 담당자에게 확인해 주세요.\nAI 상담은 24시간 열려 있고, 남기신 내용은 다음 영업시간에 매니저가 확인합니다.\nT 02-734-3348 · sunha@audioguyrecords.com',
+      en: 'I cannot confirm that one directly. Try asking about location, parking, rates, tuning, live recording or Dolby Atmos — or reach the manager.\nThe concierge is open 24 hours; anything left overnight is picked up by the manager at the next working hours.\nT +82 2 734 3348 · sunha@audioguyrecords.com',
+      ja: 'その内容は私では確定できかねます。場所・駐車場・料金・調律・ライブ録音・Dolby Atmosについてお尋ねいただくか、担当者までご連絡ください。\nAI相談は24時間開いており、夜間にいただいた内容は次の営業時間にマネージャーが確認します。\nT +82 2 734 3348 · sunha@audioguyrecords.com'
     };
     say(s[lang]);
     defaultChips();
