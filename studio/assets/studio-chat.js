@@ -895,6 +895,7 @@
     if (dom.input) { dom.input.placeholder = UI[lang].ph; dom.input.setAttribute('aria-label', UI[lang].ph); }
     if (dom.send) dom.send.textContent = UI[lang].send;
     if (dom.quickLbl) dom.quickLbl.textContent = UI[lang].quickLabel;
+    if (dom.closeBtn) dom.closeBtn.setAttribute('aria-label', UI[lang].close);
     if (opts.mode === 'full') renderIntro();
     else if (dom.title) { dom.title.textContent = UI[lang].title; dom.sub.textContent = UI[lang].sub; }
     try {
@@ -976,6 +977,7 @@
         var x = el('button', 'sc-x', '×');
         x.type = 'button';
         x.setAttribute('aria-label', UI[lang].close);
+        dom.closeBtn = x;
         x.addEventListener('click', function () { if (typeof opts.onClose === 'function') opts.onClose(); });
         head.appendChild(x);
       }

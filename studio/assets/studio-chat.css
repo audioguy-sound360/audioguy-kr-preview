@@ -9,7 +9,7 @@
   --sc-ink:#1B2421; --sc-sub:#5F6B66; --sc-gold:#C3A46B; --sc-gold-d:#A98A50;
   --sc-sans:"Noto Sans KR","Hiragino Sans","Helvetica Neue",Arial,sans-serif;
   --sc-mono:"Space Grotesk","Noto Sans KR",ui-monospace,monospace;
-  display:flex;flex-direction:column;height:100%;min-height:0;flex:1 1 auto;
+  display:flex;flex-direction:column;height:100%;min-height:0;min-width:0;flex:1 1 auto;
   background:#fff;color:var(--sc-ink);font-family:var(--sc-sans);
   font-size:14px;line-height:1.7;text-align:left;
 }
@@ -38,7 +38,7 @@
 .sc-head .sc-lang + .sc-x{margin-left:6px}
 
 /* ---------- log ---------- */
-.sc-log{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;
+.sc-log{flex:1 1 auto;min-height:0;min-width:0;overflow-y:auto;overscroll-behavior:contain;
   background:var(--sc-cream);padding:16px 14px 10px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
 .sc-msg{max-width:88%;padding:10px 13px;border:1px solid var(--sc-line);background:#fff;color:#2C3934;
   font-size:13px;line-height:1.72;white-space:pre-wrap;overflow-wrap:anywhere;align-self:flex-start}
@@ -55,7 +55,7 @@
 @keyframes sc-blink{0%,60%,100%{opacity:.25;transform:translateY(0)}30%{opacity:1;transform:translateY(-2px)}}
 
 /* ---------- quick replies ---------- */
-.sc-quick{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:9px 12px;background:#fff;border-top:1px solid var(--sc-line)}
+.sc-quick{flex:0 0 auto;display:flex;align-items:center;gap:10px;min-width:0;padding:9px 12px;background:#fff;border-top:1px solid var(--sc-line)}
 .sc-quick-lbl{font-family:var(--sc-mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--sc-sub);white-space:nowrap}
 .sc-chipbox{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 auto;min-width:0}
 .sc-chip{background:var(--sc-cream);border:1px solid var(--sc-line2);padding:6px 10px;cursor:pointer;
@@ -132,7 +132,7 @@
   background:#fff;border:1px solid #2F5D50;display:flex;flex-direction:column;overflow:hidden;
   transform:translateY(10px);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s}
 .cb.open{opacity:1;transform:none;pointer-events:auto}
-.cb-mount{display:flex;flex:1 1 auto;min-height:0}
+.cb-mount{display:flex;flex:1 1 auto;min-height:0;min-width:0}
 /* the widget keeps one scrollable row of quick replies to save height */
 .cb .sc-quick{padding:8px 12px}
 .cb .sc-chipbox{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
