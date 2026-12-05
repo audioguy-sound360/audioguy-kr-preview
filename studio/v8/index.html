@@ -31,24 +31,28 @@
           <img src="../assets/logo-word.png" alt="AUDIOGUY" width="577" height="90">
         </a>
         <nav class="nav" aria-label="주요 메뉴">
-          <a href="#company">Company</a>
+          <a href="#company">About</a>
           <a href="#studio">Studio</a>
-          <a href="#location">Location</a>
           <a href="#team">Engineers</a>
+          <a href="#listen">Listen</a>
           <a href="#contact">Contact</a>
         </nav>
         <a class="head-tel" href="tel:+8227343348">+82 2 734 3348</a>
       </div>
       <div class="m-nav" aria-label="주요 메뉴">
-        <a href="#company">Company</a>
+        <a href="#company">About</a>
         <a href="#studio">Studio</a>
-        <a href="#location">Location</a>
         <a href="#team">Engineers</a>
+        <a href="#listen">Listen</a>
         <a href="#contact">Contact</a>
       </div>
     </header>
     <img class="hero-img" src="../assets/hero-hall-full.jpg" alt="오디오가이 통의동 스튜디오 메인 홀과 뵈젠도르퍼 그랜드 피아노" fetchpriority="high" width="2200" height="1203">
-    <a class="hero-scroll" href="#company" aria-label="아래로"><span></span></a>
+
+    <div class="hero-cta">
+      <button class="hbtn hbtn--solid" type="button" id="heroAI">24시간 AI 상담</button>
+      <a class="hbtn" href="#contact">예약 / 문의</a>
+    </div>
   </section>
 
   <!-- ============ 01 COMPANY ============ -->
@@ -424,8 +428,10 @@
     });
   }
   btn.addEventListener("click", function(){ panel.classList.contains("open") ? closePanel() : openPanel(); });
-  var aiOpen = document.getElementById("aiOpen");
+  const aiOpen = document.getElementById("aiOpen");
   if (aiOpen) aiOpen.addEventListener("click", openPanel);
+  var heroAI = document.getElementById("heroAI");
+  if (heroAI) heroAI.addEventListener("click", openPanel);
   document.addEventListener("keydown", function(e){ if(e.key === "Escape") closePanel(); });
 
   /* 챗봇·URL에서 폼 자동 입력 → COMMENTS 로 합쳐 넣는다 */
