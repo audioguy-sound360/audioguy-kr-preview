@@ -14,8 +14,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/studio.css?v=20261205x">
-<link rel="stylesheet" href="assets/studio-chat.css?v=20261205x">
+<link rel="stylesheet" href="assets/studio.css?v=20261205y">
+<link rel="stylesheet" href="assets/studio-chat.css?v=20261205y">
 </head>
 <body>
 
@@ -679,7 +679,7 @@
 </section>
 
 <script src="assets/studio-bot-client.js?v=20261205h"></script>
-<script src="assets/studio-chat.js?v=20261205x"></script>
+<script src="assets/studio-chat.js?v=20261205y"></script>
 <script>
 /* ============================================================
    AI 상담 위젯 + 예약·견적 폼
@@ -718,7 +718,9 @@
     if(p.type){
       /* 문구가 바뀌어도 챗봇이 보낸 유형이 폼에 그대로 들어가도록, 공백·가운뎃점을 빼고 맞춘다 */
       const norm = v => String(v || "").split(" ").join("").split("·").join("").split("・").join("").split(",").join("");
-      const want = norm(p.type);
+      /* 이전 문구로 만들어진 링크·챗봇 응답도 같은 유형으로 받아 준다 */
+      const ALIAS = {"콩쿨·입시 제출용 촬영녹음":"콩쿨·입시 제출용 촬영과 녹음","공연 실황 · 로케이션 레코딩":"공연 실황 · 현장 녹음","콩쿨 촬영 요금":"콩쿨·입시 제출용 촬영과 녹음","로케이션 레코딩":"공연 실황 · 현장 녹음"};
+      const want = norm(ALIAS[p.type] || p.type);
       let matched = false;
       for(let i=0;i<type.options.length;i++){
         if(type.options[i].value && norm(type.options[i].text) === want){ type.selectedIndex = i; matched = true; break; }
