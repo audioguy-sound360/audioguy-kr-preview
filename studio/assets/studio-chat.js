@@ -604,7 +604,12 @@
      ---------------------------------------------------------- */
   function scrollLog() { if (dom.log) dom.log.scrollTop = dom.log.scrollHeight; }
 
+  function markStarted() {
+    if (dom.log) dom.log.classList.remove('is-empty');
+  }
+
   function say(text, extra) {
+    markStarted();
     var msg = el('div', 'sc-msg is-bot');
     msg.textContent = text;
     if (extra && extra.link) {
@@ -631,6 +636,7 @@
   }
 
   function me(text) {
+    markStarted();
     var msg = el('div', 'sc-msg is-me', text);
     dom.log.appendChild(msg); scrollLog();
   }
@@ -934,6 +940,15 @@
     var f = el('div', 'facts');
     u.facts.forEach(function (x) { f.appendChild(el('span', null, x)); });
     introEl.appendChild(f);
+
+    var meta = el('div', 'meta');
+    [['TEL', '02-734-3348'], ['EMAIL', 'sunha@audioguyrecords.com'], ['SEOUL', '종로구 효자로 23, 국제항운 B1']].forEach(function (row) {
+      var d = el('div');
+      d.appendChild(el('b', null, row[0]));
+      d.appendChild(el('span', null, row[1]));
+      meta.appendChild(d);
+    });
+    introEl.appendChild(meta);
   }
 
   /* ----------------------------------------------------------
@@ -975,6 +990,7 @@
     root.appendChild(dom.log);
 
     if (opts.mode === 'full') {
+      dom.log.classList.add('is-empty');
       introEl = el('div', 'sc-intro');
       dom.log.appendChild(introEl);
       renderIntro();
@@ -1022,7 +1038,10 @@
       reset: function () {
         state = { step: null, purpose: null, date: null, time: null };
         dom.log.innerHTML = '';
-        if (opts.mode === 'full') { introEl = el('div', 'sc-intro'); dom.log.appendChild(introEl); renderIntro(); }
+        if (opts.mode === 'full') {
+          dom.log.classList.add('is-empty');
+          introEl = el('div', 'sc-intro'); dom.log.appendChild(introEl); renderIntro();
+        }
         else { say(KB_BY_ID.greet.a[lang]); }
         defaultChips();
       },

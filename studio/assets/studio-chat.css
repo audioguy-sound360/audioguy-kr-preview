@@ -108,6 +108,10 @@
 .sc-intro .facts{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .sc-intro .facts span{font-family:var(--sc-mono);font-size:9.5px;letter-spacing:.06em;color:var(--sc-sub);
   border:1px solid var(--sc-line2);background:#fff;padding:3px 7px}
+.sc-intro .meta{margin-top:18px;padding-top:14px;border-top:1px solid var(--sc-line);display:grid;gap:5px}
+.sc-intro .meta div{display:flex;gap:12px;align-items:baseline;font-size:12px;color:var(--sc-sub)}
+.sc-intro .meta b{font-family:var(--sc-mono);font-size:9px;letter-spacing:.16em;color:var(--sc-gold-d);min-width:46px;font-weight:500}
+.sc--full .sc-log.is-empty{justify-content:center}
 
 /* ============================================================
    WIDGET SHELL (floating button + panel on /studio/)
