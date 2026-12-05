@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>분야별 녹음 아카이브 — AUDIOGUY STUDIO 통의동</title>
+<meta name="description" content="오디오가이 통의동 스튜디오가 녹음한 음악을 분야별로 모았습니다. 피아노 · 성악 · 오케스트라 · 합창 · 실내악 · 국악 · Dolby Atmos, 19편을 카드에서 바로 들어 보실 수 있습니다.">
+<meta name="theme-color" content="#5A7564">
+<meta property="og:type" content="website">
+<meta property="og:title" content="분야별 녹음 아카이브 — AUDIOGUY STUDIO">
+<meta property="og:description" content="피아노 · 성악 · 오케스트라 · 합창 · 실내악 · 국악 · Dolby Atmos. 통의동 스튜디오가 담은 녹음 19편.">
+<meta property="og:image" content="https://audioguy-sound360.github.io/audioguy-kr-preview/studio/assets/hero-hall.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%235A7564'/%3E%3Cpath d='M16 44V20h6l10 14 10-14h6v24h-6V30L32 44 22 30v14z' fill='%23F2EEE2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/studio.css?v=20261205c">
+<link rel="stylesheet" href="../assets/studio-chat.css?v=20261205j">
+<style>
+/* ---------- archive page ---------- */
+.arc-hero{background:var(--sage);color:#F2EEE2;border-bottom:1px solid var(--sage-d)}
+.arc-hero .in{max-width:var(--max);margin:0 auto;padding:clamp(26px,3.4vw,44px) var(--pad) clamp(30px,4vw,52px);display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,4vw,64px);align-items:end}
+.crumb{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:#C9D8C6;margin-bottom:20px}
+.crumb a{color:#EAF0E8;border-bottom:1px solid rgba(242,238,226,.4);padding-bottom:1px}
+.crumb a:hover{color:#fff;border-color:#fff}
+.crumb span{color:#A9BFA7}
+.arc-hero h1{font-size:clamp(30px,4vw,52px);line-height:1.28;letter-spacing:-.035em;font-weight:700;color:#FBF8EE}
+.arc-hero h1 em{font-style:normal;color:#E4C98C}
+.arc-hero .sub{margin-top:18px;max-width:30em;font-size:clamp(14px,1.2vw,15.5px);line-height:1.95;color:#DDE7DA}
+.arc-hero .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(242,238,226,.28);border:1px solid rgba(242,238,226,.28);margin-top:8px}
+.arc-hero .facts div{background:#54705F;padding:16px 18px}
+.arc-hero .facts b{display:block;font-family:var(--mono);font-size:clamp(20px,2.2vw,28px);font-weight:600;color:#FBF8EE;line-height:1.1}
+.arc-hero .facts b span{font-size:.55em;color:#D8E2D4;margin-left:2px}
+.arc-hero .facts i{display:block;font-style:normal;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:#C2D3C0;margin-top:7px}
+.arc-hero .palette i{background:rgba(242,238,226,.85)}
+@media(max-width:900px){.arc-hero .in{grid-template-columns:1fr;align-items:start}.arc-hero .facts{margin-top:22px}}
+
+.flbar{position:sticky;top:64px;z-index:40;background:var(--sage-l);border-top:1px solid var(--ink);border-bottom:1px solid var(--line-2);box-shadow:0 6px 12px -12px rgba(35,33,30,.5)}
+.flbar .wrap{padding-top:14px;padding-bottom:14px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:space-between}
+.flmeta{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--sage-d);white-space:nowrap}
+@media(max-width:760px){.flbar{top:64px}.flbar .wrap{padding-top:12px;padding-bottom:12px;gap:10px}.flmeta{display:none}}
+
+.arc-body{padding:clamp(26px,3.4vw,44px) 0 clamp(34px,4vw,56px)}
+.arc-note{max-width:52em;font-size:13.5px;color:var(--ink-soft);line-height:1.95;margin-bottom:22px}
+.arc-note b{color:var(--sage-d);font-weight:700}
+.arc-foot{margin-top:clamp(28px,3.4vw,40px);padding:clamp(22px,3vw,32px);background:var(--c2);color:#F2EEE2;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
+.arc-foot p{font-size:13px;color:#DCE5ED;line-height:1.85;max-width:38em}
+.arc-foot .links{display:flex;gap:10px;flex-wrap:wrap}
+.arc-foot a.btn{border-color:rgba(242,238,226,.75);color:#FBF8EE}
+.arc-foot a.btn:hover{background:#F2EEE2;color:var(--ink);border-color:#F2EEE2}
+.cat-band{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;background:var(--line-2);border:1px solid var(--line-2);margin:0 0 26px}
+.cat-band div{background:var(--cream);padding:14px 14px 16px;border-top:4px solid var(--line-2)}
+.cat-band div:nth-child(1){border-top-color:var(--c2)} .cat-band div:nth-child(2){border-top-color:var(--c1)}
+.cat-band div:nth-child(3){border-top-color:var(--c3)} .cat-band div:nth-child(4){border-top-color:var(--sage)}
+.cat-band div:nth-child(5){border-top-color:var(--c5)} .cat-band div:nth-child(6){border-top-color:var(--c6)}
+.cat-band div:nth-child(7){border-top-color:var(--ink)}
+.cat-band b{display:block;font-size:13px;font-weight:700}
+.cat-band span{display:block;margin-top:4px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--sub)}
+@media(max-width:900px){.cat-band{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:560px){.cat-band{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="../" aria-label="AUDIOGUY STUDIO 홈">
+      <img class="mk" src="../assets/logo-mark.png" alt="" width="34" height="22">
+      <span><b>AUDIOGUY</b><small>STUDIO · 통의동</small></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="../#studio">Studio</a>
+      <a href="../#services">Services</a>
+      <a href="../#listen">Listen</a>
+      <a href="./" class="is-here" aria-current="page">Archive</a>
+      <a href="../#team">Engineers</a>
+      <a href="../#contact">Contact</a>
+    </nav>
+    <a class="head-tel" href="tel:027343348">02·734·3348</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="arc-hero" aria-label="분야별 녹음 아카이브 소개">
+    <div class="in">
+      <div>
+        <div class="crumb"><a href="../">AUDIOGUY STUDIO</a><span>/</span>ARCHIVE</div>
+        <h1>분야별로,<br><em>소리부터</em> 들어 보세요.</h1>
+        <p class="sub">피아노와 성악, 오케스트라와 합창. 스튜디오에서 담은 음악과 콘서트홀에서 담은 실황을 분야별로 모았습니다. 카드를 누르면 이 자리에서 영상이 열리고, 같은 방에서 담은 소리라도 악기와 자리에 따라 어떻게 달라지는지 비교해 들으실 수 있습니다.</p>
+        <div class="palette" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="facts" aria-label="아카이브 수치">
+        <div><b>19<span>편</span></b><i>RECORDINGS</i></div>
+        <div><b>7<span>분야</span></b><i>CATEGORIES</i></div>
+        <div><b>Atmos</b><i>7.1.4 MIX</i></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="flbar" id="filters">
+    <div class="wrap">
+      <div class="flchips" role="group" aria-label="분야 선택">
+        <button class="flchip" type="button" data-cat="all" aria-pressed="true"><i></i>전체 <span class="n">19</span></button>
+        <button class="flchip" type="button" data-cat="piano" aria-pressed="false"><i></i>피아노 <span class="n">2</span></button>
+        <button class="flchip" type="button" data-cat="voice" aria-pressed="false"><i></i>성악 <span class="n">3</span></button>
+        <button class="flchip" type="button" data-cat="orch" aria-pressed="false"><i></i>오케스트라 <span class="n">3</span></button>
+        <button class="flchip" type="button" data-cat="choir" aria-pressed="false"><i></i>합창 <span class="n">3</span></button>
+        <button class="flchip" type="button" data-cat="chamber" aria-pressed="false"><i></i>실내악 <span class="n">4</span></button>
+        <button class="flchip" type="button" data-cat="gugak" aria-pressed="false"><i></i>국악 <span class="n">2</span></button>
+        <button class="flchip" type="button" data-cat="atmos" aria-pressed="false"><i></i>Dolby Atmos <span class="n">2</span></button>
+      </div>
+      <div class="flmeta" id="flmeta">ALL · 19편</div>
+    </div>
+  </div>
+
+  <section class="arc-body">
+    <div class="wrap">
+      <p class="arc-note"><b>듣는 방법</b> — 카드를 누르면 그 자리에서 유튜브 영상이 열립니다. 영상 가운데 재생 표시를 한 번 더 누르면 소리가 나고, 오른쪽 아래 스피커 표시로 음량을 조절하시면 됩니다. 새 창에서 크게 보시려면 카드 아래 ‘YouTube에서 보기’를 눌러 주세요.</p>
+
+      <div class="cat-band" aria-hidden="true">
+        <div><b>피아노</b><span>PIANO · 2</span></div>
+        <div><b>성악</b><span>VOICE · 3</span></div>
+        <div><b>오케스트라</b><span>ORCHESTRA · 3</span></div>
+        <div><b>합창</b><span>CHOIR · 3</span></div>
+        <div><b>실내악</b><span>CHAMBER · 4</span></div>
+        <div><b>국악</b><span>GUGAK · 2</span></div>
+        <div><b>Dolby Atmos</b><span>SPATIAL · 2</span></div>
+      </div>
+
+      <div class="vgrid" id="vgrid">
+          <article class="vcard" data-cat="piano">
+            <button class="frame" type="button" data-yt="ZWd7zvubDA4" aria-label="아르보 패르트 ‘Spiegel im Spiegel’ — 재생">
+              <img src="https://i.ytimg.com/vi/ZWd7zvubDA4/maxresdefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/ZWd7zvubDA4/hqdefault.jpg'"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+            </button>
+            <div class="body">
+              <span class="cat"><i></i>피아노</span>
+              <h3>아르보 패르트 ‘Spiegel im Spiegel’</h3>
+              <p class="perf">피아노 이유화 · 오디오가이 레이블 《Arvo Pärt Piano Music》</p>
+              <a class="go" href="https://www.youtube.com/watch?v=ZWd7zvubDA4" target="_blank" rel="noopener">YouTube에서 보기 ↗</a>
+            </div>
+          </article>
+          <article class="vcard" data-cat="piano">
+            <button class="frame" type="button" data-yt="fJtqxFLoXmg" aria-label="피아노 녹음 — AB 마이크 세팅 — 재생">
+              <img src="https://i.ytimg.com/vi/fJtqxFLoXmg/maxresdefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/fJtqxFLoXmg/hqdefault.jpg'"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+            </button>
+            <div class="body">
+              <span class="cat"><i></i>피아노</span>
+              <h3>피아노 녹음 — AB 마이크 세팅</h3>
+              <p class="perf">통의동 스튜디오 · 콩쿨·입시용 피아노 레코딩</p>
+              <a class="go" href="https://www.youtube.com/watch?v=fJtqxFLoXmg" target="_blank" rel="noopener">YouTube에서 보기 ↗</a>
+            </div>
+          </article>
+          <article class="vcard" data-cat="voice">
+            <button class="frame" type="button" data-yt="Jye7sOafTIw" aria-label="바흐 〈마태수난곡〉 중 ‘Erbarme dich, mein Gott’ — 재생">
+              <img src="https://i.ytimg.com/vi/Jye7sOafTIw/maxresdefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/Jye7sOafTIw/hqdefault.jpg'"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+            </button>
+            <div class="body">
+              <span class="cat"><i></i>성악</span>
+              <h3>바흐 〈마태수난곡〉 중 ‘Erbarme dich, mein Gott’</h3>
+              <p class="perf">카운터테너 정민호 · 오르간 아렌트 흐로스펠트 · 콩프레리 무지카</p>
+              <a class="go" href="https://www.youtube.com/watch?v=Jye7sOafTIw" target="_blank" rel="noopener">YouTube에서 보기 ↗</a>
+            </div>
+          </article>
+          <article class="vcard" data-cat="voice">
+            <button class="frame" type="button" data-yt="IY9nuENzLZw" aria-label="브람스 ‘Lerchengesang’ Op.70 No.2 — 재생">
+              <img src="https://i.ytimg.com/vi/IY9nuENzLZw/maxresdefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/IY9nuENzLZw/hqdefault.jpg'"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+            </button>
+            <div class="body">
+              <span class="cat"><i></i>성악</span>
+              <h3>브람스 ‘Lerchengesang’ Op.70 No.2</h3>
+              <p class="perf">조규희 · 브람스 가곡</p>
+              <a class="go" href="https://www.youtube.com/watch?v=IY9nuENzLZw" target="_blank" rel="noopener">YouTube에서 보기 ↗</a>
+            </div>
+          </article>
+          <article class="vcard" data-cat="voice">
+            <button class="frame" type="button" data-yt="z6jD8RGfc2w" aria-label="‘제주의 밤: 바람이 들려준 노래’ — 재생">
+              <img src="https://i.ytimg.com/vi/z6jD8RGfc2w/maxresdefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/z6jD8RGfc2w/hqdefault.jpg'"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+            </button>
+            <div class="body">
+              <span class="cat"><i></i>성악</span>
+              <h3>‘제주의 밤: 바람이 들려준 노래’</h3>
+              <p class="perf">작곡 신혁진 《야간비행》</p>
+              <a class="go" href="https://www.youtube.com/watch?v=z6jD8RGfc2w" target="_blank" rel="noopener">YouTube에서 보기 ↗</a>
+            </div>
+          </article>
+          <article class="vcard" data-cat="orch">
+            <button class="frame" type="button" data-yt="YyImz59G0rc" aria-label="베토벤 교향곡 1번 C장조 Op.21 — 4악장 — 재생">
+              <img src="https://i.ytimg.com/vi/YyImz59G0rc/maxresdefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/YyImz59G0rc/hqdefault.jpg'"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+            </button>
+            <div class="body">
+              <span class="cat"><i></i>오케스트라</span>
+              <h3>베토벤 교향곡 1번 C장조 Op.21 — 4악장</h3>
+              <p class="perf">인천시립교향악단</p>
+              <a class="go" href="https://www.youtube.com/watch?v=YyImz59G0rc" target="_blank" rel="noopener">YouTube에서 보기 ↗</a>
+            </div>
+          </article>
+          <article class="vcard" data-cat="orch">
+            <button class="frame" type="button" data-yt="HwaOHHDmKC4" aria-label="라벨 ‘치간느(Tzigane)’ — 재생">
+              <img src="https://i.ytimg.com/vi/HwaOHHDmKC4/maxresdefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/HwaOHHDmKC4/hqdefault.jpg'"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+            </button>
+            <div class="body">
+              <span class="cat"><i></i>오케스트라</span>
+              <h3>라벨 ‘치간느(Tzigane)’</h3>
+              <p class="perf">인천시립교향악단 · 바이올린 송지원</p>
+              <a class="go" href="https://www.youtube.com/watch?v=HwaOHHDmKC4" target="_blank" rel="noopener">YouTube에서 보기 ↗</a>
+            </div>
+          </article>
+          <article class="vcard" data-cat="orch">
+            <button class="frame" type="button" data-yt="GQTPOYW03kw" aria-label="‘인천근대양악열전 — 달의 기약’ — 재생">
+              <img src="https://i.ytimg.com/vi/GQTPOYW03kw/maxresdefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/GQTPOYW03kw/hqdefault.jpg'"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+            </button>
+            <div class="body">
+              <span class="cat"><i></i>오케스트라</span>
+              <h3>‘인천근대양악열전 — 달의 기약’</h3>
+              <p class="perf">인천 콘서트 챔버</p>
+              <a class="go" href="https://www.youtube.com/watch?v=GQTPOYW03kw" target="_blank" rel="noopener">YouTube에서 보기 ↗</a>
+            </div>
+          </article>
+          <article class="vcard" data-cat="choir">
+            <button class="frame" type="button" data-yt="AQjVMuNCZvQ" aria-label="몬테베르디 ‘Laudate Dominum’ (《Selva morale e spirituale》) — 재생">
+              <img src="https://i.ytimg.com/vi/AQjVMuNCZvQ/maxresdefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/AQjVMuNCZvQ/hqdefault.jpg'"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+            </button>
+            <div class="body">
+              <span class="cat"><i></i>합창</span>
+              <h3>몬테베르디 ‘Laudate Dominum’ (《Selva morale e spirituale》)</h3>
+              <p class="perf">바흐 솔리스텐 서울 《Fiori Musicali》</p>
+              <a class="go" href="https://www.youtube.com/watch?v=AQjVMuNCZvQ" target="_blank" rel="noopener">YouTube에서 보기 ↗</a>
+            </div>
+          </article>
+          <article class="vcard" data-cat="choir">
+            <button class="frame" type="button" data-yt="154QrbfImeQ" aria-label="모차르트 〈레퀴엠〉 KV 626 중 ‘Hostias’ — 재생">
+              <img src="https://i.ytimg.com/vi/154QrbfImeQ/maxresdefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/154QrbfImeQ/hqdefault.jpg'"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+            </button>
+            <div class="body">
+              <span class="cat"><i></i>합창</span>
+              <h3>모차르트 〈레퀴엠〉 KV 626 중 ‘Hostias’</h3>
+              <p class="perf">콜레기움 보칼레 서울</p>
+              <a class="go" href="https://www.youtube.com/watch?v=154QrbfImeQ" target="_blank" rel="noopener">YouTube에서 보기 ↗</a>
+            </div>
+          </article>
+          <article class="vcard" data-cat="choir">
+            <button class="frame" type="button" data-yt="6WLXHMI2YMo" aria-label="멘델스존 ‘Zum Abendsegen’ WoO.12 — 재생">
+              <img src="https://i.ytimg.com/vi/6WLXHMI2YMo/maxresdefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/6WLXHMI2YMo/hqdefault.jpg'"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+            </button>
+            <div class="body">
+              <span class="cat"><i></i>합창</span>
+              <h3>멘델스존 ‘Zum Abendsegen’ WoO.12</h3>
+              <p class="perf">콜레기움 보칼레 서울 《Motets》</p>
+              <a class="go" href="https://www.youtube.com/watch?v=6WLXHMI2YMo" target="_blank" rel="noopener">YouTube에서 보기 ↗</a>
+            </div>
+          </article>
+          <article class="vcard" data-cat="chamber">
+            <button class="frame" type="button" data-yt="aFbYRTZw2-4" aria-label="베토벤 현악4중주 11번 Op.95 ‘Serioso’ — Allegro con brio — 재생">
+              <img src="https://i.ytimg.com/vi/aFbYRTZw2-4/maxresdefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/aFbYRTZw2-4/hqdefault.jpg'"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+            </button>
+            <div class="body">
+              <span class="cat"><i></i>실내악</span>
+              <h3>베토벤 현악4중주 11번 Op.95 ‘Serioso’ — Allegro con brio</h3>
+              <p class="perf">이니스 앙상블 《Musicae》</p>
+              <a class="go" href="https://www.youtube.com/watch?v=aFbYRTZw2-4" target="_blank" rel="noopener">YouTube에서 보기 ↗</a>
+            </div>
+          </article>
+          <article class="vcard" data-cat="chamber">
+            <button class="frame" type="button" data-yt="NfA6ReecS-g" aria-label="베토벤 바이올린 소나타 2번 A장조 Op.12 No.2 — 재생">
+              <img src="https://i.ytimg.com/vi/NfA6ReecS-g/maxresdefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/NfA6ReecS-g/hqdefault.jpg'"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+            </button>
+            <div class="body">
+              <span class="cat"><i></i>실내악</span>
+              <h3>베토벤 바이올린 소나타 2번 A장조 Op.12 No.2</h3>
+              <p class="perf">바이올린 박지영 · 피아노 권요안</p>
+              <a class="go" href="https://www.youtube.com/watch?v=NfA6ReecS-g" target="_blank" rel="noopener">YouTube에서 보기 ↗</a>
+            </div>
+          </article>
+          <article class="vcard" data-cat="chamber">
+            <button class="frame" type="button" data-yt="cx9WkL7zmN0" aria-label="바흐 ‘Air on the G String’ (관현악 모음곡 3번 BWV 1068) — 재생">
+              <img src="https://i.ytimg.com/vi/cx9WkL7zmN0/maxresdefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/cx9WkL7zmN0/hqdefault.jpg'"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+            </button>
+            <div class="body">
+              <span class="cat"><i></i>실내악</span>
+              <h3>바흐 ‘Air on the G String’ (관현악 모음곡 3번 BWV 1068)</h3>
+              <p class="perf">Duo 1685 · 바이올린 김수연 · 첼로 이현정</p>
+              <a class="go" href="https://www.youtube.com/watch?v=cx9WkL7zmN0" target="_blank" rel="noopener">YouTube에서 보기 ↗</a>
+            </div>
+          </article>
+          <article class="vcard" data-cat="chamber">
+            <button class="frame" type="button" data-yt="ZTDASYMYR7I" aria-label="공연 실황 라이브 — 《Concert Live》 — 재생">
+              <img src="https://i.ytimg.com/vi/ZTDASYMYR7I/maxresdefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/ZTDASYMYR7I/hqdefault.jpg'"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+            </button>
+            <div class="body">
+              <span class="cat"><i></i>실내악</span>
+              <h3>공연 실황 라이브 — 《Concert Live》</h3>
+              <p class="perf">유러피안 재즈 트리오 · 통의동 스튜디오 실황</p>
+              <a class="go" href="https://www.youtube.com/watch?v=ZTDASYMYR7I" target="_blank" rel="noopener">YouTube에서 보기 ↗</a>
+            </div>
+          </article>
+          <article class="vcard" data-cat="gugak">
+            <button class="frame" type="button" data-yt="qz1Gx9Umpeo" aria-label="가야금 독주 — 최옥산제 함동정월류 가야금 산조 — 재생">
+              <img src="https://i.ytimg.com/vi/qz1Gx9Umpeo/maxresdefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/qz1Gx9Umpeo/hqdefault.jpg'"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+            </button>
+            <div class="body">
+              <span class="cat"><i></i>국악</span>
+              <h3>가야금 독주 — 최옥산제 함동정월류 가야금 산조</h3>
+              <p class="perf">가야금 정회천</p>
+              <a class="go" href="https://www.youtube.com/watch?v=qz1Gx9Umpeo" target="_blank" rel="noopener">YouTube에서 보기 ↗</a>
+            </div>
+          </article>
+          <article class="vcard" data-cat="gugak">
+            <button class="frame" type="button" data-yt="tYg4yq7TcJQ" aria-label="‘둥그러운 한 기운이 — 노래 부르세 우리 새 회상’ — 재생">
+              <img src="https://i.ytimg.com/vi/tYg4yq7TcJQ/maxresdefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/tYg4yq7TcJQ/hqdefault.jpg'"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+            </button>
+            <div class="body">
+              <span class="cat"><i></i>국악</span>
+              <h3>‘둥그러운 한 기운이 — 노래 부르세 우리 새 회상’</h3>
+              <p class="perf">원앙상블 (원불교 서울교구)</p>
+              <a class="go" href="https://www.youtube.com/watch?v=tYg4yq7TcJQ" target="_blank" rel="noopener">YouTube에서 보기 ↗</a>
+            </div>
+          </article>
+          <article class="vcard" data-cat="atmos">
+            <button class="frame" type="button" data-yt="bFOhDgJo0ZI" aria-label="Dolby Atmos Music at Audioguy Studio, Seoul — 재생">
+              <img src="https://i.ytimg.com/vi/bFOhDgJo0ZI/maxresdefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/bFOhDgJo0ZI/hqdefault.jpg'"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+            </button>
+            <div class="body">
+              <span class="cat"><i></i>Dolby Atmos</span>
+              <h3>Dolby Atmos Music at Audioguy Studio, Seoul</h3>
+              <p class="perf">통의동 스튜디오 · 공간음향 작업</p>
+              <a class="go" href="https://www.youtube.com/watch?v=bFOhDgJo0ZI" target="_blank" rel="noopener">YouTube에서 보기 ↗</a>
+            </div>
+          </article>
+          <article class="vcard" data-cat="atmos">
+            <button class="frame" type="button" data-yt="eJpOKF0nZGo" aria-label="국카스텐 ‘사냥’·‘뱀’ Dolby Atmos 버전 발매 인터뷰 — 재생">
+              <img src="https://i.ytimg.com/vi/eJpOKF0nZGo/maxresdefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/eJpOKF0nZGo/hqdefault.jpg'"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+            </button>
+            <div class="body">
+              <span class="cat"><i></i>Dolby Atmos</span>
+              <h3>국카스텐 ‘사냥’·‘뱀’ Dolby Atmos 버전 발매 인터뷰</h3>
+              <p class="perf">국카스텐</p>
+              <a class="go" href="https://www.youtube.com/watch?v=eJpOKF0nZGo" target="_blank" rel="noopener">YouTube에서 보기 ↗</a>
+            </div>
+          </article>
+      </div>
+
+      <div class="arc-foot">
+        <p>여기 담지 못한 녹음은 유튜브 채널과 레이블 음반 목록에 더 있습니다. 원하시는 곡이 있는지 먼저 확인해 드릴 수도 있습니다. 녹음 문의는 스튜디오 페이지의 견적 폼으로 남겨 주세요.</p>
+        <div class="links">
+          <a class="btn btn--sage" href="../#contact">녹음 문의하기</a>
+          <a class="btn" href="../#listen">스튜디오 페이지로</a>
+          <a class="btn" href="https://www.youtube.com/@audioguy5395" target="_blank" rel="noopener">유튜브 채널 ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="f-in">
+    <div>
+      <div class="brand" style="margin-bottom:12px">
+        <img class="mk" src="../assets/logo-mark.png" alt="" width="34" height="22">
+        <span><b>AUDIOGUY</b><small>STUDIO · 통의동</small></span>
+      </div>
+      <p>2000년부터 어쿠스틱 음악을 기록해 온 레코딩 스튜디오이자 레이블입니다. 클래식과 국악, 재즈의 소리를 그대로 담는 일을 합니다.</p>
+    </div>
+    <div>
+      <h5>Studio</h5>
+      <ul>
+        <li>서울 종로구 효자로 23, 국제항운 B1</li>
+        <li>T 02-734-3348</li>
+        <li>sunha@audioguyrecords.com</li>
+      </ul>
+    </div>
+    <div>
+      <h5>Menu</h5>
+      <ul>
+        <li><a href="../#studio">스튜디오</a></li>
+        <li><a href="../#services">서비스 &amp; 요금</a></li>
+        <li><a href="../#listen">녹음 &amp; 영상</a></li>
+        <li><a href="./">분야별 녹음 아카이브</a></li>
+        <li><a href="../#team">엔지니어 팀</a></li>
+        <li><a href="../#contact">예약·견적 문의</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="f-bot">
+    <span>© AUDIOGUY INC. ALL RIGHTS RESERVED.</span>
+    <div class="palette" aria-hidden="true" style="margin:0"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <span>PREVIEW 2026-12 · AUDIOGUYSTUDIO.COM</span>
+  </div>
+</footer>
+
+<button class="cb-btn" id="cbBtn" aria-label="AI 상담 열기" aria-expanded="false" aria-controls="cb">
+  <span class="dot" aria-hidden="true"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+    <path d="M20 12a7.5 7.5 0 0 1-7.5 7.5H7l-3 2v-4.2A7.5 7.5 0 0 1 3 12a7.5 7.5 0 0 1 7.5-7.5H12A8 8 0 0 1 20 12Z"/>
+    <circle cx="8.5" cy="12" r=".9" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r=".9" fill="currentColor" stroke="none"/><circle cx="15.5" cy="12" r=".9" fill="currentColor" stroke="none"/>
+  </svg>
+</button>
+
+<section class="cb" id="cb" role="dialog" aria-label="AUDIOGUY AI 상담">
+  <div class="cb-mount" id="cbMount"></div>
+</section>
+
+<script src="../assets/studio-bot-client.js?v=20261205h"></script>
+<script src="../assets/studio-chat.js?v=20261205h"></script>
+<script>
+(function(){
+  var panel = document.getElementById("cb"), btn = document.getElementById("cbBtn");
+  function openPanel(){ panel.classList.add("open"); btn.setAttribute("aria-expanded","true"); }
+  function closePanel(){ panel.classList.remove("open"); btn.setAttribute("aria-expanded","false"); }
+  StudioChat.init({ mode:"widget", mount:document.getElementById("cbMount"), closeable:true, onClose:closePanel,
+    backend:{ url:"https://audioguy-studio-bot.audioguy.workers.dev" } });
+  btn.addEventListener("click", function(){ panel.classList.contains("open") ? closePanel() : openPanel(); });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape") closePanel(); });
+})();
+</script>
+
+<script>
+/* 카드에서 바로 재생 + 분야 필터 */
+(function(){
+  document.addEventListener('click', function(e){
+    var f = e.target.closest && e.target.closest('.vcard .frame');
+    if(!f || f.dataset.loaded) return;
+    var id = f.dataset.yt;
+    if(!id) return;
+    var ifr = document.createElement('iframe');
+    ifr.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&modestbranding=1&playsinline=1';
+    ifr.title = f.getAttribute('aria-label') || 'YouTube 영상';
+    ifr.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+    ifr.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+    ifr.allowFullscreen = true;
+    f.dataset.loaded = '1';
+    f.innerHTML = '';
+    f.appendChild(ifr);
+    f.style.cursor = 'default';
+  });
+
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.flchip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#vgrid .vcard'));
+  var meta = document.getElementById('flmeta');
+
+  function apply(cat){
+    var shown = 0;
+    cards.forEach(function(card){
+      var on = (cat === 'all' || card.dataset.cat === cat);
+      card.hidden = !on; if(on) shown++;
+    });
+    var lbl = cat === 'all' ? 'ALL' : (chips.filter(function(c){return c.dataset.cat===cat;})[0]
+      .textContent.replace(/[0-9]+/g,'').trim());
+    if(meta) meta.textContent = lbl + ' · ' + shown + '편';
+    chips.forEach(function(c){ c.setAttribute('aria-pressed', c.dataset.cat === cat ? 'true' : 'false'); });
+  }
+
+  chips.forEach(function(ch){
+    ch.addEventListener('click', function(){ apply(ch.dataset.cat); });
+  });
+})();
+</script>
+</body>
+</html>
