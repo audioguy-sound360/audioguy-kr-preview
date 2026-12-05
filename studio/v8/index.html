@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AUDIOGUY — Recording Studio &amp; Label, Seoul</title>
+<meta name="description" content="오디오가이 — 2000년부터 클래식·국악·재즈를 녹음해 온 서울 통의동의 스튜디오이자 음반 레이블. 스튜디오 녹음, 로케이션 실황, 음반 제작과 발매.">
+<meta name="theme-color" content="#1E1C19">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AUDIOGUY — The Art of Acoustic Recording">
+<meta property="og:description" content="Recording studio and label in Tongui-dong, Seoul. Classical, jazz and gukak, recorded since 2000.">
+<meta property="og:image" content="../assets/hero-hall-full.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231E1C19'/%3E%3Cpath d='M16 44V20h6l10 14 10-14h6v24h-6V30L32 44 22 30v14z' fill='%23F4F0E7'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Space+Grotesk:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@1,300;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../assets/studio-chat.css?v=20261205z">
+</head>
+<body>
+
+<div class="verbar">
+  <span class="vb-label">스튜디오 역대 버전 미리보기 · <b>8번</b><span class="vb-desc"> · 원래 홈 화면 + 엔지니어 팀</span></span>
+  <span class="vb-nums">
+    <a href="../v1/" title="1번 · 6색 팔레트 + 19편 유튜브 청취 통합본">1</a>
+    <a href="../v2/" title="2번 · 메인 슬림화 + 세이지 그린 + 인터뷰 영상">2</a>
+    <a href="../v3/" title="3번 · 모바일 폰트 확대 + 밸런스 엔지니어 윤문">3</a>
+    <a href="../v4/" title="4번 · 최종 윤문 원고 순서 반영본">4</a>
+    <a href="../v5/" title="5번 · 1차 리뉴얼: 대표 작업 3편 + 창립자 1+5">5</a>
+    <a href="../v6/" title="6번 · 2차 슬림 리뉴얼">6</a>
+    <a href="../v7/" data-maybe title="7번 · 준비 중">7</a>
+    <a href="../v8/" class="on" aria-current="page" title="8번 · 원래 audioguyrecords.com 홈 기반 + 엔지니어 팀">8</a>
+  </span>
+  <a class="vb-latest" href="../">현재 최신(/studio/) 보기 →</a>
+</div>
+
+<script>
+/* 7번 시안이 아직 없으면 링크 대신 표시만 남긴다 */
+(function(){
+  document.querySelectorAll('.vb-nums a[data-maybe]').forEach(function(a){
+    fetch(a.getAttribute('href'),{method:'HEAD'}).then(function(r){
+      if(r.ok) return;
+      var s=document.createElement('span');
+      s.textContent=a.textContent; s.className='vb-off'; s.title=a.title;
+      a.replaceWith(s);
+    }).catch(function(){});
+  });
+})();
+</script>
+
+<header class="head">
+  <div class="head-in">
+    <a class="brand" href="#top" aria-label="AUDIOGUY 홈">
+      <img src="../assets/logo-full.png" alt="AUDIOGUY" width="577" height="90">
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="#company">Company</a>
+      <a href="#studio">Studio</a>
+      <a href="#location">Location</a>
+      <a href="#label">Records</a>
+      <a href="#team">Engineers</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="head-tel" href="tel:+8227343348">+82 2 734 3348</a>
+  </div>
+  <div class="m-nav" aria-label="주요 메뉴">
+    <a href="#company">Company</a>
+    <a href="#studio">Studio</a>
+    <a href="#location">Location</a>
+    <a href="#label">Records</a>
+    <a href="#team">Engineers</a>
+    <a href="#contact">Contact</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO : 원래 홈의 풀스크린 홀 ============ -->
+  <section class="hero" aria-label="AUDIOGUY 스튜디오 메인 홀">
+    <img class="hero-img" src="../assets/hero-hall-full.jpg" alt="오디오가이 통의동 스튜디오 메인 홀과 뵈젠도르퍼 그랜드 피아노" fetchpriority="high" width="2200" height="1203">
+    <div class="hero-copy">
+      <div class="hero-in">
+        <div class="eyebrow">Recording Studio &amp; Label · Tongui-dong, Seoul · Since 2000</div>
+        <h1>The Art of<br><em>Acoustic Recording.</em></h1>
+        <p class="hero-kr">클래식·국악·재즈를 담는 스튜디오이자 레이블, 오디오가이.</p>
+      </div>
+      <a class="hero-scroll" href="#company" aria-label="아래로"><span></span></a>
+    </div>
+  </section>
+
+  <!-- ============ 01 COMPANY ============ -->
+  <section class="sec" id="company">
+    <div class="wrap">
+      <div class="shead"><span class="num">01</span><span class="eng">Company</span></div>
+      <h2 class="h2">High Quality Recording<br><em>of Acoustic Music.</em></h2>
+
+      <div class="two">
+        <div class="col-lead">
+          <p class="lead">오디오가이는 2000년부터 시작한 레코딩 스튜디오이자 음반 레이블로, 클래식과 국악, 재즈 등의 어쿠스틱 음악을 직접 녹음하고 제작합니다. 지금까지 500장이 넘는 음반의 녹음과 믹싱, 마스터링을 진행했으며, 오디오가이 레이블로 100장이 넘는 CD와 LP를 발매했습니다.</p>
+        </div>
+        <div class="col-side">
+          <p class="en">Audioguy is a music recording and label company highly specialized in Classical music, Jazz, Gukak (Korean traditional music) and the overall acoustic music. With 20 years of extensive experience in recording, Audioguy — with a deep passion and genuine love in music — holds the balance of both music and technology to create state-of-the-art sound with idealistic miking techniques.</p>
+        </div>
+      </div>
+
+      <ul class="disc">
+        <li>Recording</li>
+        <li>Location Recording</li>
+        <li>Mastering for Vinyl</li>
+        <li>Audio for Video</li>
+        <li>SACD</li>
+        <li>Immersive Audio</li>
+      </ul>
+
+      <p class="note">오디오가이에서 제작한 고해상도 음원은 전 세계로 배포됩니다. <span>Our Hi-Res music is distributed through 13 channels all over the world.</span></p>
+    </div>
+  </section>
+
+  <!-- ============ 02 STUDIO ============ -->
+  <section class="sec sec--paper" id="studio">
+    <div class="wrap">
+      <div class="shead"><span class="num">02</span><span class="eng">Studio</span></div>
+      <h2 class="h2">The Hall,<br><em>and the way we listen.</em></h2>
+
+      <div class="ed">
+        <figure class="ed-main">
+          <img src="../assets/piano-tall.jpg" alt="통의동 메인 홀의 뵈젠도르퍼 그랜드 피아노" loading="lazy" width="1200" height="1800">
+          <figcaption>Bösendorfer 225 · Main Hall</figcaption>
+        </figure>
+
+        <div class="ed-body">
+          <p class="lead">90년대부터 한국에서 처음으로 DSD 레코딩을 시작한 오디오가이는 고해상도 녹음에 관한 풍부한 경험을 보유하고 있습니다. 100여 개에 이르는 고성능 마이크와 11.1채널 3D 사운드 시스템은 아티스트가 음악을 연주하는 순간의 감정까지 생생하게 담아냅니다.</p>
+
+          <div class="blk">
+            <h3>Bösendorfer</h3>
+            <p>2013년 비엔나에서 제작된 뵈젠도르퍼 92건반의 피아노는 성악과 합창 그리고 실내악 녹음에 있어 보다 조화로운 앙상블을 만들어 줍니다.</p>
+            <p class="en">We also have a well-maintained 92 keys Bösendorfer concert grand piano that adds a diversity in music.</p>
+          </div>
+
+          <div class="blk">
+            <h3>Acoustic Sound &amp; Ambience Hall</h3>
+            <p>자연스러운 ‘어쿠스틱 사운드’를 추구하며, 실제에 가까운 잔향, 공간감을 가장 잘 전달할 수 있는 방법을 고민합니다. 녹음이 진행되는 스튜디오의 홀은 2.7초의 풍부한 잔향을 지니고 있습니다. 이를 통해 소리의 시작과 아스라이 사라지는 여운이 더욱 더 깊이감 있는 소리로 탄생하게 됩니다.</p>
+            <p class="en">Audioguy’s studio has about 2.7 seconds of natural reverberation time that requires no additional artificial processes and provides more musical and natural sounds for acoustic music recordings.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="gal3">
+        <figure>
+          <img src="../assets/control-blue.jpg" alt="통의동 스튜디오 컨트롤룸의 Genelec 모니터링 시스템" loading="lazy" width="1700" height="1133">
+          <figcaption>Control Room · Genelec 8351</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/console.jpg" alt="스튜디오 콘솔과 모니터" loading="lazy" width="1900" height="1151">
+          <figcaption>Console · Monitoring</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/lounge.jpg" alt="스튜디오 라운지" loading="lazy" width="800" height="534">
+          <figcaption>Lounge</figcaption>
+        </figure>
+      </div>
+
+      <div class="inset">
+        <img src="../assets/dummyhead.jpg" alt="바이노럴 녹음을 위한 인공두부 마이크" loading="lazy" width="700" height="466">
+        <p><b>Binaural</b> 인공두부 마이크로 공간의 방향감까지 기록합니다. 헤드폰으로 들을 때 연주자가 서 있던 자리의 소리가 됩니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 03 LOCATION ============ -->
+  <section class="sec" id="location">
+    <div class="wrap">
+      <div class="shead"><span class="num">03</span><span class="eng">Location</span></div>
+      <h2 class="h2">Where the music<br><em>already sounds.</em></h2>
+
+      <figure class="wide">
+        <img src="../assets/loc-church-hall.jpg" alt="성당에서 진행한 로케이션 녹음" loading="lazy" width="1700" height="1059">
+        <figcaption>Location recording · Church, Seoul</figcaption>
+      </figure>
+
+      <div class="two two--rev">
+        <div class="col-lead">
+          <p class="lead">AUDIOGUY는 국내를 포함한 전 세계의 유명한 성당과 콘서트 홀, 공연장에서 로케이션 레코딩을 20년간 진행해왔습니다. 레코딩에 사용되는 기기들은 최첨단 수준을 유지하며 트랙수에 제한없이 녹음이 가능합니다.</p>
+        </div>
+        <div class="col-side">
+          <p class="en">Audioguy has successfully done a plenty of location recordings at churches and concert halls with excellent sound systems in South Korea, as well as Germany, France, Netherlands, Japan, China, and many other places around the world.</p>
+        </div>
+      </div>
+
+      <div class="gal4">
+        <figure><img src="../assets/loc-ensemble.jpg" alt="성당에서의 앙상블 녹음" loading="lazy" width="1700" height="1059"><figcaption>Ensemble</figcaption></figure>
+        <figure><img src="../assets/loc-choir.jpg" alt="성당 합창 녹음 세션" loading="lazy" width="700" height="467"><figcaption>Choir</figcaption></figure>
+        <figure><img src="../assets/loc-piano-church.jpg" alt="성당에 세팅한 그랜드 피아노" loading="lazy" width="700" height="466"><figcaption>Piano</figcaption></figure>
+        <figure><img src="../assets/loc-nave.jpg" alt="성당 네이브의 잔향" loading="lazy" width="700" height="466"><figcaption>Ambience</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 04 LISTEN ============ -->
+  <section class="sec sec--ink" id="listen">
+    <div class="wrap">
+      <div class="shead shead--light"><span class="num">04</span><span class="eng">Listen</span></div>
+      <h2 class="h2 h2--light">Hear it<br><em>before you decide.</em></h2>
+
+      <div class="vids">
+        <article class="vid">
+          <button class="frame" type="button" data-yt="Jye7sOafTIw" aria-label="스튜디오 레코딩 — 바흐 ‘Erbarme dich, mein Gott’ 재생">
+            <img src="https://i.ytimg.com/vi/Jye7sOafTIw/maxresdefault.jpg" alt="스튜디오에서 녹음한 바흐 마태수난곡" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/Jye7sOafTIw/hqdefault.jpg'">
+            <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+          </button>
+          <h3>스튜디오 레코딩</h3>
+          <p>오디오가이 스튜디오에서 녹음된 음악 영상</p>
+          <span class="vsub">J. S. Bach — Erbarme dich, mein Gott</span>
+        </article>
+
+        <article class="vid">
+          <button class="frame" type="button" data-yt="YyImz59G0rc" aria-label="로케이션 레코딩 — 인천시립교향악단 베토벤 교향곡 1번 재생">
+            <img src="https://i.ytimg.com/vi/YyImz59G0rc/maxresdefault.jpg" alt="인천시립교향악단 베토벤 교향곡 1번 실황" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/YyImz59G0rc/hqdefault.jpg'">
+            <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+          </button>
+          <h3>로케이션 레코딩</h3>
+          <p>콘서트홀과 성당등에서의 공연실황을 녹음합니다.</p>
+          <span class="vsub">인천시립교향악단 — 베토벤 교향곡 1번 4악장</span>
+        </article>
+
+        <article class="vid">
+          <button class="frame" type="button" data-yt="fJtqxFLoXmg" aria-label="AUDITION — 피아노 녹음 AB 마이크 세팅 재생">
+            <img src="https://i.ytimg.com/vi/fJtqxFLoXmg/maxresdefault.jpg" alt="피아노 AB 마이크 세팅" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/fJtqxFLoXmg/hqdefault.jpg'">
+            <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+          </button>
+          <h3>AUDITION</h3>
+          <p>콩쿨 및 제출용 영상 및 음원 녹음</p>
+          <span class="vsub">피아노 녹음 — AB 마이크 세팅</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 05 RECORDS ============ -->
+  <section class="sec" id="label">
+    <div class="wrap">
+      <div class="shead"><span class="num">05</span><span class="eng">Records</span></div>
+      <div class="lab-head">
+        <h2 class="h2">Audioguy<br><em>Records.</em></h2>
+        <p class="lab-note">오디오가이 레이블이 직접 녹음하고 발매한 SACD · CD · LP. 62종의 음반을 지금까지 만들었습니다.<br><span>SACD · CD · LP · 2000–2026</span></p>
+      </div>
+
+      <div class="rel">
+        <a class="rel-item" href="https://audioguyrecords.com/bbs/board.php?bo_table=label&amp;wr_id=67" target="_blank" rel="noopener">
+          <span class="cv"><img src="../assets/covers/jin-kim.jpg" alt="김진 Fantasia and Passacaglia 음반 표지" loading="lazy"></span>
+          <b>김 진 <span>Jin Kim</span></b>
+          <em>Fantasia and Passacaglia</em>
+          <i>SACD</i>
+        </a>
+        <a class="rel-item" href="https://audioguyrecords.com/bbs/board.php?bo_table=label&amp;wr_id=66" target="_blank" rel="noopener">
+          <span class="cv"><img src="../assets/covers/park-beethoven.jpg" alt="박지영, 권요안 베토벤 바이올린 소나타 음반 표지" loading="lazy"></span>
+          <b>박지영 · 권요안 <span>Jiyoung Park, Yoahn Kwon</span></b>
+          <em>Beethoven: The Complete Violin Sonatas, Vol. 1</em>
+          <i>SACD</i>
+        </a>
+        <a class="rel-item" href="https://audioguyrecords.com/bbs/board.php?bo_table=label&amp;wr_id=65" target="_blank" rel="noopener">
+          <span class="cv"><img src="../assets/covers/cho-earth.jpg" alt="조공례 대지의 창 음반 표지" loading="lazy"></span>
+          <b>조공례 <span>Cho Gong Rae</span></b>
+          <em>대지의 창 · A Voice of the Earth</em>
+          <i>LP</i>
+        </a>
+        <a class="rel-item" href="https://audioguyrecords.com/bbs/board.php?bo_table=label&amp;wr_id=64" target="_blank" rel="noopener">
+          <span class="cv"><img src="../assets/covers/oh-humanstudy.jpg" alt="오재영 트리오 인간탐구 음반 표지" loading="lazy"></span>
+          <b>오재영 트리오 <span>Oh Jae-young Trio</span></b>
+          <em>인간탐구 · Human Study</em>
+          <i>CD</i>
+        </a>
+        <a class="rel-item" href="https://audioguyrecords.com/bbs/board.php?bo_table=label&amp;wr_id=63" target="_blank" rel="noopener">
+          <span class="cv"><img src="../assets/covers/lee-oldfashioned.jpg" alt="이광조 I'm old Fashioned 음반 표지" loading="lazy"></span>
+          <b>이광조 <span>Lee Kwang Cho</span></b>
+          <em>I’m Old Fashioned</em>
+          <i>SACD</i>
+        </a>
+        <a class="rel-item" href="https://audioguyrecords.com/bbs/board.php?bo_table=label&amp;wr_id=62" target="_blank" rel="noopener">
+          <span class="cv"><img src="../assets/covers/lee-littlestar.jpg" alt="이부영 Little Star 음반 표지" loading="lazy"></span>
+          <b>이부영 <span>Lee By Young</span></b>
+          <em>Little Star · 작은 별</em>
+          <i>SACD</i>
+        </a>
+        <a class="rel-item" href="https://audioguyrecords.com/bbs/board.php?bo_table=label&amp;wr_id=61" target="_blank" rel="noopener">
+          <span class="cv"><img src="../assets/covers/shin-nightflight.jpg" alt="신혁진 야간비행 음반 표지" loading="lazy"></span>
+          <b>신혁진 <span>Shin Hyuk Jin</span></b>
+          <em>야간비행 · Night Flight</em>
+          <i>CD</i>
+        </a>
+        <a class="rel-item" href="https://audioguyrecords.com/bbs/board.php?bo_table=label&amp;wr_id=60" target="_blank" rel="noopener">
+          <span class="cv"><img src="../assets/covers/shin-yumini.jpg" alt="신유민 잔잔한 움직임 음반 표지" loading="lazy"></span>
+          <b>신유민 <span>Yumini</span></b>
+          <em>잔잔한 움직임 · Ambient Movement</em>
+          <i>CD</i>
+        </a>
+      </div>
+
+      <div class="lab-cta">
+        <a class="btn" href="https://audioguyrecords.com/bbs/board.php?bo_table=label" target="_blank" rel="noopener">레이블 음반 62종 전체 보기 ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 06 ENGINEERS ============ -->
+  <section class="sec sec--paper" id="team">
+    <div class="wrap">
+      <div class="shead"><span class="num">06</span><span class="eng">Engineers</span></div>
+      <div class="team-head">
+        <h2 class="h2">The people<br><em>in the room.</em></h2>
+        <p>2000년에 스튜디오를 세운 최정훈 대표와, 통의동 스튜디오를 맡는 다섯 엔지니어. 영어와 일본어로 상담할 수 있습니다.</p>
+      </div>
+
+      <div class="team">
+        <article class="tm">
+          <div class="ph"><img src="../assets/team-choi-bw.jpg" alt="최정훈 창립자 흑백 프로필" width="800" height="1000" loading="lazy"></div>
+          <h3>최정훈 <span>Jeonghun Choi</span></h3>
+          <p class="role">Founder · CEO &amp; Sound Engineer</p>
+          <p class="lang">한국어 · English</p>
+          <p class="bio">2000년 오디오가이를 세웠습니다. Recording Academy 정회원으로 음반과 Dolby Atmos 작업을 총괄합니다.</p>
+        </article>
+
+        <article class="tm">
+          <div class="ph"><img src="../assets/team-ahn-bw.jpg" alt="안범현 톤마이스터 흑백 프로필" width="800" height="1000" loading="lazy"></div>
+          <h3>안범현 <span>Beomhyun “Andy” Ahn</span></h3>
+          <p class="role">톤마이스터 · 스튜디오 총괄</p>
+          <p class="lang">한국어 · English</p>
+          <p class="bio">뉴욕대(NYU) 톤마이스터 석사. 국립오페라단과 인천시립교향악단 실황을 맡습니다.</p>
+        </article>
+
+        <article class="tm">
+          <div class="ph"><img src="../assets/team-jang-bw.jpg" alt="장혜진 녹음 엔지니어 흑백 프로필" width="800" height="1000" loading="lazy"></div>
+          <h3>장혜진 <span>Hyejin Jang</span></h3>
+          <p class="role">녹음 엔지니어</p>
+          <p class="lang">한국어</p>
+          <p class="bio">라이브와 스튜디오를 모두 다룹니다. 도쿄필하모닉 내한공연, 세종문화회관 발레 음악을 녹음했습니다.</p>
+        </article>
+
+        <article class="tm">
+          <div class="ph"><img src="../assets/team-oh-bw.jpg" alt="오정석 녹음 엔지니어 흑백 프로필" width="800" height="1000" loading="lazy"></div>
+          <h3>오정석 <span>Jeongseok Oh</span></h3>
+          <p class="role">녹음 엔지니어</p>
+          <p class="lang">한국어</p>
+          <p class="bio">피아노와 실내악 녹음을 맡습니다. 사운드엔지니어링을 전공하고 음향감독을 지냈습니다.</p>
+        </article>
+
+        <article class="tm">
+          <div class="ph"><img src="../assets/team-park-bw.jpg" alt="박시현 공간음향 엔지니어 흑백 프로필" width="800" height="1000" loading="lazy"></div>
+          <h3>박시현 <span>Sihyun Park</span></h3>
+          <p class="role">공간음향 · 녹음 엔지니어</p>
+          <p class="lang">한국어 · 日本語 · English</p>
+          <p class="bio">Belmont University 오디오 엔지니어링 석사. 공간음향과 Dolby Atmos 작업을 맡습니다.</p>
+        </article>
+
+        <article class="tm">
+          <div class="ph"><img src="../assets/team-hwang-bw.jpg" alt="황수찬 녹음 엔지니어 흑백 프로필" width="800" height="1000" loading="lazy"></div>
+          <h3>황수찬 <span>Suchan Hwang</span></h3>
+          <p class="role">녹음 엔지니어</p>
+          <p class="lang">한국어</p>
+          <p class="bio">실내악과 성악 실황을 맡습니다. 추계예술대 작곡 전공, 더하우스콘서트 사운드 엔지니어.</p>
+        </article>
+      </div>
+
+      <div class="iv">
+        <div class="iv-head">
+          <span class="eng">Interview</span>
+          <p>스튜디오에서 엔지니어가 무엇을 먼저 듣고 판단하는지, 짧은 인터뷰로 남겼습니다.</p>
+        </div>
+        <div class="iv-pair">
+          <article class="iv-card">
+            <div class="frame">
+              <video id="ivAhn" preload="none" poster="../assets/videos/interview-ahn.jpg" playsinline>
+                <source src="../assets/videos/interview-ahn.mp4" type="video/mp4">
+                브라우저가 영상을 재생할 수 없습니다.
+              </video>
+              <button class="ivplay" type="button" data-video="ivAhn" aria-label="안범현 톤마이스터 인터뷰 재생">
+                <i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></i>
+              </button>
+            </div>
+            <div class="cap"><b>안범현 · 2분 33초</b><a href="https://www.instagram.com/audioguyrecords/reel/DXS3HR2id4C/" target="_blank" rel="noopener">인스타그램 원본 ↗</a></div>
+          </article>
+          <article class="iv-card">
+            <div class="frame">
+              <video id="ivJang" preload="none" poster="../assets/videos/interview-jang.jpg" playsinline>
+                <source src="../assets/videos/interview-jang.mp4" type="video/mp4">
+                브라우저가 영상을 재생할 수 없습니다.
+              </video>
+              <button class="ivplay" type="button" data-video="ivJang" aria-label="장혜진 엔지니어 인터뷰 재생">
+                <i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></i>
+              </button>
+            </div>
+            <div class="cap"><b>장혜진 · 1분 15초</b><a href="https://www.instagram.com/audioguyrecords/reel/DXByP0lgEvD/" target="_blank" rel="noopener">인스타그램 원본 ↗</a></div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 07 CONTACT ============ -->
+  <section class="sec" id="contact">
+    <div class="wrap">
+      <div class="shead"><span class="num">07</span><span class="eng">Visit &amp; Contact</span></div>
+      <h2 class="h2">Come and<br><em>listen with us.</em></h2>
+
+      <div class="visit">
+        <div class="addr">
+          <dl>
+            <dt>통의동 스튜디오</dt><dd>서울 종로구 효자로 23, B1<br><span>국제항운 빌딩 · 경복궁역 3-1번 출구 도보 3~4분</span></dd>
+            <dt>SOUND360</dt><dd>서울 서초구 효령로 52길 57, B1<br><span>Dolby Atmos 후반 작업실</span></dd>
+            <dt>본사</dt><dd>서울 종로구 율곡로 6, 트윈트리타워 A동 17F-F</dd>
+            <dt>연락</dt><dd><a href="tel:+8227343348">+82 2 734 3348</a><br><a href="mailto:contact@audioguyrecords.com">contact@audioguyrecords.com</a></dd>
+            <dt>운영</dt><dd>10:00–19:00 · 예약제</dd>
+          </dl>
+          <div class="map-links">
+            <a href="https://map.naver.com/p/search/%EC%98%A4%EB%94%94%EC%98%A4%EA%B0%80%EC%9D%B4%20%ED%9A%A8%EC%9E%90%EB%A1%9C%2023" target="_blank" rel="noopener">네이버 지도 ↗</a>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%20%EC%A2%85%EB%A1%9C%EA%B5%AC%20%ED%9A%A8%EC%9E%90%EB%A1%9C%2023" target="_blank" rel="noopener">Google Maps ↗</a>
+          </div>
+        </div>
+
+        <form class="inq" id="inq" novalidate>
+          <p class="inq-lead">일정과 편성을 알려주시면 맞춰서 안내해 드립니다. 아직 정해지지 않아도 괜찮습니다.</p>
+          <div class="f-grid">
+            <label class="f"><span>이름 / 단체 <b>*</b></span><input id="name" name="name" type="text" autocomplete="name" placeholder="홍길동 / ○○앙상블"></label>
+            <label class="f"><span>연락처 <b>*</b></span><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="010-0000-0000"></label>
+            <label class="f"><span>희망 날짜</span><input id="date" name="date" type="date"></label>
+            <label class="f"><span>희망 시간</span><input id="time" name="time" type="time"></label>
+            <label class="f"><span>이용 유형 <b>*</b></span>
+              <select id="type" name="type">
+                <option value="">선택해 주세요</option>
+                <option>스튜디오 음반 녹음</option>
+                <option>공연 실황 · 로케이션 녹음</option>
+                <option>콩쿠르·입시 제출용 녹음·촬영</option>
+                <option>편집 · 믹싱 · 마스터링</option>
+                <option>음반 제작 · 발매</option>
+                <option>기타</option>
+              </select>
+            </label>
+            <label class="f"><span>편성 / 악기</span>
+              <select id="ens" name="ens">
+                <option value="">선택해 주세요</option>
+                <option>솔로 · 듀엣</option>
+                <option>트리오 · 콰르텟</option>
+                <option>5~14인</option>
+                <option>15인 이상 합창 · 오케스트라</option>
+                <option>밴드 · 기타</option>
+              </select>
+            </label>
+            <label class="f f--full"><span>이메일</span><input id="email" name="email" type="email" autocomplete="email" placeholder="name@example.com"></label>
+            <label class="f f--full"><span>문의 내용</span><textarea id="msg" name="msg" placeholder="일정과 편성, 곡 수를 편하게 적어 주세요."></textarea></label>
+          </div>
+
+          <p class="err" id="err">이름, 연락처, 이용 유형을 확인해 주세요.</p>
+          <div class="f-actions">
+            <button class="btn btn--fill" type="submit">문의 보내기</button>
+            <a class="btn" href="tel:+8227343348">전화로 문의</a>
+          </div>
+
+          <div class="result" id="result" aria-live="polite">
+            <h4>문의 내용이 정리되었습니다.</h4>
+            <pre id="summary"></pre>
+            <p class="f-note" id="resNote"></p>
+            <div class="f-actions">
+              <a class="btn btn--fill" id="mailto" href="#">메일 앱으로 보내기</a>
+              <button class="btn" type="button" id="copy">내용 복사</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="f-brand">
+      <img src="../assets/logo-full.png" alt="AUDIOGUY" width="577" height="90">
+      <p>2000년부터 클래식 음악을 녹음해 온 스튜디오이자 레이블입니다.<br>소리를 그대로 담는 일을 합니다.</p>
+    </div>
+    <div class="f-col">
+      <h5>Studio</h5>
+      <p>서울 종로구 효자로 23, B1<br>SOUND360 · 서울 서초구 효령로 52길 57, B1<br>본사 · 서울 종로구 율곡로 6, 트윈트리타워 A동 17F-F</p>
+    </div>
+    <div class="f-col">
+      <h5>Menu</h5>
+      <ul>
+        <li><a href="#company">Company</a></li>
+        <li><a href="#studio">Studio</a></li>
+        <li><a href="#location">Location</a></li>
+        <li><a href="#label">Records</a></li>
+        <li><a href="#team">Engineers</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h5>Contact</h5>
+      <p><a href="tel:+8227343348">+82 2 734 3348</a><br><a href="mailto:contact@audioguyrecords.com">contact@audioguyrecords.com</a></p>
+      <div class="sns">
+        <a href="https://www.instagram.com/audioguyrecords/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://blog.naver.com/audioguy1" target="_blank" rel="noopener">Blog</a>
+        <a href="https://www.facebook.com/audioguystudio" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://www.youtube.com/@AUDIOGUY" target="_blank" rel="noopener">YouTube</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap f-bot">
+    <span>Since 2000. Copyright © 2026 AUDIOGUY. All Rights Reserved.</span>
+    <span>PREVIEW 2026-12 · V8</span>
+  </div>
+</footer>
+
+<!-- AI 상담 -->
+<button class="cb-btn" id="cbBtn" aria-label="AI 상담 열기" aria-expanded="false" aria-controls="cb">
+  <span class="dot" aria-hidden="true"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+    <path d="M20 12a7.5 7.5 0 0 1-7.5 7.5H7l-3 2v-4.2A7.5 7.5 0 0 1 3 12a7.5 7.5 0 0 1 7.5-7.5H12A8 8 0 0 1 20 12Z"/>
+    <circle cx="8.5" cy="12" r=".9" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r=".9" fill="currentColor" stroke="none"/><circle cx="15.5" cy="12" r=".9" fill="currentColor" stroke="none"/>
+  </svg>
+</button>
+<section class="cb" id="cb" role="dialog" aria-label="AUDIOGUY AI 상담">
+  <div class="cb-mount" id="cbMount"></div>
+</section>
+
+<script src="../assets/studio-bot-client.js?v=20261205h"></script>
+<script src="../assets/studio-chat.js?v=20261205b3"></script>
+<script>
+(function(){
+  const MAIL = "contact@audioguyrecords.com";
+  const panel = document.getElementById("cb");
+  const btn = document.getElementById("cbBtn");
+  function openPanel(){ panel.classList.add("open"); btn.setAttribute("aria-expanded","true"); }
+  function closePanel(){ panel.classList.remove("open"); btn.setAttribute("aria-expanded","false"); }
+
+  if (window.StudioChat) {
+    StudioChat.init({
+      mode: "widget",
+      mount: document.getElementById("cbMount"),
+      closeable: true,
+      onClose: closePanel,
+      backend: { url: "https://audioguy-studio-bot.audioguy.workers.dev" }
+    });
+  }
+  btn.addEventListener("click", function(){ panel.classList.contains("open") ? closePanel() : openPanel(); });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape") closePanel(); });
+
+  /* 챗봇·URL에서 폼 자동 입력 */
+  function fillBookingForm(p){
+    const type = document.getElementById("type");
+    const date = document.getElementById("date");
+    const time = document.getElementById("time");
+    const msg  = document.getElementById("msg");
+    const f    = document.getElementById("inq");
+    if(!type || !date || !time) return;
+    if(p.type){
+      const norm = v => String(v||"").split(" ").join("").split("·").join("").split("・").join("").split(",").join("");
+      const ALIAS = {
+        "콩쿨·입시제출용촬영녹음":"콩쿠르·입시 제출용 녹음·촬영",
+        "콩쿨·입시제출용촬영과녹음":"콩쿠르·입시 제출용 녹음·촬영",
+        "콩쿠르·입시촬영":"콩쿠르·입시 제출용 녹음·촬영",
+        "음반·음원녹음":"스튜디오 음반 녹음",
+        "음반녹음":"스튜디오 음반 녹음",
+        "공연실황·로케이션레코딩":"공연 실황 · 로케이션 녹음",
+        "로케이션레코딩":"공연 실황 · 로케이션 녹음",
+        "공연실황":"공연 실황 · 로케이션 녹음",
+        "유통·발매상담":"음반 제작 · 발매",
+        "음반제작·발매상담":"음반 제작 · 발매"
+      };
+      const want = norm(ALIAS[p.type] || p.type);
+      let matched = false;
+      for(let i=0;i<type.options.length;i++){
+        if(type.options[i].value && norm(type.options[i].text) === want){ type.selectedIndex = i; matched = true; break; }
+      }
+      if(!matched && want){
+        for(let i=0;i<type.options.length;i++){
+          const t = norm(type.options[i].text);
+          if(type.options[i].value && t && (t.indexOf(want) > -1 || want.indexOf(t) > -1)){ type.selectedIndex = i; matched = true; break; }
+        }
+      }
+      if(!matched){ type.selectedIndex = 0; }
+    }
+    if(p.date) date.value = p.date;
+    if(p.time) time.value = p.time;
+    if(p.note && msg) msg.value = msg.value ? (p.note + "\n" + msg.value) : p.note;
+    if(f){ f.style.boxShadow = "inset 0 0 0 2px #8A6B45"; setTimeout(function(){ f.style.boxShadow = ""; }, 2600); }
+    document.getElementById("contact").scrollIntoView({behavior:"smooth", block:"start"});
+  }
+  document.addEventListener("studio-chat:form", function(e){ fillBookingForm(e.detail); });
+  (function fromQuery(){
+    const q = new URLSearchParams(location.search);
+    if(!q.get("type") && !q.get("date") && !q.get("note")) return;
+    setTimeout(function(){
+      fillBookingForm({ type:q.get("type")||"", date:q.get("date")||"", time:q.get("time")||"", note:q.get("note")||"" });
+    }, 350);
+  })();
+
+  /* 문의 폼 */
+  const f = document.getElementById("inq");
+  const err = document.getElementById("err");
+  const result = document.getElementById("result");
+  const summary = document.getElementById("summary");
+  const mailto = document.getElementById("mailto");
+
+  f.addEventListener("submit", function(e){
+    e.preventDefault();
+    const V = id => document.getElementById(id).value.trim();
+    const name = V("name"), phone = V("phone"), type = document.getElementById("type").value;
+    if(!name || !phone || !type){
+      err.classList.add("on");
+      err.scrollIntoView({block:"center", behavior:"smooth"});
+      return;
+    }
+    err.classList.remove("on");
+    const preferred = ((V("date") || "-") + " " + (V("time") || "")).trim();
+    const lines = [
+      "[AUDIOGUY 문의]",
+      "이름/단체: " + name,
+      "연락처: " + phone,
+      "이메일: " + (V("email") || "-"),
+      "이용 유형: " + type,
+      "편성/악기: " + (document.getElementById("ens").value || "-"),
+      "희망 일시: " + preferred,
+      "문의 내용: " + (V("msg") || "-")
+    ];
+    const text = lines.join("\n");
+    summary.textContent = text;
+    mailto.href = "mailto:" + MAIL + "?subject=" + encodeURIComponent("[AUDIOGUY] 프로젝트 문의 — " + name) + "&body=" + encodeURIComponent(text);
+    result.classList.add("on");
+    result.scrollIntoView({block:"center", behavior:"smooth"});
+
+    const head = result.querySelector("h4");
+    const resNote = document.getElementById("resNote");
+    const submitBtn = f.querySelector('button[type="submit"]');
+    if(!window.StudioBot) return;
+    if(submitBtn) submitBtn.disabled = true;
+    head.textContent = "접수 중입니다…";
+    resNote.textContent = "";
+    StudioBot.inquiry({
+      name: name, phone: phone, email: V("email"), type: type,
+      ensemble: document.getElementById("ens").value,
+      preferred: preferred, options: "", message: V("msg"),
+      locale: "ko"
+    }).then(function(r){
+      if(r && r.ok && r.receiptId){
+        head.textContent = "접수되었습니다 · 접수번호 " + r.receiptId;
+        resNote.textContent = "담당자가 영업일 1일 이내에 회신드립니다. 같은 내용을 메일로도 남기시려면 아래 버튼을 눌러 주세요.";
+      } else {
+        head.textContent = "문의 내용이 정리되었습니다.";
+        resNote.textContent = "온라인 접수가 지연되어 메일로 보내도록 준비했습니다.";
+      }
+    }).catch(function(){
+      head.textContent = "문의 내용이 정리되었습니다.";
+      resNote.textContent = "온라인 접수가 지연되어 메일로 보내도록 준비했습니다.";
+    }).then(function(){ if(submitBtn) submitBtn.disabled = false; });
+  });
+
+  document.getElementById("copy").addEventListener("click", async function(e){
+    const t = summary.textContent;
+    try { await navigator.clipboard.writeText(t); e.target.textContent = "복사되었습니다"; }
+    catch(_){
+      const r = document.createRange(); r.selectNodeContents(summary);
+      const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+      document.execCommand("copy"); e.target.textContent = "복사되었습니다";
+    }
+    setTimeout(function(){ e.target.textContent = "내용 복사"; }, 1800);
+  });
+})();
+</script>
+
+<script>
+(function(){
+  document.addEventListener('click', function(e){
+    var f = e.target.closest && e.target.closest('.vid .frame');
+    if(!f || f.dataset.loaded) return;
+    var id = f.dataset.yt; if(!id) return;
+    var ifr = document.createElement('iframe');
+    ifr.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&modestbranding=1&playsinline=1';
+    ifr.title = f.getAttribute('aria-label') || 'YouTube 영상';
+    ifr.setAttribute('allow','accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+    ifr.setAttribute('referrerpolicy','strict-origin-when-cross-origin');
+    ifr.allowFullscreen = true;
+    f.dataset.loaded = '1'; f.innerHTML = ''; f.appendChild(ifr); f.style.cursor = 'default';
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.ivplay'), function(btn){
+    btn.addEventListener('click', function(){
+      var v = document.getElementById(btn.dataset.video); if(!v) return;
+      v.controls = true; btn.classList.add('hide');
+      var pr = v.play(); if(pr && pr.catch) pr.catch(function(){ btn.classList.remove('hide'); });
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
