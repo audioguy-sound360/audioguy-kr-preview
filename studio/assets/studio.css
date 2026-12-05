@@ -609,7 +609,8 @@ footer{border-top:4px solid var(--sage)}
 @media(max-width:768px){
   /* base -------------------------------------------------- */
   html{-webkit-text-size-adjust:100%}
-  body{line-height:1.85}
+  body{line-height:1.85;word-break:keep-all;overflow-wrap:anywhere}
+  .specs,.specs th,.specs td{word-break:keep-all}
   .lbl{font-size:13.5px;letter-spacing:.14em}
   .lead{font-size:17.5px;line-height:1.88}
   .small{font-size:15px;line-height:1.8}
@@ -622,7 +623,7 @@ footer{border-top:4px solid var(--sage)}
   /* section heads ----------------------------------------- */
   .sec-head{padding:26px 0 15px;gap:14px}
   .sec-head h2{font-size:clamp(26px,6.6vw,32px);line-height:1.3}
-  .sec-head .idx{font-size:12.5px;letter-spacing:.12em}
+  .sec-head .idx{font-size:13px;letter-spacing:.1em}
 
   /* hero -------------------------------------------------- */
   .eyebrow{gap:10px;margin-bottom:18px}
@@ -715,8 +716,8 @@ footer{border-top:4px solid var(--sage)}
   .vfeat .vcard .perf{font-size:16px}
   .vfeat .vcard .note{font-size:15.5px;line-height:1.78}
   .vcard .go{font-size:13px;letter-spacing:.04em;padding-bottom:2px}
-  .vcard .badge{font-size:12.5px;letter-spacing:.12em;padding:4px 8px}
-  .vcard .dur{font-size:12.5px}
+  .vcard .badge{font-size:13px;letter-spacing:.1em;padding:4px 8px}
+  .vcard .dur{font-size:13px}
   .more-cta{margin-top:24px;padding-top:20px;gap:16px}
   .more-cta p{font-size:15.5px;line-height:1.78}
   .btn--sage{font-size:15px;padding:15px 22px}
@@ -729,8 +730,8 @@ footer{border-top:4px solid var(--sage)}
   .ivband .ivcopy .tiny{font-size:14.5px;line-height:1.75;margin-top:12px}
   .ivcard .meta{padding:13px 15px 15px}
   .ivcard .meta b{font-size:17px}
-  .ivcard .meta span{font-size:12.5px;letter-spacing:.06em;margin-top:5px;line-height:1.5}
-  .ivcard .meta a{font-size:12.5px;letter-spacing:.02em;margin-top:10px;line-height:1.5}
+  .ivcard .meta span{font-size:13px;letter-spacing:.04em;margin-top:5px;line-height:1.5}
+  .ivcard .meta a{font-size:13px;letter-spacing:.02em;margin-top:10px;line-height:1.5}
 
   /* team -------------------------------------------------- */
   .team-intro{padding:28px 0;gap:18px}
@@ -747,7 +748,7 @@ footer{border-top:4px solid var(--sage)}
   .m-name span{font-size:14px;margin-left:5px;letter-spacing:.02em}
   .m-role{font-size:13px;letter-spacing:.08em}
   .m-lang{margin-left:0;width:100%;margin-top:8px;gap:6px}
-  .m-lang i{font-size:12.5px;letter-spacing:.02em;padding:3px 9px}
+  .m-lang i{font-size:13px;letter-spacing:.02em;padding:3px 9px}
   .m-bio{margin-top:12px;font-size:16px;line-height:1.88}
   .m-proj{margin-top:14px}
   .m-proj .k{font-size:13px;letter-spacing:.1em}
@@ -755,20 +756,22 @@ footer{border-top:4px solid var(--sage)}
   .m-proj li{font-size:15.5px;line-height:1.55;padding-left:13px}
   .m-credits{margin-top:16px;padding-top:12px}
   .m-credits .k{font-size:13px;letter-spacing:.1em;margin-bottom:9px}
-  .m-credits li{font-size:12.5px;letter-spacing:.01em;padding:4px 9px}
+  .m-credits li{font-size:13px;letter-spacing:.01em;padding:4px 9px}
   .m-ig{margin-top:16px;gap:12px}
   .m-ig q{font-size:16px;line-height:1.75;padding-left:13px;flex:1 1 100%}
   .m-ig a{font-size:13px;letter-spacing:.02em;padding:8px 12px;white-space:normal}
 
   /* location ---------------------------------------------- */
   .loc{gap:20px}
-  .map .card{padding:13px 14px;gap:12px;flex-wrap:wrap}
-  .map .card b{font-size:15px;line-height:1.5}
-  .map .card span{font-size:12.5px;line-height:1.5}
-  .map .card a{font-size:12.5px;letter-spacing:.02em}
-  .map svg .lb-kr{font-size:19px}
-  .map svg .lb-en{font-size:15px}
-  .map svg .lb-ag{font-size:13px}
+  .map{aspect-ratio:auto;overflow:visible}
+  .map svg{height:auto;aspect-ratio:4/3}
+  .map .card{position:static;margin:10px 0 0;padding:14px;gap:10px;flex-wrap:wrap;background:var(--paper)}
+  .map .card b{font-size:16px;line-height:1.5}
+  .map .card span{font-size:13px;line-height:1.5}
+  .map .card a{font-size:13px;letter-spacing:.02em;border-bottom-width:1px}
+  .map svg .lb-kr{font-size:26px}
+  .map svg .lb-en{font-size:18px;letter-spacing:2px}
+  .map svg .lb-ag{font-size:15px}
 
   /* contact ----------------------------------------------- */
   .contact{gap:22px}
@@ -803,14 +806,14 @@ footer{border-top:4px solid var(--sage)}
   footer ul{gap:7px}
   footer li{font-size:14px}
   .f-bot{padding:15px var(--pad) 24px;gap:12px}
-  .f-bot span{font-size:11.5px;letter-spacing:.06em}
+  .f-bot span{font-size:12.5px;letter-spacing:.04em}
 
   /* archive filter bar ------------------------------------ */
   .flbar .wrap{padding-top:14px;padding-bottom:14px;gap:12px}
   .flchips{gap:8px;row-gap:8px}
   .flchips .lead-chip{font-size:12.5px;letter-spacing:.1em;width:100%;margin:0 0 2px}
   .flchip{font-size:14px;letter-spacing:.02em;padding:10px 14px;gap:8px}
-  .flchip .n{font-size:12.5px}
+  .flchip .n{font-size:13px}
 }
 
 /* 아주 좁은 화면(≤400px): 가로 여백을 줄여 줄바꿈을 잡는다 */
