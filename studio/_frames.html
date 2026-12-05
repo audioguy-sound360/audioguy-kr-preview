@@ -17,8 +17,8 @@
 </head>
 <body>
 <div class="row">
-  <figure class="d"><figcaption id="dcap">desktop</figcaption><iframe id="d" title="desktop"></iframe></figure>
-  <figure class="m"><figcaption id="mcap">mobile</figcaption><iframe id="m" title="mobile"></iframe></figure>
+  <figure class="d"><figcaption id="dcap">desktop</figcaption><iframe id="d" aria-hidden="true"></iframe></figure>
+  <figure class="m"><figcaption id="mcap">mobile</figcaption><iframe id="m" aria-hidden="true"></iframe></figure>
 </div>
 <div id="probe">probe…</div>
 <script>
@@ -71,6 +71,12 @@
   d.addEventListener('load', ()=>{ apply(); setTimeout(probe, 800); });
   m.addEventListener('load', ()=>{ apply(); setTimeout(probe, 800); });
   setTimeout(probe, 2500);
+  window.addEventListener('hashchange', function(){
+    const h = new URLSearchParams(location.hash.slice(1));
+    if(h.get('y') !== null) m.contentWindow.scrollTo(0, Number(h.get('y')));
+    if(h.get('dy') !== null) d.contentWindow.scrollTo(0, Number(h.get('dy')));
+    document.getElementById('probe').textContent += '';
+  });
 </script>
 </body>
 </html>
