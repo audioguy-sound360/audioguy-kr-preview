@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Space+Grotesk:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@1,300;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=8.8">
+<link rel="stylesheet" href="style.css?v=8.9">
 <link rel="stylesheet" href="../assets/studio-chat.css?v=20261205z">
 </head>
 <body>
@@ -36,6 +36,16 @@
 </div>
 
 <script>
+/* 버전 바 높이를 히어로 높이에서 뺀다 */
+(function(){
+  function setVbh(){
+    var v=document.querySelector('.verbar');
+    if(v) document.documentElement.style.setProperty('--vbh', v.offsetHeight+'px');
+  }
+  setVbh();
+  window.addEventListener('resize', setVbh);
+  window.addEventListener('load', setVbh);
+})();
 /* 7번 시안이 아직 없으면 링크 대신 표시만 남긴다 */
 (function(){
   document.querySelectorAll('.vb-nums a[data-maybe]').forEach(function(a){

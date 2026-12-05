@@ -85,7 +85,7 @@ button{font:inherit;color:inherit}
 
 /* ---------- hero ---------- */
 .hero{
-  position:relative;height:100svh;min-height:600px;max-height:1080px;
+  position:relative;height:calc(100svh - var(--vbh,38px));min-height:560px;max-height:1080px;
   overflow:hidden;background:#DAD4C6;
 }
 .hero-img{
@@ -415,7 +415,7 @@ figcaption{
     white-space:nowrap;padding-bottom:6px;border-bottom:1px solid rgba(30,28,25,.22);opacity:.8;
   }
   .head{padding-top:14px}
-  .hero{height:88svh;min-height:560px}
+  .hero{height:calc(88svh - var(--vbh,52px));min-height:540px}
   .eyebrow{font-size:10px;letter-spacing:.16em;line-height:1.7}
   .eyebrow .loc{display:none}
   .hero-img{object-position:52% 48%}
