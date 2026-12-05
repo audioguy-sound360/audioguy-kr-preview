@@ -1258,3 +1258,27 @@ a.rel-card:hover{border-color:var(--ink);border-top-color:var(--ink)}
   .prtab th{display:block;width:auto;padding:16px 0 2px}
   .prtab td{display:block;padding:0 0 16px}
 }
+
+/* ---------- ROUND 2: interview strip (compact) ---------- */
+#team .ivband{grid-template-columns:1fr auto;align-items:center;padding:clamp(18px,2.3vw,26px);gap:clamp(16px,2.6vw,32px)}
+#team .ivband h3{font-size:clamp(18px,1.9vw,23px);line-height:1.38;margin-top:6px}
+#team .ivband .ivcopy p{font-size:13px;margin-top:8px}
+#team .ivpair{display:flex;gap:10px}
+#team .ivcard{flex-direction:row;align-items:stretch;min-width:0;border-color:rgba(242,238,226,.24)}
+#team .ivcard .frame{width:104px;flex:0 0 104px;aspect-ratio:9/16}
+#team .ivcard .meta{padding:12px 14px;border-top:0;border-left:1px solid rgba(242,238,226,.2);display:flex;flex-direction:column;justify-content:center;min-width:0}
+#team .ivcard .meta b{font-size:13.5px;line-height:1.4}
+#team .ivcard .meta span{font-size:9.5px;margin-top:4px}
+#team .ivcard .meta a{margin-top:8px;white-space:nowrap}
+@media(max-width:900px){
+  #team .ivband{grid-template-columns:1fr;align-items:start}
+  #team .ivpair{width:100%}
+  #team .ivcard{flex:1 1 0}
+}
+@media(max-width:768px){
+  #team .ivband h3{font-size:22px}
+  #team .ivband .ivcopy p{font-size:15px}
+  #team .ivcard .frame{width:96px;flex-basis:96px}
+  #team .ivcard .meta b{font-size:14.5px}
+  #team .ivcard .meta a{font-size:11px}
+}
