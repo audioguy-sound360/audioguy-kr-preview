@@ -4,6 +4,11 @@
    크기대(본문 13~15px, 제목 19~34px), 같은 1080px 중앙 정렬 배치.
    ============================================================ */
 
+/* 라틴 서체는 자체 호스팅(원본 사이트와 같은 몬세라), 한글은 노토산스/시스템 */
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:400;font-display:swap;src:url('../assets/fonts/montserrat-400.woff') format('woff')}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:500;font-display:swap;src:url('../assets/fonts/montserrat-500.woff') format('woff')}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:700;font-display:swap;src:url('../assets/fonts/montserrat-700.woff') format('woff')}
+
 :root{
   --ink:#222222;
   --ink-2:#333333;
@@ -15,7 +20,7 @@
   --bronze:#9B6955;
   --line:#EEEEEE;
   --line-2:#DDDDDD;
-  --sans:'Montserrat','Noto Sans KR',sans-serif;
+  --sans:'Montserrat','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
   --col:1080px;
 }
 
