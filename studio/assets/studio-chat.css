@@ -87,8 +87,7 @@
 .sc--full .sc-form input{font-size:14px;padding:16px 4px}
 .sc--full .sc-form button{padding:0 20px;font-size:11.5px}
 
-/* a defined column on wide screens, so the empty start reads as a page */
-@media(min-width:900px){
+/* a defined column on wide screens, so the empty start reads as a page */@media(min-width:900px){
   .sc--full{background:#fff}
   .sc--full .sc-log,.sc--full .sc-quick,.sc--full .sc-form{
     max-width:860px;margin:0 auto;width:100%;
@@ -112,6 +111,13 @@
 .sc-intro .meta div{display:flex;gap:12px;align-items:baseline;font-size:12px;color:var(--sc-sub)}
 .sc-intro .meta b{font-family:var(--sc-mono);font-size:9px;letter-spacing:.16em;color:var(--sc-gold-d);min-width:46px;font-weight:500}
 .sc--full .sc-log.is-empty{justify-content:center}
+
+@media(max-width:560px){
+  .sc--full .sc-chipbox{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+  .sc--full .sc-chipbox::-webkit-scrollbar{display:none}
+  .sc--full .sc-chip{white-space:nowrap}
+  .sc--full .sc-quick{padding:8px 14px}
+}
 
 /* ============================================================
    WIDGET SHELL (floating button + panel on /studio/)
