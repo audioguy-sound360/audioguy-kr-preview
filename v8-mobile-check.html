@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>v8 mobile check — 390px</title>
+<style>
+  body{margin:0;background:#2A2F33;font:12px/1.4 'Malgun Gothic',sans-serif;color:#D8E0E5}
+  .row{display:flex;gap:20px;padding:14px;align-items:flex-start}
+  figure{margin:0}
+  figcaption{font-size:11px;padding:0 0 6px;letter-spacing:.05em;color:#9FB0BA}
+  iframe{width:390px;height:844px;border:1px solid #465057;background:#fff;display:block}
+</style>
+</head>
+<body>
+<div class="row">
+  <figure><figcaption>v8 · 390×844</figcaption><iframe id="f1" src="studio/v8/?v=6" title="v8 모바일 390"></iframe></figure>
+</div>
+<script>
+function scrollAll(y){document.querySelectorAll('iframe').forEach(f=>{try{f.contentWindow.scrollTo(0,y)}catch(e){}})}
+function report(){
+  const f=document.getElementById('f1');
+  try{
+    const d=f.contentDocument, w=f.contentWindow;
+    return {inner:w.innerWidth, client:d.documentElement.clientWidth, scrollW:d.documentElement.scrollWidth, h:d.documentElement.scrollHeight};
+  }catch(e){return {err:e.message}}
+}
+</script>
+</body>
+</html>
