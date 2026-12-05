@@ -1,12 +1,12 @@
 /* ============================================================
    AUDIOGUY STUDIO — AI concierge (shared by /studio/ widget
    and /studio/chat/ full screen page)
-   sage #2F5D50 · cream #F7F9F7 · champagne gold #C3A46B
+   sage #23211E · cream #F2EEE2 · champagne gold #C8A049
    ============================================================ */
 .sc{
-  --sc-sage:#2F5D50; --sc-sage-d:#22463C; --sc-sage-l:#EDF2EE;
-  --sc-cream:#F7F9F7; --sc-line:#D9DFDA; --sc-line2:#C3CCC6;
-  --sc-ink:#1B2421; --sc-sub:#5F6B66; --sc-gold:#C3A46B; --sc-gold-d:#A98A50;
+  --sc-sage:#23211E; --sc-sage-d:#16150F; --sc-sage-l:#E7E3D6;
+  --sc-cream:#F2EEE2; --sc-line:#CFCBC2; --sc-line2:#BDB7A9;
+  --sc-ink:#23211E; --sc-sub:#6E6A62; --sc-gold:#C8A049; --sc-gold-d:#A98428;
   --sc-sans:"Noto Sans KR","Hiragino Sans","Helvetica Neue",Arial,sans-serif;
   --sc-mono:"Space Grotesk","Noto Sans KR",ui-monospace,monospace;
   display:flex;flex-direction:column;height:100%;min-height:0;min-width:0;flex:1 1 auto;
@@ -19,22 +19,22 @@
 /* ---------- header (widget) ---------- */
 .sc-head{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--sc-sage);color:#fff;flex:0 0 auto}
 .sc-av{width:32px;height:32px;border:1px solid rgba(255,255,255,.5);display:flex;align-items:center;justify-content:center;
-  font-family:var(--sc-mono);font-size:10.5px;letter-spacing:.06em;color:#EADFC6;flex:0 0 auto}
+  font-family:var(--sc-mono);font-size:10.5px;letter-spacing:.06em;color:#E8D9AE;flex:0 0 auto}
 .sc-id{min-width:0}
 .sc-id b{display:block;font-size:13px;font-weight:500;line-height:1.3;white-space:nowrap}
-.sc-id small{display:block;font-family:var(--sc-mono);font-size:8.5px;letter-spacing:.14em;color:#C9DAD2;margin-top:2px}
-.sc-x{margin-left:auto;background:none;border:0;color:#DCE8E2;font-size:22px;line-height:1;cursor:pointer;padding:2px 6px}
+.sc-id small{display:block;font-family:var(--sc-mono);font-size:8.5px;letter-spacing:.14em;color:#C9C3B4;margin-top:2px}
+.sc-x{margin-left:auto;background:none;border:0;color:#D8D2C4;font-size:22px;line-height:1;cursor:pointer;padding:2px 6px}
 .sc-x:hover{color:#fff}
 
 /* ---------- language switch ---------- */
-.sc-lang{display:flex;gap:0;border:1px solid var(--sc-line2,#C3CCC6);flex:0 0 auto;background:#fff}
+.sc-lang{display:flex;gap:0;border:1px solid var(--sc-line2,#BDB7A9);flex:0 0 auto;background:#fff}
 .sc-head .sc-lang{border-color:rgba(255,255,255,.4);margin-left:auto}
-.sc-lang button{background:transparent;border:0;border-right:1px solid var(--sc-line2,#C3CCC6);padding:4px 8px;cursor:pointer;
+.sc-lang button{background:transparent;border:0;border-right:1px solid var(--sc-line2,#BDB7A9);padding:4px 8px;cursor:pointer;
   font-family:var(--sc-mono,"Space Grotesk",ui-monospace,monospace);font-size:10px;letter-spacing:.08em;color:var(--sc-sub,#5F6B66)}
 .sc-lang button:last-child{border-right:0}
-.sc-lang button.on{background:var(--sc-sage,#2F5D50);color:#fff}
-.sc-head .sc-lang button{border-right-color:rgba(255,255,255,.28);color:#CBDCD4}
-.sc-head .sc-lang button.on{background:#EADFC6;color:var(--sc-sage-d,#22463C)}
+.sc-lang button.on{background:var(--sc-sage,#23211E);color:#fff}
+.sc-head .sc-lang button{border-right-color:rgba(255,255,255,.28);color:#C9C3B4}
+.sc-head .sc-lang button.on{background:#E8D9AE;color:var(--sc-sage-d,#16150F)}
 .sc-head .sc-lang + .sc-x{margin-left:6px}
 
 /* ---------- log ---------- */
@@ -123,13 +123,13 @@
    WIDGET SHELL (floating button + panel on /studio/)
    ============================================================ */
 .cb-btn{position:fixed;right:22px;bottom:22px;z-index:90;width:58px;height:58px;border-radius:50%;
-  background:#2F5D50;color:#fff;border:1px solid #2F5D50;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  background:#23211E;color:#fff;border:1px solid #23211E;cursor:pointer;display:flex;align-items:center;justify-content:center;
   transition:transform .18s,background .18s}
-.cb-btn:hover{background:#22463C;transform:translateY(-2px)}
+.cb-btn:hover{background:#16150F;transform:translateY(-2px)}
 .cb-btn svg{width:26px;height:26px}
-.cb-btn .dot{position:absolute;right:3px;top:3px;width:11px;height:11px;background:#C3A46B;border-radius:50%;border:2px solid #F7F9F7}
+.cb-btn .dot{position:absolute;right:3px;top:3px;width:11px;height:11px;background:#C8A049;border-radius:50%;border:2px solid #F2EEE2}
 .cb{position:fixed;right:22px;bottom:92px;z-index:95;width:min(392px,calc(100vw - 32px));height:min(620px,calc(100dvh - 120px));
-  background:#fff;border:1px solid #2F5D50;display:flex;flex-direction:column;overflow:hidden;
+  background:#fff;border:1px solid #23211E;display:flex;flex-direction:column;overflow:hidden;
   transform:translateY(10px);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s}
 .cb.open{opacity:1;transform:none;pointer-events:auto}
 .cb-mount{display:flex;flex:1 1 auto;min-height:0;min-width:0}
