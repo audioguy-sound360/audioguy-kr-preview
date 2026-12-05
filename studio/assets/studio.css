@@ -1137,3 +1137,19 @@ a.rel-card:hover{border-color:var(--ink);border-top-color:var(--ink)}
   .hero h1{font-size:clamp(26px,7.6vw,32px);line-height:1.2;letter-spacing:-.042em}
   .hero p.sub{margin-top:16px;font-size:16px;line-height:1.78}
 }
+
+/* ============================================================
+   인터뷰 영상 — 세로 릴스(9:16) 대신 균일한 가로형 (2026-12-05)
+   안범현·장혜진 두 편이 같은 비율로 보이도록 16:10 크롭.
+   ============================================================ */
+.m-media{grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:16px;align-items:start}
+.m-media .frame{aspect-ratio:16/10;height:auto;max-height:190px}
+.m-media video{object-fit:cover;object-position:50% 22%}
+@media(max-width:900px){
+  .m-media{grid-template-columns:minmax(0,250px) minmax(0,1fr)}
+  .m-media .frame{max-height:160px}
+}
+@media(max-width:620px){
+  .m-media{grid-template-columns:minmax(0,1fr);gap:11px}
+  .m-media .frame{aspect-ratio:16/10;max-height:none}
+}
