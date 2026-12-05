@@ -901,3 +901,12 @@ footer{border-top:4px solid var(--sage)}
   .m-name{font-size:21px}
   .head-tel{font-size:13px;padding:8px 11px}
 }
+
+/* 히어로 태그: 모바일에서는 SINCE 2000을 다음 줄로 */
+.eyebrow .mbr{display:none}
+@media(max-width:768px){
+  .eyebrow{align-items:flex-start}
+  .eyebrow .bar{margin-top:.7em}
+  .eyebrow .sep{display:none}
+  .eyebrow .mbr{display:inline}
+}
