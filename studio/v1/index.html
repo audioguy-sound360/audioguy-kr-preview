@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AUDIOGUY STUDIO — 통의동 어쿠스틱 레코딩 · 로케이션 레코딩</title>
+<meta name="description" content="서울 통의동, 경복궁 담장 옆 오디오가이 스튜디오. 클래식 전문 톤마이스터가 세션에 함께 앉아 녹음합니다. 뵈젠도르퍼 92건반, 2.7초 자연 잔향, 오케스트라 30인 수용. 녹음한 음악을 바로 들어 보실 수 있습니다.">
+<meta name="theme-color" content="#23211E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AUDIOGUY STUDIO — 통의동 어쿠스틱 레코딩">
+<meta property="og:description" content="악보를 읽는 톤마이스터가 세션에 함께 앉습니다. 녹음과 영상 목록에서 그 소리를 바로 들어 보세요.">
+<meta property="og:image" content="../assets/hero-hall.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2323211E'/%3E%3Cpath d='M16 44V20h6l10 14 10-14h6v24h-6V30L32 44 22 30v14z' fill='%23F2EEE2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   AUDIOGUY STUDIO — 통의동
+   Editorial system shared with audioguysplugins.com
+   cream #F2EEE2 · ink #23211E · six accents
+   clay #9D4F39 · navy #2E4A62 · gold #C8A049
+   sage #5A7564 · plum #6B5B75 · teal #3F7273
+   hairlines, no shadow, no rounded corners.
+   ============================================================ */
+:root{
+  --cream:#F2EEE2; --paper:#FAF7EC; --ink:#23211E; --sub:#6E6A62;
+  --line:#CFCBC2; --line-2:#BDB7A9; --ink-soft:#3A362F;
+  --c1:#9D4F39; --c2:#2E4A62; --c3:#C8A049; --c4:#5A7564; --c5:#6B5B75; --c6:#3F7273;
+  --sans:"Noto Sans KR","Helvetica Neue",Arial,sans-serif;
+  --mono:"Space Grotesk","Noto Sans KR",ui-monospace,monospace;
+  --pad:clamp(18px,3.2vw,44px);
+  --max:1360px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{
+  margin:0;background:var(--cream);color:var(--ink);
+  font-family:var(--sans);font-weight:400;line-height:1.82;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  font-feature-settings:"palt" 1;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;color:inherit}
+h1,h2,h3,h4,h5,p,ul,ol,dl,dt,dd,figure,table{margin:0}
+ul,ol{padding:0;list-style:none}
+::selection{background:var(--ink);color:var(--cream)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.mono{font-family:var(--mono)}
+.lbl{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--sub);font-weight:500}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.sec{border-top:1px solid var(--ink)}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:24px;padding:30px 0 18px;border-bottom:1px solid var(--line)}
+.sec-head h2{font-size:clamp(22px,2.6vw,32px);font-weight:700;letter-spacing:-.02em;line-height:1.35}
+.sec-head .idx{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--sub);white-space:nowrap}
+.lead{font-size:clamp(15px,1.35vw,17px);color:var(--ink-soft);line-height:1.9}
+.small{font-size:13px;color:var(--sub);line-height:1.75}
+.gold{color:var(--c3)}
+
+/* palette signature: six thin bars */
+.palette{display:flex;gap:3px;margin-top:14px}
+.palette i{display:block;width:22px;height:3px}
+.palette i:nth-child(1){background:var(--c1)}
+.palette i:nth-child(2){background:var(--c2)}
+.palette i:nth-child(3){background:var(--c3)}
+.palette i:nth-child(4){background:var(--c4)}
+.palette i:nth-child(5){background:var(--c5)}
+.palette i:nth-child(6){background:var(--c6)}
+
+/* ---------- header ---------- */
+.site-head{position:sticky;top:0;z-index:60;background:rgba(242,238,226,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--ink)}
+.head-in{max-width:var(--max);margin:0 auto;padding:0 var(--pad);height:64px;display:flex;align-items:center;gap:30px}
+.brand{display:flex;align-items:center;gap:11px;white-space:nowrap}
+.brand .mk{width:34px;height:22px;object-fit:contain;flex:0 0 auto}
+.brand b{font-family:var(--mono);font-weight:700;font-size:14.5px;letter-spacing:.24em;display:block;line-height:1.1}
+.brand small{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;color:var(--sub);margin-top:3px}
+.nav{display:flex;gap:24px;margin-left:auto;font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase}
+.nav a{padding:4px 0;border-bottom:1px solid transparent;transition:border-color .2s}
+.nav a:hover{border-color:var(--ink)}
+.head-tel{font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;padding:8px 14px;border:1px solid var(--ink);color:var(--ink);white-space:nowrap}
+.head-tel:hover{background:var(--ink);color:var(--cream)}
+@media(max-width:900px){.nav{display:none}.head-tel{margin-left:auto;font-size:11.5px;padding:6px 10px}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--ink)}
+.hero-in{display:grid;grid-template-columns:1.02fr .98fr;min-height:clamp(520px,64vh,660px)}
+.hero-copy{padding:clamp(40px,6vw,84px) clamp(20px,4vw,56px) clamp(34px,4vw,56px) 0;display:flex;flex-direction:column;justify-content:center}
+.eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.eyebrow .bar{width:44px;height:1px;background:var(--c1)}
+.eyebrow span{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--sub)}
+.hero h1{font-size:clamp(34px,4.4vw,58px);line-height:1.26;letter-spacing:-.035em;font-weight:700;color:var(--ink)}
+.hero h1 em{font-style:normal;color:var(--c1)}
+.hero p.sub{margin-top:22px;max-width:33em;font-size:clamp(14.5px,1.25vw,16.5px);color:var(--ink-soft);line-height:1.92}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:12px 20px;border:1px solid var(--ink);color:var(--ink);background:transparent;cursor:pointer;transition:background .18s,color .18s}
+.btn:hover{background:var(--ink);color:var(--cream)}
+.btn--fill{background:var(--ink);color:var(--cream)}
+.btn--fill:hover{background:var(--c2)}
+.btn--gold{border-color:var(--c3);color:var(--c1)}
+.btn--gold:hover{background:var(--c3);color:#23211E}
+.hero-figure{position:relative;margin:0;min-height:320px}
+.hero-figure img{width:100%;height:100%;object-fit:cover}
+.hero-figure figcaption{position:absolute;left:0;bottom:0;right:0;padding:14px 18px;background:linear-gradient(transparent,rgba(35,33,30,.8));color:#F2EEE2;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em}
+@media(max-width:900px){
+  .hero-in{grid-template-columns:1fr}
+  .hero-copy{padding:38px 0 26px;order:2}
+  .hero-figure{order:1;min-height:260px;max-height:46vh}
+}
+
+/* ---------- stat strip ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line);background:var(--paper)}
+.stat{padding:24px var(--pad);border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat b{display:block;font-family:var(--mono);font-size:clamp(24px,2.6vw,34px);font-weight:600;line-height:1.1;letter-spacing:-.01em}
+.stat:nth-child(1) b{color:var(--c1)}
+.stat:nth-child(2) b{color:var(--c2)}
+.stat:nth-child(3) b{color:var(--c4)}
+.stat:nth-child(4) b{color:var(--c5)}
+.stat b span{display:inline;font-size:.52em;margin-left:2px}
+.stat > span{display:block;margin-top:6px;font-size:12.5px;color:var(--sub)}
+@media(max-width:760px){.stats{grid-template-columns:1fr 1fr}.stat:nth-child(2){border-right:0}.stat:nth-child(1),.stat:nth-child(2){border-bottom:1px solid var(--line)}}
+
+/* ---------- differentiator band ---------- */
+.band{background:var(--ink);color:#EDE8DA;padding:clamp(44px,5.4vw,70px) 0}
+.band .wrap{display:grid;grid-template-columns:.92fr 1.08fr;gap:clamp(26px,4vw,60px);align-items:start}
+.band .tag{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(200,160,73,.7);color:#E4C98C;font-family:var(--mono);font-size:10px;letter-spacing:.2em;padding:5px 10px;margin-bottom:20px}
+.band h2{font-size:clamp(24px,3.1vw,38px);line-height:1.42;letter-spacing:-.03em;font-weight:700;color:#FBF8EE}
+.band h2 em{font-style:normal;color:#E4C98C}
+.band .r p{color:#D9D3C4;font-size:15px;line-height:1.95;max-width:36em}
+.band .pts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+.band .pt{border-top:1px solid rgba(242,238,226,.25);padding-top:12px}
+.band .pt:nth-child(1){border-top-color:var(--c3)}
+.band .pt:nth-child(2){border-top-color:var(--c6)}
+.band .pt:nth-child(3){border-top-color:var(--c1)}
+.band .pt b{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:#E4C98C;font-weight:500}
+.band .pt span{display:block;margin-top:5px;font-size:13px;color:#E7E2D4;line-height:1.7}
+@media(max-width:900px){.band .wrap{grid-template-columns:1fr}.band .pts{grid-template-columns:1fr;gap:12px}}
+
+/* ---------- generic blocks ---------- */
+.body-pad{padding:clamp(34px,4.4vw,58px) 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,4vw,60px)}
+@media(max-width:900px){.two{grid-template-columns:1fr}}
+
+/* ---------- studio specs ---------- */
+.specs{width:100%;border-collapse:collapse;margin-top:20px}
+.specs th,.specs td{border-bottom:1px solid var(--line);padding:13px 0;text-align:left;vertical-align:top;font-size:14px}
+.specs th{width:8.6em;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--sub);font-weight:500;padding-right:16px}
+.specs td{color:var(--ink-soft);overflow-wrap:anywhere}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gal figure{margin:0;position:relative;overflow:hidden;background:#E5E0D2}
+.gal img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3;transition:transform .5s ease}
+.gal figure:hover img{transform:scale(1.02)}
+.gal figure.wide{grid-column:1/-1}
+.gal figure.wide img{aspect-ratio:16/7}
+.gal figcaption{position:absolute;left:0;bottom:0;right:0;padding:22px 10px 8px;background:linear-gradient(transparent,rgba(35,33,30,.72));color:#F4F0E4;font-family:var(--mono);font-size:9.5px;letter-spacing:.09em}
+.addr{background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--c4);padding:22px 24px;margin-top:24px}
+.addr h3{font-size:15px;font-weight:700;margin-bottom:8px}
+.addr p{font-size:13.5px;color:var(--ink-soft);line-height:1.85}
+.addr .steps{margin:14px 0 0;display:grid;gap:7px}
+.addr .steps li{display:flex;gap:10px;font-size:13px;color:var(--ink-soft)}
+.addr .steps i{font-style:normal;font-family:var(--mono);font-size:10px;color:var(--c4);padding-top:2px;min-width:1.6em}
+.addr .fine{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line-2);font-size:12px;color:var(--sub)}
+
+/* ---------- services ---------- */
+.svc{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:28px}
+.svc article{background:var(--paper);padding:clamp(22px,2.6vw,32px);display:flex;flex-direction:column;gap:12px;border-top:3px solid var(--line);position:relative}
+.svc article:nth-child(1){border-top-color:var(--c1)}
+.svc article:nth-child(2){border-top-color:var(--c2)}
+.svc article:nth-child(3){border-top-color:var(--c3)}
+.svc article:nth-child(4){border-top-color:var(--c4)}
+.svc .no{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;font-weight:500}
+.svc article:nth-child(1) .no{color:var(--c1)}
+.svc article:nth-child(2) .no{color:var(--c2)}
+.svc article:nth-child(3) .no{color:#A98428}
+.svc article:nth-child(4) .no{color:var(--c4)}
+.svc h3{font-size:19px;font-weight:700;letter-spacing:-.02em;line-height:1.45}
+.svc .price{font-family:var(--mono);font-size:clamp(19px,2vw,25px);font-weight:600;letter-spacing:-.01em}
+.svc .price small{display:block;font-family:var(--sans);font-size:12px;font-weight:400;color:var(--sub);letter-spacing:0;margin:5px 0 0}
+.svc p{font-size:13.5px;color:var(--ink-soft);line-height:1.85}
+.svc ul{display:grid;gap:5px;margin-top:2px}
+.svc li{font-size:12.5px;color:var(--sub);padding-left:12px;position:relative}
+.svc li::before{content:"";position:absolute;left:0;top:.78em;width:5px;height:1px;background:var(--line-2)}
+@media(max-width:760px){.svc{grid-template-columns:1fr}}
+
+.opts{border-top:1px solid var(--line);margin-top:34px;padding-top:26px}
+.opts h3{font-size:13px;font-family:var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--sub);font-weight:500;margin-bottom:14px}
+.opt-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.opt-grid div{background:var(--cream);padding:14px 16px;position:relative}
+.opt-grid b{display:block;font-size:13px;color:var(--ink-soft);font-weight:500;line-height:1.55;padding-left:11px;position:relative}
+.opt-grid b::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;background:var(--line-2)}
+.opt-grid div:nth-child(6n+1) b::before{background:var(--c1)}
+.opt-grid div:nth-child(6n+2) b::before{background:var(--c2)}
+.opt-grid div:nth-child(6n+3) b::before{background:var(--c3)}
+.opt-grid div:nth-child(6n+4) b::before{background:var(--c4)}
+.opt-grid div:nth-child(6n+5) b::before{background:var(--c5)}
+.opt-grid div:nth-child(6n+6) b::before{background:var(--c6)}
+.opt-grid span{display:block;margin-top:3px;font-family:var(--mono);font-size:12px;color:var(--sub);padding-left:11px}
+@media(max-width:900px){.opt-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.opt-grid{grid-template-columns:1fr}}
+
+/* ---------- artist release program ---------- */
+.arp{margin-top:clamp(40px,5vw,64px);background:var(--paper);border:1px solid var(--line-2);border-left:3px solid var(--c5);padding:clamp(24px,3.4vw,40px)}
+.arp-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:24px}
+.arp-head .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:var(--c5);text-transform:uppercase}
+.arp-head h3{font-size:clamp(21px,2.4vw,28px);font-weight:700;letter-spacing:-.025em;margin-top:6px}
+.arp-head p{font-size:13.5px;color:var(--ink-soft);max-width:34em;line-height:1.85}
+.arp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line-2)}
+.arp-grid article{background:var(--cream);padding:22px 22px 24px;border-top:3px solid var(--line-2)}
+.arp-grid article:nth-child(1){border-top-color:var(--c6)}
+.arp-grid article:nth-child(2){border-top-color:var(--c1)}
+.arp-grid article:nth-child(3){border-top-color:var(--c2)}
+.arp-grid .n{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:var(--sub)}
+.arp-grid h4{font-size:16px;font-weight:700;margin:6px 0 8px;line-height:1.5}
+.arp-grid p{font-size:12.8px;color:var(--ink-soft);line-height:1.85}
+.arp-grid .who{margin-top:12px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--sub)}
+@media(max-width:820px){.arp-grid{grid-template-columns:1fr}}
+.arp-note{margin-top:16px;font-size:12px;color:var(--sub);line-height:1.8}
+
+/* ---------- listen / watch ---------- */
+.vintro{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);padding:clamp(28px,3.6vw,44px) 0 clamp(20px,2.6vw,30px);align-items:start}
+.vintro p{font-size:14.5px;color:var(--ink-soft);line-height:1.95}
+.vintro .side{border-left:1px solid var(--line);padding-left:clamp(18px,2.4vw,28px)}
+.vintro .side b{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:var(--sub);font-weight:500;display:block;margin-bottom:8px}
+.vintro .side p{font-size:12.5px;color:var(--sub);line-height:1.85}
+@media(max-width:800px){.vintro{grid-template-columns:1fr}.vintro .side{border-left:0;border-top:1px solid var(--line);padding:16px 0 0}}
+
+.vfeat{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,22px)}
+@media(max-width:820px){.vfeat{grid-template-columns:1fr}}
+
+.vchips{display:flex;flex-wrap:wrap;gap:8px;margin:clamp(26px,3vw,38px) 0 18px;padding-top:22px;border-top:1px solid var(--line)}
+.vchip{font-family:var(--mono);font-size:11px;letter-spacing:.1em;padding:8px 13px;border:1px solid var(--line-2);background:transparent;color:var(--ink-soft);cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:border-color .15s,color .15s}
+.vchip i{width:6px;height:6px;display:block;background:var(--line-2)}
+.vchip:hover{border-color:var(--ink)}
+.vchip[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--cream)}
+.vchip[aria-pressed="true"] i{background:currentColor}
+.vchip[data-cat="voice"] i{background:var(--c1)} .vchip[data-cat="inst"] i{background:var(--c2)}
+.vchip[data-cat="live"] i{background:var(--c3)} .vchip[data-cat="gugak"] i{background:var(--c4)}
+.vchip[data-cat="atmos"] i{background:var(--c5)} .vchip[data-cat="audition"] i{background:var(--c6)}
+.vchip[aria-pressed="true"] i{background:currentColor}
+
+.vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+@media(max-width:1000px){.vgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.vgrid{grid-template-columns:1fr}}
+
+.vcard{background:var(--cream);display:flex;flex-direction:column;min-width:0}
+.vcard[hidden]{display:none}
+.vcard .frame{position:relative;aspect-ratio:16/9;background:#1B1A17;overflow:hidden;cursor:pointer;border:0;padding:0;width:100%;display:block}
+.vcard .frame img{width:100%;height:100%;object-fit:cover;opacity:.92;transition:opacity .2s,transform .5s}
+.vcard .frame:hover img{opacity:1;transform:scale(1.03)}
+.vcard .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vcard .play{position:absolute;left:14px;bottom:12px;width:38px;height:38px;border:1px solid rgba(242,238,226,.85);background:rgba(35,33,30,.72);display:flex;align-items:center;justify-content:center;color:#F2EEE2;transition:background .18s}
+.vcard .frame:hover .play{background:var(--ink)}
+.vcard .play svg{width:13px;height:13px;margin-left:2px}
+.vcard .dur{position:absolute;right:12px;bottom:12px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:#F2EEE2;background:rgba(35,33,30,.72);padding:2px 7px}
+.vcard .body{padding:16px 18px 20px;display:flex;flex-direction:column;gap:7px;min-width:0}
+.vcard .cat{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;display:flex;align-items:center;gap:7px;color:var(--sub)}
+.vcard .cat i{width:6px;height:6px;display:block;background:currentColor}
+.vcard h3{font-size:15.5px;font-weight:700;line-height:1.5;letter-spacing:-.01em;overflow-wrap:anywhere}
+.vcard .perf{font-size:12.5px;color:var(--sub);line-height:1.7}
+.vcard .go{align-self:flex-start;margin-top:2px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--sub);border-bottom:1px solid var(--line-2);padding-bottom:1px;cursor:pointer;background:none;border-top:0;border-left:0;border-right:0}
+.vcard .go:hover{color:var(--ink);border-color:var(--ink)}
+.vcard[data-cat="voice"] .cat{color:var(--c1)}
+.vcard[data-cat="inst"] .cat{color:var(--c2)}
+.vcard[data-cat="live"] .cat{color:#A98428}
+.vcard[data-cat="gugak"] .cat{color:var(--c4)}
+.vcard[data-cat="atmos"] .cat{color:var(--c5)}
+.vcard[data-cat="audition"] .cat{color:var(--c6)}
+
+.vfeat .vcard{background:var(--paper);border:1px solid var(--line-2);border-top:3px solid var(--c3)}
+.vfeat .vcard:first-child{border-top-color:var(--c1)}
+.vfeat .vcard .body{padding:20px 22px 24px}
+.vfeat .vcard h3{font-size:clamp(17px,1.9vw,21px)}
+.vfeat .vcard .perf{font-size:13px}
+.vfeat .vcard .note{font-size:12.5px;color:var(--ink-soft);line-height:1.8;border-top:1px dashed var(--line-2);padding-top:10px;margin-top:2px}
+.vfeat .badge{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;color:var(--c3);border:1px solid var(--c3);padding:3px 7px;align-self:flex-start}
+
+.vmore{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.vmore p{font-size:12.5px;color:var(--sub);line-height:1.8}
+.vmore .links{display:flex;gap:10px;flex-wrap:wrap}
+.vmore a{font-family:var(--mono);font-size:11px;letter-spacing:.1em;padding:9px 14px;border:1px solid var(--ink);display:inline-flex;align-items:center;gap:6px}
+.vmore a:hover{background:var(--ink);color:var(--cream)}
+
+/* ---------- team ---------- */
+.team-intro{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(24px,3.6vw,54px);align-items:start;padding:clamp(30px,4vw,48px) 0}
+.team-intro h3{font-size:clamp(24px,3vw,36px);line-height:1.42;letter-spacing:-.03em;font-weight:700}
+.team-intro h3 em{font-style:normal;color:var(--c2)}
+.team-intro p{font-size:14.5px;color:var(--ink-soft);line-height:1.95}
+.team-intro .kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:var(--sub);margin-bottom:14px}
+@media(max-width:900px){.team-intro{grid-template-columns:1fr}}
+
+.member{background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--line-2);display:grid;grid-template-columns:132px minmax(0,1fr);gap:0;min-width:0}
+.member + .member{margin-top:14px}
+.member.c1{border-left-color:var(--c1)} .member.c2{border-left-color:var(--c2)} .member.c3{border-left-color:var(--c3)}
+.member.c4{border-left-color:var(--c4)} .member.c5{border-left-color:var(--c5)} .member.c6{border-left-color:var(--c6)}
+.member.feature{background:var(--cream);border-color:var(--line-2);border-left-width:4px}
+.m-photo{background:#E9E4D6;border-right:1px solid var(--line);display:flex;align-items:flex-start;justify-content:center;padding:18px 12px}
+.m-photo img{width:104px;height:104px;object-fit:cover;border-radius:50%;filter:saturate(.94)}
+.m-body{padding:20px 22px 22px;min-width:0}
+.m-top{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.m-name{font-size:19px;font-weight:700;letter-spacing:-.01em;overflow-wrap:anywhere}
+.m-name span{font-size:11.5px;font-weight:400;color:var(--sub);font-family:var(--mono);letter-spacing:.06em;margin-left:6px}
+.m-role{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--sub)}
+.m-lang{display:flex;gap:5px;flex-wrap:wrap;margin-left:auto;max-width:100%}
+.m-lang i{font-style:normal;font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;border:1px solid var(--line-2);color:var(--ink);padding:2px 7px;background:var(--cream)}
+.m-bio{margin-top:10px;font-size:13.2px;color:var(--ink-soft);line-height:1.88}
+.m-proj{margin-top:12px}
+.m-proj .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--sub);text-transform:uppercase}
+.m-proj ul{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;margin-top:7px}
+.m-proj li{font-size:11.8px;color:var(--ink-soft);position:relative;padding-left:11px;line-height:1.6}
+.m-proj li::before{content:"";position:absolute;left:0;top:.78em;width:4px;height:1px;background:var(--line-2)}
+@media(max-width:760px){.m-proj ul{grid-template-columns:1fr}}
+.m-credits{margin-top:14px;padding-top:10px;border-top:1px dashed var(--line-2)}
+.m-credits .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--sub);text-transform:uppercase;display:block;margin-bottom:8px}
+.m-credits ul{display:flex;flex-wrap:wrap;gap:6px}
+.m-credits li{font-family:var(--mono);font-size:9.5px;letter-spacing:.04em;color:var(--ink-soft);background:var(--cream);border:1px solid var(--line);padding:2px 7px}
+.m-ig{margin-top:14px;display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.m-ig q{quotes:none;font-size:13px;color:var(--ink);line-height:1.8;border-left:2px solid var(--line-2);padding-left:12px;flex:1 1 260px;min-width:0}
+.member.c1 .m-ig q{border-left-color:var(--c1)} .member.c2 .m-ig q{border-left-color:var(--c2)}
+.m-ig a{font-family:var(--mono);font-size:10px;letter-spacing:.1em;border:1px solid var(--ink);padding:6px 10px;white-space:nowrap}
+.m-ig a:hover{background:var(--ink);color:var(--cream)}
+@media(max-width:620px){
+  .member{grid-template-columns:1fr}
+  .m-photo{border-right:0;border-bottom:1px solid var(--line);padding:14px;justify-content:flex-start}
+  .m-body{padding:18px}
+  .m-lang{margin-left:0;width:100%;margin-top:6px}
+}
+
+/* credits table (used inside location/contact notes if needed) */
+.credits{margin-top:26px;border:1px solid var(--line);background:var(--paper)}
+.credits table{width:100%;border-collapse:collapse}
+.credits caption{caption-side:top;text-align:left;padding:16px 18px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--sub)}
+.credits th,.credits td{padding:12px 18px;border-bottom:1px solid var(--line);font-size:13px;text-align:left;vertical-align:top}
+.credits thead th{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--sub);font-weight:500;background:var(--cream)}
+.credits tbody tr:last-child td{border-bottom:0}
+
+/* ---------- location ---------- */
+.loc{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(26px,4vw,56px);align-items:start}
+.map{position:relative;background:var(--paper);border:1px solid var(--line);aspect-ratio:4/3;overflow:hidden}
+.map svg{width:100%;height:100%;display:block}
+.map .pin{position:absolute;left:51.5%;top:47%;transform:translate(-50%,-100%)}
+.map .card{position:absolute;left:14px;bottom:14px;right:14px;background:rgba(250,247,236,.95);border:1px solid var(--line);padding:10px 12px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.map .card b{font-size:12.5px}
+.map .card span{font-family:var(--mono);font-size:10px;color:var(--sub);letter-spacing:.06em}
+.map .card a{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--c1);border-bottom:1px solid var(--c1)}
+@media(max-width:900px){.loc{grid-template-columns:1fr}}
+
+/* ---------- contact ---------- */
+.contact{display:grid;grid-template-columns:.72fr 1.28fr;gap:clamp(28px,4vw,60px)}
+.c-side h2{font-size:clamp(22px,2.6vw,30px);letter-spacing:-.03em;line-height:1.5;font-weight:700}
+.c-side p{margin-top:14px;font-size:13.5px;color:var(--ink-soft);line-height:1.9}
+.c-side dl{margin-top:26px;display:grid;gap:0;border-top:1px solid var(--line)}
+.c-side dt{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--sub);margin-top:16px}
+.c-side dd{font-size:13.5px;color:var(--ink-soft);margin-top:2px}
+.c-side a{border-bottom:1px solid var(--line-2)}
+@media(max-width:900px){.contact{grid-template-columns:1fr}}
+
+form.inq{background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--c2);padding:clamp(20px,2.8vw,34px)}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}
+@media(max-width:560px){.f-row{grid-template-columns:1fr}}
+.f-field{display:flex;flex-direction:column;gap:6px}
+.f-field.full{grid-column:1/-1}
+.f-field label,.f-group legend{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--sub)}
+.f-field label b{color:var(--c1);font-weight:500}
+.f-field input,.f-field select,.f-field textarea{
+  font-family:inherit;font-size:13.5px;color:var(--ink);background:var(--cream);
+  border:1px solid var(--line-2);border-radius:0;padding:10px 12px;width:100%;
+}
+.f-field input:focus,.f-field select:focus,.f-field textarea:focus{outline:none;border-color:var(--c2);background:#fff}
+.f-field textarea{min-height:96px;resize:vertical}
+.f-field .hint{font-size:11px;color:var(--sub)}
+.f-group{border:0;padding:0;margin:18px 0 0}
+.f-group legend{padding:0;margin-bottom:8px}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.checks label{display:inline-flex;align-items:center;gap:7px;font-family:var(--sans);font-size:12.5px;letter-spacing:0;text-transform:none;color:var(--ink-soft);border:1px solid var(--line-2);padding:7px 11px;cursor:pointer;background:var(--cream)}
+.checks input{accent-color:var(--c2);margin:0}
+.checks label:has(input:checked){border-color:var(--c2);background:#E7E3D6;color:var(--ink)}
+.f-note{margin-top:16px;font-size:11.5px;color:var(--sub);line-height:1.8}
+.f-actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.result{margin-top:16px;border:1px solid var(--c2);background:#EAEDF0;padding:16px 18px;display:none}
+.result.on{display:block}
+.result h4{font-size:13px;font-weight:700}
+.result pre{white-space:pre-wrap;font-family:var(--mono);font-size:11.5px;line-height:1.75;color:var(--ink-soft);margin:8px 0 0;max-height:220px;overflow:auto}
+.err{color:var(--c1);font-size:11.5px;margin-top:6px;display:none}
+.err.on{display:block}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--ink);background:var(--ink);color:#DDD7C7;margin-top:0}
+.f-in{max-width:var(--max);margin:0 auto;padding:46px var(--pad) 30px;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}
+footer .brand b{color:#FBF8EE}
+footer .brand small{color:#A9A296}
+footer p{font-size:12px;line-height:1.9;color:#BFB9AA}
+footer h5{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#E4C98C;margin-bottom:10px;font-weight:500}
+footer ul{display:grid;gap:5px}
+footer li{font-size:11.5px;color:#C9C3B4}
+.f-bot{max-width:var(--max);margin:0 auto;padding:14px var(--pad) 26px;border-top:1px solid rgba(242,238,226,.18);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.f-bot span{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:#9A9488}
+.f-bot .palette{margin:0}
+@media(max-width:760px){.f-in{grid-template-columns:1fr;gap:22px}}
+
+/* AI concierge widget styles live in ../assets/studio-chat.css (shared with /chat/) */
+</style>
+<link rel="stylesheet" href="../assets/studio-chat.css?v=20261205i">
+</head>
+<body>
+<div class="verbar" style="background:#23211E;color:#F2EEE2;font-family:'Space Grotesk',system-ui,-apple-system,sans-serif;font-size:12px;letter-spacing:.04em;line-height:1.5;padding:7px 16px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;justify-content:center;text-align:center"><span>스튜디오 역대 버전 미리보기 · <b style="font-weight:700">1번</b> · <span style="opacity:.72">14:30 6색 팔레트 + 19편 청취 통합</span></span><span style="display:flex;flex-wrap:wrap;gap:3px;align-items:center"><a href="../v1/" style="display:inline-block;min-width:21px;padding:1px 5px;border-radius:2px;background:#F2EEE2;color:#23211E;text-decoration:none;border:1px solid #F2EEE2;font-weight:700;text-align:center" aria-current="page" title="1번 · 14:30 · 6색 팔레트 + 19편 유튜브 청취 통합본">1</a><a href="../v2/" style="display:inline-block;min-width:21px;padding:1px 5px;border-radius:2px;color:inherit;text-decoration:none;border:1px solid rgba(242,238,226,.38);text-align:center" title="2번 · 15:03 · 메인 슬림화 + 세이지 그린 + 인터뷰 영상 + 아카이브 분리">2</a><a href="../v3/" style="display:inline-block;min-width:21px;padding:1px 5px;border-radius:2px;color:inherit;text-decoration:none;border:1px solid rgba(242,238,226,.38);text-align:center" title="3번 · 15:35 · 모바일 폰트 확대 + 밸런스 엔지니어 1차 윤문">3</a><a href="../v4/" style="display:inline-block;min-width:21px;padding:1px 5px;border-radius:2px;color:inherit;text-decoration:none;border:1px solid rgba(242,238,226,.38);text-align:center" title="4번 · 16:21 · 최종 윤문 원고 순서 반영본">4</a><a href="../v5/" style="display:inline-block;min-width:21px;padding:1px 5px;border-radius:2px;color:inherit;text-decoration:none;border:1px solid rgba(242,238,226,.38);text-align:center" title="5번 · 17:34 · 1차 리뉴얼: Hero 아래 대표 작업 3편 + 창립자 1+5">5</a><a href="../v6/" style="display:inline-block;min-width:21px;padding:1px 5px;border-radius:2px;color:inherit;text-decoration:none;border:1px solid rgba(242,238,226,.38);text-align:center" title="6번 · 18:27 · 2차 슬림 리뉴얼: 영문 히어로 + 클래식 집중 + 주력 2축 + 6인 동일 그리드">6</a></span><a href="../" style="color:#F2EEE2;text-decoration:underline;text-underline-offset:2px">현재 최신(/studio/) 보기 →</a></div>
+
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="#top" aria-label="AUDIOGUY STUDIO 홈">
+      <img class="mk" src="../assets/logo-mark.png" alt="" width="34" height="22">
+      <span><b>AUDIOGUY</b><small>STUDIO · 통의동</small></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="#studio">Studio</a>
+      <a href="#services">Services</a>
+      <a href="#listen">Listen</a>
+      <a href="#team">Engineers</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="head-tel" href="tel:027343348">02·734·3348</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" aria-label="AUDIOGUY STUDIO 소개">
+    <div class="wrap">
+      <div class="hero-in">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="bar"></span><span>Acoustic Recording · 통의동 · Since 2000</span></div>
+          <h1>음반은,<br><em>녹음한 그날의</em><br>결정들로 남습니다.</h1>
+          <p class="sub">서울 통의동, 경복궁 담장 옆의 어쿠스틱 스튜디오입니다. 마이크를 어디에 세울지, 연주자를 어느 자리에 앉힐지, 어느 테이크를 남길지 — 그 판단이 모여 한 장의 음반이 됩니다. 클래식 전문 톤마이스터가 세션에 함께 앉아 소리와 음악을 같이 듣습니다.</p>
+          <div class="hero-cta">
+            <a class="btn btn--fill" href="#contact">녹음 문의</a>
+            <a class="btn" href="#listen">녹음 들어 보기</a>
+          </div>
+          <div class="palette" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <figure class="hero-figure">
+          <img src="../assets/hero-hall.jpg" alt="오디오가이 통의동 스튜디오 메인 홀과 뵈젠도르퍼 그랜드 피아노" fetchpriority="high">
+          <figcaption>MAIN HALL · 뵈젠도르퍼 임페리얼 · 2.7초 자연 잔향</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats" aria-label="스튜디오 주요 수치">
+    <div class="stat"><b>25<span style="font-size:.5em">년</span></b><span>어쿠스틱 레코딩</span></div>
+    <div class="stat"><b>500<span style="font-size:.5em">+</span></b><span>음반 녹음·믹싱·마스터링</span></div>
+    <div class="stat"><b>2.7<span style="font-size:.5em">초</span></b><span>메인 홀의 자연 잔향</span></div>
+    <div class="stat"><b>30<span style="font-size:.5em">인</span></b><span>오케스트라 수용</span></div>
+  </div>
+
+  <!-- ================= DIFFERENTIATOR ================= -->
+  <section class="band" aria-label="클래식 전문 톤마이스터">
+    <div class="wrap">
+      <div class="l">
+        <div class="tag">TONMEISTER IN THE SESSION</div>
+        <h2>소리를 담는 일과<br><em>음악을 듣는 일</em>은<br>다르지 않습니다.</h2>
+      </div>
+      <div class="r">
+        <p>클래식 녹음에서 마이크를 어디에 세울지는 악보를 읽는 일에서 시작합니다. 프레이징이 어디서 열리고, 호흡이 어디서 끊기는지 알아야 그 자리에 마이크를 둘 수 있습니다. 그래서 저희는 세션마다 톤마이스터가 함께 앉아, 연주자와 같은 악보를 보며 녹음을 이끕니다.</p>
+        <div class="pts">
+          <div class="pt"><b>01 / READING</b><span>연주가 시작되기 전에 악보를 읽고, 곡의 구조와 호흡을 먼저 확인합니다.</span></div>
+          <div class="pt"><b>02 / TAKES</b><span>테이크를 고르는 일도 음악적 판단입니다. 연주자와 함께 듣고 정합니다.</span></div>
+          <div class="pt"><b>03 / ROOM</b><span>스튜디오든 콘서트홀이든, 그 방의 소리를 먼저 듣고 마이킹을 설계합니다.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= STUDIO ================= -->
+  <section class="sec" id="studio">
+    <div class="wrap">
+      <div class="sec-head"><h2>스튜디오</h2><span class="idx">STUDIO / 01</span></div>
+      <div class="body-pad two">
+        <div>
+          <p class="lead">경복궁 서쪽 담장을 따라 난 효자로, 국제항운 빌딩 지하 1층에 있습니다. 화이트 몰딩의 홀은 유럽의 오래된 연주장을 옮겨 온 듯 보이지만, 소리를 위해 지은 방입니다. 잔향은 2.7초, 홀 가운데에 뵈젠도르퍼 임페리얼이 있습니다.</p>
+          <table class="specs">
+            <tr><th>Main Hall</th><td>274㎡ · 오케스트라 30인까지 · 자연 잔향 2.7초</td></tr>
+            <tr><th>Piano</th><td>뵈젠도르퍼 임페리얼 92건반 · 정기 조율 상시 유지 · 전속 조율사</td></tr>
+            <tr><th>Control</th><td>7.1.4 Dolby Atmos · 바이노럴 모니터링 · Pyramix 레코딩 시스템</td></tr>
+            <tr><th>Microphones</th><td>DPA · Neumann · Schoeps 등 클래식용 마이크 운용</td></tr>
+            <tr><th>Recording</th><td>스튜디오 녹음 · 공연 실황 · 로케이션(국내외)</td></tr>
+            <tr><th>Address</th><td>서울 종로구 효자로 23, 국제항운 B1 (통의동)</td></tr>
+          </table>
+          <div class="addr">
+            <h3>출입과 주차</h3>
+            <p class="fine" style="margin-top:0;padding-top:0;border-top:0"><strong>주차</strong> — 평일 18시 이전까지 2대(전용 1, 공용 1)입니다. 주말에는 지하 주차장 차단문이 내려가 있어, 완전히 열린 뒤에 진입하시고 약 20초 뒤 다시 닫힙니다. 관객 차량은 건물 주차가 어려워 경복궁 공영주차장 같은 인근 유료주차장을 이용해 주세요. 공연 관계자 차량은 미리 알려 주시면 자리를 확인해 두겠습니다.</p>
+          </div>
+        </div>
+        <div class="gal">
+          <figure class="wide"><img src="../assets/hero-mics.jpg" alt="피아노 앞에 세팅된 바이노럴 마이크와 인공두부 마이크" loading="lazy"><figcaption>BINAURAL &amp; SPACED PAIR · MAIN HALL</figcaption></figure>
+          <figure><img src="../assets/control-room.jpg" alt="통의동 스튜디오 컨트롤룸" loading="lazy"><figcaption>CONTROL ROOM · 7.1.4</figcaption></figure>
+          <figure><img src="../assets/live-choir.jpg" alt="인천시립합창단 공연 실황 녹음 현장" loading="lazy"><figcaption>LIVE RECORDING · INCHEON CITY CHORAL</figcaption></figure>
+          <figure class="wide"><img src="../assets/location-hanbok.jpg" alt="전통 의상을 입은 연주자들의 로케이션 녹음 현장" loading="lazy"><figcaption>LOCATION RECORDING · TRADITIONAL ENSEMBLE</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SERVICES ================= -->
+  <section class="sec" id="services">
+    <div class="wrap">
+      <div class="sec-head"><h2>서비스 &amp; 요금 안내</h2><span class="idx">SERVICES / 02</span></div>
+      <div class="body-pad">
+        <p class="lead" style="max-width:52em">용도와 규모에 따라 단가가 다릅니다. 아래는 기준이 되는 금액이고, 실제 견적은 일정과 편성, 후반 범위를 확인한 뒤 정합니다. 부가세 포함 여부는 항목마다 적어 두었습니다.</p>
+
+        <div class="svc">
+          <article>
+            <span class="no">01 / AUDITION</span>
+            <h3>콩쿨·입시 제출용 촬영녹음</h3>
+            <div class="price">1시간 270,000원 <small>VAT 포함 · 추가 1시간 250,000원</small></div>
+            <p>마이크로 소리를 담고, 고정 카메라 한 대로 연주를 함께 적습니다. 여러 번 녹음하고 그중 원하시는 테이크를 고르시면, 그 테이크의 음원과 영상을 합쳐 한 건으로 드립니다.</p>
+            <ul>
+              <li>테이크를 고르신 뒤 음원·영상 합본 1건</li>
+              <li>영상 추가나 편집본이 필요하면 미리 말씀해 주세요</li>
+              <li>결과물이 필요한 날짜를 예약할 때 함께 알려 주세요</li>
+            </ul>
+          </article>
+
+          <article>
+            <span class="no">02 / ALBUM</span>
+            <h3>음반·음원 녹음</h3>
+            <div class="price">1프로 450,000원 <small>솔로·듀엣 3시간 · VAT 별도 · 후반 별도</small></div>
+            <p>클래식·국악·재즈처럼 마이크로 담는 음악의 음반 녹음입니다. 트리오·콰르텟은 1프로 500,000원, 5~15인은 550,000원, 15인 이상 합창은 650,000원입니다. 편집·믹싱·마스터링은 따로 견적을 내며, 원하시면 같은 팀이 이어서 합니다.</p>
+            <ul>
+              <li>1프로는 3시간입니다 (2023년 11월부터 기준이 바뀌었습니다)</li>
+              <li>MR·악보·클릭 파일은 미리 보내 주세요</li>
+              <li>후반 작업은 녹음 후 두 달 안에 마칩니다</li>
+            </ul>
+          </article>
+
+          <article>
+            <span class="no">03 / PIANO</span>
+            <h3>피아노 조율</h3>
+            <div class="price">정기 조율 포함 <small>지정 조율 200,000원</small></div>
+            <p>스튜디오 피아노는 정기 조율을 계속 받고 있어, 기본 녹음에는 조율 비용이 따로 없습니다. 녹음 전에 지정 조율을 원하시면 전속 조율사가 20만 원에 진행합니다.</p>
+            <ul>
+              <li>뵈젠도르퍼 임페리얼 · 92건반</li>
+              <li>해마다 한 번 전체 조정 기간에는 스튜디오를 쓰실 수 없습니다</li>
+              <li>조율 일정은 예약할 때 함께 확인해 드립니다</li>
+            </ul>
+          </article>
+
+          <article>
+            <span class="no">04 / LIVE</span>
+            <h3>공연 실황 · 로케이션 레코딩</h3>
+            <div class="price">로케이션 1일 3,100,000원부터 <small>규모·후반 범위에 따라 협의</small></div>
+            <p><strong>톤마이스터와 엔지니어 두 사람</strong>이 팀으로 나갑니다. 리허설과 본 공연을 함께 녹음하고, 좋은 대목을 골라 이어 붙입니다. 공연장의 울림과 편성을 먼저 듣고 마이크 자리를 그 자리에서 정합니다.</p>
+            <ul>
+              <li>25년 동안 국내외 콘서트홀에서 해 온 로케이션</li>
+              <li>공연 대관과 실황 녹음·영상 촬영을 함께 진행할 수 있습니다</li>
+              <li>후반(편집·믹싱·마스터링)은 따로 견적을 냅니다</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="opts">
+          <h3>추가 옵션 · 대관</h3>
+          <div class="opt-grid">
+            <div><b>공연·리허설 대관</b><span>3시간 600,000원부터 · 1시간 추가 200,000원 (VAT 별도)</span></div>
+            <div><b>영상 촬영 (고정 1대)</b><span>400,000원 · 대관료 별도</span></div>
+            <div><b>뮤직비디오형 촬영</b><span>곡당 600,000원부터 · 레퍼런스에 따라 협의</span></div>
+            <div><b>편집·믹싱·마스터링</b><span>350,000원/곡 (음원·음반용) · 유튜브용 250,000원</span></div>
+            <div><b>Dolby Atmos 믹싱</b><span>1,200,000원/곡</span></div>
+            <div><b>CD·LP 디자인·제작</b><span>별도 견적</span></div>
+            <div><b>카드·간편결제</b><span>가능 여부를 담당자가 확인해 안내</span></div>
+            <div><b>테이크 추가·심야·주말</b><span>사전 협의로 안내</span></div>
+          </div>
+          <p class="small" style="margin-top:14px">예약금은 총액의 절반이고, 입금이 확인되면 일정이 정해집니다. 잔금은 당일이나 그 전에 결제하십니다. 세금계산서는 사업자등록증과 받으실 이메일을, 현금영수증은 휴대전화번호나 사업자번호를 주시면 발행합니다. 예약 변경은 공연일 7일 전까지 한 번, 환불은 7일 전 100%·6~2일 전 50%·전날과 당일은 어렵습니다(공연 대관 기준).</p>
+        </div>
+
+        <!-- ARTIST RELEASE PROGRAM -->
+        <div class="arp" id="release">
+          <div class="arp-head">
+            <div>
+              <div class="k">Artist Release Program</div>
+              <h3>녹음한 음악이, 발매까지 이어지도록.</h3>
+            </div>
+            <p>녹음이 끝났다고 일이 끝나는 것은 아닙니다. 음원을 세상에 내놓고, 실물 음반을 만들고, 해외까지 보내는 일이 남아 있습니다. 그 과정을 같은 팀에서 이어서 맡습니다.</p>
+          </div>
+          <div class="arp-grid">
+            <article>
+              <div class="n">OPTION 01</div>
+              <h4>글로벌 디지털 음원 유통</h4>
+              <p>Spotify·Apple Music·Melon 등 주요 플랫폼에 음원을 올립니다. 메타데이터 정리와 발매일 조율, 정산까지 함께 합니다.</p>
+              <div class="who">DSP · WORLDWIDE · ALBUM UNIT</div>
+            </article>
+            <article>
+              <div class="n">OPTION 02</div>
+              <h4>국내 · 일본 피지컬 음반</h4>
+              <p>CD와 LP를 만들고 유통합니다. 재킷과 부클릿, 물량과 출고가, 국내·일본 판매처 공급을 앨범마다 정합니다.</p>
+              <div class="who">CD / LP · KR &amp; JP · ALBUM UNIT</div>
+            </article>
+            <article>
+              <div class="n">OPTION 03</div>
+              <h4>낙소스(Naxos) 해외 피지컬</h4>
+              <p>낙소스 유통망을 통해 해외 실물 음반을 냅니다. 클래식 레퍼토리에 강한 경로라, 국내 발매와 함께 설계할 수 있습니다.</p>
+              <div class="who">NAXOS NETWORK · OVERSEAS PHYSICAL</div>
+            </article>
+          </div>
+          <p class="arp-note">유통과 발매는 앨범 단위로 따로 견적을 냅니다. 수수료율·제작비·정산 주기는 앨범마다 협의합니다. 녹음 견적을 낼 때 원하시는 범위를 같이 알려 주시면 한 번에 정리해 드립니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LISTEN / WATCH ================= -->
+  <section class="sec" id="listen">
+    <div class="wrap">
+      <div class="sec-head"><h2>녹음 &amp; 영상</h2><span class="idx">LISTEN / 03</span></div>
+
+      <div class="vintro">
+        <div>
+          <p class="lead">녹음한 소리는, 들어 보시는 편이 빠릅니다. 스튜디오에서 담은 음악과 공연 실황 가운데 일부를 모았습니다. 마음에 드는 카드를 누르면 이 자리에서 영상이 열립니다. 음반으로 발매한 녹음과 콩쿨·입시용 세션, 공간음향 작업까지 함께 두었습니다.</p>
+          <p style="margin-top:14px;font-size:13.5px;color:var(--sub);line-height:1.85">영상은 오디오가이 유튜브 채널에 올라와 있습니다. 스튜디오에서 직접 녹음한 것과 콘서트홀에서 담은 실황이 섞여 있으니, 소리의 결이 어떻게 다른지 비교해 들어 보셔도 좋습니다.</p>
+        </div>
+        <div class="side">
+          <b>이렇게 들으시면 됩니다</b>
+          <p>카드를 누르면 그 자리에서 유튜브 영상이 열립니다. 영상 가운데 재생 표시를 한 번 더 누르면 소리가 나고, 오른쪽 아래 스피커 표시로 음량을 조절하시면 됩니다. 새 창에서 크게 보시려면 카드 아래 ‘YouTube에서 보기’를 눌러 주세요.</p>
+        </div>
+      </div>
+
+          <!-- FEATURED -->
+          <div class="vfeat" aria-label="먼저 들어 볼 녹음">
+          <article class="vcard" data-cat="voice">
+            <button class="frame" type="button" data-yt="Jye7sOafTIw" aria-label="바흐 〈마태수난곡〉 중 ‘Erbarme dich, mein Gott’ — 재생">
+              <img src="https://i.ytimg.com/vi/Jye7sOafTIw/maxresdefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/Jye7sOafTIw/hqdefault.jpg'"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+            </button>
+            <div class="body">
+              <span class="badge">FEATURED</span><span class="cat"><i></i>성악 · 합창</span>
+              <h3>바흐 〈마태수난곡〉 중 ‘Erbarme dich, mein Gott’</h3>
+              <p class="perf">카운터테너 정민호 · 오르간 아렌트 흐로스펠트 · 콩프레리 무지카</p>
+              <p class="note">마태수난곡의 알토 아리아입니다. 통의동 스튜디오에서 성악과 오르간, 바로크 바이올린을 한자리에서 담았습니다.</p>
+              <a class="go" href="https://www.youtube.com/watch?v=Jye7sOafTIw" target="_blank" rel="noopener">YouTube에서 보기 ↗</a>
+            </div>
+          </article>
+          <article class="vcard" data-cat="inst">
+            <button class="frame" type="button" data-yt="ZWd7zvubDA4" aria-label="아르보 패르트 ‘Spiegel im Spiegel’ — 재생">
+              <img src="https://i.ytimg.com/vi/ZWd7zvubDA4/maxresdefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/ZWd7zvubDA4/hqdefault.jpg'"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+            </button>
+            <div class="body">
+              <span class="badge">FEATURED</span><span class="cat"><i></i>기악 · 실내악</span>
+              <h3>아르보 패르트 ‘Spiegel im Spiegel’</h3>
+              <p class="perf">피아노 이유화 · 오디오가이 레이블 《Arvo Pärt Piano Music》</p>
+              <p class="note">1978년 작품입니다. 최소한의 음이 오래 남는 곡으로, 이유화의 피아노 음반에 실렸습니다.</p>
+              <a class="go" href="https://www.youtube.com/watch?v=ZWd7zvubDA4" target="_blank" rel="noopener">YouTube에서 보기 ↗</a>
+            </div>
+          </article>
+          </div>
+
+          <div class="vchips" role="group" aria-label="녹음 분류">
+            <button class="vchip" type="button" data-cat="all" aria-pressed="true"><i></i>전체</button>
+            <button class="vchip" type="button" data-cat="voice" aria-pressed="false"><i></i>성악 · 합창</button>
+            <button class="vchip" type="button" data-cat="inst" aria-pressed="false"><i></i>기악 · 실내악</button>
+            <button class="vchip" type="button" data-cat="live" aria-pressed="false"><i></i>공연 실황</button>
+            <button class="vchip" type="button" data-cat="gugak" aria-pressed="false"><i></i>국악 · 전통</button>
+            <button class="vchip" type="button" data-cat="atmos" aria-pressed="false"><i></i>Dolby Atmos</button>
+            <button class="vchip" type="button" data-cat="audition" aria-pressed="false"><i></i>콩쿨 · 입시</button>
+          </div>
+
+          <div class="vgrid" id="vgrid">
+          <article class="vcard" data-cat="voice">
+            <button class="frame" type="button" data-yt="AQjVMuNCZvQ" aria-label="몬테베르디 ‘Laudate Dominum’ (《Selva morale e spirituale》) — 재생">
+              <img src="https://i.ytimg.com/vi/AQjVMuNCZvQ/maxresdefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/AQjVMuNCZvQ/hqdefault.jpg'"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+            </button>
+            <div class="body">
+              <span class="cat"><i></i>성악 · 합창</span>
+              <h3>몬테베르디 ‘Laudate Dominum’ (《Selva morale e spirituale》)</h3>
+              <p class="perf">바흐 솔리스텐 서울 《Fiori Musicali》</p>
+              
+              <a class="go" href="https://www.youtube.com/watch?v=AQjVMuNCZvQ" target="_blank" rel="noopener">YouTube에서 보기 ↗</a>
+            </div>
+          </article>
+          <article class="vcard" data-cat="voice">
+            <button class="frame" type="button" data-yt="154QrbfImeQ" aria-label="모차르트 〈레퀴엠〉 KV 626 중 ‘Hostias’ — 재생">
+              <img src="https://i.ytimg.com/vi/154QrbfImeQ/maxresdefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/154QrbfImeQ/hqdefault.jpg'"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+            </button>
+            <div class="body">
+              <span class="cat"><i></i>성악 · 합창</span>
+              <h3>모차르트 〈레퀴엠〉 KV 626 중 ‘Hostias’</h3>
+              <p class="perf">콜레기움 보칼레 서울</p>
+              
+              <a class="go" href="https://www.youtube.com/watch?v=154QrbfImeQ" target="_blank" rel="noopener">YouTube에서 보기 ↗</a>
+            </div>
+          </article>
+          <article class="vcard" data-cat="voice">
+            <button class="frame" type="button" data-yt="6WLXHMI2YMo" aria-label="멘델스존 ‘Zum Abendsegen’ WoO.12 — 재생">
+              <img src="https://i.ytimg.com/vi/6WLXHMI2YMo/maxresdefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/6WLXHMI2YMo/hqdefault.jpg'"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+            </button>
+            <div class="body">
+              <span class="cat"><i></i>성악 · 합창</span>
+              <h3>멘델스존 ‘Zum Abendsegen’ WoO.12</h3>
+              <p class="perf">콜레기움 보칼레 서울 《Motets》</p>
+              
+              <a class="go" href="https://www.youtube.com/watch?v=6WLXHMI2YMo" target="_blank" rel="noopener">YouTube에서 보기 ↗</a>
+            </div>
+          </article>
+          <article class="vcard" data-cat="voice">
+            <button class="frame" type="button" data-yt="IY9nuENzLZw" aria-label="브람스 ‘Lerchengesang’ Op.70 No.2 — 재생">
+              <img src="https://i.ytimg.com/vi/IY9nuENzLZw/maxresdefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/IY9nuENzLZw/hqdefault.jpg'"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+            </button>
+            <div class="body">
+              <span class="cat"><i></i>성악 · 합창</span>
+              <h3>브람스 ‘Lerchengesang’ Op.70 No.2</h3>
+              <p class="perf">조규희 · 브람스 가곡</p>
+              
+              <a class="go" href="https://www.youtube.com/watch?v=IY9nuENzLZw" target="_blank" rel="noopener">YouTube에서 보기 ↗</a>
+            </div>
+          </article>
+          <article class="vcard" data-cat="voice">
+            <button class="frame" type="button" data-yt="z6jD8RGfc2w" aria-label="‘제주의 밤: 바람이 들려준 노래’ — 재생">
+              <img src="https://i.ytimg.com/vi/z6jD8RGfc2w/maxresdefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/z6jD8RGfc2w/hqdefault.jpg'"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+            </button>
+            <div class="body">
+              <span class="cat"><i></i>성악 · 합창</span>
+              <h3>‘제주의 밤: 바람이 들려준 노래’</h3>
+              <p class="perf">작곡 신혁진 《야간비행》</p>
+              
+              <a class="go" href="https://www.youtube.com/watch?v=z6jD8RGfc2w" target="_blank" rel="noopener">YouTube에서 보기 ↗</a>
+            </div>
+          </article>
+          <article class="vcard" data-cat="inst">
+            <button class="frame" type="button" data-yt="aFbYRTZw2-4" aria-label="베토벤 현악4중주 11번 Op.95 ‘Serioso’ — Allegro con brio — 재생">
+              <img src="https://i.ytimg.com/vi/aFbYRTZw2-4/maxresdefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/aFbYRTZw2-4/hqdefault.jpg'"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+            </button>
+            <div class="body">
+              <span class="cat"><i></i>기악 · 실내악</span>
+              <h3>베토벤 현악4중주 11번 Op.95 ‘Serioso’ — Allegro con brio</h3>
+              <p class="perf">이니스 앙상블 《Musicae》</p>
+              
+              <a class="go" href="https://www.youtube.com/watch?v=aFbYRTZw2-4" target="_blank" rel="noopener">YouTube에서 보기 ↗</a>
+            </div>
+          </article>
+          <article class="vcard" data-cat="inst">
+            <button class="frame" type="button" data-yt="NfA6ReecS-g" aria-label="베토벤 바이올린 소나타 2번 A장조 Op.12 No.2 — 재생">
+              <img src="https://i.ytimg.com/vi/NfA6ReecS-g/maxresdefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/NfA6ReecS-g/hqdefault.jpg'"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+            </button>
+            <div class="body">
+              <span class="cat"><i></i>기악 · 실내악</span>
+              <h3>베토벤 바이올린 소나타 2번 A장조 Op.12 No.2</h3>
+              <p class="perf">바이올린 박지영 · 피아노 권요안</p>
+              
+              <a class="go" href="https://www.youtube.com/watch?v=NfA6ReecS-g" target="_blank" rel="noopener">YouTube에서 보기 ↗</a>
+            </div>
+          </article>
+          <article class="vcard" data-cat="inst">
+            <button class="frame" type="button" data-yt="cx9WkL7zmN0" aria-label="바흐 ‘Air on the G String’ (관현악 모음곡 3번 BWV 1068) — 재생">
+              <img src="https://i.ytimg.com/vi/cx9WkL7zmN0/maxresdefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/cx9WkL7zmN0/hqdefault.jpg'"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+            </button>
+            <div class="body">
+              <span class="cat"><i></i>기악 · 실내악</span>
+              <h3>바흐 ‘Air on the G String’ (관현악 모음곡 3번 BWV 1068)</h3>
+              <p class="perf">Duo 1685 · 바이올린 김수연 · 첼로 이현정</p>
+              
+              <a class="go" href="https://www.youtube.com/watch?v=cx9WkL7zmN0" target="_blank" rel="noopener">YouTube에서 보기 ↗</a>
+            </div>
+          </article>
+          <article class="vcard" data-cat="live">
+            <button class="frame" type="button" data-yt="YyImz59G0rc" aria-label="베토벤 교향곡 1번 C장조 Op.21 — 4악장 — 재생">
+              <img src="https://i.ytimg.com/vi/YyImz59G0rc/maxresdefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/YyImz59G0rc/hqdefault.jpg'"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+            </button>
+            <div class="body">
+              <span class="cat"><i></i>공연 실황</span>
+              <h3>베토벤 교향곡 1번 C장조 Op.21 — 4악장</h3>
+              <p class="perf">인천시립교향악단</p>
+              
+              <a class="go" href="https://www.youtube.com/watch?v=YyImz59G0rc" target="_blank" rel="noopener">YouTube에서 보기 ↗</a>
+            </div>
+          </article>
+          <article class="vcard" data-cat="live">
+            <button class="frame" type="button" data-yt="HwaOHHDmKC4" aria-label="라벨 ‘치간느(Tzigane)’ — 재생">
+              <img src="https://i.ytimg.com/vi/HwaOHHDmKC4/maxresdefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/HwaOHHDmKC4/hqdefault.jpg'"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+            </button>
+            <div class="body">
+              <span class="cat"><i></i>공연 실황</span>
+              <h3>라벨 ‘치간느(Tzigane)’</h3>
+              <p class="perf">인천시립교향악단 · 바이올린 송지원</p>
+              
+              <a class="go" href="https://www.youtube.com/watch?v=HwaOHHDmKC4" target="_blank" rel="noopener">YouTube에서 보기 ↗</a>
+            </div>
+          </article>
+          <article class="vcard" data-cat="live">
+            <button class="frame" type="button" data-yt="GQTPOYW03kw" aria-label="‘인천근대양악열전 — 달의 기약’ — 재생">
+              <img src="https://i.ytimg.com/vi/GQTPOYW03kw/maxresdefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/GQTPOYW03kw/hqdefault.jpg'"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+            </button>
+            <div class="body">
+              <span class="cat"><i></i>공연 실황</span>
+              <h3>‘인천근대양악열전 — 달의 기약’</h3>
+              <p class="perf">인천 콘서트 챔버</p>
+              
+              <a class="go" href="https://www.youtube.com/watch?v=GQTPOYW03kw" target="_blank" rel="noopener">YouTube에서 보기 ↗</a>
+            </div>
+          </article>
+          <article class="vcard" data-cat="live">
+            <button class="frame" type="button" data-yt="ZTDASYMYR7I" aria-label="공연 실황 라이브 — 《Concert Live》 — 재생">
+              <img src="https://i.ytimg.com/vi/ZTDASYMYR7I/maxresdefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/ZTDASYMYR7I/hqdefault.jpg'"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+            </button>
+            <div class="body">
+              <span class="cat"><i></i>공연 실황</span>
+              <h3>공연 실황 라이브 — 《Concert Live》</h3>
+              <p class="perf">유러피안 재즈 트리오 · 통의동 스튜디오 실황</p>
+              
+              <a class="go" href="https://www.youtube.com/watch?v=ZTDASYMYR7I" target="_blank" rel="noopener">YouTube에서 보기 ↗</a>
+            </div>
+          </article>
+          <article class="vcard" data-cat="gugak">
+            <button class="frame" type="button" data-yt="qz1Gx9Umpeo" aria-label="가야금 독주 — 최옥산제 함동정월류 가야금 산조 — 재생">
+              <img src="https://i.ytimg.com/vi/qz1Gx9Umpeo/maxresdefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/qz1Gx9Umpeo/hqdefault.jpg'"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+            </button>
+            <div class="body">
+              <span class="cat"><i></i>국악 · 전통</span>
+              <h3>가야금 독주 — 최옥산제 함동정월류 가야금 산조</h3>
+              <p class="perf">가야금 정회천</p>
+              
+              <a class="go" href="https://www.youtube.com/watch?v=qz1Gx9Umpeo" target="_blank" rel="noopener">YouTube에서 보기 ↗</a>
+            </div>
+          </article>
+          <article class="vcard" data-cat="gugak">
+            <button class="frame" type="button" data-yt="tYg4yq7TcJQ" aria-label="‘둥그러운 한 기운이 — 노래 부르세 우리 새 회상’ — 재생">
+              <img src="https://i.ytimg.com/vi/tYg4yq7TcJQ/maxresdefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/tYg4yq7TcJQ/hqdefault.jpg'"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+            </button>
+            <div class="body">
+              <span class="cat"><i></i>국악 · 전통</span>
+              <h3>‘둥그러운 한 기운이 — 노래 부르세 우리 새 회상’</h3>
+              <p class="perf">원앙상블 (원불교 서울교구)</p>
+              
+              <a class="go" href="https://www.youtube.com/watch?v=tYg4yq7TcJQ" target="_blank" rel="noopener">YouTube에서 보기 ↗</a>
+            </div>
+          </article>
+          <article class="vcard" data-cat="atmos">
+            <button class="frame" type="button" data-yt="bFOhDgJo0ZI" aria-label="Dolby Atmos Music at Audioguy Studio, Seoul — 재생">
+              <img src="https://i.ytimg.com/vi/bFOhDgJo0ZI/maxresdefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/bFOhDgJo0ZI/hqdefault.jpg'"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+            </button>
+            <div class="body">
+              <span class="cat"><i></i>Dolby Atmos</span>
+              <h3>Dolby Atmos Music at Audioguy Studio, Seoul</h3>
+              <p class="perf">통의동 스튜디오 · 공간음향 작업</p>
+              
+              <a class="go" href="https://www.youtube.com/watch?v=bFOhDgJo0ZI" target="_blank" rel="noopener">YouTube에서 보기 ↗</a>
+            </div>
+          </article>
+          <article class="vcard" data-cat="atmos">
+            <button class="frame" type="button" data-yt="eJpOKF0nZGo" aria-label="국카스텐 ‘사냥’·‘뱀’ Dolby Atmos 버전 발매 인터뷰 — 재생">
+              <img src="https://i.ytimg.com/vi/eJpOKF0nZGo/maxresdefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/eJpOKF0nZGo/hqdefault.jpg'"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+            </button>
+            <div class="body">
+              <span class="cat"><i></i>Dolby Atmos</span>
+              <h3>국카스텐 ‘사냥’·‘뱀’ Dolby Atmos 버전 발매 인터뷰</h3>
+              <p class="perf">국카스텐</p>
+              
+              <a class="go" href="https://www.youtube.com/watch?v=eJpOKF0nZGo" target="_blank" rel="noopener">YouTube에서 보기 ↗</a>
+            </div>
+          </article>
+          <article class="vcard" data-cat="audition">
+            <button class="frame" type="button" data-yt="fJtqxFLoXmg" aria-label="피아노 녹음 — AB 마이크 세팅 — 재생">
+              <img src="https://i.ytimg.com/vi/fJtqxFLoXmg/maxresdefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/fJtqxFLoXmg/hqdefault.jpg'"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+            </button>
+            <div class="body">
+              <span class="cat"><i></i>콩쿨 · 입시</span>
+              <h3>피아노 녹음 — AB 마이크 세팅</h3>
+              <p class="perf">통의동 스튜디오 · 콩쿨·입시용 피아노 레코딩</p>
+              
+              <a class="go" href="https://www.youtube.com/watch?v=fJtqxFLoXmg" target="_blank" rel="noopener">YouTube에서 보기 ↗</a>
+            </div>
+          </article>
+          </div>
+
+          <div class="vmore">
+            <p>여기에 담지 못한 녹음은 유튜브 채널과 레이블 음반 목록에 더 있습니다. 원하시는 곡이 있는지 먼저 확인해 드릴 수도 있습니다.</p>
+            <div class="links">
+              <a href="https://www.youtube.com/@audioguy5395" target="_blank" rel="noopener">유튜브 채널 @audioguy5395 ↗</a>
+              <a href="https://audioguyrecords.com/bbs/board.php?bo_table=label" target="_blank" rel="noopener">레이블 음반 목록 ↗</a>
+            </div>
+          </div>
+    </div>
+  </section>
+
+  <!-- ================= TEAM ================= -->
+  <section class="sec" id="team">
+    <div class="wrap">
+      <div class="sec-head"><h2>Engineer Team</h2><span class="idx">TEAM / 04</span></div>
+
+      <div class="team-intro">
+        <div>
+          <div class="kicker">CLASSICAL TONMEISTER TEAM</div>
+          <h3>악보를 읽고,<br>연주를 듣는<br><em>다섯 사람</em>.</h3>
+        </div>
+        <div>
+          <p>스튜디오의 성격은 결국 사람에게서 나옵니다. 클래식과 국악, 재즈를 현장에서 다뤄 온 엔지니어 다섯 명이 함께 일합니다. 어떤 곡을 어떻게 담을지는 세션마다 이 사람들이 상의해서 정합니다.</p>
+          <p style="margin-top:12px">해외에서 문의하실 때를 위해 엔지니어마다 쓸 수 있는 언어를 적어 두었습니다. 인스타그램이나 메일로 연락하실 때 참고해 주세요.</p>
+        </div>
+      </div>
+
+      <!-- 안범현 -->
+      <article class="member feature c2">
+        <div class="m-photo"><img src="../assets/team-ahn.jpg" alt="안범현 톤마이스터 프로필 사진"></div>
+        <div class="m-body">
+          <div class="m-top">
+            <div class="m-name">안범현<span>Beomhyun “Andy” Ahn</span></div>
+            <div class="m-role">Tonmeister · Studio Head</div>
+            <div class="m-lang" aria-label="지원 언어"><i>한국어</i><i>English</i></div>
+          </div>
+          <p class="m-bio">뉴욕대(NYU) 톤마이스터 전문 자격 석사, The New School Contemporary Music 학사입니다. 뉴욕의 Dolan Studio와 Skillman Music Studio, Atlantic Music Festival에서 클래식 녹음과 아카이빙을 익혔습니다. 2025–2026년 한경아르떼필하모닉·국립오페라단·인천시립교향악단 등 <strong>39건</strong>의 무대를 녹음했고, 지금은 악보를 읽고 세션을 이끄는 일을 맡고 있습니다.</p>
+          <div class="m-proj">
+            <div class="k">Signature Projects</div>
+            <ul>
+              <li>국립오페라단 오페라 실황 (2025–2026)</li>
+              <li>인천시립교향악단 취임연주회·정기연주회</li>
+              <li>한경아르떼필하모닉 ‘더 클래식’ 시리즈</li>
+              <li>야나첵 스트링 콰르텟 · KUNIKO 프로젝트</li>
+            </ul>
+          </div>
+          <div class="m-credits">
+            <span class="k">Selected Recording Credits · 2025–2026</span>
+            <ul>
+              <li>국립오페라단</li><li>인천시립교향악단</li><li>한경아르떼필하모닉</li>
+              <li>인천시립합창단</li><li>고양시립합창단</li><li>KUNIKO 프로젝트</li>
+              <li>야나첵 스트링 콰르텟</li><li>David Chesky</li><li>American Composers Orchestra</li>
+              <li>Atlantic Music Festival</li><li>NYU Orchestra</li><li>Dante Certification</li>
+            </ul>
+          </div>
+          <div class="m-ig">
+            <q>단순히 좋은 소리가 아니라, 연주자와 함께 음악을 이해해 가는 과정.</q>
+            <a href="https://www.instagram.com/audioguyrecords/reel/DXS3HR2id4C/" target="_blank" rel="noopener">인스타그램 인터뷰 보기 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 장혜진 -->
+      <article class="member c4">
+        <div class="m-photo"><img src="../assets/team-jang.jpg" alt="장혜진 사운드 엔지니어 프로필 사진"></div>
+        <div class="m-body">
+          <div class="m-top">
+            <div class="m-name">장혜진<span>Hyejin Jang</span></div>
+            <div class="m-role">Recording Engineer</div>
+            <div class="m-lang" aria-label="지원 언어"><i>한국어</i></div>
+          </div>
+          <p class="m-bio">서울디지털대학교 실용음악과를 졸업했습니다. 前 MONKEYGMG에서 RF(PA) 엔지니어로 일하며 녹음실을 함께 운영했고, 2024년부터 오디오가이 스튜디오와 출장 녹음을 맡고 있습니다. 도쿄필하모닉 내한공연, 국립국악원 국악인 프로젝트, 세종문화회관 발레 음악처럼 장르를 넘나드는 현장을 거쳤습니다.</p>
+          <div class="m-proj">
+            <div class="k">Signature Projects</div>
+            <ul>
+              <li>도쿄필하모닉 내한공연 녹음·믹싱 (2024)</li>
+              <li>국립국악원 국악인 프로젝트</li>
+              <li>세종문화회관 발레 음악 (피아니스트 김태형)</li>
+              <li>광주음악창작소 제작지원 (2024–2025)</li>
+            </ul>
+          </div>
+          <div class="m-credits">
+            <span class="k">Credits</span>
+            <ul><li>Pro Tools 101 · SJA</li><li>고양시립합창단 정기연주회</li><li>이윤석 하모니카 리사이틀</li></ul>
+          </div>
+          <div class="m-ig">
+            <q>소리는 기술로 담지만, 음악은 이해로 완성됩니다.</q>
+            <a href="https://www.instagram.com/audioguyrecords/reel/DXByP0lgEvD/" target="_blank" rel="noopener">인스타그램 인터뷰 보기 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 오정석 -->
+      <article class="member c6">
+        <div class="m-photo"><img src="../assets/team-oh.jpg" alt="오정석 녹음 엔지니어 프로필 사진"></div>
+        <div class="m-body">
+          <div class="m-top">
+            <div class="m-name">오정석<span>Jeongseok Oh</span></div>
+            <div class="m-role">Recording Engineer</div>
+            <div class="m-lang" aria-label="지원 언어"><i>한국어</i></div>
+          </div>
+          <p class="m-bio">백석대학교 사운드엔지니어링을 전공했습니다. 前 고양시 음악창작소 음향감독으로 지역 음악가들의 녹음과 공연 음향을 맡았고, 지금은 오디오가이 스튜디오에서 피아노와 실내악, 밴드 녹음을 담당합니다. 아트팜엘케이 피아노 음원 3부작과 광주음악창작소 협업을 진행했습니다.</p>
+          <div class="m-proj">
+            <div class="k">Signature Projects</div>
+            <ul>
+              <li>아트팜엘케이 피아노 음원 1–3 (2026)</li>
+              <li>광주음악창작소 이관우 콰르텟</li>
+              <li>더늠공작소 · 해드리오 공진단</li>
+              <li>김민성 밴드</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- 박시현 -->
+      <article class="member c5">
+        <div class="m-photo"><img src="../assets/team-park.jpg" alt="박시현 공간음향·녹음 엔지니어 프로필 사진"></div>
+        <div class="m-body">
+          <div class="m-top">
+            <div class="m-name">박시현<span>Sihyun Park</span></div>
+            <div class="m-role">Spatial Audio · Recording Engineer</div>
+            <div class="m-lang" aria-label="지원 언어"><i>한국어</i><i>日本語</i><i>English</i></div>
+          </div>
+          <p class="m-bio">미국 Belmont University에서 오디오 엔지니어링 석사(GPA 3.9/4.0)를 마쳤고, Bournemouth University에서 커뮤니케이션·미디어를, NLCS Jeju를 거쳤습니다. 공간음향과 청각 장면 분석을 연구해 AES·ASA 논문에 공동저자로 참여했습니다. 일본 출장과 Inter BEE 현장 경험이 있어 일본어와 영어로 직접 소통합니다.</p>
+          <div class="m-proj">
+            <div class="k">Signature Projects</div>
+            <ul>
+              <li>프란츠 리스트 체임버 오케스트라 라이브 LP 커팅</li>
+              <li>Inter BEE 2026 · 리토뮤직 공간음향</li>
+              <li>앙상블 하날 · 신기류 공진단</li>
+              <li>카와구치 스튜디오 녹음 (뮤직IP)</li>
+            </ul>
+          </div>
+          <div class="m-credits">
+            <span class="k">Credits</span>
+            <ul><li>AES · ASA 공동저자</li><li>Dolby Atmos</li><li>Pro Tools · Cubase</li></ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- 황수찬 -->
+      <article class="member c1">
+        <div class="m-photo"><img src="../assets/team-hwang.jpg" alt="황수찬 녹음 엔지니어 프로필 사진"></div>
+        <div class="m-body">
+          <div class="m-top">
+            <div class="m-name">황수찬<span>Suchan Hwang</span></div>
+            <div class="m-role">Recording Engineer</div>
+            <div class="m-lang" aria-label="지원 언어"><i>한국어</i></div>
+          </div>
+          <p class="m-bio">추계예술대학교 작곡과를 졸업했습니다(GPA 3.9/4.5). 더하우스콘서트 사운드 엔지니어로 실내악과 성악 공연 실황을 다뤄 왔고, 작곡을 전공한 감각으로 편곡과 악기 배치를 이해하며 녹음합니다. 2026년에는 광주음악창작소 마칭밴드와 성악 음반, 국악 공진단을 맡았습니다.</p>
+          <div class="m-proj">
+            <div class="k">Signature Projects</div>
+            <ul>
+              <li>더하우스콘서트 신년음악회·정기공연 실황</li>
+              <li>김대선 성악 음반 (2026)</li>
+              <li>광주음악창작소 빅보스마칭밴드</li>
+              <li>선율국악예술단 · 정가앙상블 온</li>
+            </ul>
+          </div>
+          <div class="m-credits">
+            <span class="k">Credits</span>
+            <ul><li>추계예술대 작곡</li><li>더하우스콘서트</li><li>공연 실황</li></ul>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= LOCATION ================= -->
+  <section class="sec" id="location">
+    <div class="wrap">
+      <div class="sec-head"><h2>오시는 길</h2><span class="idx">ACCESS / 05</span></div>
+      <div class="body-pad loc">
+        <div>
+          <p class="lead">경복궁역 3-1번 출구로 나와 청와대 방향으로 200m 올라오시면 왼쪽에 국제항운 빌딩이 있습니다. 건물 간판이 작으니 지나치지 않도록 살짝 보시면 됩니다.</p>
+          <table class="specs" style="margin-top:18px">
+            <tr><th>Address</th><td>서울특별시 종로구 효자로 23, 국제항운 B1</td></tr>
+            <tr><th>Subway</th><td>3호선 경복궁역 3-1번 출구 · 도보 3~4분</td></tr>
+            <tr><th>Tel</th><td>02-734-3348</td></tr>
+            <tr><th>Email</th><td>sunha@audioguyrecords.com</td></tr>
+            <tr><th>Parking</th><td>평일 18시 이전 2대 (전용 1 + 공용 1) · 주말 차단문 주의</td></tr>
+            <tr><th>Hours</th><td>예약제 운영 · 상담 10:00–19:00</td></tr>
+          </table>
+        </div>
+        <div class="map" aria-label="스튜디오 위치 약도">
+          <svg viewBox="0 0 640 480" role="img" aria-label="경복궁역에서 스튜디오까지 약도">
+            <rect width="640" height="480" fill="#EDE8DA"/>
+            <path d="M0 330 L640 250" stroke="#D9D3C3" stroke-width="26"/>
+            <path d="M0 330 L640 250" stroke="#C4BDAC" stroke-width="1"/>
+            <path d="M120 0 L210 480" stroke="#D9D3C3" stroke-width="18"/>
+            <path d="M420 0 L360 480" stroke="#E5E0D2" stroke-width="12"/>
+            <rect x="250" y="20" width="200" height="150" fill="#DEE3D6" stroke="#CDD4C6"/>
+            <text x="350" y="100" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="15" fill="#7A7568" letter-spacing="4">GYEONGBOKGUNG</text>
+            <text x="350" y="122" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="12" fill="#8A857A">경복궁</text>
+            <circle cx="180" cy="300" r="8" fill="#2E4A62"/>
+            <circle cx="180" cy="300" r="15" fill="none" stroke="#2E4A62" stroke-width="1" opacity=".45"/>
+            <text x="180" y="336" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="12" fill="#2E4A62">경복궁역 3-1</text>
+            <path d="M196 294 C250 280 290 268 320 258" stroke="#9D4F39" stroke-width="2" fill="none" stroke-dasharray="5 5"/>
+            <rect x="320" y="234" width="54" height="46" fill="#23211E"/>
+            <text x="347" y="262" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="10" fill="#F2EEE2" letter-spacing="1">AG</text>
+            <text x="347" y="300" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="12" fill="#23211E">AUDIOGUY</text>
+          </svg>
+          <div class="card">
+            <div><b>서울 종로구 효자로 23, B1</b><br><span>국제항운 빌딩 · 경복궁역 3-1번 출구 도보 3~4분</span></div>
+            <a href="https://map.naver.com/p/search/%EC%98%A4%EB%94%94%EC%98%A4%EA%B0%80%EC%9D%B4%20%ED%9A%A8%EC%9E%90%EB%A1%9C%2023" target="_blank" rel="noopener">지도 열기 ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section class="sec" id="contact">
+    <div class="wrap">
+      <div class="sec-head"><h2>예약 · 견적 문의</h2><span class="idx">CONTACT / 06</span></div>
+      <div class="body-pad contact">
+        <div class="c-side">
+          <h2>어떤 곡을, 언제, 어디서 담을지 알려 주시면<br>견적과 가능한 일정을<br>함께 정리해 드립니다.</h2>
+          <p>아래 항목을 채워 주시면 담당자가 확인하고 <strong>영업일 기준 하루 안에</strong> 답을 드립니다. 급하신 일은 전화가 가장 빠릅니다.</p>
+          <dl>
+            <dt>Tel</dt><dd><a href="tel:027343348">02-734-3348</a></dd>
+            <dt>Email</dt><dd><a href="mailto:sunha@audioguyrecords.com">sunha@audioguyrecords.com</a></dd>
+            <dt>Web</dt><dd>audioguystudio.com</dd>
+            <dt>Hours</dt><dd>10:00–19:00 (예약제)</dd>
+            <dt>Studio</dt><dd>서울 종로구 효자로 23, 국제항운 B1</dd>
+          </dl>
+          <p class="small" style="margin-top:18px">해외 문의는 English / 日本語로도 가능합니다. 엔지니어별 지원 언어는 위 팀 소개를 참고해 주세요.</p>
+        </div>
+
+        <form class="inq" id="inq" novalidate>
+          <div class="f-row">
+            <div class="f-field">
+              <label for="name">이름 / 단체 <b>*</b></label>
+              <input id="name" name="name" type="text" autocomplete="name" placeholder="홍길동 / ○○앙상블">
+            </div>
+            <div class="f-field">
+              <label for="phone">연락처 <b>*</b></label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="010-0000-0000">
+            </div>
+            <div class="f-field full">
+              <label for="email">이메일</label>
+              <input id="email" name="email" type="email" autocomplete="email" placeholder="name@example.com">
+            </div>
+            <div class="f-field">
+              <label for="type">녹음 유형 <b>*</b></label>
+              <select id="type" name="type">
+                <option value="">선택해 주세요</option>
+                <option>콩쿨·입시 제출용 촬영녹음</option>
+                <option>음반·음원 녹음</option>
+                <option>공연 실황 · 로케이션 레코딩</option>
+                <option>공연·리허설 대관</option>
+                <option>유통·발매 상담</option>
+                <option>기타</option>
+              </select>
+            </div>
+            <div class="f-field">
+              <label for="ens">편성 / 악기</label>
+              <select id="ens" name="ens">
+                <option value="">선택해 주세요</option>
+                <option>솔로 · 듀엣</option>
+                <option>트리오 · 콰르텟</option>
+                <option>5~15인</option>
+                <option>15인 이상 합창 · 오케스트라</option>
+                <option>밴드 · 기타</option>
+              </select>
+            </div>
+            <div class="f-field">
+              <label for="date">희망 날짜</label>
+              <input id="date" name="date" type="date">
+            </div>
+            <div class="f-field">
+              <label for="time">희망 시간</label>
+              <input id="time" name="time" type="time">
+            </div>
+            <div class="f-field full">
+              <label for="msg">문의 내용</label>
+              <textarea id="msg" name="msg" placeholder="곡목·프로그램, 필요한 결과물, 참고하실 사항을 적어 주세요."></textarea>
+              <span class="hint">MR·악보·클릭 파일은 상담 후 메일로 전달해 주시면 됩니다.</span>
+            </div>
+          </div>
+
+          <fieldset class="f-group">
+            <legend>옵션</legend>
+            <div class="checks">
+              <label><input type="checkbox" name="opt" value="피아노 지정 조율 (200,000원)">피아노 지정 조율</label>
+              <label><input type="checkbox" name="opt" value="영상 촬영">영상 촬영</label>
+              <label><input type="checkbox" name="opt" value="후반 작업 (편집·믹싱·마스터링)">후반 작업</label>
+              <label><input type="checkbox" name="opt" value="Dolby Atmos 믹싱">Dolby Atmos</label>
+              <label><input type="checkbox" name="opt" value="카드·간편결제 희망">카드·간편결제 희망</label>
+            </div>
+          </fieldset>
+
+          <fieldset class="f-group">
+            <legend>녹음 후 연계 희망</legend>
+            <div class="checks">
+              <label><input type="checkbox" name="release" value="글로벌 디지털 유통">글로벌 디지털 유통</label>
+              <label><input type="checkbox" name="release" value="국내·일본 피지컬 (CD/LP)">국내·일본 피지컬</label>
+              <label><input type="checkbox" name="release" value="낙소스 해외 피지컬">낙소스 해외 피지컬</label>
+            </div>
+          </fieldset>
+
+          <p class="err" id="err">이름, 연락처, 녹음 유형을 확인해 주세요.</p>
+          <div class="f-actions">
+            <button class="btn btn--fill" type="submit">문의 접수하기</button>
+            <a class="btn" href="tel:027343348">전화로 문의</a>
+          </div>
+          <p class="f-note">‘문의 접수하기’를 누르면 담당자에게 바로 접수되고 접수번호가 발급됩니다. 접수가 지연되면 같은 내용을 메일로 보내실 수 있도록 함께 준비해 드립니다.</p>
+
+          <div class="result" id="result" aria-live="polite">
+            <h4>문의 내용이 정리되었습니다.</h4>
+            <pre id="summary"></pre>
+            <p class="f-note" id="resNote" style="margin:10px 0 0"></p>
+            <div class="f-actions">
+              <a class="btn btn--fill" id="mailto" href="#">메일 앱으로 보내기</a>
+              <button class="btn" type="button" id="copy">내용 복사</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="f-in">
+    <div>
+      <div class="brand" style="margin-bottom:12px">
+        <img class="mk" src="../assets/logo-mark.png" alt="" width="34" height="22">
+        <span><b>AUDIOGUY</b><small>STUDIO · 통의동</small></span>
+      </div>
+      <p>2000년부터 어쿠스틱 음악을 기록해 온 레코딩 스튜디오이자 레이블입니다. 클래식과 국악, 재즈의 소리를 그대로 담는 일을 합니다.</p>
+    </div>
+    <div>
+      <h5>Studio</h5>
+      <ul>
+        <li>서울 종로구 효자로 23, 국제항운 B1</li>
+        <li>T 02-734-3348</li>
+        <li>sunha@audioguyrecords.com</li>
+      </ul>
+    </div>
+    <div>
+      <h5>Menu</h5>
+      <ul>
+        <li><a href="#studio">스튜디오</a></li>
+        <li><a href="#services">서비스 &amp; 요금</a></li>
+        <li><a href="#listen">녹음 &amp; 영상</a></li>
+        <li><a href="#team">엔지니어 팀</a></li>
+        <li><a href="#contact">예약·견적 문의</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="f-bot">
+    <span>© AUDIOGUY INC. ALL RIGHTS RESERVED.</span>
+    <div class="palette" aria-hidden="true" style="margin:0"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <span>PREVIEW 2026-12 · AUDIOGUYSTUDIO.COM</span>
+  </div>
+</footer>
+
+<!-- ================= AI CONCIERGE ================= -->
+<button class="cb-btn" id="cbBtn" aria-label="AI 상담 열기" aria-expanded="false" aria-controls="cb">
+  <span class="dot" aria-hidden="true"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+    <path d="M20 12a7.5 7.5 0 0 1-7.5 7.5H7l-3 2v-4.2A7.5 7.5 0 0 1 3 12a7.5 7.5 0 0 1 7.5-7.5H12A8 8 0 0 1 20 12Z"/>
+    <circle cx="8.5" cy="12" r=".9" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r=".9" fill="currentColor" stroke="none"/><circle cx="15.5" cy="12" r=".9" fill="currentColor" stroke="none"/>
+  </svg>
+</button>
+
+<section class="cb" id="cb" role="dialog" aria-label="AUDIOGUY AI 상담">
+  <div class="cb-mount" id="cbMount"></div>
+</section>
+
+<script src="../assets/studio-bot-client.js?v=20261205h"></script>
+<script src="../assets/studio-chat.js?v=20261205h"></script>
+<script>
+/* ============================================================
+   AI 상담 위젯 + 예약·견적 폼
+   지식베이스: work/audioguy-studio-ai-cs-kb.md
+   챗봇 엔진: ../assets/studio-chat.js (chat/ 단독 페이지와 공유)
+   ============================================================ */
+(function(){
+  const MAIL = "sunha@audioguyrecords.com";
+  const panel = document.getElementById("cb");
+  const btn = document.getElementById("cbBtn");
+  const TEL_FULL = "02-734-3348";
+
+  function openPanel(){ panel.classList.add("open"); btn.setAttribute("aria-expanded","true"); }
+  function closePanel(){ panel.classList.remove("open"); btn.setAttribute("aria-expanded","false"); }
+
+  StudioChat.init({
+    mode: "widget",
+    mount: document.getElementById("cbMount"),
+    closeable: true,
+    onClose: closePanel,
+    backend: { url: "https://audioguy-studio-bot.audioguy.workers.dev" }
+  });
+
+  btn.addEventListener("click", function(){ panel.classList.contains("open") ? closePanel() : openPanel(); });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape") closePanel(); });
+
+  /* ---------- 예약·견적 폼: 챗봇 흐름 / URL 파라미터에서 자동 입력 ---------- */
+  function fillBookingForm(p){
+    const type = document.getElementById("type");
+    const date = document.getElementById("date");
+    const time = document.getElementById("time");
+    const msg  = document.getElementById("msg");
+    const f    = document.getElementById("inq");
+    if(!type || !date || !time) return;
+
+    if(p.type){
+      let matched = false;
+      for(let i=0;i<type.options.length;i++){
+        if(type.options[i].text === p.type){ type.selectedIndex = i; matched = true; break; }
+      }
+      if(!matched && p.type) type.value = p.type;
+    }
+    if(p.date) date.value = p.date;
+    if(p.time) time.value = p.time;
+    if(p.note && msg){
+      msg.value = msg.value ? (p.note + "\n" + msg.value) : p.note;
+    }
+    if(f){
+      f.style.borderColor = "#2E4A62";
+      f.style.boxShadow = "inset 0 0 0 2px #E7E3D6";
+      setTimeout(function(){ f.style.borderColor = ""; f.style.boxShadow = ""; }, 2800);
+    }
+    const contact = document.getElementById("contact");
+    if(contact) contact.scrollIntoView({behavior:"smooth", block:"start"});
+  }
+
+  document.addEventListener("studio-chat:form", function(e){ fillBookingForm(e.detail); });
+
+  (function fromQuery(){
+    const q = new URLSearchParams(location.search);
+    if(!q.get("type") && !q.get("date") && !q.get("note")) return;
+    setTimeout(function(){
+      fillBookingForm({
+        type: q.get("type") || "",
+        date: q.get("date") || "",
+        time: q.get("time") || "",
+        note: q.get("note") || ""
+      });
+    }, 350);
+  })();
+
+  /* ---------- 문의 폼 요약 ---------- */
+  const f = document.getElementById("inq");
+  const err = document.getElementById("err");
+  const result = document.getElementById("result");
+  const summary = document.getElementById("summary");
+  const mailto = document.getElementById("mailto");
+
+  f.addEventListener("submit", function(e){
+    e.preventDefault();
+    const V = id => document.getElementById(id).value.trim();
+    const name = V("name"), phone = V("phone"), type = document.getElementById("type").value;
+    if(!name || !phone || !type){
+      err.classList.add("on");
+      err.scrollIntoView({block:"center", behavior:"smooth"});
+      return;
+    }
+    err.classList.remove("on");
+    const opts = [...f.querySelectorAll('input[name="opt"]:checked')].map(i => i.value);
+    const rel  = [...f.querySelectorAll('input[name="release"]:checked')].map(i => i.value);
+    const preferred = ((V("date") || "-") + " " + (V("time") || "")).trim();
+    const lines = [
+      "[AUDIOGUY STUDIO 문의]",
+      "이름/단체: " + name,
+      "연락처: " + phone,
+      "이메일: " + (V("email") || "-"),
+      "녹음 유형: " + type,
+      "편성/악기: " + (document.getElementById("ens").value || "-"),
+      "희망 일시: " + ((V("date") || "-") + " " + (V("time") || "")).trim(),
+      "옵션: " + (opts.length ? opts.join(", ") : "-"),
+      "녹음 후 연계: " + (rel.length ? rel.join(", ") : "-"),
+      "문의 내용: " + (V("msg") || "-")
+    ];
+    const text = lines.join("\n");
+    summary.textContent = text;
+    mailto.href = "mailto:" + MAIL + "?subject=" + encodeURIComponent("[AUDIOGUY STUDIO] 예약·견적 문의 — " + name) + "&body=" + encodeURIComponent(text);
+    result.classList.add("on");
+    result.scrollIntoView({block:"center", behavior:"smooth"});
+
+    /* 서버 접수(시트 기록 + 담당자 메일 + 접수번호). 실패하면 위의 메일 링크를 그대로 쓴다. */
+    const head = result.querySelector("h4");
+    const resNote = document.getElementById("resNote");
+    const submitBtn = f.querySelector('button[type="submit"]');
+    if(!window.StudioBot) return;
+    if(submitBtn) submitBtn.disabled = true;
+    head.textContent = "접수 중입니다…";
+    resNote.textContent = "";
+
+    StudioBot.inquiry({
+      name: name,
+      phone: phone,
+      email: V("email"),
+      type: type,
+      ensemble: document.getElementById("ens").value,
+      preferred: preferred,
+      options: opts.concat(rel).join(", "),
+      message: V("msg"),
+      locale: (document.documentElement.lang || "ko").slice(0, 2)
+    }).then(function(r){
+      if(r && r.ok && r.receiptId){
+        head.textContent = "접수되었습니다 · 접수번호 " + r.receiptId;
+        resNote.textContent = "담당자가 영업일 1일 이내에 회신드립니다. 같은 내용을 메일로도 남기시려면 아래 버튼을 눌러 주세요.";
+      } else {
+        head.textContent = "문의 내용이 정리되었습니다.";
+        resNote.textContent = "온라인 접수가 지연되어 메일로 보내도록 준비했습니다.";
+      }
+    }).catch(function(){
+      head.textContent = "문의 내용이 정리되었습니다.";
+      resNote.textContent = "온라인 접수가 지연되어 메일로 보내도록 준비했습니다.";
+    }).then(function(){
+      if(submitBtn) submitBtn.disabled = false;
+    });
+  });
+
+  document.getElementById("copy").addEventListener("click", async function(e){
+    const t = summary.textContent;
+    try {
+      await navigator.clipboard.writeText(t);
+      e.target.textContent = "복사되었습니다";
+    } catch(_) {
+      const r = document.createRange();
+      r.selectNodeContents(summary);
+      const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+      document.execCommand("copy");
+      e.target.textContent = "복사되었습니다";
+    }
+    setTimeout(function(){ e.target.textContent = "내용 복사"; }, 1800);
+  });
+})();
+</script>
+
+<script>
+/* preview helper: open a section directly, e.g. index.html?s=team */
+(function(){var m=location.search.match(/[?&]s=([a-z-]+)/);if(!m)return;var t=document.getElementById(m[1]);if(t){setTimeout(function(){t.scrollIntoView();},250);}})();
+</script>
+
+<script>
+/* 녹음 & 영상 — 카드에서 바로 재생, 분류 필터 */
+(function(){
+  document.addEventListener('click', function(e){
+    var f = e.target.closest && e.target.closest('.vcard .frame');
+    if(!f || f.dataset.loaded) return;
+    var id = f.dataset.yt;
+    var ifr = document.createElement('iframe');
+    ifr.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&modestbranding=1&playsinline=1';
+    ifr.title = f.getAttribute('aria-label') || 'YouTube 영상';
+    ifr.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+    ifr.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+    ifr.allowFullscreen = true;
+    f.dataset.loaded = '1';
+    f.innerHTML = '';
+    f.appendChild(ifr);
+    f.style.cursor = 'default';
+  });
+
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.vchip'));
+  chips.forEach(function(ch){
+    ch.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed', c === ch ? 'true' : 'false'); });
+      var cat = ch.dataset.cat;
+      Array.prototype.forEach.call(document.querySelectorAll('#vgrid .vcard'), function(card){
+        card.hidden = !(cat === 'all' || card.dataset.cat === cat);
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
