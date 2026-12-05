@@ -226,18 +226,18 @@
       id: 'specs',
       kw: ['장비', '마이크', '사양', '스피커', 'pyramix', 'atmos', '돌비', '바이노럴', 'equipment', 'microphone', 'spec', 'dolby', '機材', 'マイク', '仕様', 'ドルビー'],
       a: {
-        ko: '메인 홀은 274㎡로 최대 30인 오케스트라를 수용하고 자연 잔향은 2.0초입니다.\n7.1.4 Dolby Atmos와 바이노럴 모니터링, Pyramix 레코딩 시스템을 운영하며 DPA·Neumann·Schoeps 등 클래식 전용 마이크를 현장에 맞춰 배치합니다.',
-        en: 'The main hall is 274 m², holds up to a 30-piece orchestra and has 2.0 seconds of natural reverb.\nWe run 7.1.4 Dolby Atmos, binaural monitoring and a Pyramix recording system, with classical microphones from DPA, Neumann and Schoeps placed for each session.',
-        ja: 'メインホールは274㎡、最大30名のオーケストラを収容し、自然残響は2.0秒です。\n7.1.4 Dolby Atmosとバイノーラルモニタリング、Pyramix録音システムを運用し、DPA・Neumann・Schoepsなどクラシック用マイクを現場に合わせて配置します。'
+        ko: '메인 홀은 274㎡로 최대 30인 오케스트라를 수용하며, 홀의 자연 잔향을 그대로 담습니다.\n7.1.4 Dolby Atmos와 바이노럴 모니터링, Pyramix 레코딩 시스템을 운영하며 DPA·Neumann·Schoeps 등 클래식 전용 마이크를 현장에 맞춰 배치합니다.',
+        en: 'The main hall is 274 m² and holds up to a 30-piece orchestra, recorded with the hall's natural reverb.\nWe run 7.1.4 Dolby Atmos, binaural monitoring and a Pyramix recording system, with classical microphones from DPA, Neumann and Schoeps placed for each session.',
+        ja: 'メインホールは274㎡、最大30名のオーケストラを収容し、ホールの自然な残響をそのまま収録します。\n7.1.4 Dolby Atmosとバイノーラルモニタリング、Pyramix録音システムを運用し、DPA・Neumann・Schoepsなどクラシック用マイクを現場に合わせて配置します。'
       }
     },
     {
       id: 'release',
       kw: ['유통', '발매', '낙소스', 'naxos', '피지컬', '디지털 유통', 'distribution', 'release', 'physical', 'streaming', '流通', 'リリース', '配信', 'フィジカル'],
       a: {
-        ko: '녹음 이후 유통·발매도 연결합니다.\n① 글로벌 디지털 유통(Spotify·Apple Music·Melon 등) ② 국내·일본 피지컬(CD/LP) ③ 낙소스(Naxos) 유통망을 통한 해외 피지컬 발매입니다.\n앨범 단위 별도 견적이고, 수수료율·제작비·정산 주기는 앨범별로 협의합니다. 녹음 견적과 함께 원하시는 범위를 알려 주세요.',
-        en: 'We can also connect the release after recording:\n① global digital distribution (Spotify, Apple Music, Melon and others) ② physical release in Korea and Japan (CD/LP) ③ overseas physical release through the Naxos network.\nDistribution is quoted per album, with fees and settlement terms agreed album by album. Tell us the scope along with the recording quote.',
-        ja: '録音後のリリース・流通もお手伝いします。\n① グローバル配信（Spotify・Apple Music・Melonなど）② 韓国・日本のフィジカル（CD/LP）③ Naxos網を通じた海外フィジカルリリースです。\nアルバム単位の別途お見積りで、手数料率・制作費・精算サイクルはアルバムごとにご相談します。録音のお見積りとあわせてご希望の範囲をお知らせください。'
+        ko: '녹음 이후 유통·발매도 연결합니다.\n① 글로벌 디지털 유통(Spotify·Apple Music·Melon 등) ② 국내·일본 피지컬(CD/LP) ③ 해외 피지컬 유통은 유통사와 제공 범위를 확인한 뒤 상담으로 안내합니다.\n앨범 단위 별도 견적이고, 수수료율·제작비·정산 주기는 앨범별로 협의합니다. 녹음 견적과 함께 원하시는 범위를 알려 주세요.',
+        en: 'We can also connect the release after recording:\n① global digital distribution (Spotify, Apple Music, Melon and others) ② physical release in Korea and Japan (CD/LP) ③ overseas physical release, where we confirm the distributor and scope first and then advise.\nDistribution is quoted per album, with fees and settlement terms agreed album by album. Tell us the scope along with the recording quote.',
+        ja: '録音後のリリース・流通もお手伝いします。\n① グローバル配信（Spotify・Apple Music・Melonなど）② 韓国・日本のフィジカル（CD/LP）③ 海外フィジカルの流通は、流通会社と提供範囲を確認したうえでご案内します。\nアルバム単位の別途お見積りで、手数料率・制作費・精算サイクルはアルバムごとにご相談します。録音のお見積りとあわせてご希望の範囲をお知らせください。'
       }
     },
     {
