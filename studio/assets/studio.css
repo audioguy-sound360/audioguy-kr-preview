@@ -1283,3 +1283,9 @@ a.rel-card:hover{border-color:var(--ink);border-top-color:var(--ink)}
   #team .ivcard .meta b{font-size:14.5px}
   #team .ivcard .meta a{font-size:11px}
 }
+
+/* ROUND 2: hero eyebrow on phones — keep to one or two tight lines */
+@media(max-width:768px){
+  .eyebrow span{font-size:12px;letter-spacing:.1em}
+  .eyebrow{gap:9px}
+}
