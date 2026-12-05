@@ -462,7 +462,13 @@ textarea.f-v{min-height:132px;resize:vertical;line-height:1.8}
   .team{grid-template-columns:1fr 1fr;gap:32px 18px}
   .iv-three{grid-template-columns:1fr;gap:22px}
   .visit{grid-template-columns:1fr;gap:34px}
-  .ai-inline{height:min(62vh,520px);min-height:380px}
+  .ai-inline{height:min(64vh,540px);min-height:380px}
+  /* 인라인 상담창은 폰에서 빠른질문을 한 줄로 가로 스크롤해 대화 자리를 남긴다 */
+  .ai-inline .sc-chipbox{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .ai-inline .sc-chipbox::-webkit-scrollbar{display:none}
+  .ai-inline .sc-chip{white-space:nowrap}
+  /* 푸터 한 줄이 띄워진 상담 버튼에 가리지 않도록 */
+  .foot{padding-bottom:78px}
   /* 서비스 항목: 모바일에서는 2열 × 3행 표 형태로 낮게 정리 (세로 5줄 → 3줄) */
   .disc{
     display:grid;grid-template-columns:1fr 1fr;margin-top:24px;
