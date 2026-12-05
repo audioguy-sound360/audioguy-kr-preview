@@ -25,14 +25,18 @@
   const y = Number(p.get('y') || 0);     // mobile scroll
   const dy = Number(p.get('dy') || 0);   // desktop scroll
   const v = p.get('v') || p.get('cb') || Date.now();  // cache-bust
+  const src = p.get('src') || 'v2.html'; // page to render
+  const only = p.get('only');            // m | d
+  if(only === 'm') document.querySelector('.d').style.display = 'none';
+  if(only === 'd') document.querySelector('.m').style.display = 'none';
   const d = document.getElementById('d'), m = document.getElementById('m');
-  d.src = 'v2.html?v=' + v;
-  m.src = 'v2.html?v=' + v;
+  d.src = src + '?v=' + v;
+  m.src = src + '?v=' + v;
   function apply(){
     try{ d.contentWindow.scrollTo(0, dy); }catch(e){}
     try{ m.contentWindow.scrollTo(0, y); }catch(e){}
-    document.getElementById('dcap').textContent = 'v2 · 1440×900 · y=' + dy;
-    document.getElementById('mcap').textContent = 'v2 · 390×844 · y=' + y;
+    document.getElementById('dcap').textContent = src + ' · 1440×900 · y=' + dy;
+    document.getElementById('mcap').textContent = src + ' · 390×844 · y=' + y;
   }
   d.addEventListener('load', ()=>{ apply(); setTimeout(apply, 600); });
   m.addEventListener('load', apply);
