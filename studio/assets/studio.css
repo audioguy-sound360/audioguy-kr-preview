@@ -910,3 +910,7 @@ footer{border-top:4px solid var(--sage)}
   .eyebrow .sep{display:none}
   .eyebrow .mbr{display:inline}
 }
+
+/* 대표 녹음 3장: 카드 높이가 달라도 YouTube 링크를 아래에 맞춘다 */
+.vfeat .vcard .body{flex:1}
+.vfeat .vcard .go{margin-top:auto}
