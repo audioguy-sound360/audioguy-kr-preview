@@ -122,8 +122,6 @@ p.lead br + span{display:inline-block;margin-top:6px;font-size:12.5px;letter-spa
   border-right:1px solid var(--line);
 }
 .disc li:last-child{border-right:0}
-.note{margin-top:18px;text-align:center;font-size:14.5px;color:var(--sub);line-height:1.9}
-.note span{display:block;margin-top:5px;font-size:13px;letter-spacing:.02em}
 
 /* ---------- figures ---------- */
 figure img{width:100%;height:auto}
@@ -225,7 +223,26 @@ figcaption{
 .iv-card .cap a:hover{color:var(--ink);border-color:var(--ink)}
 
 /* ---------- visit & contact ---------- */
-.visit{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,5vw,70px);margin-top:clamp(24px,3.4vw,40px);align-items:start}
+/* CONTACT US: 주소·문의폼(왼쪽) | 상시 열린 AI 상담(오른쪽) */
+.visit{
+  display:grid;grid-template-columns:1fr;grid-template-areas:"addr" "chat" "form";
+  gap:34px;margin-top:24px;align-items:start;
+}
+.addr{grid-area:addr}
+.ai-side{grid-area:chat;min-width:0}
+.visit .inq{grid-area:form}
+
+.ai-cap{margin:0 0 10px;font-size:11.5px;letter-spacing:.02em;line-height:1.75;color:var(--sub)}
+.ai-cap span{display:inline-block;margin-right:8px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--bronze)}
+.ai-inline{
+  display:flex;flex-direction:column;height:min(72vh,560px);min-height:420px;overflow:hidden;
+  border:1px solid #CFCBC2;background:#fff;box-shadow:0 10px 30px rgba(30,28,25,.06);
+}
+.ai-inline-mount{display:flex;flex:1 1 auto;min-height:0;min-width:0}
+.ai-inline-mount .sc{height:100%}
+/* 상담 창이 화면에 보이면 따라오는 버튼을 숨긴다 */
+.cb-btn{transition:transform .18s,background .18s,opacity .25s}
+.cb-btn.hide{opacity:0;pointer-events:none;transform:translateY(10px)}
 .addr dl{display:grid;grid-template-columns:auto 1fr;gap:0 18px}
 .addr dt{
   font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--bronze);
@@ -298,30 +315,9 @@ textarea.f-v{min-height:132px;resize:vertical;line-height:1.8}
 }
 .f-note{font-size:13px;color:var(--sub);margin-top:10px;line-height:1.8}
 
-.ai-cta{
-  margin-top:clamp(26px,3.4vw,36px);padding:clamp(20px,2.6vw,28px);
-  border:1px solid var(--line-2);background:#FBF9F4;
-}
-.ai-cta .ai-k{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--bronze)}
-.ai-cta .ai-t{margin-top:8px;font-size:18px;font-weight:500;letter-spacing:.01em;color:var(--ink);line-height:1.4}
-.ai-cta .ai-d{margin-top:8px;font-size:14px;line-height:1.85;color:var(--ink-2);word-break:keep-all}
-.ai-cta .btn{margin-top:16px}
-
-/* ---------- footer (원본처럼 밝게, 작은 글자) ---------- */
-.foot{border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0 26px;background:#fff}
-.foot-in{display:grid;grid-template-columns:1.2fr 1.2fr .7fr .9fr;gap:clamp(22px,3.2vw,46px)}
-.f-brand .flogo{width:132px;height:auto}
-.f-brand p{margin-top:14px;font-size:12.5px;line-height:1.95;color:var(--sub)}
-.f-col h5{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--sub-2);margin-bottom:12px;font-weight:500}
-.f-col p,.f-col li{font-size:12.5px;line-height:1.95;color:var(--ink-2)}
-.f-col a:hover{color:var(--bronze)}
-.sns{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:10px;font-size:10.5px;letter-spacing:.04em}
-.sns a{color:var(--sub)}
-.f-bot{
-  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
-  margin-top:clamp(30px,4vw,48px);padding-top:16px;border-top:1px solid var(--line);
-  font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--sub-2);
-}
+/* ---------- footer (맨 아래 한 줄) ---------- */
+.foot{border-top:1px solid var(--line);padding:clamp(26px,3.4vw,38px) 0;background:#fff}
+.f-line{text-align:center;font-size:12.5px;letter-spacing:.02em;line-height:1.8;color:var(--sub)}
 
 /* ============================================================
    PC (861px 이상) : 원본보다 넓은 판과 큰 글자
@@ -338,29 +334,28 @@ textarea.f-v{min-height:132px;resize:vertical;line-height:1.8}
 
   .sec{padding:clamp(64px,7.4vw,118px) 0}
   .sec-head{margin-bottom:clamp(30px,3.6vw,54px)}
-  .sec-head h2{font-size:clamp(24px,1.95vw,30px);letter-spacing:.03em}
+  .sec-head h2{font-size:clamp(26px,2.15vw,31px);letter-spacing:.03em}
   .sec-head--sub{margin:clamp(48px,5.4vw,76px) 0 clamp(16px,2vw,24px)}
-  .sec-head--sub h2{font-size:clamp(21px,1.7vw,25px)}
+  .sec-head--sub h2{font-size:clamp(22px,1.85vw,27px)}
 
-  p.lead{max-width:1040px;font-size:clamp(20px,1.5vw,22px);line-height:2}
-  p.lead--sub{font-size:clamp(18.5px,1.4vw,20px)}
-  p.en{max-width:1040px;font-size:16.5px;line-height:2}
+  p.lead{max-width:1040px;font-size:clamp(22px,1.66vw,24px);line-height:1.98}
+  p.lead--sub{font-size:clamp(19.5px,1.5vw,21.5px)}
+  p.en{max-width:1040px;font-size:17.5px;line-height:2}
   p.lead + p.en{margin-top:22px}
   p.lead br + span{font-size:13.5px}
 
   .disc{max-width:1160px;margin-top:clamp(32px,3.8vw,50px)}
-  .disc li{padding:16px 24px;font-size:14px}
-  .note{margin-top:22px;font-size:16.5px}
-  .note span{font-size:14px}
+  .disc li{padding:16px 24px;font-size:14.5px}
 
   figcaption{margin-top:12px;font-size:13px}
   .tall{max-width:720px;margin-bottom:clamp(34px,3.8vw,50px)}
   .wide{margin-bottom:clamp(34px,3.8vw,50px)}
   .blk{max-width:1040px;margin-top:clamp(30px,3.6vw,48px)}
   .blk h3{font-size:17px;letter-spacing:.08em;margin-bottom:12px}
-  .blk p{font-size:clamp(19px,1.4vw,21px);line-height:2}
-  .blk .en{font-size:16px;margin-top:12px}
+  .blk p{font-size:clamp(20px,1.48vw,22px);line-height:2}
+  .blk .en{font-size:16.5px;margin-top:12px}
   .gal3{gap:16px;margin-top:clamp(34px,4vw,56px)}
+  .gal3 img{aspect-ratio:auto;height:clamp(286px,21vw,336px);object-fit:cover}
   .gal4{gap:14px;margin-top:clamp(24px,3vw,38px)}
 
   /* STUDIO : 글 왼쪽 · 피아노 오른쪽 (원본 studio.php와 같은 2단) */
@@ -368,63 +363,68 @@ textarea.f-v{min-height:132px;resize:vertical;line-height:1.8}
   .studio-2 .tall{grid-column:2;grid-row:1;max-width:none;margin:0}
   .studio-2 .tall img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 46%}
   .studio-txt{grid-column:1;grid-row:1}
-  .studio-txt p.lead{max-width:none;text-align:left;font-size:clamp(18px,1.36vw,20px);line-height:1.95}
+  .studio-txt p.lead{max-width:none;text-align:left;font-size:clamp(19px,1.5vw,21.5px);line-height:1.95}
   .studio-txt .blk{max-width:none;margin:clamp(26px,2.8vw,40px) 0 0;text-align:left}
   .studio-txt .blk h3{margin-bottom:10px}
-  .studio-txt .blk p{font-size:clamp(18px,1.3vw,19.5px)}
-  .studio-txt .blk .en{font-size:15.5px;margin:10px 0 0;max-width:none;text-align:left}
+  .studio-txt .blk p{font-size:clamp(19px,1.45vw,21px)}
+  .studio-txt .blk .en{font-size:16.5px;margin:10px 0 0;max-width:none;text-align:left}
 
   /* LOCATION : 한글·영문 문단을 좌우 2단으로 (원본 studio.php의 두 칸 배치) */
   .loc-txt{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,3.6vw,60px);align-items:start;margin-top:clamp(4px,0.6vw,10px)}
   .loc-txt p.lead,.loc-txt p.en{max-width:none;text-align:left;margin-top:0}
-  .loc-txt p.lead{font-size:clamp(18px,1.34vw,20px)}
-  .loc-txt p.en{font-size:16px}
+  .loc-txt p.lead{font-size:clamp(19px,1.5vw,21.5px)}
+  .loc-txt p.en{font-size:17px}
 
   .vids{gap:32px}
   .vid{padding:16px 16px 20px}
-  .vid h3{font-size:21px}
-  .vid p{font-size:15.5px}
-  .vsub{font-size:13.5px;margin-top:12px}
+  .vid .frame{aspect-ratio:16/10}
+  .vid h3{font-size:22px}
+  .vid p{font-size:16px}
+  .vsub{font-size:14px;margin-top:12px}
 
-  .team{gap:clamp(42px,3.6vw,66px) clamp(24px,2.6vw,46px);margin-top:clamp(34px,4vw,56px)}
-  .tm h3{margin-top:20px;font-size:18px}
+  /* ENGINEERS : 인물 사진이 과하게 커지지 않도록 판을 좁혀 3열 (사진 한 장 약 290px) */
+  .team{max-width:960px;margin:clamp(34px,4vw,56px) auto 0;gap:clamp(38px,3.4vw,58px) clamp(26px,2.8vw,44px)}
+  .tm h3{margin-top:18px;font-size:18.5px}
   .tm h3 span{font-size:12px;margin-top:5px}
-  .tm .role{font-size:15.5px;margin-top:9px}
+  .tm .role{font-size:16px;margin-top:9px}
   .tm .lang{font-size:13px;margin-top:6px}
-  .tm .bio{max-width:344px;margin-top:12px;font-size:15.5px}
+  .tm .bio{max-width:290px;margin-top:12px;font-size:15.5px}
 
   .iv-three{gap:28px;margin-top:clamp(24px,2.6vw,34px)}
   .iv-card .cap{margin-top:12px}
   .iv-card .cap b{font-size:13.5px}
   .iv-card .cap a{font-size:12px}
 
-  .visit{gap:clamp(42px,4.6vw,88px);margin-top:clamp(28px,3.4vw,48px)}
+  /* CONTACT : 주소·문의폼(왼쪽) | 상시 열린 AI 상담(오른쪽) */
+  .visit{
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    grid-template-areas:"addr chat" "form chat";
+    gap:clamp(26px,2.6vw,36px) clamp(30px,4vw,76px);
+    margin-top:clamp(28px,3.4vw,48px);
+  }
+  .ai-side{position:sticky;top:24px}
+  .ai-cap{font-size:12.5px;margin-bottom:12px}
+  .ai-cap span{font-size:11px}
+  .ai-inline{height:clamp(540px,62vh,660px)}
+
   .addr dt{font-size:12.5px;padding:14px 0}
-  .addr dd{font-size:16.5px;padding:13px 0}
-  .addr dd span{font-size:14px;margin-top:5px}
+  .addr dd{font-size:17px;padding:13px 0}
+  .addr dd span{font-size:14.5px;margin-top:5px}
   .map-links{margin-top:22px;gap:20px}
   .map-links a{font-size:13px}
-  .inq-lead{font-size:16.5px;margin-bottom:24px}
+  .inq{padding-top:clamp(20px,2.4vw,30px);border-top:1px solid var(--line)}
+  .inq-lead{font-size:17px;margin-bottom:24px}
   .f-row{grid-template-columns:112px 1fr;gap:22px;padding:13px 0}
   .f-k{font-size:12.5px}
-  .f-v{font-size:17px;padding:11px 14px}
+  .f-v{font-size:17.5px;padding:11px 14px}
   textarea.f-v{min-height:150px}
   .f span{font-size:14px}
   .f-actions{margin-top:22px}
   .btn{font-size:13.5px;padding:15px 26px}
   .f-note{font-size:14px}
-  .ai-cta{padding:clamp(24px,2.6vw,32px)}
-  .ai-cta .ai-k{font-size:12px}
-  .ai-cta .ai-t{font-size:20px;margin-top:10px}
-  .ai-cta .ai-d{font-size:15.5px;margin-top:10px}
 
-  .foot-in{grid-template-columns:1.3fr 1.1fr .7fr 1fr;gap:clamp(24px,3vw,52px)}
-  .f-brand .flogo{width:150px}
-  .f-brand p{margin-top:16px;font-size:13.5px}
-  .f-col h5{font-size:11px;margin-bottom:14px}
-  .f-col p,.f-col li{font-size:13.5px}
-  .sns{gap:10px 18px;font-size:11.5px}
-  .f-bot{font-size:11px;padding-top:18px}
+  .foot{padding:clamp(30px,3.6vw,44px) 0}
+  .f-line{font-size:13px}
 
   .hbtn{font-size:13px;padding:12px 20px}
 }
@@ -432,7 +432,6 @@ textarea.f-v{min-height:132px;resize:vertical;line-height:1.8}
 /* ---------- responsive ---------- */
 @media (max-width:1080px){
   .rel{grid-template-columns:repeat(3,1fr)}
-  .foot-in{grid-template-columns:1fr 1fr}
 }
 @media (max-width:860px){
   .nav,.head-tel{display:none}
@@ -463,6 +462,7 @@ textarea.f-v{min-height:132px;resize:vertical;line-height:1.8}
   .team{grid-template-columns:1fr 1fr;gap:32px 18px}
   .iv-three{grid-template-columns:1fr;gap:22px}
   .visit{grid-template-columns:1fr;gap:34px}
+  .ai-inline{height:min(62vh,520px);min-height:380px}
   /* 서비스 항목: 모바일에서는 2열 × 3행 표 형태로 낮게 정리 (세로 5줄 → 3줄) */
   .disc{
     display:grid;grid-template-columns:1fr 1fr;margin-top:24px;
@@ -483,7 +483,6 @@ textarea.f-v{min-height:132px;resize:vertical;line-height:1.8}
   .f-k{font-size:11px;letter-spacing:.08em}
   .f-v{font-size:16px}
   textarea.f-v{min-height:120px}
-  .foot-in{grid-template-columns:1fr}
   .addr dl{grid-template-columns:1fr;gap:0}
   .addr dt{padding-bottom:2px}
   .addr dd{padding-top:0;border-top:0;padding-bottom:12px}
