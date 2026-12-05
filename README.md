@@ -85,3 +85,11 @@
 - **기록**: 2000=스튜디오·레이블 설립, 500+=자체 발매+외부 제작 참여, Recording Academy=최정훈 대표 이력으로 정리. 확인되지 않은 `아시아 최초 Dolby Atmos 인증`·`국내 최초 바이노럴`·`대한민국 공식 애국가` 문구는 뺐다. 대표 발매작은 오디오가이 레코즈(레이블 목록 링크)·SOUND360(9.1.6 Dolby Atmos)·AudioguysMusic(디지털 유통 상담)로 연결. 해외 피지컬은 `Naxos` 대신 `해외 피지컬 유통 상담`으로 정리(챗봇 폴백 포함).
 - **잔향**: 첫 화면·공간·챗봇 폴백 모두 `메인 홀의 자연 잔향`으로 통일하고 `2.0초/2.7초` 수치를 제거.
 - **아카이브 `/studio/listen/`**: 카드마다 `연주자·작품 / 장소 / 담당`을 같은 순서로 넣고, 중복되던 분야 밴드를 걷어냈다. 썸네일 16:9·재생 버튼 좌하단으로 통일. 레이블 SACD·CD 페이지 6건 연결 — 이유화 아르보 페르트 UHQCD(wr_id=16), 콜레기움 보칼레 《Motets》(46)·모차르트 레퀴엠(13), 바흐솔리스텐 《Fiori Musicali》(7), 이니스 앙상블 《Musicae》(48), 박지영·권요안 베토벤 소나타 SACD(66).
+
+### `/studio/v8/` — 2026-12-06 정리 (문의 메일·CONTACT US·메뉴)
+
+- **문의 메일 주소 통일**: 저장소 전체의 `sunha@audioguyrecords.com`(11개 파일 52곳, `assets/studio-chat.js` 10곳 포함)을 `audioguy@audioguyrecords.com`으로 바꿨다. 챗봇 지식베이스(`audioguy-studio-bot-worker/src/kb-public.md`)가 안내하던 `contact@`도 같은 주소로 통일하고 Worker를 재배포했다.
+- **CONTACT US 폼**: 원본 audioguyrecords.com의 영문 4필드 구조로 교체 — `NAME`(Name or Subject) · `E-MAIL`(Email address to reply to) · `TEL`(+82(0)10-xxxx-xxxx) · `COMMENTS` · `SEND`, 네 칸 모두 `required`. 기존 `희망 날짜/시간/이용 유형/편성`과 리드 문장은 폼에서 뺐다.
+- **제출 경로 유지**: `StudioBot.inquiry()` → Worker `POST /inquiry` → Apps Script 브리지(시트 기록·담당자 메일)와 `mailto:` fallback은 그대로. 챗봇의 폼 자동 입력(`studio-chat:form`, `?type=&date=&time=&note=`)은 `COMMENTS`에 문장으로 합쳐 넣도록 바꿨다.
+- **주소·메뉴**: Visit & Contact와 푸터에서 본사(트윈트리타워) 주소를 뺐다(통의동·SOUND360만). 상단 메뉴는 `ABOUT · STUDIO · ENGINEERS · LISTEN · CONTACT`. 히어로 하단에 `24시간 AI 상담`(챗봇 열기)·`예약 / 문의`(`#contact`) 버튼 2개를 두고, PC·모바일 첫 화면 안에 들어오게 배치했다.
+- **버전 바 제거**: 과거 1~8 비교 바와 관련 CSS·스크립트를 지우고 히어로 높이를 `100svh`로 정리했다(`style.css?v=12.0`).
