@@ -317,6 +317,11 @@ textarea.f-v{min-height:132px;resize:vertical;line-height:1.8}
 .map-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
 .map-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:clamp(14px,1.8vw,20px)}
 .btn--map{font-size:12.5px;letter-spacing:.04em;text-transform:none;padding:13px 20px}
+@media (max-width:620px){
+  /* 지도 버튼 2개가 390px에서도 한 줄에 들어가도록 좁게 */
+  .btn--map{font-size:12px;padding:12px 14px;letter-spacing:.02em;min-width:140px}
+  .map-links{gap:8px}
+}
 
 /* ---------- footer (대표자·사업자 정보 + 저작권) ---------- */
 .foot{border-top:1px solid var(--line);padding:clamp(26px,3.4vw,38px) 0;background:#fff}
