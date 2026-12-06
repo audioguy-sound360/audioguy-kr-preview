@@ -430,8 +430,9 @@ textarea.f-v{min-height:132px;resize:vertical;line-height:1.8}
   /* STUDIO : 글 왼쪽 · 피아노 오른쪽 (원본 studio.php와 같은 2단) — 사진이 글 높이에 맞춰 채운다 */
   .studio-2{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:clamp(32px,3.8vw,56px);align-items:stretch}
   .studio-2 .tall{grid-column:2;grid-row:1;max-width:none;margin:0;display:flex;flex-direction:column;align-items:stretch}
-  /* 피아노 사진: 위(천장)를 덜어내고 아래를 붙여 다리·바퀴·페달이 프레임 안에 온전히 들어오게 */
-  .studio-2 .tall img{flex:1 1 0;min-height:0;height:auto;width:100%;object-fit:cover;object-position:50% 85%}
+  /* 피아노 사진: 위(천장)를 덜어내고 아래를 붙여 다리·바퀴·페달이 프레임 안에 온전히 들어오게.
+     aspect-ratio 0.95 로 두어 판이 넓어져도(1920 등) 위쪽이 잘리지 않게 한다. */
+  .studio-2 .tall img{flex:1 0 auto;aspect-ratio:.95;min-height:0;height:auto;width:100%;object-fit:cover;object-position:50% 85%}
   .studio-2 .tall figcaption{flex:0 0 auto}
   .studio-txt{grid-column:1;grid-row:1}
   .studio-txt p.lead{max-width:none;text-align:left;font-size:22px;line-height:1.8}
