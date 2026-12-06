@@ -705,7 +705,8 @@ textarea.f-v{min-height:132px;resize:vertical;line-height:1.8}
 @media (max-width:768px){
   body{font-size:18px}
 
-  /* 헤더 메뉴 */
+  /* 헤더 메뉴 — 6개 항목을 3+3 두 줄로 가지런히 (글자를 키워도 한 줄에 억지로 넣지 않는다) */
+  .m-nav{display:grid;grid-template-columns:repeat(3,1fr);justify-items:start;align-items:baseline;gap:9px 8px}
   .m-nav a{font-size:13.5px;letter-spacing:.04em;padding-bottom:4px}
 
   /* 섹션 제목 */
