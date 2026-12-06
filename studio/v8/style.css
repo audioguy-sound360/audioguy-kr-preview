@@ -113,13 +113,15 @@ p.lead + p.en{margin-top:18px}
 p.lead br + span{display:inline-block;margin-top:6px;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--bronze)}
 
 /* ---------- disciplines ---------- */
+/* 서비스 5개(RECORDING·LOCATION·VINYL·VIDEO·IMMERSIVE)를 같은 폭 셀로 나란히 */
 .disc{
-  display:flex;flex-wrap:wrap;justify-content:center;margin:clamp(28px,3.6vw,44px) auto 0;max-width:1040px;
+  display:grid;grid-template-columns:repeat(5,1fr);margin:clamp(28px,3.6vw,44px) auto 0;max-width:1040px;
   border-top:1px solid var(--line);border-bottom:1px solid var(--line);
 }
 .disc li{
-  padding:14px clamp(10px,1.6vw,20px);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);
-  border-right:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  padding:14px clamp(6px,1.2vw,16px);font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-2);
+  border-right:1px solid var(--line);word-break:keep-all;
 }
 .disc li:last-child{border-right:0}
 
@@ -302,23 +304,37 @@ textarea.f-v{min-height:132px;resize:vertical;line-height:1.8}
 }
 .f-note{font-size:13px;color:var(--sub);margin-top:10px;line-height:1.8}
 
+/* ---------- visit / map (찾아오시는 길) ---------- */
+.sec--map{padding-bottom:clamp(48px,6vw,80px)}
+.map-addr{
+  margin:0 auto clamp(16px,2vw,24px);text-align:center;
+  font-size:clamp(14px,1.25vw,17px);line-height:1.7;letter-spacing:.02em;color:var(--ink-2);word-break:keep-all;
+}
+.map-box{
+  position:relative;width:100%;height:clamp(300px,40vh,520px);
+  background:#EDEAE3;border:1px solid var(--line-2);overflow:hidden;
+}
+.map-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.map-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:clamp(14px,1.8vw,20px)}
+.btn--map{font-size:12.5px;letter-spacing:.04em;text-transform:none;padding:13px 20px}
+
 /* ---------- footer (대표자·사업자 정보 + 저작권) ---------- */
 .foot{border-top:1px solid var(--line);padding:clamp(26px,3.4vw,38px) 0;background:#fff}
+.f-in{width:100%;max-width:var(--col);margin:0 auto;padding:0 clamp(20px,4vw,48px)}
 .f-biz{
-  display:flex;flex-wrap:wrap;justify-content:center;
-  font-size:12.5px;line-height:1.95;letter-spacing:.01em;color:var(--sub);text-align:center;
+  display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:2px 26px;
+  font-size:13px;line-height:1.95;letter-spacing:.01em;color:var(--sub);text-align:center;
   word-break:keep-all;
 }
-.f-biz span{white-space:nowrap}
-.f-biz span + span::before{content:"·";margin:0 8px;color:#C9C4BA}
+.f-biz > span{white-space:nowrap}
 .f-biz .f-nm{color:var(--ink-2)}
-.f-biz + .f-biz{margin-top:2px}
 .f-biz a{border-bottom:1px solid transparent}
 .f-biz a:hover{color:var(--ink)}
-.f-biz--sub{margin-top:4px;font-size:11.5px;color:var(--sub-2)}
-.f-biz--sub a{color:var(--bronze);border-bottom:1px solid rgba(155,105,85,.35)}
-.f-biz--sub a:hover{color:var(--ink);border-color:var(--ink)}
-.f-line{margin-top:10px;text-align:center;font-size:12.5px;letter-spacing:.02em;line-height:1.8;color:var(--sub);word-break:keep-all}
+.f-s360{color:var(--sub-2)}
+.f-maps{display:inline-flex;align-items:baseline;gap:14px}
+.f-maps a{color:var(--bronze);border-bottom:1px solid rgba(155,105,85,.35)}
+.f-maps a:hover{color:var(--ink);border-color:var(--ink)}
+.f-line{margin-top:12px;text-align:center;font-size:13px;letter-spacing:.02em;line-height:1.8;color:var(--sub);word-break:keep-all}
 
 /* ============================================================
    PC (861px 이상) : 원본보다 넓은 판과 큰 글자
@@ -347,8 +363,8 @@ textarea.f-v{min-height:132px;resize:vertical;line-height:1.8}
   p.lead + p.en{margin-top:14px}
   p.lead br + span{font-size:13px}
 
-  .disc{max-width:1160px;margin-top:clamp(22px,2.4vw,28px)}
-  .disc li{padding:13px 22px;font-size:15px}
+  .disc{max-width:1320px;margin-top:clamp(22px,2.4vw,28px)}
+  .disc li{padding:15px 14px;font-size:15px;line-height:1.35;letter-spacing:.045em}
 
   figcaption{margin-top:10px;font-size:12px}
   .tall{max-width:720px;margin-bottom:clamp(22px,2.4vw,32px)}
@@ -358,7 +374,7 @@ textarea.f-v{min-height:132px;resize:vertical;line-height:1.8}
   .blk p{font-size:22px;line-height:1.8}
   .blk .en{font-size:22px;line-height:1.55;margin-top:8px}
   .gal3{gap:14px;margin-top:clamp(24px,2.6vw,34px)}
-  .gal3 img{aspect-ratio:auto;height:clamp(236px,18.5vw,300px);object-fit:cover}
+  .gal3 img{aspect-ratio:auto;height:clamp(250px,20vw,344px);object-fit:cover}
   .gal4{gap:12px;margin-top:clamp(16px,1.8vw,24px)}
 
   /* STUDIO : 글 왼쪽 · 피아노 오른쪽 (원본 studio.php와 같은 2단) */
@@ -420,15 +436,28 @@ textarea.f-v{min-height:132px;resize:vertical;line-height:1.8}
   .btn{font-size:13px;padding:14px 24px}
   .f-note{font-size:13px}
 
-  .foot{padding:clamp(24px,2.6vw,32px) 0}
-  .f-line{font-size:12px}
-  .f-biz{font-size:12px}
-  .f-biz--sub{font-size:11px}
+  /* STUDIO 섹션만 판을 풀폭으로 (다른 섹션은 1320px 그대로) */
+  .wrap--wide{max-width:1760px;padding-left:clamp(16px,1.7vw,34px);padding-right:clamp(16px,1.7vw,34px)}
+
+  /* VISIT : 지도 */
+  .map-box{height:clamp(380px,46vh,560px)}
+
+  /* 푸터 : 글자를 키우고(15.5px) 폭 제한 없이 넓게 펼침 */
+  .foot{padding:clamp(26px,2.6vw,38px) 0}
+  .f-in{max-width:none;padding:0 clamp(24px,3.4vw,60px)}
+  .f-biz{gap:2px 34px;font-size:15.5px;line-height:1.95}
+  .f-s360{font-size:14.5px}
+  .f-maps{gap:20px}
+  .f-line{font-size:13.5px;margin-top:14px;line-height:1.8}
 
   .hbtn{font-size:12px;padding:11px 18px}
 }
 
 /* ---------- responsive ---------- */
+@media (min-width:861px) and (max-width:1100px){
+  /* 5개 셀이 좁아지는 중간 폭에서는 글자를 한 단계 줄여 한 줄에 넣는다 */
+  .disc li{font-size:13px;padding:14px 8px;letter-spacing:.03em}
+}
 @media (max-width:1080px){
   .rel{grid-template-columns:repeat(3,1fr)}
 }
@@ -479,6 +508,8 @@ textarea.f-v{min-height:132px;resize:vertical;line-height:1.8}
   }
   .disc li:nth-child(odd){border-right:1px solid var(--line)}
   .disc li:nth-child(n+5){border-bottom:0}
+  /* 5번째 항목은 한 줄을 다 쓰고 오른쪽 괘선 없이 */
+  .disc li:last-child{grid-column:1 / -1;border-right:0}
 }
 @media (max-width:620px){
   body{font-size:17px}
@@ -489,14 +520,12 @@ textarea.f-v{min-height:132px;resize:vertical;line-height:1.8}
   .f-v{font-size:16px}
   textarea.f-v{min-height:120px}
   /* 푸터: 모바일은 항목을 한 줄씩 (가운뎃점 없이) */
-  .f-biz{display:block;font-size:11.5px;line-height:1.9}
-  .f-biz span{display:block}
-  .f-biz span + span::before{content:none}
-  .f-biz + .f-biz{margin-top:4px}
-  .f-biz--sub{font-size:11px;margin-top:6px}
-  .f-biz--sub span{display:inline-block;margin:0 6px}
-  .f-biz--sub span:first-child{display:block;margin:0}
-  .f-line{font-size:11.5px;margin-top:8px}
+  .f-biz{display:block;font-size:12.5px;line-height:1.95}
+  .f-biz > span{display:block;white-space:normal}
+  .f-biz > span + span{margin-top:1px}
+  .f-biz > .f-maps{display:flex;justify-content:center;gap:16px;margin-top:4px}
+  .f-s360{font-size:12px}
+  .f-line{font-size:12px;margin-top:10px}
   p.lead{font-size:18px;line-height:1.9}
   p.en{font-size:14px}
   .vid h3{font-size:18px}
