@@ -1,0 +1,2267 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AUDIOGUYS — 소리가 만들어지고, 세계로 보내지고, 현장에서 만납니다 · 오디오가이 통합 사이트 4안</title>
+<meta name="description" content="오디오가이(AUDIOGUYS) 통합 브랜드 허브. 26년의 스튜디오, 음원 유통·레이블, 자체 플러그인, AI 음악 레이블, 그리고 2000년부터 이어 온 커뮤니티를 하나의 이름으로. 도브테일 브랜드 자료 기반 4안.">
+<meta name="theme-color" content="#323232">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Noto+Serif+KR:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* ============================================================
+   AUDIOGUYS · v4 — Dovetail brand system
+   paper #FFFFFF / panel #F7F7F7 / ink #323232 / grey #929292
+   rule #D5D5D5 / black #000 / marker #E7E400
+   serif: Cormorant Garamond + Noto Serif KR (≈ MDLorien + NotoSerifKR)
+   sans : Pretendard (≈ MDUI / AppleSDGothicNeo)
+   ============================================================ */
+:root{
+  --paper:#FFFFFF; --panel:#F7F7F7; --panel-2:#F2F2F0;
+  --ink:#323232; --ink-soft:#4A4A4A; --grey:#929292; --rule:#D5D5D5;
+  --black:#000000; --marker:#E7E400;
+  --serif:'Cormorant Garamond','Noto Serif KR',serif;
+  --sans:'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif;
+  --wrap:1640px; --pad:56px;
+  --header-h:78px; --strip-h:44px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-weight:400;font-size:15px;line-height:1.78;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+body.locked{overflow:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+::selection{background:var(--marker);color:var(--black)}
+.sr{position:absolute;left:-9999px;top:0}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+.pc-only{display:inline}
+.mb-only{display:none}
+
+/* ── type atoms ───────────────────────────────────────── */
+.label{
+  font-size:11px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--grey);line-height:1.6;
+}
+.label-ink{color:var(--ink)}
+.serif{font-family:var(--serif);font-weight:300;letter-spacing:-.01em}
+.mark{background:linear-gradient(transparent 58%, var(--marker) 58%, var(--marker) 94%, transparent 94%);padding:0 .1em}
+.rule{border-top:1px solid var(--rule)}
+.hair{height:1px;background:var(--rule);border:0;margin:0}
+.src{
+  font-size:11.5px;line-height:1.7;color:var(--grey);letter-spacing:.01em;
+}
+.src b{font-weight:500;color:var(--ink-soft)}
+
+/* ── header ───────────────────────────────────────────── */
+header#hd{
+  position:sticky;top:0;z-index:40;background:rgba(255,255,255,.95);
+  border-bottom:1px solid var(--rule);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+.nav-bar{display:flex;align-items:center;gap:34px;height:78px}
+.brand{display:flex;flex-direction:column;gap:2px;flex-shrink:0;line-height:1.15}
+.brand-logo{
+  font-family:var(--serif);font-weight:400;font-size:27px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--ink);
+}
+.brand-sub{font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--grey)}
+.nav{display:flex;align-items:center;gap:26px;margin-left:auto;flex-wrap:nowrap}
+.nav a{
+  font-size:13px;letter-spacing:.02em;color:var(--ink-soft);white-space:nowrap;
+  padding:6px 0;border-bottom:1px solid transparent;transition:color .15s,border-color .15s;
+}
+.nav a:hover{color:var(--black);border-bottom-color:var(--ink)}
+.nav a.is-on{color:var(--black);border-bottom-color:var(--ink)}
+.nav-right{display:flex;align-items:center;gap:10px;flex-shrink:0;margin-left:10px}
+.btn-line{
+  font-size:12px;letter-spacing:.04em;padding:9px 16px;border:1px solid var(--ink);
+  border-radius:0;background:transparent;transition:background .15s,color .15s;white-space:nowrap;
+}
+.btn-line:hover{background:var(--ink);color:#fff}
+.btn-fill{
+  font-size:12px;letter-spacing:.04em;padding:10px 18px;background:var(--black);color:#fff;
+  border:1px solid var(--black);white-space:nowrap;transition:background .15s;
+}
+.btn-fill:hover{background:var(--ink)}
+
+/* ── sticky strip ─────────────────────────────────────── */
+.strip{
+  position:sticky;top:78px;z-index:35;background:rgba(247,247,247,.96);
+  border-bottom:1px solid var(--rule);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+.strip-in{
+  max-width:var(--wrap);margin:0 auto;padding:0 var(--pad);height:44px;
+  display:flex;align-items:center;gap:22px;overflow-x:auto;scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;
+}
+.strip-in::-webkit-scrollbar{display:none}
+.strip-in .pill{
+  font-size:12px;letter-spacing:.02em;color:var(--grey);white-space:nowrap;
+  padding:4px 0;border-bottom:1px solid transparent;transition:color .15s,border-color .15s;
+}
+.strip-in .pill:hover{color:var(--ink)}
+.strip-in .pill[aria-current="true"]{color:var(--black);border-bottom-color:var(--black)}
+.strip-in .sp{width:1px;height:12px;background:var(--rule);flex-shrink:0}
+.strip-in .mark-pill[aria-current="true"]{border-bottom-color:var(--marker);box-shadow:inset 0 -7px 0 -3px var(--marker)}
+
+/* ── section frame ────────────────────────────────────── */
+main{display:block}
+section[id],div[id]{scroll-margin-top:132px}
+.sec{padding:76px 0 0}
+.sec-pad{padding-bottom:76px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;padding-bottom:22px}
+.sec-head h2{
+  font-family:var(--serif);font-weight:300;font-size:clamp(30px,3.1vw,50px);
+  line-height:1.18;letter-spacing:-.015em;margin:10px 0 0;color:var(--ink);max-width:22em;
+}
+.sec-head .right{text-align:right;flex-shrink:0;padding-bottom:4px}
+.sec-head .right .sub{display:block;font-size:12px;color:var(--grey);letter-spacing:.02em}
+.num-block{
+  width:46px;height:46px;background:var(--black);color:#fff;display:grid;place-items:center;
+  font-size:13px;font-weight:500;letter-spacing:.06em;flex-shrink:0;
+}
+
+/* ── hero ─────────────────────────────────────────────── */
+.hero{padding-top:34px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.hero-main{padding:54px 56px 50px 0;border-right:1px solid var(--rule);min-width:0}
+.hero h1{
+  font-family:var(--serif);font-weight:300;font-size:clamp(40px,4.9vw,86px);
+  line-height:1.06;letter-spacing:-.022em;margin:20px 0 0;color:var(--ink);
+}
+.hero h1 em{font-style:normal;background:linear-gradient(transparent 64%,var(--marker) 64%,var(--marker) 92%,transparent 92%)}
+.hero-lead{
+  margin:26px 0 0;max-width:34em;font-size:15.5px;line-height:1.95;color:var(--ink-soft);
+}
+.band-dark{
+  margin:32px 0 0;background:var(--black);color:#fff;display:flex;align-items:stretch;
+  font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+}
+.band-dark .cell{flex:1;display:flex;align-items:center;gap:12px;padding:15px 20px;min-width:0}
+.band-dark .cell + .cell{border-left:1px solid #3a3a3a}
+.band-dark .arw{color:#8a8a8a;font-size:13px;letter-spacing:0}
+.band-dark b{font-weight:500;letter-spacing:.18em;white-space:nowrap}
+.band-dark span.ko{font-family:var(--sans);font-size:12.5px;letter-spacing:.01em;text-transform:none;color:#c9c9c9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero-cta{display:flex;align-items:center;gap:14px;margin-top:30px;flex-wrap:wrap}
+.btn-dark{background:var(--black);color:#fff;padding:14px 26px;font-size:13px;letter-spacing:.03em;border:1px solid var(--black);transition:background .15s}
+.btn-dark:hover{background:var(--ink)}
+.btn-ghostl{background:transparent;color:var(--ink);padding:13px 24px;font-size:13px;border:1px solid var(--rule);transition:border-color .15s}
+.btn-ghostl:hover{border-color:var(--ink)}
+.hero-side{padding:44px 0 44px 44px;display:flex;flex-direction:column;min-width:0;background:var(--panel)}
+.side-k{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}
+.cover{border-top:1px solid var(--ink);padding-top:16px}
+.cover .cat{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--grey)}
+.cover h2{
+  font-family:var(--serif);font-weight:400;font-size:clamp(20px,1.75vw,27px);line-height:1.3;
+  letter-spacing:-.01em;margin:10px 0 10px;color:var(--ink);
+}
+.cover p{margin:0;font-size:13px;line-height:1.8;color:var(--grey)}
+.cover-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;font-size:11.5px;color:var(--grey)}
+.hero-list{margin-top:26px;border-top:1px solid var(--rule)}
+.hero-list button{display:flex;gap:14px;width:100%;text-align:left;padding:11px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.hero-list .d{font-size:11px;color:var(--grey);letter-spacing:.03em;flex-shrink:0;width:44px}
+.hero-list .t{font-size:13.5px;line-height:1.5;color:var(--ink-soft);transition:color .15s}
+.hero-list button:hover .t{color:var(--black)}
+.side-foot{margin-top:auto;padding-top:22px}
+.side-foot a{font-size:12px;letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:3px}
+
+/* ── ad slots ─────────────────────────────────────────── */
+.ad-slot{
+  position:relative;border:1px solid var(--rule);background:
+    repeating-linear-gradient(135deg, #FBFBFB 0 10px, #F6F6F6 10px 20px);
+  display:flex;align-items:center;justify-content:space-between;gap:18px;
+  padding:16px 20px;color:var(--grey);
+}
+.ad-slot .ad-k{font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--grey);white-space:nowrap}
+.ad-slot .ad-t{display:block;font-size:13px;color:var(--ink-soft);letter-spacing:.02em}
+.ad-slot .ad-s{display:block;font-size:11px;color:var(--grey);margin-top:2px}
+.ad-slot .ad-cta{font-size:11.5px;border:1px solid var(--rule);padding:7px 13px;white-space:nowrap;background:#fff;transition:border-color .15s,color .15s}
+.ad-slot .ad-cta:hover{border-color:var(--ink);color:var(--ink)}
+.ad-wide{margin-top:28px;min-height:96px}
+.ad-square{flex-direction:column;align-items:flex-start;justify-content:center;min-height:250px;gap:6px;padding:22px}
+.ad-square .ad-body{width:100%}
+.ad-square .ad-cta{margin-top:10px}
+
+/* ── about ────────────────────────────────────────────── */
+.about-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:64px;align-items:start;padding-top:8px}
+.about-lede p{margin:0 0 18px;font-size:15.5px;line-height:2;color:var(--ink-soft)}
+.about-lede p strong{font-weight:500;color:var(--ink)}
+.about-lede .big{
+  font-family:var(--serif);font-weight:300;font-size:clamp(21px,1.9vw,29px);line-height:1.62;
+  color:var(--ink);margin:0 0 24px;letter-spacing:-.01em;
+}
+.figures{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--rule);border-left:1px solid var(--rule)}
+.fig{padding:22px 20px 20px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);background:var(--paper)}
+.fig .v{font-variant-numeric:lining-nums;display:block;font-family:var(--serif);font-weight:300;font-size:clamp(26px,2.4vw,38px);line-height:1.05;letter-spacing:-.02em;color:var(--ink)}
+.fig .v small{font-family:var(--sans);font-size:11px;letter-spacing:.02em;color:var(--grey);margin-left:3px}
+.fig .k{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--grey);margin-top:9px}
+.fig .s{display:block;font-size:11.5px;line-height:1.55;color:var(--grey);margin-top:7px}
+.quote-band{background:var(--black);color:#fff;margin-top:56px;padding:44px 48px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:40px;align-items:start}
+.quote-band .qk{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:#8f8f8f;padding-top:8px;white-space:nowrap}
+.quote-band blockquote{
+  margin:0;font-family:var(--serif);font-weight:300;font-size:clamp(20px,2.05vw,31px);line-height:1.5;
+  letter-spacing:-.01em;color:#fff;
+}
+.quote-band .who{display:block;margin-top:18px;font-family:var(--sans);font-size:12px;letter-spacing:.04em;color:#9a9a9a}
+
+/* ── direction ────────────────────────────────────────── */
+.band-panel{background:var(--panel);margin-top:0;padding:70px 0 78px}
+.found{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--ink)}
+.found article{padding:26px 30px 30px 0;border-right:1px solid var(--rule);min-width:0}
+.found article:last-child{border-right:0;padding-right:0}
+.found article:not(:first-child){padding-left:30px}
+.found .n{font-size:11px;letter-spacing:.2em;color:var(--grey)}
+.found h3{font-family:var(--serif);font-weight:400;font-size:clamp(21px,1.8vw,27px);line-height:1.3;margin:14px 0 6px;letter-spacing:-.01em}
+.found .en{display:block;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--grey);margin-bottom:14px}
+.found p{margin:0;font-size:13.5px;line-height:1.9;color:var(--ink-soft)}
+.found .q{margin-top:16px;font-size:12.5px;line-height:1.8;color:var(--grey);border-left:2px solid var(--marker);padding-left:12px}
+
+.transition{margin-top:52px;border:1px solid var(--ink);display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.transition .step{padding:26px 28px;border-right:1px solid var(--rule)}
+.transition .step:last-child{border-right:0;background:var(--black);color:#fff}
+.transition .k{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--grey)}
+.transition .step:last-child .k{color:#9a9a9a}
+.transition .v{font-family:var(--serif);font-size:clamp(22px,2vw,30px);font-weight:300;margin:10px 0 8px;letter-spacing:-.01em}
+.transition .step p{margin:0;font-size:12.5px;line-height:1.8;color:var(--ink-soft)}
+.transition .step:last-child p{color:#c8c8c8}
+.dirmid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:64px;margin-top:56px;align-items:start}
+.translate3{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.translate3 li{display:grid;grid-template-columns:38px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--rule)}
+.translate3 .n{font-family:var(--serif);font-size:20px;color:var(--grey);line-height:1.3}
+.translate3 b{display:block;font-weight:500;font-size:13.5px;margin-bottom:3px}
+.translate3 span.t{font-size:12.5px;color:var(--grey);line-height:1.7}
+.status{border:1px solid var(--ink);padding:28px 30px;background:var(--paper)}
+.status .k{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--grey)}
+.status h4{font-family:var(--serif);font-weight:400;font-size:22px;margin:10px 0 14px;letter-spacing:-.01em}
+.status ol{list-style:none;margin:0 0 16px;padding:0;counter-reset:st}
+.status li{position:relative;padding:9px 0 9px 34px;border-bottom:1px solid var(--rule);font-size:12.5px;line-height:1.65;color:var(--ink-soft)}
+.status li:before{counter-increment:st;content:counter(st,decimal-leading-zero);position:absolute;left:0;top:9px;font-size:10.5px;letter-spacing:.1em;color:var(--grey)}
+.status li b{font-weight:500;color:var(--ink)}
+.status .up{display:inline-block;margin-left:6px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--black);background:var(--marker);padding:1px 6px;vertical-align:1px}
+
+/* ── ecosystem ────────────────────────────────────────── */
+.map{border-top:1px solid var(--ink);margin-top:6px}
+.map-head{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--black);color:#fff}
+.map-head div{padding:16px 24px;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;border-right:1px solid #3a3a3a}
+.map-head div:last-child{border-right:0}
+.map-head b{font-weight:500}
+.map-head span{color:#9a9a9a;font-family:var(--sans);letter-spacing:.01em;text-transform:none;font-size:12px;margin-left:10px}
+.map-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--rule)}
+.map-col{padding:26px 26px 30px;border-right:1px solid var(--rule);min-width:0}
+.map-col:last-child{border-right:0}
+.map-col .brandname{font-family:var(--serif);font-size:19px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.map-col .now{font-size:11.5px;color:var(--grey);letter-spacing:.02em}
+.map-row{margin-top:18px;padding-top:14px;border-top:1px solid var(--rule)}
+.map-row .k{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--grey);display:block;margin-bottom:6px}
+.map-row p{margin:0;font-size:13px;line-height:1.8;color:var(--ink-soft)}
+.map-row ul{margin:0;padding:0;list-style:none}
+.map-row li{font-size:12.5px;line-height:1.7;color:var(--ink-soft);padding-left:12px;position:relative}
+.map-row li:before{content:"—";position:absolute;left:0;color:var(--grey)}
+.map-row .income{font-size:12.5px;color:var(--ink)}
+.map-row .income b{font-weight:500}
+
+.eco-cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--ink);margin-top:44px}
+.eco-card{display:flex;flex-direction:column;justify-content:space-between;gap:26px;padding:24px 22px 22px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);transition:background .18s;min-width:0}
+.eco-card:last-child{border-right:0}
+.eco-card:hover{background:var(--panel)}
+.eco-card .n{font-size:10px;letter-spacing:.2em;color:var(--grey)}
+.eco-card h4{font-family:var(--serif);font-weight:400;font-size:19px;line-height:1.3;margin:12px 0 8px;letter-spacing:-.005em}
+.eco-card p{margin:0;font-size:12.5px;line-height:1.75;color:var(--grey)}
+.eco-card .go{font-size:11px;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid var(--ink);align-self:flex-start;padding-bottom:2px}
+
+.cycles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:44px;border-top:1px solid var(--rule)}
+.cycle{padding:24px 26px 0 0;border-right:1px solid var(--rule)}
+.cycle:last-child{border-right:0}
+.cycle:not(:first-child){padding-left:26px}
+.cycle h5{font-size:13px;font-weight:500;margin:0 0 8px;letter-spacing:.01em}
+.cycle h5 span{color:var(--grey);font-weight:400;font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-left:8px}
+.cycle p{margin:0;font-size:12.5px;line-height:1.8;color:var(--grey)}
+
+/* ── house (black) ────────────────────────────────────── */
+.house{background:var(--black);color:#fff;margin-top:76px;padding:72px 0 76px}
+.house .sec-head h2{color:#fff}
+.house .label{color:#8f8f8f}
+.house-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:64px;border-top:1px solid #3a3a3a;padding-top:34px}
+.house-lede{font-family:var(--serif);font-weight:300;font-size:clamp(20px,1.95vw,28px);line-height:1.6;color:#fff;margin:0 0 26px;letter-spacing:-.01em}
+.house-lede .mark{color:#fff}
+.house p.s{font-size:13px;line-height:1.9;color:#a8a8a8;margin:0}
+.floors{list-style:none;margin:0;padding:0;border-top:1px solid #3a3a3a}
+.floors li{display:grid;grid-template-columns:78px minmax(0,1fr);gap:18px;padding:14px 0;border-bottom:1px solid #3a3a3a}
+.floors .f{font-size:11px;letter-spacing:.14em;color:#8f8f8f;padding-top:3px}
+.floors b{display:block;font-weight:500;font-size:13.5px;color:#fff;margin-bottom:2px}
+.floors span.d{font-size:12px;color:#9a9a9a;line-height:1.65}
+.house-open{margin-top:34px;border:1px solid #3a3a3a;padding:22px 24px}
+.house-open .k{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#8f8f8f}
+.house-open ol{margin:12px 0 0;padding:0;list-style:none}
+.house-open li{font-size:12.5px;line-height:1.75;color:#c0c0c0;padding:7px 0;border-bottom:1px solid #2a2a2a}
+.house-open li:last-child{border-bottom:0}
+.house-open li b{color:#fff;font-weight:500}
+
+.music-cta{display:grid;grid-template-columns:minmax(0,1.25fr) auto;gap:32px;align-items:end;margin:0 0 30px;padding-bottom:22px;border-bottom:1px solid var(--rule)}
+.music-cta p{margin:0;font-family:var(--serif);font-weight:300;font-size:clamp(19px,1.7vw,26px);line-height:1.6;letter-spacing:-.01em}
+.music-cta .btns{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:900px){.music-cta{grid-template-columns:1fr;gap:16px}}
+/* ── voices (outside-in interviews) ───────────────────── */
+.voices{padding-top:64px}
+.voice-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);margin-top:6px}
+.voice{padding:24px 24px 26px 0;border-right:1px solid var(--rule);display:flex;flex-direction:column;gap:12px;min-width:0}
+.voice:last-child{border-right:0}
+.voice:not(:first-child){padding-left:24px}
+.voice .mk{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--grey)}
+.voice blockquote{margin:0;font-family:var(--serif);font-weight:300;font-size:clamp(19px,1.55vw,24px);line-height:1.42;letter-spacing:-.01em;color:var(--ink)}
+.voice .who{margin-top:auto;font-size:11.5px;color:var(--ink-soft);line-height:1.6}
+.voice .who span{display:block;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--grey);margin-top:2px}
+.persona{margin-top:44px;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule);padding:30px 0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:44px;align-items:center}
+.persona .q{font-family:var(--serif);font-weight:300;font-size:clamp(22px,2.2vw,34px);line-height:1.35;letter-spacing:-.015em;margin:0}
+.persona p{margin:0;font-size:13px;line-height:1.9;color:var(--ink-soft)}
+
+/* ── studio / music ───────────────────────────────────── */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:start}
+.works{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.works li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;padding:18px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.works .work b{display:block;font-family:var(--serif);font-weight:400;font-size:19px;line-height:1.35;letter-spacing:-.005em}
+.works .work span{display:block;font-size:12px;color:var(--grey);margin-top:3px;letter-spacing:.01em}
+.works .role{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);text-align:right;white-space:nowrap}
+.steps5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--ink);margin-top:8px}
+.steps5 .st{padding:20px 18px 22px 0;border-right:1px solid var(--rule);position:relative}
+.steps5 .st:last-child{border-right:0}
+.steps5 .st:not(:first-child){padding-left:18px}
+.steps5 .n{font-size:10px;letter-spacing:.2em;color:var(--grey)}
+.steps5 h5{font-size:13px;font-weight:500;margin:10px 0 6px}
+.steps5 p{margin:0;font-size:11.5px;line-height:1.7;color:var(--grey)}
+.svc{list-style:none;margin:22px 0 0;padding:0;border-top:1px solid var(--rule)}
+.svc li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:13px 0;border-bottom:1px solid var(--rule);font-size:13px;align-items:baseline}
+.svc .t b{font-weight:500}
+.svc .t span{display:block;font-size:11.5px;color:var(--grey);line-height:1.65;margin-top:2px}
+.svc .en{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--grey);white-space:nowrap}
+details.spec{border-bottom:1px solid var(--rule)}
+details.spec summary{
+  list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:15px 0;font-size:13.5px;
+}
+details.spec summary::-webkit-details-marker{display:none}
+details.spec summary .pm{font-size:15px;color:var(--grey);flex-shrink:0}
+details.spec[open] summary .pm{transform:rotate(45deg)}
+details.spec .body{padding:0 0 18px;font-size:12.5px;line-height:1.85;color:var(--ink-soft)}
+details.spec .body b{font-weight:500;color:var(--ink)}
+
+.deal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1px solid var(--ink);margin-top:6px}
+.deal article{padding:28px 30px 30px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.deal article:last-child{border-right:0}
+.deal .k{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--grey)}
+.deal h3{font-family:var(--serif);font-weight:400;font-size:clamp(22px,1.9vw,29px);margin:12px 0 4px;line-height:1.25;letter-spacing:-.01em}
+.deal .one{font-size:12.5px;color:var(--grey);margin:0 0 18px}
+.deal .big{font-variant-numeric:lining-nums;font-family:var(--serif);font-weight:300;font-size:clamp(40px,3.6vw,58px);line-height:1;letter-spacing:-.02em}
+.deal .big small{font-family:var(--sans);font-size:12px;letter-spacing:.02em;color:var(--grey);margin-left:8px}
+.deal ul{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid var(--rule)}
+.deal li{font-size:12.5px;line-height:1.7;color:var(--ink-soft);padding:10px 0 10px 16px;border-bottom:1px solid var(--rule);position:relative}
+.deal li:before{content:"·";position:absolute;left:2px;color:var(--grey)}
+.m2r{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--ink);margin-top:40px}
+.m2r .s{padding:24px 26px 26px 0;border-right:1px solid var(--rule)}
+.m2r .s:last-child{border-right:0}
+.m2r .s:not(:first-child){padding-left:26px}
+.m2r .n{font-size:10px;letter-spacing:.22em;color:var(--grey)}
+.m2r h5{font-family:var(--serif);font-weight:400;font-size:21px;margin:10px 0 8px;letter-spacing:-.005em}
+.m2r p{margin:0;font-size:12.5px;line-height:1.8;color:var(--ink-soft)}
+.artists-band{margin-top:46px;border:1px solid var(--ink);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:center;padding:26px 30px;background:var(--panel)}
+.artists-band h4{font-family:var(--serif);font-weight:400;font-size:clamp(20px,1.8vw,26px);margin:6px 0 6px}
+.artists-band p{margin:0;font-size:12.5px;color:var(--grey);max-width:52em}
+
+/* ── magazine ─────────────────────────────────────────── */
+.mag-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1px solid var(--ink)}
+.mcard{padding:26px 30px 26px 0;border-bottom:1px solid var(--rule);border-right:1px solid var(--rule);min-width:0}
+.mcard:nth-child(even){padding-left:30px;border-right:0}
+.mcard .cat{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--grey)}
+.mcard h3{font-family:var(--serif);font-weight:400;font-size:clamp(19px,1.6vw,24px);line-height:1.36;margin:10px 0 8px;letter-spacing:-.008em}
+.mcard p{margin:0;font-size:12.5px;line-height:1.8;color:var(--grey)}
+.mcard .foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:11px;color:var(--grey);letter-spacing:.02em}
+.mcard .foot button{border-bottom:1px solid var(--ink);color:var(--ink);font-size:11.5px;letter-spacing:.06em;padding-bottom:2px}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--rule);margin-top:40px}
+.cols article{padding:22px 22px 24px 0;border-right:1px solid var(--rule)}
+.cols article:last-child{border-right:0}
+.cols article:not(:first-child){padding-left:22px}
+.cols .series{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--grey)}
+.cols h4{font-size:14.5px;font-weight:500;line-height:1.55;margin:10px 0 8px;letter-spacing:-.01em}
+.cols p{margin:0;font-size:12px;line-height:1.75;color:var(--grey)}
+.cols .by{margin-top:12px;font-size:11px;color:var(--grey)}
+
+/* ── community ────────────────────────────────────────── */
+.statband{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--rule);margin-top:6px}
+.statband .c{padding:20px 20px 18px 0;border-right:1px solid var(--rule)}
+.statband .c:last-child{border-right:0}
+.statband .c:not(:first-child){padding-left:20px}
+.statband .k{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--grey)}
+.statband .v{font-variant-numeric:lining-nums;display:block;font-family:var(--serif);font-weight:300;font-size:clamp(24px,2.1vw,32px);line-height:1.1;letter-spacing:-.02em;margin-top:8px}
+.statband .v small{font-family:var(--sans);font-size:11px;color:var(--grey);margin-left:2px}
+.statband .s{display:block;font-size:11px;color:var(--grey);margin-top:4px}
+.cp-wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:52px;align-items:start;margin-top:10px}
+.cp-tabs{display:flex;gap:26px;border-bottom:1px solid var(--rule);margin-top:22px;overflow-x:auto;scrollbar-width:none}
+.cp-tabs::-webkit-scrollbar{display:none}
+.cp-tab{font-size:13px;color:var(--grey);padding:0 0 11px;border-bottom:2px solid transparent;white-space:nowrap;display:flex;align-items:center;gap:7px}
+.cp-tab .n{font-size:10.5px;color:var(--grey)}
+.cp-tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+.cp-tab[aria-selected="true"] .n{color:var(--ink)}
+.cp-toolbar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;font-size:11.5px;color:var(--grey)}
+.cp-sort{display:flex;gap:14px}
+.cp-sort button{font-size:11.5px;color:var(--grey);border-bottom:1px solid transparent;padding-bottom:2px}
+.cp-sort button[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+.cp-list{border-top:1px solid var(--rule)}
+.crow{display:grid;grid-template-columns:auto minmax(0,1fr) 34px;gap:14px;width:100%;text-align:left;padding:13px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.crow .board{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--grey);white-space:nowrap;border:1px solid var(--rule);padding:2px 7px}
+.crow .board.t-qna{color:#5b5b5b}
+.crow .board.t-tips{border-color:var(--ink);color:var(--ink)}
+.crow .board.t-free{color:var(--grey)}
+.crow .ti{min-width:0}
+.crow .t{display:block;font-size:14px;line-height:1.5;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.crow:hover .t{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.crow .sub{display:block;font-size:11px;color:var(--grey);margin-top:3px;display:flex;gap:7px;flex-wrap:wrap}
+.crow .sub span:empty{display:none}
+.crow .r{font-size:11.5px;color:var(--grey);text-align:right}
+.crow .r.zero{opacity:.45}
+.cp-empty{padding:34px 0;font-size:13px;color:var(--grey)}
+.cp-foot-note{font-size:11.5px;line-height:1.8;color:var(--grey);margin:18px 0 0;max-width:56em}
+.rail{display:flex;flex-direction:column;gap:34px;position:sticky;top:140px}
+.sbox .rail-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--ink);padding-bottom:8px;margin-bottom:4px}
+.sbox h3{font-size:12.5px;font-weight:500;margin:0;letter-spacing:.01em}
+.sbox .rail-head span{font-size:9.5px;letter-spacing:.2em;color:var(--grey)}
+.rank{display:flex;gap:12px;width:100%;text-align:left;padding:11px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.rank .n{font-family:var(--serif);font-size:14px;color:var(--grey);flex-shrink:0}
+.rank .t{font-size:12.5px;line-height:1.55;color:var(--ink-soft)}
+.rank:hover .t{color:var(--black)}
+.mini-stats{display:grid;grid-template-columns:1fr 1fr;border-left:1px solid var(--rule);border-top:1px solid var(--rule)}
+.mini-stats div{border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:12px 14px}
+.mini-stats b{display:block;font-family:var(--serif);font-weight:400;font-size:19px;line-height:1.2}
+.mini-stats span{font-size:10.5px;color:var(--grey)}
+.rail-contact{border:1px solid var(--ink);padding:18px 18px 16px}
+.rail-contact .t{font-size:12px;line-height:1.6;color:var(--grey)}
+.rail-contact .t b{display:block;font-weight:500;color:var(--ink);font-size:13px;margin-bottom:3px}
+.rail-contact button{margin-top:10px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:2px}
+
+/* ── jobs ─────────────────────────────────────────────── */
+.seg{display:flex;gap:26px;border-bottom:1px solid var(--rule);margin-top:4px}
+.seg button{font-size:13px;color:var(--grey);padding:0 0 11px;border-bottom:2px solid transparent;display:flex;align-items:center;gap:7px}
+.seg button .n{font-size:10.5px}
+.seg button[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+.jfilters{display:flex;flex-wrap:wrap;gap:26px;padding:16px 0;border-bottom:1px solid var(--rule)}
+.jf{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.jf .lab{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--grey);width:56px;flex-shrink:0}
+.opts{display:flex;flex-wrap:wrap;gap:6px 14px}
+.opts .pill{font-size:12px;color:var(--grey);padding:2px 0;border-bottom:1px solid transparent}
+.opts .pill[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+.jcount{display:flex;justify-content:space-between;gap:16px;font-size:11.5px;color:var(--grey);padding:14px 0}
+.jgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--rule);border-left:1px solid var(--rule)}
+.job{display:flex;flex-direction:column;text-align:left;padding:20px 20px 18px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);transition:background .15s;min-width:0}
+.job:hover{background:var(--panel)}
+.job-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.job-co{display:flex;align-items:center;gap:8px;min-width:0}
+.job-logo{font-size:9.5px;letter-spacing:.08em;border:1px solid var(--ink);padding:3px 6px;color:var(--ink);white-space:nowrap}
+.job-co .nm{font-size:11.5px;color:var(--grey);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.st{font-size:10px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;color:var(--grey)}
+.st.open{color:var(--ink)}
+.st.soon{background:var(--marker);color:var(--black);padding:2px 6px}
+.st.closed{color:#b5b5b5}
+.st.seek{color:var(--ink);border:1px solid var(--rule);padding:2px 6px}
+.job h3{font-size:14.5px;font-weight:500;line-height:1.5;margin:14px 0 10px;letter-spacing:-.01em}
+.tags{display:flex;flex-wrap:wrap;gap:5px 10px}
+.tag{font-size:10.5px;color:var(--grey);letter-spacing:.02em}
+.tag:before{content:"#";color:var(--rule);margin-right:1px}
+.job-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:16px;font-size:11px;color:var(--grey)}
+.job-foot .go{color:var(--ink);letter-spacing:.06em;white-space:nowrap}
+.dday.soon{color:var(--black)}
+.dl{font-size:11px;color:var(--grey)}
+
+/* ── archive timeline ─────────────────────────────────── */
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink)}
+.tl div{padding:20px 22px 24px 0;border-right:1px solid var(--rule)}
+.tl div:last-child{border-right:0}
+.tl div:not(:first-child){padding-left:22px}
+.tl .y{display:block;font-family:var(--serif);font-size:24px;font-weight:400;letter-spacing:-.01em}
+.tl .t{display:block;font-size:12px;line-height:1.75;color:var(--grey);margin-top:6px}
+
+/* ── footer ───────────────────────────────────────────── */
+footer{background:var(--black);color:#fff;margin-top:80px;padding:64px 0 28px}
+.foot-top{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,.7fr));gap:40px;padding-bottom:44px;border-bottom:1px solid #2e2e2e}
+.foot-brand .logo{font-family:var(--serif);font-weight:300;font-size:clamp(30px,3vw,44px);letter-spacing:.16em;text-transform:uppercase}
+.foot-brand p{font-size:12.5px;line-height:1.85;color:#9a9a9a;margin:14px 0 0;max-width:34em}
+.foot-brand .co{color:#c9c9c9;margin-top:10px}
+footer h4{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#8f8f8f;margin:0 0 14px;font-weight:500}
+footer ul{list-style:none;margin:0;padding:0}
+footer li{font-size:12.5px;color:#c9c9c9;padding:5px 0;cursor:pointer}
+footer li:hover{color:#fff}
+footer a:hover{color:#fff}
+.foot-bot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-top:22px;font-size:11px;color:#8a8a8a}
+.foot-src{margin-top:34px;border-top:1px solid #2e2e2e;padding-top:18px;font-size:10.5px;line-height:1.9;color:#767676;max-width:80em}
+.foot-src b{color:#a5a5a5;font-weight:500}
+
+/* ── switcher / toast / modal ─────────────────────────── */
+.switcher{
+  position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:60;
+  background:rgba(0,0,0,.92);color:#fff;display:flex;align-items:center;gap:14px;
+  padding:8px 14px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  box-shadow:0 12px 34px rgba(0,0,0,.28);max-width:calc(100% - 24px);
+}
+.switcher .lab{font-size:9px;letter-spacing:.22em;color:#8f8f8f;white-space:nowrap}
+.switcher .seg2{display:flex;gap:2px}
+.switcher .seg2 a{font-size:11.5px;color:#c9c9c9;padding:6px 10px;white-space:nowrap;transition:background .15s,color .15s}
+.switcher .seg2 a:hover{color:#fff}
+.switcher .seg2 a[aria-current="page"]{background:#fff;color:#000}
+.switcher .note{font-size:9.5px;color:#7d7d7d;white-space:nowrap}
+.toast{
+  position:fixed;left:50%;bottom:80px;transform:translate(-50%,12px);z-index:80;
+  background:#000;color:#fff;font-size:12.5px;padding:11px 20px;opacity:0;pointer-events:none;
+  transition:.24s;max-width:calc(100% - 32px);text-align:center;
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.modal-bg{position:fixed;inset:0;background:rgba(20,20,20,.55);z-index:90;display:none;align-items:flex-start;justify-content:center;padding:48px 20px;overflow-y:auto}
+.modal-bg.open{display:flex}
+.modal{background:#fff;max-width:780px;width:100%;padding:40px 44px;position:relative;min-width:0}
+.modal-close{position:absolute;top:16px;right:18px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:2px}
+.m-k{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--grey)}
+.modal h2{font-family:var(--serif);font-weight:400;font-size:clamp(21px,2.2vw,30px);line-height:1.35;margin:12px 0 12px;letter-spacing:-.01em}
+.m-meta{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--grey);padding-bottom:18px;border-bottom:1px solid var(--rule);margin-bottom:20px}
+.m-body p{font-size:14px;line-height:1.9;color:var(--ink-soft);margin:0 0 14px}
+.m-body h4{font-size:13.5px;font-weight:500;margin:22px 0 8px}
+.m-body blockquote{margin:20px 0;padding:14px 18px;border-left:2px solid var(--marker);background:var(--panel);font-family:var(--serif);font-size:16px;line-height:1.8}
+.m-tags{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;font-size:11px;color:var(--grey)}
+.m-notice{margin-top:22px;padding-top:14px;border-top:1px solid var(--rule);font-size:11px;color:var(--grey)}
+.m-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.m-actions .primary{background:var(--black);color:#fff;padding:12px 22px;font-size:12.5px;letter-spacing:.03em;display:inline-block}
+.m-actions .ghost{border:1px solid var(--ink);padding:11px 20px;font-size:12.5px}
+.cmts{margin-top:26px;border-top:1px solid var(--ink);padding-top:18px}
+.cmts h4{font-size:12.5px;margin:0 0 12px}
+.cmt{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--rule)}
+.cmt .av{width:26px;height:26px;border:1px solid var(--rule);display:grid;place-items:center;font-size:11px;color:var(--grey);flex-shrink:0}
+.cmt .w{font-size:12px;font-weight:500}
+.cmt .w .tm{font-weight:400;color:var(--grey);margin-left:8px;font-size:11px}
+.cmt .x{font-size:12.5px;line-height:1.7;color:var(--ink-soft);margin-top:2px}
+.cmt-form{display:flex;gap:8px;margin-top:14px}
+.cmt-form textarea{flex:1;min-width:0;border:1px solid var(--rule);padding:10px 12px;font:inherit;font-size:13px;resize:vertical;min-height:44px;background:#fff}
+.cmt-form button{background:var(--black);color:#fff;font-size:12px;padding:0 18px;flex-shrink:0}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--grey);margin-bottom:6px}
+.field input,.field select,.field textarea{border:1px solid var(--rule);padding:10px 12px;font:inherit;font-size:13.5px;width:100%;background:#fff}
+.form-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.rows{border:1px solid var(--rule);margin:0 0 18px}
+.rows > div{display:flex;gap:12px;padding:9px 14px;border-bottom:1px solid var(--rule);font-size:13px}
+.rows > div:last-child{border-bottom:0}
+.rows .k{width:76px;color:var(--grey);font-size:11.5px;flex-shrink:0}
+.ad-table{width:100%;border-collapse:collapse;font-size:12.5px;margin:6px 0 14px}
+.ad-table th{text-align:left;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--grey);font-weight:500;border-bottom:1px solid var(--ink);padding:8px 10px 8px 0}
+.ad-table td{border-bottom:1px solid var(--rule);padding:10px 10px 10px 0;vertical-align:top;line-height:1.6}
+
+/* ── responsive ───────────────────────────────────────── */
+@media(max-width:1400px){
+  :root{--pad:40px}
+  .nav{gap:20px}
+  .hero-main{padding-right:40px}
+  .hero-side{padding-left:34px}
+}
+@media(max-width:1180px){
+  .nav a:nth-child(n+7){display:none}
+  .nav-write{display:none}
+  .about-grid,.dirmid,.two,.house-grid{gap:44px}
+  .eco-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .eco-card:nth-child(3){border-right:0}
+  .cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cols article:nth-child(2){border-right:0}
+  .cols article:nth-child(n+3){border-top:1px solid var(--rule)}
+  .jgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:1000px){
+  .voice-grid{grid-template-columns:1fr 1fr}
+  .voice:nth-child(2){border-right:0}
+  .voice:nth-child(n+3){border-top:1px solid var(--rule)}
+  .voice:nth-child(3){padding-left:0}
+  .persona{grid-template-columns:1fr;gap:18px}
+  :root{--pad:32px}
+  .hero-grid{grid-template-columns:1fr}
+  .hero-main{border-right:0;border-bottom:1px solid var(--rule);padding:40px 0 38px}
+  .hero-side{padding:32px 0 36px}
+  .found{grid-template-columns:1fr}
+  .found article{border-right:0;padding:22px 0;border-bottom:1px solid var(--rule)}
+  .found article:not(:first-child){padding-left:0}
+  .found article:last-child{border-bottom:0}
+  .map-head,.map-cols{grid-template-columns:1fr}
+  .map-head div{border-right:0;border-bottom:1px solid #3a3a3a}
+  .map-col{border-right:0;border-bottom:1px solid var(--rule);padding-left:0;padding-right:0}
+  .about-grid,.dirmid,.two,.house-grid{grid-template-columns:1fr;gap:38px}
+  .cp-wrap{grid-template-columns:1fr;gap:44px}
+  .rail{position:static}
+  .jgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps5{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps5 .st{border-bottom:1px solid var(--rule)}
+  .transition{grid-template-columns:1fr}
+  .transition .step{border-right:0;border-bottom:1px solid var(--rule)}
+  .m2r{grid-template-columns:1fr}
+  .m2r .s{border-right:0;padding:20px 0;border-bottom:1px solid var(--rule)}
+  .m2r .s:not(:first-child){padding-left:0}
+}
+@media(max-width:760px){
+  :root{--pad:20px}
+  body{font-size:14.5px;line-height:1.75}
+  .pc-only{display:none}
+  .mb-only{display:inline}
+  .nav-bar{height:62px;gap:12px}
+  .brand-logo{font-size:20px;letter-spacing:.13em}
+  .brand-sub{display:none}
+  .nav{display:none}
+  .nav-right{margin-left:auto;gap:5px}
+  .btn-line{padding:8px 9px;font-size:10.5px;letter-spacing:.02em}
+  .btn-fill{padding:9px 10px;font-size:10.5px;letter-spacing:.02em}
+  .strip{top:62px}
+  .strip-in{height:42px;gap:16px}
+  section[id],div[id]{scroll-margin-top:112px}
+  .sec{padding-top:52px}
+  .sec-head{flex-direction:column;align-items:flex-start;gap:8px;padding-bottom:16px}
+  .sec-head .right{text-align:left;padding:0}
+  .sec-head h2{font-size:clamp(25px,6.6vw,34px)}
+  .num-block{width:38px;height:38px;font-size:11.5px}
+  .hero{padding-top:20px}
+  .hero h1{font-size:clamp(33px,9vw,48px);line-height:1.1}
+  .hero-lead{font-size:14px;line-height:1.85}
+  .band-dark{flex-direction:column}
+  .band-dark .cell{border-left:0!important;border-top:1px solid #3a3a3a;padding:11px 14px}
+  .band-dark .cell:first-child{border-top:0}
+  .band-dark b{font-size:10.5px}
+  .band-dark span.ko{font-size:11.5px}
+  .hero-cta{gap:8px}
+  .btn-dark,.btn-ghostl{padding:12px 18px;font-size:12px}
+  .figures{grid-template-columns:1fr 1fr}
+  .quote-band{grid-template-columns:1fr;gap:14px;padding:30px 24px;margin-top:38px}
+  .quote-band blockquote{font-size:19px}
+  .band-panel{padding:48px 0 54px}
+  .eco-cards{grid-template-columns:1fr 1fr}
+  .eco-card:nth-child(3){border-right:1px solid var(--rule)}
+  .eco-card:nth-child(even){border-right:0}
+  .cycles{grid-template-columns:1fr}
+  .cycle{border-right:0;padding:18px 0!important;border-bottom:1px solid var(--rule)}
+  .house{margin-top:52px;padding:48px 0 52px}
+  .works li{grid-template-columns:1fr;gap:6px}
+  .works .role{text-align:left}
+  .voice-grid{grid-template-columns:1fr}
+  .voice{border-right:0;padding:18px 0!important;border-bottom:1px solid var(--rule)}
+  .persona{padding:22px 0}
+  .deal{grid-template-columns:1fr}
+  .deal article{border-right:0}
+  .artists-band{grid-template-columns:1fr;gap:16px;padding:22px}
+  .mag-grid{grid-template-columns:1fr}
+  .mcard{padding:20px 0;border-right:0}
+  .mcard:nth-child(even){padding-left:0}
+  .cols{grid-template-columns:1fr}
+  .cols article{padding:18px 0!important;border-right:0;border-bottom:1px solid var(--rule)}
+  .statband{grid-template-columns:1fr 1fr}
+  .statband .c{border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:14px 12px!important}
+  .statband .c:nth-child(even){border-right:0}
+  .cp-tabs{gap:18px}
+  .crow{grid-template-columns:auto minmax(0,1fr);gap:8px 10px}
+  .crow .r{grid-column:2;text-align:left;font-size:10.5px}
+  .crow .t{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .jgrid{grid-template-columns:1fr}
+  .jfilters{gap:14px;padding:12px 0}
+  .jf .lab{width:46px;font-size:10px}
+  .tl{grid-template-columns:1fr 1fr}
+  .tl div{padding:16px 12px 18px 0!important;border-bottom:1px solid var(--rule)}
+  .tl div:nth-child(even){border-right:0;padding-left:12px!important}
+  .foot-top{grid-template-columns:1fr 1fr;gap:28px}
+  .foot-brand{grid-column:1/-1}
+  footer{padding:44px 0 88px}
+  .ad-slot{flex-wrap:wrap;gap:10px;padding:14px}
+  .ad-wide{min-height:0}
+  .ad-square{min-height:0;padding:16px}
+  .switcher{left:10px;right:10px;transform:none;bottom:10px;padding:7px 8px;gap:6px;justify-content:center}
+  .switcher .lab,.switcher .note{display:none}
+  .switcher .seg2{flex:1;justify-content:space-between}
+  .switcher .seg2 a{flex:1;text-align:center;padding:8px 2px;font-size:10.5px}
+  .modal{padding:42px 20px 30px}
+  .modal-bg{padding:0}
+  .modal{min-height:100vh}
+  .form-2{grid-template-columns:1fr}
+  .cmt-form{flex-direction:column}
+  .steps5{grid-template-columns:1fr}
+  .toast{bottom:72px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<a class="sr" href="#about">본문으로 바로가기</a>
+
+<header id="hd">
+  <div class="wrap nav-bar">
+    <a class="brand" href="#top" aria-label="AUDIOGUYS 홈">
+      <span class="brand-logo">Audioguys</span>
+      <span class="brand-sub">오디오가이 · One Name, One House · Seoul</span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="#about">브랜드</a>
+      <a href="#direction">방향</a>
+      <a href="#ecosystem">생태계</a>
+      <a href="#studio">스튜디오</a>
+      <a href="#music">뮤직</a>
+      <a href="#magazine">매거진</a>
+      <a href="#community">커뮤니티</a>
+      <a href="#jobs">구인·구직</a>
+    </nav>
+    <div class="nav-right">
+      <button class="btn-line" type="button" data-modal="login">for Artists 로그인</button>
+      <button class="btn-fill" type="button" data-modal="release">발매 접수</button>
+      <button class="btn-line nav-write" type="button" data-modal="write">글쓰기</button>
+    </div>
+  </div>
+</header>
+
+<div class="strip" id="strip" role="group" aria-label="섹션 이동">
+  <div class="strip-in">
+    <button class="pill" type="button" data-target="about" aria-current="true">브랜드</button>
+    <button class="pill" type="button" data-target="direction">방향</button>
+    <button class="pill" type="button" data-target="ecosystem">생태계</button>
+    <span class="sp" aria-hidden="true"></span>
+    <button class="pill" type="button" data-target="studio">스튜디오</button>
+    <button class="pill" type="button" data-target="music">뮤직</button>
+    <span class="sp" aria-hidden="true"></span>
+    <button class="pill mark-pill" type="button" data-target="magazine">매거진</button>
+    <button class="pill mark-pill" type="button" data-target="community">커뮤니티</button>
+    <button class="pill" type="button" data-target="jobs">구인·구직</button>
+  </div>
+</div>
+
+<main class="wrap" id="top">
+
+  <!-- ═══ 상단 와이드 배너 (1/3) ═══ -->
+  <div class="ad-slot ad-wide" role="complementary" aria-label="상단 배너 광고 영역">
+    <span class="ad-k">AD · PARTNER</span>
+    <span class="ad-body">
+      <span class="ad-t">상단 배너 광고 영역</span>
+      <span class="ad-s"><b><span class="pc-only">970 × 90</span><span class="mb-only">320 × 100</span></b> · 폭에 맞춰 확장 · JPG/PNG</span>
+    </span>
+    <span class="ad-s pc-only" style="white-space:nowrap">AUDIOGUYS MEDIA</span>
+    <button class="ad-cta" type="button" data-modal="advertise">광고 문의 →</button>
+  </div>
+
+  <!-- ═══ HERO ═══ -->
+  <section class="hero" id="hero">
+    <div class="hero-grid">
+      <div class="hero-main">
+        <span class="label">Audioguy Project · Brand Platform 2026—2027</span>
+        <h1>소리가 만들어지고,<br>세계로 보내지고,<br><em>현장에서</em> 만납니다.</h1>
+        <p class="hero-lead">
+          26년 동안 같은 현장에서 소리를 만들어 온 회사가 이제 하나의 이름으로 섭니다.
+          스튜디오와 유통, 레이블과 공간, 그리고 2000년부터 이어 온 커뮤니티까지 —
+          <span class="mark">소리 하나가 겪는 여정 전체</span>를 한 이름 위에 놓았습니다.
+        </p>
+
+        <div class="band-dark" role="list" aria-label="소리의 세 축">
+          <div class="cell" role="listitem"><b>CREATE</b><span class="arw">→</span><span class="ko">소리를 만든다</span></div>
+          <div class="cell" role="listitem"><b>RELEASE</b><span class="arw">→</span><span class="ko">세계로 보낸다</span></div>
+          <div class="cell" role="listitem"><b>EXPERIENCE</b><span class="arw">→</span><span class="ko">현장에서 만난다</span></div>
+        </div>
+
+        <div class="hero-cta">
+          <a class="btn-dark" href="#about">오디오가이 소개</a>
+          <a class="btn-ghostl" href="#direction">브랜드 방향 읽기</a>
+          <a class="btn-ghostl" href="#ecosystem">사업 생태계</a>
+        </div>
+        <p class="src" style="margin-top:26px">
+          브랜드 구조·방향 정리 기준 · Dovetail 《Audioguy Project — Immersion Report》 V1 (2026.08.12) · 《Audioguy Naming Decision》 V1 (2026.09.28)
+        </p>
+      </div>
+
+      <aside class="hero-side" aria-label="이번 주 매거진">
+        <div class="side-k">
+          <span class="label">This Week · Magazine</span>
+          <span class="label label-ink">Issue 04 / 2026.12.06</span>
+        </div>
+        <div class="cover">
+          <span class="cat">Cover Story · Distribution &amp; Policy</span>
+          <h2>유통의 입구에서 선을 긋다 — CD Baby의 AI 심사와, DistroKid가 묻는 “이중 기준”</h2>
+          <p>12월 3일 CD Baby가 자동 검사와 사람의 심사를 결합한 유통 기준을 내놓았습니다. 다음 날 DistroKid는 “UMG가 CD Baby와 FUGA를 보유하고 있다”고 되받습니다.</p>
+          <div class="cover-meta">
+            <span>편집부 · 읽기 9분</span>
+            <button class="btn-line" type="button" data-article="a-cover" style="padding:6px 12px;font-size:11px">기사 읽기 →</button>
+          </div>
+        </div>
+        <div class="hero-list">
+          <button type="button" data-article="a-yt"><span class="d">12.05</span><span class="t">YouTube, 완전 AI 생성곡 수익 풀에서 분리</span></button>
+          <button type="button" data-article="a-tidal"><span class="d">12.09</span><span class="t">TIDAL, 완전 AI 생성 음악 전면 금지 발효</span></button>
+          <button type="button" data-article="a-prs"><span class="d">12.04</span><span class="t">PRS, Koda의 Suno 소송에 참여</span></button>
+          <button type="button" data-article="a-deezer"><span class="d">12.03</span><span class="t">Deezer “검색에서 숨기기” 스위치 공개</span></button>
+        </div>
+        <div class="side-foot">
+          <a href="#magazine">매거진 전체 보기</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ═══ 01 ABOUT ═══ -->
+  <section class="sec" id="about">
+    <div class="sec-head">
+      <div style="display:flex;gap:22px;align-items:flex-start">
+        <span class="num-block" aria-hidden="true">01</span>
+        <div>
+          <span class="label">About · Who We Are</span>
+          <h2>한국의 레퍼런스 스튜디오에서<br>시작하는 유통과 레이블.</h2>
+        </div>
+      </div>
+      <div class="right"><span class="sub">2000 — 2026 · 서울 서초 / 종로</span></div>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-lede">
+        <p class="big">애국가부터 K-POP의 공간음향까지, 한국에서 가장 까다로운 소리들이 우리 스튜디오를 거쳐 갔습니다.</p>
+        <p>2000년부터 26년, 좋은 소리가 어떻게 만들어지는지 가장 오래, 가장 깊이 들어 온 팀입니다. 그 귀를 가진 팀이 이제 음악을 만들고, 고르고, 완성하고, 세상에 내보내고, 그 음악이 현장에서 만나는 자리까지 맡습니다.</p>
+        <p><strong>오디오가이에서 최정훈을 빼도 남는 것이 하나 있습니다 — 커뮤니티.</strong> 26년 전 커뮤니티에서 시작한 회사가, 스튜디오와 레이블을 지나 2027년 옥인동에서 다시 커뮤니티로 돌아갑니다. 이 사이트는 그 여정의 지도입니다.</p>
+        <p class="src" style="margin-top:22px">
+          문장 출처 · 《Audioguys Music_Website Plan》 p.8 “Who We Are” / 《Immersion Report》 p.9–14
+        </p>
+      </div>
+
+      <div class="figures" aria-label="Fact &amp; Figure">
+        <div class="fig"><span class="v">26<small>년</small></span><span class="k">Since 2000</span><span class="s">음악을 녹음해 온 시간. 커뮤니티도 같은 해에 시작했습니다.</span></div>
+        <div class="fig"><span class="v">500<small>장+</small></span><span class="k">Masters</span><span class="s">직접 마스터링한 앨범. 자체 레이블 발매 100장 이상.</span></div>
+        <div class="fig"><span class="v">2019</span><span class="k">Dolby Atmos</span><span class="s">국내 최초 Dolby Atmos 뮤직 전용 스튜디오.</span></div>
+        <div class="fig"><span class="v">2014</span><span class="k">애국가</span><span class="s">대한민국 공식 애국가를 녹음한 스튜디오.</span></div>
+        <div class="fig"><span class="v">1,500<small>건+</small></span><span class="k">Immersive</span><span class="s">공간음향 누적 제작.</span></div>
+        <div class="fig"><span class="v">RT60<small>2.7초</small></span><span class="k">Main Hall</span><span class="s">세계적 클래식 공연장과 같은 범위의 잔향. 274㎡, Bösendorfer Imperial 2대, 30인 오케스트라.</span></div>
+      </div>
+    </div>
+
+    <p class="src" style="margin-top:18px">
+      ※ Fact &amp; Figure는 《Website Plan V1》 p.8–10 후보 중 공개 가능성이 높은 항목으로만 구성했습니다. 숫자 통일(1,500건 vs 3,000건, IP 3,500곡 vs 4,300곡)과 아티스트명·파트너명 노출 동의는 공개 전 확인이 필요합니다.
+    </p>
+
+    <div class="quote-band">
+      <span class="qk">Founder<br>Quote</span>
+      <div>
+        <blockquote>“오디오가이에서 최정훈을 빼도 남는 게 하나 있어요. 커뮤니티. 26년 전에 커뮤니티에서 시작했고, 30년이 되어 다시 커뮤니티로 돌아갑니다.”</blockquote>
+        <span class="who">최정훈 · 대표이사 / CEO &amp; Sound Engineer — Immersion Phase 소셜라이제이션 세션</span>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══ VOICES · 외부가 그린 우리 ═══ -->
+  <section class="sec voices" id="voices">
+    <div class="sec-head">
+      <div style="display:flex;gap:22px;align-items:flex-start">
+        <span class="num-block" aria-hidden="true">—</span>
+        <div>
+          <span class="label">Voices · Outside-In Interviews 01—09</span>
+          <h2>조용하지만 결정적인,<br>따뜻한 장인.</h2>
+        </div>
+      </div>
+      <div class="right"><span class="sub">대면 2인 · 서면 8인 · 내부 세션</span></div>
+    </div>
+
+    <p class="src" style="max-width:66em;margin:-4px 0 22px">
+      도브테일은 오디오가이를 둘러싼 열한 개의 시선을 만났습니다. 서로 만난 적 없는 사람들이 같은 질문에 답했을 때 — 마이킹과 자연 잔향, 소리를 대하는 태도, 기술을 음악가의 언어로 옮기는 능력 — 서로 다른 언어로 같은 것을 가리켰습니다. 이 사이트의 문장과 화면은 그 목소리에서 출발했습니다.
+    </p>
+
+    <div class="voice-grid">
+      <figure class="voice" style="margin:0">
+        <span class="mk">01 · 산업 구조의 언어</span>
+        <blockquote>“ECM을 능가할 수 있다.<br>단, 구조를 갖춰라.”</blockquote>
+        <figcaption class="who">박태용 <span>전 포니캐년 코리아 A&amp;R · 교수</span></figcaption>
+      </figure>
+      <figure class="voice" style="margin:0">
+        <span class="mk">02 · 커뮤니티의 언어</span>
+        <blockquote>“음향업계의 무신사.”</blockquote>
+        <figcaption class="who">서정훈 <span>사운드플랫폼 대표</span></figcaption>
+      </figure>
+      <figure class="voice" style="margin:0">
+        <span class="mk">03 · 창작자의 감각 언어</span>
+        <blockquote>“촉촉한 음향.<br>다른 스튜디오는 조금 건조합니다.”</blockquote>
+        <figcaption class="who">황성훈 <span>클래식 연주자 · 교육자</span></figcaption>
+      </figure>
+      <figure class="voice" style="margin:0">
+        <span class="mk">04 · 창작자의 감각 언어</span>
+        <blockquote>“기술을 음악가의 언어로 번역하는 능력.”</blockquote>
+        <figcaption class="who">라디 <span>싱어송라이터 · 프로듀서</span></figcaption>
+      </figure>
+    </div>
+
+    <div class="persona">
+      <p class="q">“대중은 기술이 아니라,<br><span class="mark">기술이 만들어준 감정</span>을 사랑합니다.”</p>
+      <p>
+        여덟 개의 서면 인터뷰가 사실상 한 사람을 그렸습니다 — 조용하지만 결정적인 순간에 믿을 만한 판단을 하는, 따뜻한 장인. 그래서 이 사이트는 기술 스펙을 앞세우지 않고, 소리가 만들어내는 장면과 태도로 말합니다. 전문성의 아우라는 지키고, 문은 낮게.
+        <span style="display:block;margin-top:10px;color:var(--grey)">라디 · 《Seven Written Voices》 03–09 / 페르소나 수렴 · 《Expert Interviews》 종합</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ═══ 02 DIRECTION ═══ -->
+  <div class="band-panel" id="direction">
+    <div class="wrap">
+      <div class="sec-head">
+        <div style="display:flex;gap:22px;align-items:flex-start">
+          <span class="num-block" aria-hidden="true">02</span>
+          <div>
+            <span class="label">Brand Direction · What We Now Stand On</span>
+            <h2>서비스 회사에서,<br>브랜드가 되어 소유하는 회사로.</h2>
+          </div>
+        </div>
+        <div class="right"><span class="sub">Immersion Phase 확정 · 3 Foundations</span></div>
+      </div>
+
+      <p class="src" style="max-width:64em;margin:-6px 0 26px">
+        도브테일은 내부 세션과 외부 전문가 11인 인터뷰, 네 영역의 시장조사를 거쳐 일곱 개의 가설을 검증하고 <b>세 개의 기초</b>를 확정했습니다. 아래 세 문장이 다음 10년의 모든 판단 기준입니다.
+      </p>
+
+      <div class="found">
+        <article>
+          <span class="n">Foundation 01</span>
+          <h3>공간감 — 소리를 판단하는 기준</h3>
+          <span class="en">Sound Philosophy</span>
+          <p>오디오가이의 소리 철학에는 이미 이름이 있습니다. 30년의 마이킹과 자연 잔향 노하우가 공간음향 스튜디오를 만들고, 라이브뷰잉과 옥인동 공간까지 — 다섯 사업의 품질 언어를 한 단어가 관통합니다.</p>
+          <p class="q">“기술은 따라잡을 수 있지만, 소리를 대하는 태도와 철학은 복제되지 않습니다.” — 박태용</p>
+        </article>
+        <article>
+          <span class="n">Foundation 02</span>
+          <h3>현장 — 복제할 수 없는 자산</h3>
+          <span class="en">Source of Authority</span>
+          <p>가장 강한 자산은 기술이 아니라 음악이 실제로 만들어지는 현장입니다. 장비와 라이선스는 살 수 있고 기술은 따라잡을 수 있지만, 아티스트가 신뢰하고 찾아오는 현장은 살 수 없습니다.</p>
+          <p class="q">“그동안 닫혀 있던 현장을 서비스의 백스테이지에서 브랜드의 전면으로 가져옵니다.”</p>
+        </article>
+        <article>
+          <span class="n">Foundation 03</span>
+          <h3>생태계 — 공유와 환대</h3>
+          <span class="en">Community as an Ecosystem</span>
+          <p>커뮤니티는 관계의 네트워크가 아니라 창작자·작품·지식·기회·수익이 순환하는 창작 생태계입니다. 되살릴 것은 웹사이트가 아니라 ‘공유와 환대’라는 태도입니다.</p>
+          <p class="q">“커뮤니티는 특정 온라인 공간이 아니라, 공유와 환대라는 변하지 않는 삶의 태도였다.”</p>
+        </article>
+      </div>
+
+      <div class="transition" aria-label="수익 구조의 전환">
+        <div class="step">
+          <span class="k">Today</span>
+          <div class="v">Fee</div>
+          <p>용역이 오늘을 법니다. 스튜디오·공간음향 제작의 수익이 신뢰와 품질의 원천입니다.</p>
+        </div>
+        <div class="step">
+          <span class="k">Bridge</span>
+          <div class="v">Revenue Share</div>
+          <p>독점 기술 기반의 레비뉴 셰어가 다리를 놓습니다. 라이브뷰잉이 첫 실험입니다.</p>
+        </div>
+        <div class="step">
+          <span class="k">Tomorrow</span>
+          <div class="v">Own</div>
+          <p>IP·공간·멤버십이 미래를 법니다. 지금 비어 있는 칸 — 브랜드와 콘텐츠 IP를 채우는 일이 이 프로젝트의 실체입니다.</p>
+        </div>
+      </div>
+
+      <div class="dirmid">
+        <div>
+          <span class="label">How We Translate</span>
+          <p class="big" style="font-family:var(--serif);font-size:clamp(20px,1.7vw,25px);line-height:1.6;margin:12px 0 10px">창업자 브랜드는 지우는 것이 아니라, 번역하는 것입니다.</p>
+          <ul class="translate3">
+            <li><span class="n">01</span><div><b>언어화</b><span class="t">철학을 원칙으로 — “공간감”이라는 한 단어와 사운드 3원칙(밸런스 → 게인 스트럭처 → 크리티컬 리스닝).</span></div></li>
+            <li><span class="n">02</span><div><b>제도화</b><span class="t">개인의 감각을 직제와 프로세스로 — 톤마이스터 전담제처럼 이름 붙은 역할.</span></div></li>
+            <li><span class="n">03</span><div><b>상징화</b><span class="t">원칙을 브랜드 보이스와 행동 기준으로 — 이 사이트가 그 첫 번째 표본입니다.</span></div></li>
+          </ul>
+        </div>
+
+        <div class="status">
+          <span class="k">Status · 2026.12.06</span>
+          <h4>브랜드 플랫폼은 지금 만들어지는 중입니다</h4>
+          <ol>
+            <li><b>Step 01 · Internal Alignment</b> 사내 익명 설문과 팀별 토크 세션 (11.16 – 12.11) <span class="up">진행</span></li>
+            <li><b>Step 02 · Brand Platform</b> 미션·비전·Brand Idea·Core Values 확정 (12.07 – 12.31)</li>
+            <li><b>Step 03 · Ways of Working</b> 일하는 방식·컬처덱 초안 (12.14 – 12.31)</li>
+            <li><b>Visual Identity · 2027</b> 로고·컬러·브랜드북은 VI 확정 이후 완성</li>
+          </ol>
+          <p class="src">미션과 비전 문장은 아직 확정 전이므로 이 사이트에서 새로 쓰지 않았습니다. 색과 서체는 도브테일 보고서의 인쇄 디자인 언어를 임시로 옮겼습니다. · 《Internal Alignment &amp; Brand Platform SoW》 V1 p.2–4</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ 03 ECOSYSTEM ═══ -->
+  <section class="sec" id="ecosystem">
+    <div class="sec-head">
+      <div style="display:flex;gap:22px;align-items:flex-start">
+        <span class="num-block" aria-hidden="true">03</span>
+        <div>
+          <span class="label">Ecosystem · The Business Map</span>
+          <h2>소리 하나가 겪는<br>하나의 여정.</h2>
+        </div>
+      </div>
+      <div class="right"><span class="sub">CREATE · RELEASE · EXPERIENCE</span></div>
+    </div>
+
+    <p class="src" style="max-width:66em;margin:-4px 0 22px">
+      “모든 서비스는 소리 하나가 겪는 여정 — 만들어지고(CREATE), 세계로 보내지고(RELEASE), 현장에서 만나지는(EXPERIENCE) — 위에 놓이며, <b>그 여정 전체를 한 회사가 턴키로 보유한 곳은 한국에 없습니다.</b>” — Immersion Report p.30
+    </p>
+
+    <div class="map">
+      <div class="map-head">
+        <div><b>Create</b><span>소리를 만든다</span></div>
+        <div><b>Release</b><span>세계로 보낸다</span></div>
+        <div><b>Experience</b><span>현장에서 만난다</span></div>
+      </div>
+      <div class="map-cols">
+        <div class="map-col">
+          <div class="brandname">Audioguys Studio</div>
+          <div class="now">레코딩 · 공간음향 제작 (현 사운드360 + 통의동)</div>
+          <div class="map-row"><span class="k">하는 일</span><p>어쿠스틱 레코딩, 로케이션·실황, 공간음향 믹싱·마스터링, OTT·게임·XR 사운드, 커스텀 공간음향 설계.</p></div>
+          <div class="map-row"><span class="k">지금 있는 것</span><ul><li>RT60 2.7초 메인 홀, Bösendorfer Imperial 2대, 30인 오케스트라</li><li>국내 최초 Dolby Atmos 뮤직 스튜디오(2019), 9.1.6ch</li><li>Apple QC 통과 · Spotify 저품질 삭제율 0%</li></ul></div>
+          <div class="map-row"><span class="k">다음</span><p>소닉 브랜딩·커스텀 오디오 시스템 — 옥인동 공간을 통해 시장에 먼저 제시.</p></div>
+          <div class="map-row"><span class="k">수익의 성격</span><p class="income"><b>Fee</b>(용역) + 전략적 무상(유통권 교환) · 오늘을 버는 축.</p></div>
+        </div>
+        <div class="map-col">
+          <div class="brandname">Audioguys Music</div>
+          <div class="now">음원 유통 · 레이블 (SEORO는 이제 쓰지 않습니다)</div>
+          <div class="map-row"><span class="k">하는 일</span><p>62개국 DSP 동시 배급, 국내 4대 플랫폼 직계약, 레이블·자체 IP 제작, 피지컬.</p></div>
+          <div class="map-row"><span class="k">지금 있는 것</span><ul><li>IP 3,500곡 → 2026년 1만 곡 목표</li><li>KORG Live Extreme Encoder 한국 독점</li><li>테이치쿠엔터테인먼트 100곡 · 크라운 레코드</li></ul></div>
+          <div class="map-row"><span class="k">다음</span><p>유통 수수료의 반복 수익 위에 자체 레이블과 IP를 얹기. 정산은 Audioguys for Artists로.</p></div>
+          <div class="map-row"><span class="k">수익의 성격</span><p class="income"><b>MRR</b>(반복 수취) · 쌓이는 축 · 유일한 확장형 성장 엔진.</p></div>
+        </div>
+        <div class="map-col">
+          <div class="brandname">House of Audioguys</div>
+          <div class="now">옥인동 공간 · 라이브뷰잉 · XR (2027)</div>
+          <div class="map-row"><span class="k">하는 일</span><p>공연·리스닝·리테일·멤버십, 라이브뷰잉(현장의 극장 확장), XR 실황, 자체 콘텐츠 포맷.</p></div>
+          <div class="map-row"><span class="k">지금 있는 것</span><ul><li>한국 유일의 라이브뷰잉 수행 구조</li><li>Dolby XR 콘텐츠 제작 툴 독점 베타</li><li>Eclipsa 세계 최초 정규 편성 제작</li></ul></div>
+          <div class="map-row"><span class="k">다음</span><p>옥인동 — 재생이 아니라 창작을 감상하는 공간. 2027년 첫 실물.</p></div>
+          <div class="map-row"><span class="k">수익의 성격</span><p class="income"><b>Share</b>(RS) → <b>Own</b>(멤버십·리테일·콘텐츠) · 미래를 소유하는 축.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="eco-cards">
+      <a class="eco-card" href="https://www.sound360studio.com" target="_blank" rel="noopener">
+        <div><span class="n">01 · Studio</span><h4>사운드360<br>스튜디오</h4><p>서초의 Dolby Atmos 믹싱·마스터링. K-POP 공간음향의 현장.</p></div>
+        <span class="go">바로가기 ↗</span>
+      </a>
+      <a class="eco-card" href="https://audioguy-sound360.github.io/audioguy-kr-preview/studio/" target="_blank" rel="noopener">
+        <div><span class="n">02 · Recording</span><h4>통의동<br>레코딩 스튜디오</h4><p>클래식·국악·재즈·실황. 메인 홀과 대표 작업 아카이브.</p></div>
+        <span class="go">바로가기 ↗</span>
+      </a>
+      <a class="eco-card" href="https://audioguysplugins.com" target="_blank" rel="noopener">
+        <div><span class="n">03 · Products</span><h4>Audioguys<br>플러그인 6종</h4><p>Spatial Leveler부터 De-Artifact Mastering까지, 현장에서 만든 자체 VST3·AU.</p></div>
+        <span class="go">바로가기 ↗</span>
+      </a>
+      <a class="eco-card" href="https://audioguys.jp" target="_blank" rel="noopener">
+        <div><span class="n">04 · Label / JP</span><h4>Audioguys<br>Japan</h4><p>하이쿠를 가사로 삼는 AI 음악 레이블과 일본어 매거진.</p></div>
+        <span class="go">바로가기 ↗</span>
+      </a>
+      <a class="eco-card" href="#community">
+        <div><span class="n">05 · Community</span><h4>26년<br>커뮤니티</h4><p>39,116명의 회원과 342,923건의 기록. 생태계의 입구.</p></div>
+        <span class="go">이 사이트</span>
+      </a>
+    </div>
+
+    <div class="cycles">
+      <div class="cycle"><h5>배움의 순환<span>Learning</span></h5><p>30년 인사이트 공유 → AI 상담 → 유료 교육 → 인증. 문턱은 낮게, 가르칠 자격은 커뮤니티로.</p></div>
+      <div class="cycle"><h5>일의 순환<span>Work</span></h5><p>배운 사람이 일을 얻고, 그 일이 공식 크레딧이 되고, 그 크레딧이 더 큰 일을 데려옵니다.</p></div>
+      <div class="cycle"><h5>작품의 순환<span>Works</span></h5><p>녹음 → 공간음향 전환 → 유통 → 수익 배분 → 다음 작업. 한 곡이 사업을 통과하며 자산이 됩니다.</p></div>
+    </div>
+  </section>
+
+  <!-- ═══ 04 HOUSE ═══ -->
+  <section class="house" id="house">
+    <div class="wrap">
+      <div class="sec-head">
+        <div style="display:flex;gap:22px;align-items:flex-start">
+          <span class="num-block" aria-hidden="true" style="background:#fff;color:#000">04</span>
+          <div>
+            <span class="label">House · 옥인동 · 2027</span>
+            <h2>재생이 아니라,<br>창작을 감상하는 공간.</h2>
+          </div>
+        </div>
+        <div class="right"><span class="sub" style="color:#8f8f8f">세 기초가 처음 한 주소에서 작동하는 첫 실물</span></div>
+      </div>
+      <div class="house-grid">
+        <div>
+          <p class="house-lede">“옥인동은 사옥도, 전시장도 아닙니다 — <span class="mark">세 기초가 처음으로 한 주소에서 작동하는, 리뉴얼된 AUDIOGUYS의 첫 실물</span>입니다.”</p>
+          <p class="s">서울에는 재생을 감상하는 공간이 이미 많습니다. 창작의 현장을 감상하는 공간은 없습니다. 스튜디오라는 실체를 가진 회사만이 만들 수 있는 자리이고, 그래서 이 건물의 콘텐츠는 완성된 음악이 아니라 만들어지고 있는 음악입니다.</p>
+          <p class="s" style="margin-top:14px">위층의 장인적 권위가 아래층의 대중적 환대를 보증하는 구조 — 건물 자체가 그 순서의 다이어그램이 됩니다.</p>
+          <div class="house-open">
+            <span class="k">Open Floors · B1 – 2F 설계 원칙</span>
+            <ol>
+              <li><b>소비의 공간이 아니라 작업의 공간으로</b> — 카페가 들어와도 창작자의 책상이 있는 카페.</li>
+              <li><b>같은 재료, 낮은 문턱</b> — 아래층에서도 위층과 같은 소리의 기준.</li>
+              <li><b>위로 이어지는 경로가 보일 것</b> — 경험의 시퀀스가 동선에 드러나게.</li>
+            </ol>
+          </div>
+        </div>
+        <div>
+          <ul class="floors">
+            <li><span class="f">5F</span><div><b>공연장 겸 레코딩</b><span class="d">공연이 열리고, 그 실황이 그 자리에서 녹음되는 층. First Listen 세션 (~100명).</span></div></li>
+            <li><span class="f">4F</span><div><b>스튜디오</b><span class="d">유리 부스로 나뉜 전문 레코딩의 현장. 닫혀 있되, 일하는 모습이 보이는 닫힘.</span></div></li>
+            <li><span class="f">3F</span><div><b>오피스</b><span class="d">레이블·유통·글로벌 비즈니스의 일상 업무.</span></div></li>
+            <li><span class="f">B1–2F</span><div><b>Open Floors</b><span class="d">듣고, 구상하고, 만나는 — 작업의 첫 단계가 일어나는 열린 층. 용도는 Phase 02–04에서 확정.</span></div></li>
+          </ul>
+          <p class="src" style="margin-top:20px;color:#7d7d7d">《Immersion Report》 p.41 “The Okindong Space” · 건축 일정이 전체 브랜드 타임라인의 기준선입니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 05 STUDIO ═══ -->
+  <section class="sec" id="studio">
+    <div class="sec-head">
+      <div style="display:flex;gap:22px;align-items:flex-start">
+        <span class="num-block" aria-hidden="true">05</span>
+        <div>
+          <span class="label">Studio · Create</span>
+          <h2>기획에서 납품까지,<br>한 팀이 끝까지.</h2>
+        </div>
+      </div>
+      <div class="right"><span class="sub">서울 종로 통의동 · 서초 사운드360</span></div>
+    </div>
+
+    <div class="steps5" aria-label="원스톱 제작 과정">
+      <div class="st"><span class="n">01</span><h5>기획·사전 미팅</h5><p>곡과 편성, 공간, 일정, 납품 포맷을 먼저 정합니다.</p></div>
+      <div class="st"><span class="n">02</span><h5>레코딩</h5><p>메인 홀 또는 로케이션. 마이킹과 자연 잔향으로 받습니다.</p></div>
+      <div class="st"><span class="n">03</span><h5>편집·믹싱</h5><p>프레이징 단위의 편집과 밸런스·게인 스트럭처.</p></div>
+      <div class="st"><span class="n">04</span><h5>마스터링·공간음향</h5><p>스테레오와 Dolby Atmos를 함께 완성합니다.</p></div>
+      <div class="st"><span class="n">05</span><h5>실황·영상</h5><p>공연 실황의 녹음·영상·스트리밍까지 한 번에.</p></div>
+    </div>
+
+    <div class="two" style="margin-top:48px">
+      <div>
+        <span class="label">Selected Works · 작품별 1줄 크레딧</span>
+        <ul class="works" style="margin-top:14px">
+          <li>
+            <div class="work"><b>아르보 패르트 — 『Tabula Rasa』</b><span>이유화 · 통의동 스튜디오</span></div>
+            <span class="role">Recording · Mix · Mastering</span>
+          </li>
+          <li>
+            <div class="work"><b>베토벤 교향곡 — 인천시립교향악단</b><span>인천시립교향악단 · 메인 홀</span></div>
+            <span class="role">Recording · Edit · Mastering</span>
+          </li>
+          <li>
+            <div class="work"><b>가야금 산조 — 정회천</b><span>정회천 · 통의동 스튜디오</span></div>
+            <span class="role">Recording · Mix · Mastering</span>
+          </li>
+        </ul>
+        <p class="src" style="margin-top:14px">
+          작품마다 <b>연주자 · 장소 · 담당 역할</b>을 한 줄로 적는 방식은 Emil Berliner Studios의 크레딧 표기를 참고했습니다. 표기할 작업과 이름 노출 동의는 공개 전 확인이 필요합니다.
+        </p>
+
+        <ul class="svc">
+          <li><span class="t"><b>클래식 · 어쿠스틱 레코딩</b><span>클래식·국악·재즈·어쿠스틱. RT60 2.7초 메인 홀, DXD/DSD/384kHz.</span></span><span class="en">Recording</span></li>
+          <li><span class="t"><b>로케이션 · 공연 실황</b><span>콘서트홀·성당·한옥. 100+ 마이크, 11.1ch 3D.</span></span><span class="en">Location</span></li>
+          <li><span class="t"><b>공간음향 믹싱 · 마스터링</b><span>Dolby Atmos 9.1.6ch. 국내 최초 Atmos 뮤직 스튜디오(2019).</span></span><span class="en">Immersive</span></li>
+          <li><span class="t"><b>실황 영상 · 스트리밍</b><span>공연 실황의 영상·라이브뷰잉을 녹음과 별도의 서비스로 운영합니다.</span></span><span class="en">Live &amp; Video</span></li>
+          <li><span class="t"><b>커스텀 공간음향 설계</b><span>공간별 맞춤 설계, XR 디바이스 적용.</span></span><span class="en">Design</span></li>
+        </ul>
+        <p class="src" style="margin-top:12px">공연 실황·영상을 독립된 서비스로 두는 구성은 Polyhymnia International의 서비스 구조를 참고했습니다.</p>
+      </div>
+
+      <div>
+        <span class="label">Space &amp; Spec · 접이식 사양</span>
+        <div style="margin-top:14px;border-top:1px solid var(--ink)">
+          <details class="spec" open>
+            <summary>메인 홀 <span class="pm">＋</span></summary>
+            <div class="body">
+              <b>RT60 2.7초 · 274㎡.</b> 긴 잔향으로 유명한 세계적 클래식 공연장들의 측정값과 비슷한 범위입니다. Bösendorfer Imperial 2대, 30인 오케스트라를 수용합니다. 마이킹만으로 인위적 공간감이 필요 없을 정도의 테크닉 — 외부 전문가 다섯 각도가 독립적으로 같은 것을 증언했습니다.
+            </div>
+          </details>
+          <details class="spec">
+            <summary>레코딩 <span class="pm">＋</span></summary>
+            <div class="body">
+              <b>DXD · DSD · 384kHz.</b> 로케이션 기준 100+ 마이크, 11.1ch 3D 수록. 톤마이스터 전담제로 진행하며, 애국가(2014)·서울시향·국립국악원 협력 작업이 이 홀에서 이루어졌습니다.
+            </div>
+          </details>
+          <details class="spec">
+            <summary>몰입형 · Dolby Atmos <span class="pm">＋</span></summary>
+            <div class="body">
+              <b>9.1.6ch.</b> 2019년 문을 연 국내 최초 Dolby Atmos 뮤직 전용 스튜디오. K-POP 공간음향 1,000건 이상, Apple QC 통과, Spotify 저품질 삭제율 0%(업계 33%). 자체 엔진 SPHR by AUDIOGUYS로 대량 전환을 병행합니다.
+            </div>
+          </details>
+          <details class="spec">
+            <summary>서초 · SOUND360 <span class="pm">＋</span></summary>
+            <div class="body">
+              K-POP 공간음향 믹싱·마스터링 거점. HYBE·SM·JYP·YG 프로젝트와 공연 실황 XR 작업을 맡아 왔습니다.
+            </div>
+          </details>
+        </div>
+        <p class="src" style="margin-top:14px">사양을 접이식으로 두고 홀 사진 아래에 배치하는 구성은 Abbey Road Studios Studio One 페이지의 정보 배치를 참고했습니다. 실측값(2.0초 vs 2.7초)은 공개 전 재확인이 필요합니다.</p>
+
+        <div style="margin-top:26px;padding-top:18px;border-top:1px solid var(--rule)">
+          <span class="label">Founder</span>
+          <p style="font-family:var(--serif);font-size:21px;line-height:1.5;margin:10px 0 6px">최정훈 — CEO &amp; Sound Engineer</p>
+          <p class="src" style="margin:0">2000년 창업. The Recording Academy 투표권 회원(2025–). 한국대중음악상 재즈·크로스오버 부문 6개 회차 7개 부문 수상. 대한민국 공식 애국가 녹음. 설립자를 한 줄로 세우고 그 아래 팀을 두는 구성은 b-sharp의 소개 방식을 참고했습니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 06 MUSIC ═══ -->
+  <div class="band-panel" id="music" style="margin-top:76px">
+    <div class="wrap">
+      <div class="sec-head">
+        <div style="display:flex;gap:22px;align-items:flex-start">
+          <span class="num-block" aria-hidden="true">06</span>
+          <div>
+            <span class="label">Music · Release</span>
+            <h2>맡긴 음악을 직접 듣고,<br>전곡을 공간음향으로.</h2>
+          </div>
+        </div>
+        <div class="right"><span class="sub">Audioguys Music · 유통과 레이블</span></div>
+      </div>
+
+      <p class="src" style="max-width:64em;margin:-4px 0 22px">
+        “Audioguys Music은 2000년부터 음악을 녹음하고 만들어 온 스튜디오가 운영하는 음원 유통·레이블이다. 맡긴 음악을 직접 듣고, 전곡을 Dolby Atmos로 제작해, 국내외 플랫폼에 발매하고, 정산을 공개한다.” — 《Website Plan V1》 p.5
+      </p>
+
+      <div class="music-cta">
+        <p style="margin:0;font-family:var(--serif);font-weight:300;font-size:clamp(19px,1.7vw,26px);line-height:1.6;letter-spacing:-.01em">
+          하루 <b style="font-weight:400">29만 곡</b>이 발매되지만, 공간음향으로 제작되는 음원은 <span class="mark">0.12%</span>입니다. 수요는 늘고 공급은 부족한 시장에서, 스튜디오를 가진 유통사만이 할 수 있는 일이 있습니다.
+        </p>
+        <div class="btns">
+          <button class="btn-dark" type="button" data-modal="release">발매 접수</button>
+          <button class="btn-ghostl" type="button" data-modal="login">for Artists</button>
+        </div>
+      </div>
+
+      <div class="deal">
+        <article>
+          <span class="k">Release with us · 유통</span>
+          <h3>이미 만든 음악이 있다면</h3>
+          <p class="one">당신이 만든 음악을, 더 좋은 소리로 더 멀리.</p>
+          <div class="big">70<small>% 수익의 70%가 아티스트에게</small></div>
+          <ul>
+            <li>전곡 Dolby Atmos 제작 포함, 추가 비용 없음</li>
+            <li>마스터 권리는 그대로 아티스트에게</li>
+            <li>국내외 발매, 분기마다 투명한 정산</li>
+          </ul>
+        </article>
+        <article>
+          <span class="k">Make with us · 레이블</span>
+          <h3>이제 만들 음악이 있다면</h3>
+          <p class="one">첫 녹음부터 발매까지, 함께 만듭니다.</p>
+          <div class="big">0<small>원 · 아티스트가 내는 제작비</small></div>
+          <ul>
+            <li>녹음·믹싱·마스터링·공간음향까지 우리 스튜디오에서</li>
+            <li>CD와 LP 제작, 한국과 일본 유통</li>
+            <li>발매가 이어지는 한 수익의 30%를 계속 배분</li>
+          </ul>
+        </article>
+      </div>
+      <p class="src" style="margin-top:12px">
+        발매 접수와 정산(Audioguys for Artists)은 분리해 운영합니다 — 신인 아티스트가 계약·정산 구조를 모른 채로도 먼저 음악을 보낼 수 있게. (2026.11.06 도브테일 미팅 결정)
+      </p>
+      <p class="src" style="margin-top:8px">
+        배분율·제작비 조건은 《Website Plan V1》 p.10의 계약서 조항(유통형 70:30, 제작형 30%)에 근거합니다. <b>공개 페이지 게재 여부는 대표님 확인이 필요한 항목</b>으로, 이 프리뷰에서는 조건 확인용으로만 표기했습니다.
+      </p>
+
+      <div class="m2r">
+        <div class="s"><span class="n">01</span><h5>Master · 사운드 완성</h5><p>발매 전에 소리부터 완성합니다. 음악과 권리를 검토하고 전곡을 Dolby Atmos로 만듭니다.</p></div>
+        <div class="s"><span class="n">02</span><h5>Release · 발매</h5><p>국내 플랫폼에는 직접, 해외에는 글로벌 네트워크로. 프리세이브·스마트링크·피칭까지.</p></div>
+        <div class="s"><span class="n">03</span><h5>Royalties · 정산</h5><p>분기마다 플랫폼별 내역과 함께. 모든 숫자는 Audioguys for Artists에서 직접 확인합니다.</p></div>
+      </div>
+
+      <div class="artists-band">
+        <div>
+          <span class="label">Audioguys for Artists</span>
+          <h4>내 음악의 모든 숫자를, 로그인 한 번으로.</h4>
+          <p>복잡한 정산서를 뒤적일 필요 없이 — 어디서 얼마가 들어왔는지, 내 음악이 지금 어떤 상태인지 열자마자 보이게. 계정은 계약 후 발급됩니다.</p>
+        </div>
+        <button class="btn-dark" type="button" data-modal="login">for Artists 로그인</button>
+      </div>
+
+      <div style="margin-top:46px">
+        <span class="label">Good to Know · 조건은 숨기지 않습니다</span>
+        <div style="margin-top:12px;border-top:1px solid var(--ink)">
+          <details class="spec"><summary>수익은 어떻게 나누나요? <span class="pm">＋</span></summary><div class="body">플랫폼 수수료와 세금을 뺀 실수령액의 70%가 아티스트 몫입니다. (유통형 계약 제8조)</div></details>
+          <details class="spec"><summary>공간음향 제작비를 따로 내나요? <span class="pm">＋</span></summary><div class="body">아니요. 유통 수수료에 포함되어 있고 정산금에서 공제하지 않습니다. (제7조·제8조)</div></details>
+          <details class="spec"><summary>마스터 권리는 누구에게 있나요? <span class="pm">＋</span></summary><div class="body">원본 마스터는 아티스트에게 그대로 있습니다. 새로 제작한 Dolby Atmos 버전은 회사에 있습니다. (제6조·제7조)</div></details>
+          <details class="spec"><summary>정산은 언제 받나요? <span class="pm">＋</span></summary><div class="body">분기가 끝나고 45일 안에 정산서를, 그 뒤 30일 안에 정산금을 받습니다. (제9조)</div></details>
+          <details class="spec"><summary>다른 유통사로 옮길 수 있나요? <span class="pm">＋</span></summary><div class="body">계약 기간은 첫 유통일부터 2년, 이후 1년씩 자동 연장됩니다. 종료 시 발매 코드와 등록 정보를 드리며, Atmos 버전은 함께 이관되지 않습니다. (제7조·제11조·제13조)</div></details>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ 07 MAGAZINE ═══ -->
+  <section class="sec" id="magazine">
+    <div class="sec-head">
+      <div style="display:flex;gap:22px;align-items:flex-start">
+        <span class="num-block" aria-hidden="true">07</span>
+        <div>
+          <span class="label">Magazine · AI &amp; Sound</span>
+          <h2>업계를 대하는 관점이 먼저,<br>기능은 그 아래 작은 글씨로.</h2>
+        </div>
+      </div>
+      <div class="right"><span class="sub">매주 업데이트 · 칼럼 331편</span></div>
+    </div>
+
+    <div class="mag-grid">
+      <article class="mcard">
+        <span class="cat">Distribution &amp; Policy · Cover</span>
+        <h3>유통의 입구에서 선을 긋다 — CD Baby의 AI 심사와 DistroKid의 “이중 기준”</h3>
+        <p>자동 검사와 사람의 심사를 결합한 12월 3일의 발표, 다음 날의 각하 신청, 그리고 Deezer·TIDAL의 숫자를 나란히 놓습니다.</p>
+        <div class="foot"><span>2026.12.06 · 읽기 9분</span><button type="button" data-article="a-cover">전문 읽기 →</button></div>
+      </article>
+      <article class="mcard">
+        <span class="cat">Platform Policy</span>
+        <h3>YouTube, 완전 AI 생성곡을 수익 풀에서 분리 — 1.5억 구독료와 음성 딥페이크 탐지</h3>
+        <p>배제·표시·허락이라는 세 갈래를 조건과 숫자로 정리합니다.</p>
+        <div class="foot"><span>2026.12.05 · 읽기 9분</span><button type="button" data-article="a-yt">전문 읽기 →</button></div>
+      </article>
+      <article class="mcard">
+        <span class="cat">Copyright &amp; Legal</span>
+        <h3>PRS가 Koda의 Suno 소송에 참여, 미국에서는 Udio에 로그 제출 명령</h3>
+        <p>두 법정의 움직임에서 제작자가 지금 남겨야 할 기록을 뽑습니다.</p>
+        <div class="foot"><span>2026.12.04 · 읽기 7분</span><button type="button" data-article="a-prs">전문 읽기 →</button></div>
+      </article>
+      <article class="mcard">
+        <span class="cat">Platform Policy</span>
+        <h3>TIDAL은 삭제, Deezer는 검색에서 숨김, Spotify는 표시 — 갈라지는 기준</h3>
+        <p>TIDAL의 약 2,700만 곡 삭제 발표를 시작으로 세 플랫폼의 기준과 창작자 영향을 정리합니다.</p>
+        <div class="foot"><span>2026.12.03 · 읽기 8분</span><button type="button" data-article="a-tidal">전문 읽기 →</button></div>
+      </article>
+    </div>
+
+    <div class="cols">
+      <article>
+        <span class="series">Column 01 · Gain</span>
+        <h4>볼륨을 올리기 전에 정하는 것 — 게인 스테이징과 헤드룸</h4>
+        <p>어디까지 올릴 수 있는지는 첫 단계에서 남긴 여유가 정합니다.</p>
+        <div class="by">최정훈 · 읽기 7분</div>
+      </article>
+      <article>
+        <span class="series">Column 02 · Depth</span>
+        <h4>거리와 리버브, 깊이를 만드는 두 개의 축</h4>
+        <p>프리딜레이·어택·저역의 관계로 깊이를 설명합니다.</p>
+        <div class="by">최정훈 · 읽기 6분</div>
+      </article>
+      <article>
+        <span class="series">Column 03 · Room</span>
+        <h4>방의 반사음을 읽는 법 — 모니터링의 절반</h4>
+        <p>스피커를 바꾸기 전에 방을 먼저 봅니다.</p>
+        <div class="by">최정훈 · 읽기 6분</div>
+      </article>
+      <article>
+        <span class="series">Column 05 · Listening</span>
+        <h4>모니터 음량과 청취 시간의 설계 — 큰 소리가 판단을 흐릴 때</h4>
+        <p>기준 음량을 정하고 그 레벨에서만 결정하는 습관.</p>
+        <div class="by">최정훈 · 읽기 5분</div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ═══ 중간 와이드 배너 (2/3) ═══ -->
+  <div class="ad-slot ad-wide" role="complementary" aria-label="중간 배너 광고 영역" style="margin-top:56px">
+    <span class="ad-k">AD · SPONSORED</span>
+    <span class="ad-body">
+      <span class="ad-t">중간 와이드 배너 영역</span>
+      <span class="ad-s"><b><span class="pc-only">970 × 90</span><span class="mb-only">320 × 100</span></b> · 매거진과 커뮤니티 사이 · 폭에 맞춰 확장</span>
+    </span>
+    <button class="ad-cta" type="button" data-modal="advertise">광고 문의 →</button>
+  </div>
+
+  <!-- ═══ 08 COMMUNITY ═══ -->
+  <section class="sec" id="community">
+    <div class="sec-head">
+      <div style="display:flex;gap:22px;align-items:flex-start">
+        <span class="num-block" aria-hidden="true">08</span>
+        <div>
+          <span class="label">Community · Since 2000</span>
+          <h2>26년의 기록은<br>지우지 않고 이어 갑니다.</h2>
+        </div>
+      </div>
+      <div class="right"><span class="sub">회원 39,116명 · 오늘 새 글 42 · 댓글 187</span></div>
+    </div>
+
+    <div class="statband" aria-label="아카이브 현황">
+      <div class="c"><span class="k">Since</span><span class="v">2000</span><span class="s">커뮤니티 개설</span></div>
+      <div class="c"><span class="k">Members</span><span class="v">39,116<small>명</small></span><span class="s">누적 회원</span></div>
+      <div class="c"><span class="k">Posts</span><span class="v">342,923<small>건</small></span><span class="s">게시물 아카이브</span></div>
+      <div class="c"><span class="k">Comments</span><span class="v">193,874<small>건</small></span><span class="s">댓글</span></div>
+      <div class="c"><span class="k">Now</span><span class="v">249</span><span class="s">지금 접속</span></div>
+    </div>
+
+    <div class="cp-wrap">
+      <div>
+        <div class="cp-tabs" id="cpTabs" role="tablist" aria-label="커뮤니티 게시판">
+          <button class="cp-tab" type="button" role="tab" data-cp="all" aria-selected="true">전체 <span class="n">13</span></button>
+          <button class="cp-tab" type="button" role="tab" data-cp="qna" aria-selected="false">질문·답변 <span class="n">5</span></button>
+          <button class="cp-tab" type="button" role="tab" data-cp="tips" aria-selected="false">장비·레코딩 팁 <span class="n">4</span></button>
+          <button class="cp-tab" type="button" role="tab" data-cp="free" aria-selected="false">자유게시판 <span class="n">4</span></button>
+        </div>
+        <div class="cp-toolbar">
+          <span id="cpCount">표시 13건 · 최신순</span>
+          <div style="display:flex;gap:18px;align-items:center">
+            <div class="cp-sort" role="group" aria-label="정렬">
+              <button type="button" data-sort="new" aria-pressed="true">최신순</button>
+              <button type="button" data-sort="reply" aria-pressed="false">답변순</button>
+            </div>
+            <button class="btn-fill" type="button" data-modal="write" style="padding:8px 14px;font-size:11.5px">글쓰기</button>
+          </div>
+        </div>
+        <div class="cp-list" id="cpList" aria-live="polite"></div>
+        <p class="cp-foot-note">
+          질문에는 답을 아는 사람이 먼저 답합니다. 장비·레코딩 팁은 현장에서 확인한 것만, 자유게시판은 서로의 이름을 존중해 주세요.
+          2000년부터 쌓인 글은 읽기 아카이브로 그대로 남고, 쓰기는 살아 있는 게시판에서 이어집니다.
+        </p>
+      </div>
+
+      <aside class="rail" aria-label="사이드바">
+        <!-- 사이드 배너 (3/3) -->
+        <div class="ad-slot ad-square" role="complementary" aria-label="사이드 배너 광고 영역">
+          <span class="ad-k">AD · SIDE</span>
+          <span class="ad-body">
+            <span class="ad-t">사이드 배너 영역</span>
+            <span class="ad-s"><b><span class="pc-only">300 × 250</span><span class="mb-only">320 × 100</span></b><br>JPG/PNG · 파트너 브랜드</span>
+          </span>
+          <button class="ad-cta" type="button" data-modal="advertise">광고 문의 →</button>
+        </div>
+        <div class="sbox">
+          <div class="rail-head"><h3>이번 주 많이 읽은 글</h3><span>Popular</span></div>
+          <div id="cpRank"></div>
+        </div>
+        <div class="sbox">
+          <div class="rail-head"><h3>아카이브</h3><span>Archive</span></div>
+          <div class="mini-stats">
+            <div><b>39,116</b><span>회원</span></div>
+            <div><b>342,923</b><span>게시물</span></div>
+            <div><b>193,874</b><span>댓글</span></div>
+            <div><b>331</b><span>칼럼</span></div>
+          </div>
+        </div>
+        <div class="rail-contact">
+          <span class="t"><b>배너 광고 · 제휴</b>상단·중간·사이드 3개 슬롯</span>
+          <button type="button" data-modal="advertise">문의하기</button>
+        </div>
+      </aside>
+    </div>
+
+    <div style="margin-top:56px">
+      <span class="label">Archive · 26년의 연표</span>
+      <div class="tl" style="margin-top:12px">
+        <div><span class="y">2000</span><span class="t">오디오가이 커뮤니티 개설. 첫 질문은 스피커 배치였습니다.</span></div>
+        <div><span class="y">2009</span><span class="t">채용 게시판이 열리고 스튜디오 실무자 구인이 오갑니다.</span></div>
+        <div><span class="y">2019</span><span class="t">국내 최초 Dolby Atmos 뮤직 스튜디오. 공간음향 논의가 쌓입니다.</span></div>
+        <div><span class="y">2026</span><span class="t">매거진 + 커뮤니티로 다시 엮는 중. 기존 글은 그대로 살립니다.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 09 JOBS ═══ -->
+  <section class="sec" id="jobs">
+    <div class="sec-head">
+      <div style="display:flex;gap:22px;align-items:flex-start">
+        <span class="num-block" aria-hidden="true">09</span>
+        <div>
+          <span class="label">Jobs · 채용과 구직</span>
+          <h2>일의 순환은<br>여기서 시작됩니다.</h2>
+        </div>
+      </div>
+      <div class="right"><span class="sub">스튜디오 · 엔지니어 채용과 구직 프로필</span></div>
+    </div>
+
+    <div class="seg" id="jobKind" role="group" aria-label="채용·구직 구분">
+      <button type="button" data-kind="hire" aria-pressed="true">채용 공고 <span class="n">8</span></button>
+      <button type="button" data-kind="seek" aria-pressed="false">구직 프로필 <span class="n">3</span></button>
+    </div>
+
+    <div class="jfilters">
+      <div class="jf" id="jfStatus">
+        <span class="lab">모집상태</span>
+        <div class="opts" role="group" aria-label="모집상태">
+          <button class="pill" type="button" data-status="all" aria-pressed="true">전체</button>
+          <button class="pill" type="button" data-status="open" aria-pressed="false">모집중</button>
+          <button class="pill" type="button" data-status="soon" aria-pressed="false">마감임박</button>
+          <button class="pill" type="button" data-status="closed" aria-pressed="false">마감</button>
+        </div>
+      </div>
+      <div class="jf">
+        <span class="lab">지역</span>
+        <div class="opts" role="group" aria-label="지역">
+          <button class="pill" type="button" data-region="all" aria-pressed="true">전체</button>
+          <button class="pill" type="button" data-region="서울" aria-pressed="false">서울</button>
+          <button class="pill" type="button" data-region="경기" aria-pressed="false">경기</button>
+          <button class="pill" type="button" data-region="인천" aria-pressed="false">인천</button>
+          <button class="pill" type="button" data-region="부산" aria-pressed="false">부산</button>
+          <button class="pill" type="button" data-region="원격" aria-pressed="false">원격</button>
+        </div>
+      </div>
+      <div class="jf">
+        <span class="lab">파트</span>
+        <div class="opts" role="group" aria-label="파트">
+          <button class="pill" type="button" data-part="all" aria-pressed="true">전체</button>
+          <button class="pill" type="button" data-part="믹싱" aria-pressed="false">믹싱</button>
+          <button class="pill" type="button" data-part="마스터링" aria-pressed="false">마스터링</button>
+          <button class="pill" type="button" data-part="레코딩" aria-pressed="false">레코딩</button>
+          <button class="pill" type="button" data-part="몰입형" aria-pressed="false">몰입형·Atmos</button>
+          <button class="pill" type="button" data-part="라이브" aria-pressed="false">라이브</button>
+          <button class="pill" type="button" data-part="운영" aria-pressed="false">운영·행정</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="jcount">
+      <span id="jobCount">채용 공고 8건 · 모집중 5건</span>
+      <span>샘플 공고 — 실제 채용 정보가 아닙니다</span>
+    </div>
+    <div class="jgrid" id="jobGrid" aria-live="polite"></div>
+
+    <div class="artists-band" style="margin-top:40px">
+      <div>
+        <span class="label">Post a Job</span>
+        <h4>공고와 구직 프로필을 보내 주세요.</h4>
+        <p>스튜디오·기업 담당자는 공고를, 개인은 구직 프로필을 audioguy@audioguyrecords.com으로 보내 주시면 운영팀 검토 후 게시합니다. 등록은 무료입니다.</p>
+      </div>
+      <button class="btn-dark" type="button" data-modal="jobpost">공고 등록 문의</button>
+    </div>
+  </section>
+
+</main>
+<script>
+/* ════════════════ 데이터 (프리뷰 샘플) ════════════════ */
+const ARTICLES = {
+  'a-cover':{
+    k:'DISTRIBUTION & POLICY · COVER STORY',
+    title:'유통의 입구에서 선을 긋다 — CD Baby의 AI 심사와, DistroKid가 묻는 “이중 기준”',
+    meta:['AUDIOGUY 편집부','2026.12.06','읽기 9분'],
+    tags:['#CDBaby','#DistroKid','#AI유통정책','#Deezer','#TIDAL'],
+    body:`<p>12월 3일, CD Baby가 배급 기반을 새로 짰다고 발표했습니다. 눈에 띄는 것은 기술이 아니라 절차입니다. 메타데이터·아트워크·오디오를 자동으로 검사하고, 판단이 필요한 건은 사람이 다시 봅니다. 회사는 “100% 생성 AI로 만든 음악은 유통하지 않는다”는 방침을 명시했습니다.</p>
+      <p>다음 날인 12월 4일, DistroKid는 UMG가 낸 소송의 각하를 구하는 27쪽짜리 신청서를 냈습니다. 이 신청서의 논리는 단순합니다. “UMG는 CD Baby와 FUGA를 보유하고 있고, 그 회사들은 지금도 같은 종류의 음악을 유통한다”는 것입니다.</p>
+      <h4>1. CD Baby — 자동 검사 + 사람의 심사</h4>
+      <p>핵심은 “무엇을 걸러내는가”보다 “누가 마지막에 판단하는가”입니다. 완전 생성 여부를 자동 검사만으로 결정하지 않고, 애매한 건을 사람이 확인하는 구조는 유통사가 감당할 수 있는 현실적인 선입니다. 제작자 입장에서는 납품 전에 설명할 수 있는 자료가 필요해집니다.</p>
+      <h4>2. DistroKid — 규모의 비대칭을 묻다</h4>
+      <p>신청서는 “400만 명의 이용자 중 극소수”, “수천만 곡 중 5건”이라는 숫자를 앞세웁니다. 플랫폼 전체를 문제 삼는 소송에서 개별 사례의 비중을 어떻게 볼 것인가라는 질문입니다. 법원이 이 주장을 받아들일지는 별개의 문제지만, 유통사들이 각자 기준을 세우는 흐름은 더 분명해졌습니다.</p>
+      <h4>3. 숫자로 본 입구</h4>
+      <p>Deezer는 하루 약 9만 곡의 완전 AI 생성곡이 들어온다고 밝혔습니다. 피크일에는 신규 납품의 절반을 넘습니다. TIDAL은 최근 90일 납품의 43%를 완전 AI로 판정했습니다. 입구에서의 비율이 이 정도라면, 검사와 심사는 선택이 아니라 운영 비용입니다.</p>
+      <blockquote>정책은 취향이 아니라 절차입니다. 절차를 미리 맞춰 두면 릴리스 일정이 흔들리지 않습니다.</blockquote>
+      <h4>지금 준비할 것</h4>
+      <p>곡별 제작 이력표(사용 도구, 프롬프트·세션 로그, 사람의 편집 범위), 유통사별 AI 고지 항목 확인, 그리고 표시가 붙은 트랙의 아티스트 페이지 문안 정리. 세 가지면 12월 릴리스는 무리 없이 지나갑니다.</p>`
+  },
+  'a-yt':{
+    k:'PLATFORM POLICY',
+    title:'YouTube, 완전 AI 생성곡을 수익 풀에서 분리 — 1.5억 구독료와 음성 딥페이크 탐지',
+    meta:['AUDIOGUY 편집부','2026.12.05','읽기 9분'],
+    tags:['#YouTube','#수익배분','#딥페이크','#AI표시'],
+    body:`<p>12월 4일 전해진 YouTube의 방침은 “금지”가 아니라 “분리”입니다. 완전 AI 생성 음악을 유료 구독 수익 풀에서 제외하고, 음성 딥페이크 탐지를 별도로 강화한다는 내용입니다.</p>
+      <h4>세 갈래의 길</h4>
+      <p>플랫폼은 지금 배제(TIDAL), 표시(Spotify), 허락(옵트인 계약) 세 가지 방식으로 나뉘어 있습니다. YouTube의 이번 결정은 배제와 표시 사이, 수익 배분에서의 배제에 가깝습니다.</p>
+      <h4>제작자에게 남는 것</h4>
+      <p>AI를 도구로 쓴 트랙과 완전 생성 트랙을 구분해 설명할 수 있어야 합니다. 사람의 편집·연주·믹싱이 어디까지 들어갔는지가 수익 배분의 근거가 되는 날이 가까워지고 있습니다.</p>`
+  },
+  'a-prs':{
+    k:'COPYRIGHT & LEGAL',
+    title:'PRS가 Koda의 Suno 소송에 참여, 미국에서는 Udio에 로그 제출 명령',
+    meta:['AUDIOGUY 편집부','2026.12.04','읽기 7분'],
+    tags:['#PRS','#Koda','#Suno','#Udio','#저작권'],
+    body:`<p>영국 PRS가 12월 2일 Koda의 Suno 소송에 합류했다고 밝혔습니다. 같은 주 미국 법원은 Udio에 프롬프트와 출력 로그 제출을 명령했습니다.</p>
+      <h4>두 법정이 같은 것을 본다</h4>
+      <p>쟁점은 “학습에 무엇이 들어갔는가”와 “무엇이 나왔는가”입니다. 로그 제출 명령은 제작 과정의 기록이 법정에서 증거가 된다는 뜻입니다.</p>
+      <h4>지금 남길 기록</h4>
+      <p>세션 파일, 프롬프트와 결과물의 대응, 사람이 편집한 구간. 나중에 설명할 수 있는 형태로 남겨 두는 것이 가장 값싼 대비입니다.</p>`
+  },
+  'a-tidal':{
+    k:'PLATFORM POLICY',
+    title:'TIDAL은 삭제, Deezer는 검색에서 숨김, Spotify는 표시 — 갈라지는 기준',
+    meta:['AUDIOGUY 편집부','2026.12.03','읽기 8분'],
+    tags:['#TIDAL','#Deezer','#Spotify','#AI생성음악'],
+    body:`<p>TIDAL이 12월 9일부터 완전 AI 생성 음악의 유통을 중단하고 기존 곡도 삭제한다고 발표했습니다. 규모는 약 2,700만 곡으로 전해집니다.</p>
+      <h4>TIDAL — 삭제</h4>
+      <p>가장 강한 기준입니다. 신고와 검증을 거쳐 완전 생성으로 판정된 곡은 카탈로그에서 내려갑니다.</p>
+      <h4>Deezer — 숨김</h4>
+      <p>사용자가 설정에서 AI 생성 음악을 검색 결과에서 제외할 수 있습니다. 기본값은 표시입니다.</p>
+      <h4>Spotify — 표시</h4>
+      <p>금지보다 표시와 크레딧 투명성을 택했습니다. 사람의 기여도를 어디까지 적는지가 다음 쟁점입니다.</p>
+      <blockquote>같은 곡이 플랫폼마다 다른 운명을 갖습니다. 납품 전에 어느 플랫폼의 기준을 따를지 정해 두어야 합니다.</blockquote>`
+  },
+  'a-deezer':{
+    k:'PLATFORM · 검출 기술',
+    title:'“검색에서 숨기기”라는 선택지 — Deezer의 스위치와 AI 검출의 현재 위치',
+    meta:['AUDIOGUY 편집부','2026.12.03','읽기 6분'],
+    tags:['#Deezer','#AI검출','#리스너'],
+    body:`<p>Deezer가 리스너에게 AI 생성 음악을 검색에서 숨길 수 있는 스위치를 제공했습니다. 자동 탐지 정확도는 99.8%라고 주장합니다.</p>
+      <h4>수치의 조건</h4>
+      <p>정확도는 자사 데이터셋 기준입니다. 부분 생성, AI 보컬, AI 마스터링을 어떻게 나누는지에 따라 값은 크게 달라집니다.</p>
+      <h4>제작자가 확인할 것</h4>
+      <p>탐지 결과보다 신고 절차를 먼저 확인하는 편이 안전합니다. 표시 방식이 바뀌면 아티스트 페이지 문안도 함께 바뀝니다.</p>`
+  },
+  'c1':{
+    k:'음향 칼럼 · 제1회',
+    title:'볼륨을 올리기 전에 정하는 것 — 게인 스테이징과 헤드룸',
+    meta:['최정훈','2026.12.01','읽기 7분'],
+    tags:['#게인','#헤드룸','#마스터링'],
+    body:`<p>볼륨을 올리는 일은 대개 마지막에 옵니다. 그런데 실제로는 가장 먼저 정해야 하는 것이 볼륨입니다. 어디까지 올릴 수 있는지는 헤드룸이 정하고, 헤드룸은 첫 단계에서 이미 결정되기 때문입니다.</p>
+      <h4>헤드룸은 여유가 아니라 설계</h4>
+      <p>트랙을 만들 때 남겨 둔 여유는 나중에 마스터링에서 쓸 수 있는 선택지의 수와 같습니다. 6dB를 남겨 두면 리미터에서 쓸 수 있는 판단이 많아지고, 0.3dB를 남겨 두면 선택지가 거의 없습니다.</p>
+      <blockquote>“얼마나 크게 들리는가”보다 “얼마나 여유를 남겼는가”가 결과를 바꿉니다.</blockquote>
+      <h4>모니터 레벨을 먼저 고정하십시오</h4>
+      <p>같은 곡도 모니터 레벨이 바뀌면 다르게 들립니다. 작업 시작 전에 기준 레벨을 정하고, 그 레벨에서만 판단하십시오. 이 습관 하나가 세션 후반의 혼란을 크게 줄입니다.</p>
+      <p>이 글은 2006년 칼럼을 2026년 기준으로 다시 정리한 것입니다. 원문과 이후 질문·답변은 아카이브에서 이어 읽을 수 있습니다.</p>`
+  },
+  'c2':{
+    k:'음향 칼럼 · 제2회',
+    title:'거리와 리버브, 깊이를 만드는 두 개의 축',
+    meta:['최정훈','2026.11.28','읽기 6분'],
+    tags:['#리버브','#깊이','#믹싱'],
+    body:`<p>같은 리버브를 써도 어떤 트랙은 앞에 서고 어떤 트랙은 뒤로 물러납니다. 깊이는 리버브의 양이 아니라 시간과 저역의 관계에서 나옵니다.</p>
+      <h4>프리딜레이가 위치를 정한다</h4>
+      <p>프리딜레이가 짧으면 소리가 앞으로 붙고, 길면 공간이 벌어집니다. 여기에 어택의 선명도와 저역의 양이 더해져 “거리”가 만들어집니다.</p>
+      <h4>저역을 뒤로 보내는 방법</h4>
+      <p>깊이를 만들고 싶은 트랙은 저역을 조금 덜어내고 리버브의 저역을 정리합니다. 반대로 앞에 세울 트랙은 저역과 어택을 그대로 둡니다.</p>`
+  },
+  'c3':{
+    k:'음향 칼럼 · 제3회',
+    title:'방의 반사음을 읽는 법 — 모니터링의 절반',
+    meta:['최정훈','2026.11.25','읽기 6분'],
+    tags:['#모니터링','#룸','#측정'],
+    body:`<p>스피커를 바꾸기 전에 방을 먼저 봅니다. 초기 반사음과 저역 모드가 판단을 어떻게 흔드는지, 측정과 배치로 확인하는 순서를 정리합니다.</p>
+      <h4>먼저 좌우를 맞춘다</h4>
+      <p>스피커 간격과 청취 위치를 정삼각형으로 두고, 좌우 반사면이 같아지도록 자리를 옮깁니다. 이 단계만으로도 판단의 흔들림이 줄어듭니다.</p>
+      <h4>저역은 자리로 푼다</h4>
+      <p>저역 모드는 흡음으로 모두 해결되지 않습니다. 청취 위치를 조금 옮기는 것이 더 효과적인 경우가 많습니다.</p>`
+  },
+  'c5':{
+    k:'음향 칼럼 · 제5회',
+    title:'모니터 음량과 청취 시간의 설계 — 큰 소리가 판단을 흐릴 때',
+    meta:['최정훈','2026.12.06','읽기 5분'],
+    tags:['#모니터레벨','#청취','#판단'],
+    body:`<p>큰 소리는 정확해 보이지만 판단을 흐립니다. 저역이 과하게 들리고, 고역의 거친 부분이 가려집니다. 하루의 끝에서 “왜 이렇게 됐지” 싶은 결정은 대개 큰 소리에서 나옵니다.</p>
+      <h4>기준 음량을 정한다</h4>
+      <p>작업 시작 전에 기준 레벨을 정하고 그 레벨에서만 결정합니다. 크게 듣는 것은 확인이지 판단이 아닙니다.</p>
+      <h4>시간을 나눈다</h4>
+      <p>90분 작업에 10분 휴식을 붙입니다. 귀는 피로를 알려주지 않으므로 시간으로 관리해야 합니다.</p>
+      <blockquote>좋은 판단은 좋은 귀에서 나오고, 좋은 귀는 관리에서 나옵니다.</blockquote>`
+  },
+  'ar1':{
+    k:'아카이브 · 2003.11',
+    title:'스피커 배치, 방부터 보십시오',
+    meta:['아카이브 원문','2003.11.14','댓글 62'],
+    tags:['#아카이브','#스피커배치','#룸'],
+    body:`<p>“스피커를 바꾸기 전에 방을 보라”는 답이 스무 해 넘게 이어졌습니다. 2003년 11월, 처음 이 글을 올린 회원은 스피커를 두 조 사 놓고 어느 쪽이 좋은지 묻고 있었습니다.</p>
+      <p>첫 댓글은 “방부터 보십시오”였습니다. 그 아래로 좌우 반사면, 청취 거리, 저역 모드에 대한 답이 이어졌고, 이 글은 지금도 처음 스튜디오를 꾸미는 회원에게 링크됩니다.</p>
+      <blockquote>장비를 바꾸면 소리가 바뀌지만, 방을 고치면 판단이 바뀝니다.</blockquote>
+      <p>원문과 댓글 62개는 아카이브 이전 작업 후 그대로 연결됩니다.</p>`
+  },
+  'ar2':{
+    k:'아카이브 · 2009.08',
+    title:'채용 게시판 — 스튜디오 실무자 구인',
+    meta:['아카이브 원문','2009.08.03','댓글 31'],
+    tags:['#아카이브','#구인','#2009'],
+    body:`<p>2009년 여름의 구인 글입니다. 지원자 대부분이 커뮤니티 회원이었고, 지금은 그중 몇 명이 이 업계의 선배가 되었습니다.</p>
+      <p>당시 글에는 “경력보다 오래 함께할 사람”이라는 문장이 있었습니다. 이 게시판이 26년 동안 이어진 이유도 비슷합니다. 사람을 구하는 일은 결국 사람에게 묻는 일이었습니다.</p>
+      <p>개인정보가 포함된 오래된 채용 글은 이전 작업에서 비공개로 전환합니다.</p>`
+  },
+  'ar3':{
+    k:'아카이브 · 2015.04',
+    title:'몰입형 오디오, 처음 만난 날',
+    meta:['아카이브 원문','2015.04.21','댓글 47'],
+    tags:['#아카이브','#몰입형','#Atmos','#2015'],
+    body:`<p>천장 스피커 네 개를 놓고 시작한 실험입니다. 측정값과 청취 인상을 함께 남긴 이 글이 이후 Atmos 논의의 출발점이 되었습니다.</p>
+      <p>“객체를 어디에 두는가보다, 무엇을 객체로 남길 것인가가 먼저”라는 댓글이 지금도 인용됩니다.</p>
+      <p>관련 글 47개와 측정 이미지는 아카이브에 남아 있습니다.</p>`
+  }
+};
+
+const BOARDS = {
+  qna:{label:'질문·답변', cls:'qna'},
+  tips:{label:'장비·레코딩 팁', cls:'tips'},
+  free:{label:'자유게시판', cls:'free'}
+};
+
+const POSTS = [
+  {id:1, board:'free', pin:true, title:'26년 된 커뮤니티를 다시 시작하며 — 매거진과 게시판을 한 화면에', when:'오늘 09:12', who:'운영자', replies:34,
+   body:'2000년에 문을 연 게시판을 매거진 형식으로 다시 엮습니다. 질문·답변, 장비·레코딩 팁, 자유게시판은 그대로 두고, 읽는 자리와 묻는 자리를 한 화면에 놓았습니다. 34만 건의 글은 지우지 않습니다.',
+   comments:[{who:'김도현',when:'오늘 09:40',text:'오래된 글 링크가 그대로 살아 있는 게 가장 중요합니다. 잘 부탁드립니다.'},
+             {who:'한지수',when:'오늘 10:02',text:'질문 게시판이 눈에 잘 띄니 좋네요. 26년 치 답변이 다시 읽히면 좋겠습니다.'}]},
+  {id:2, board:'qna', title:'천장 스피커 각도, 45도가 정답인가요?', when:'3분 전', who:'정재훈', replies:6,
+   body:'7.1.4를 처음 세팅합니다. 천장 4개를 45도로 두라는 글을 많이 봤는데, 방마다 다르다는 말도 있어서요. 좌석 폭 1.4m, 천장고 2.4m입니다.',
+   comments:[{who:'이승현',when:'2분 전',text:'45도는 근사치입니다. top front/back은 L/R 스피커 각도와 좌석 폭으로 결정하세요. 렌더러 레이아웃과 실측이 어긋나는 게 더 큰 문제입니다.'},
+             {who:'김도현',when:'1분 전',text:'저는 측정 마이크로 각도 확인하고 리포트에 배치도 남깁니다. 나중에 클라이언트가 물어보면 그게 제일 빠릅니다.'}]},
+  {id:3, board:'qna', title:'Atmos 믹싱에서 LFE와 베드 저역, 분리 기준을 어떻게 잡으세요?', when:'12분 전', who:'박준영', replies:4,
+   body:'80Hz 크로스오버를 그대로 쓰는데 객체 쪽 저역이 뭉개지는 느낌입니다. 베드와 LFE를 나누는 기준이 궁금합니다.',
+   comments:[{who:'이승현',when:'8분 전',text:'객체에 저역을 너무 많이 남기면 다운믹스에서 문제가 됩니다. 베드는 80~100Hz 사이에서 트랙 성격에 따라 정하세요.'}]},
+  {id:4, board:'tips', title:'드럼 오버헤드 — 심벌보다 몸통을 먼저 잡는 마이킹', when:'28분 전', who:'오세훈', replies:9,
+   body:'오버헤드를 심벌용으로만 쓰면 믹스에서 몸통이 비어 보입니다. 스네어와 톰을 먼저 겨냥하고 심벌은 그 다음에 오도록 배치한 기록입니다.',
+   comments:[{who:'한지수',when:'20분 전',text:'저는 오버헤드 두 개를 거의 정삼각형으로 두고, 심벌은 살짝 뒤로 뺍니다. 심벌이 커지면 전체가 가벼워지죠.'},
+             {who:'정재훈',when:'15분 전',text:'하이햇 쪽을 조금 더 가까이 두면 스네어 중심이 잡힙니다. 좋은 글 감사합니다.'}]},
+  {id:5, board:'free', title:'새 앨범 마스터링을 마치고 — 짧은 기록', when:'41분 전', who:'한지수', replies:11,
+   body:'6개월 작업을 어제 마쳤습니다. 마지막 날에는 결국 0.3dB를 두고 두 시간을 썼네요. 마무리 기준을 어디에 두시는지 궁금합니다.',
+   comments:[{who:'이승현',when:'32분 전',text:'축하합니다. 저는 “더 이상 바꿀 이유를 설명할 수 없을 때” 끝냅니다.'},
+             {who:'오세훈',when:'25분 전',text:'0.3dB로 두 시간이면 건강한 마무리입니다. 저는 하루 자고 다시 듣습니다.'}]},
+  {id:6, board:'qna', title:'큐베이스 14로 넘어가면 플러그인 호환은 어떤가요?', when:'52분 전', who:'문지훈', replies:7,
+   body:'13에서 14로 넘어가려는데 플러그인 호환이 걱정입니다. VST3만 쓰면 문제 없을까요.',
+   comments:[{who:'박준영',when:'44분 전',text:'VST3는 대체로 무난합니다. 오래된 번들은 한 세션씩 검증하세요.'}]},
+  {id:7, board:'tips', title:'Pro Tools 템플릿 정리 — 세션 열기 전 3분', when:'1시간 전', who:'김도현', replies:12,
+   body:'템플릿이 무거워지면 세션 여는 시간이 길어집니다. 쓰지 않는 트랙과 플러그인을 정리하고, 입고용 템플릿을 따로 두는 방식입니다.',
+   comments:[{who:'이승현',when:'50분 전',text:'입고용과 믹스용을 나누는 게 핵심이네요. 저도 이번 주에 정리합니다.'}]},
+  {id:8, board:'tips', title:'Neumann MT 48 2주 사용기 — 모니터 컨트롤러로 쓸 때', when:'2시간 전', who:'이승현', replies:8,
+   body:'프리앰프보다 라우팅과 모니터 섹션이 이 제품의 성격을 결정합니다. 스피커 두 조를 쓰는 방에서 특히 편했습니다.',
+   comments:[{who:'오세훈',when:'1시간 전',text:'스피커 전환과 딤이 손 닿는 곳에 있는 게 생각보다 큽니다.'}]},
+  {id:9, board:'qna', title:'룸 측정을 처음 시작합니다. REW와 Sonarworks 중 무엇부터?', when:'2시간 전', who:'최민서', replies:5,
+   body:'스튜디오를 새로 꾸미는데 측정을 직접 해 보려 합니다. 두 도구의 성격 차이를 알고 싶습니다.',
+   comments:[{who:'김도현',when:'2시간 전',text:'REW로 문제를 보고, 보정은 나중에 결정하세요. 측정을 먼저 익히면 판단이 남습니다.'}]},
+  {id:10, board:'free', title:'올해 스튜디오에서 가장 많이 튼 음반', when:'3시간 전', who:'오세훈', replies:19,
+   body:'연말이라 정리해 봅니다. 올해 스튜디오에서 가장 많이 재생한 음반은 무엇인가요.',
+   comments:[{who:'이승현',when:'2시간 전',text:'올해는 재즈 트리오를 가장 많이 틀었습니다. 저역 판단 기준이 되어 줍니다.'}]},
+  {id:11, board:'tips', title:'스템 납품 전 체크리스트 (Atmos 7.1.4)', when:'4시간 전', who:'정재훈', replies:15,
+   body:'납품 직전에 확인하는 항목을 정리했습니다. 베드 레벨, 객체 이동의 스무딩, 라우드니스, 그리고 리포트에 남길 측정값입니다.',
+   comments:[{who:'한지수',when:'3시간 전',text:'리포트에 배치도까지 넣으면 클라이언트 질문이 줄어듭니다. 좋은 목록입니다.'}]},
+  {id:12, board:'free', title:'플러그인 정리, 다들 기준이 있으신가요', when:'5시간 전', who:'박준영', replies:6,
+   body:'10년치 플러그인이 쌓였습니다. 안 쓰는 것 정리하는 기준이 있으신지 궁금합니다.',
+   comments:[{who:'김도현',when:'4시간 전',text:'1년에 한 번도 안 열었으면 지웁니다. 세션 백업에는 남겨 둡니다.'}]},
+  {id:13, board:'qna', title:'보컬 편집, 호흡을 살리는 기준이 있나요?', when:'6시간 전', who:'문지훈', replies:3,
+   body:'Melodyne로 편집하다 보면 호흡이 기계적으로 들립니다. 어디까지 남기는지 궁금합니다.',
+   comments:[{who:'한지수',when:'5시간 전',text:'숨소리는 남기고, 클릭만 정리합니다. 판단이 어려우면 한 소절만 원본으로 들어보세요.'}]}
+];
+
+const JOBS = [
+  {id:'j1', kind:'hire', status:'open', region:'서울', part:'믹싱', company:'SOUND360', logo:'S360',
+   title:'[SOUND360] Pro Tools 엔지니어 (정규)', tags:['믹싱','몰입형','경력 3년+','정규직'], deadline:'12.28', dday:'D-22',
+   rows:[['지역','서울 서초 · 사운드360'],['파트','믹싱 / 몰입형(Atmos)'],['경력','3년 이상'],['고용','정규직 (수습 3개월)'],['마감','2026.12.28']],
+   body:`<p>서초 사운드360에서 함께할 Pro Tools 엔지니어를 찾습니다. 국내외 음반 믹싱과 Dolby Atmos 작업을 함께 합니다.</p>
+      <h4>하는 일</h4>
+      <p>세션 정리와 편집, 믹싱 보조에서 시작해 담당 프로젝트의 메인 엔지니어까지. 몰입형 작업 경험이 있으면 바로 프로젝트에 들어갑니다.</p>
+      <h4>요구 사항</h4>
+      <p>Pro Tools 실무 3년 이상, 납품 포맷에 대한 이해, 커뮤니케이션. 포트폴리오 링크를 함께 보내 주세요.</p>`},
+  {id:'j2', kind:'hire', status:'soon', region:'서울', part:'몰입형', company:'AUDIOGUY', logo:'AG',
+   title:'[AUDIOGUY] Dolby Atmos 어시스턴트 (계약 6개월)', tags:['몰입형','Atmos','신입~2년','계약직'], deadline:'12.12', dday:'D-6',
+   rows:[['지역','서울 종로 · 통의동 스튜디오'],['파트','몰입형 / Atmos'],['경력','신입~2년'],['고용','계약직 6개월 (연장 가능)'],['마감','2026.12.12']],
+   body:`<p>통의동 스튜디오에서 Atmos 작업을 함께할 어시스턴트를 찾습니다. 베드·오브젝트 정리와 세션 준비, 납품 리포트 작성을 맡습니다.</p>
+      <h4>배우게 되는 것</h4>
+      <p>7.1.4 세션 구성, 렌더러 운용, 납품 검수 절차. 6개월 뒤에는 단독으로 어시스트 세션을 맡을 수 있는 수준을 목표로 합니다.</p>
+      <h4>우대</h4>
+      <p>Pro Tools 운용 경험, 음향 관련 전공, 측정 장비 사용 경험.</p>`},
+  {id:'j3', kind:'hire', status:'open', region:'경기', part:'라이브', company:'블루사운드', logo:'BS',
+   title:'[블루사운드] 라이브 사운드 엔지니어', tags:['라이브','FOH','경력 5년+','정규직'], deadline:'12.31', dday:'D-25',
+   rows:[['지역','서울 / 경기 (현장 이동)'],['파트','라이브 / FOH'],['경력','5년 이상'],['고용','정규직'],['마감','2026.12.31']],
+   body:`<p>공연·행사 현장의 FOH와 모니터를 맡을 엔지니어를 찾습니다. 콘서트와 기업 행사가 중심입니다.</p>
+      <h4>요구 사항</h4>
+      <p>디지털 콘솔 운용, 무대 리허설 진행 경험, 장비 반입·반출 관리. 야간·주말 근무가 있습니다.</p>`},
+  {id:'j4', kind:'hire', status:'open', region:'서울', part:'레코딩', company:'스튜디오 온', logo:'ON',
+   title:'[스튜디오 온] 레코딩 엔지니어 (주 4일)', tags:['레코딩','보컬','경력 2년+','주 4일'], deadline:'12.24', dday:'D-18',
+   rows:[['지역','서울 마포 · 합정'],['파트','레코딩'],['경력','2년 이상'],['고용','계약직 (주 4일)'],['마감','2026.12.24']],
+   body:`<p>합정의 레코딩 스튜디오에서 보컬·악기 레코딩을 담당할 엔지니어를 찾습니다. 주 4일 근무입니다.</p>
+      <h4>하는 일</h4>
+      <p>세션 준비, 마이크 세팅, 보컬 편집, 세션 정리. 프로젝트 단위로 담당 아티스트를 이어서 맡습니다.</p>`},
+  {id:'j5', kind:'hire', status:'closed', region:'서울', part:'마스터링', company:'마스터링룸', logo:'MR',
+   title:'[마스터링룸] 마스터링 엔지니어', tags:['마스터링','경력 4년+','정규직'], deadline:'12.01', dday:'마감',
+   rows:[['지역','서울 강남'],['파트','마스터링'],['경력','4년 이상'],['고용','정규직'],['마감','2026.12.01 (마감)']],
+   body:`<p>마스터링 전문 스튜디오에서 엔지니어를 모집했습니다. 해당 공고는 마감되었습니다.</p>
+      <h4>비고</h4>
+      <p>다음 공고는 2027년 1월에 열릴 예정입니다. 지원 문의는 스튜디오로 직접 연락해 주세요.</p>`},
+  {id:'j6', kind:'hire', status:'open', region:'원격', part:'운영', company:'오디오가이', logo:'AG',
+   title:'[AUDIOGUY] 음악IP 정산·저작권 담당 (원격 가능)', tags:['운영','저작권','경력 무관','정규직'], deadline:'12.30', dday:'D-24',
+   rows:[['지역','서울 종로 / 원격 협의'],['파트','운영 · 저작권'],['경력','경력 무관'],['고용','정규직'],['마감','2026.12.30']],
+   body:`<p>음악IP 정산과 저작권 관리 업무를 맡을 담당자를 찾습니다. 원격 근무를 협의할 수 있습니다.</p>
+      <h4>하는 일</h4>
+      <p>정산 내역 대조, 권리자 커뮤니케이션, 계약서 정리. 스프레드시트와 문서 작업이 많습니다.</p>`},
+  {id:'j7', kind:'hire', status:'open', region:'부산', part:'운영', company:'부산 사운드랩', logo:'BSL',
+   title:'[부산 사운드랩] 레코딩 스튜디오 매니저', tags:['운영','레코딩','경력 1년+','정규직'], deadline:'12.26', dday:'D-20',
+   rows:[['지역','부산 해운대'],['파트','운영 / 레코딩'],['경력','1년 이상'],['고용','정규직'],['마감','2026.12.26']],
+   body:`<p>부산의 레코딩 스튜디오 운영을 맡을 매니저를 찾습니다. 예약 관리, 장비 점검, 간단한 레코딩 보조를 함께 합니다.</p>`},
+  {id:'j8', kind:'hire', status:'soon', region:'서울', part:'라이브', company:'K-컬처 공연팀', logo:'KC',
+   title:'[K-컬처] 공연 음향 스태프 (12/13~14, 일당)', tags:['라이브','단기','경력 무관','일당'], deadline:'12.10', dday:'D-4',
+   rows:[['지역','서울 (공연장)'],['파트','라이브 / 스태프'],['경력','경력 무관'],['고용','단기 2일 (12/13~14)'],['마감','2026.12.10']],
+   body:`<p>이틀간 공연장 음향 스태프 2명을 구합니다. 무대 보조와 모니터 담당입니다.</p>
+      <h4>조건</h4>
+      <p>일당 협의, 식사 제공. 안전교육 이수 가능자 우대. 가능한 시간대를 적어 지원해 주세요.</p>`},
+  {id:'s1', kind:'seek', status:'seek', region:'서울', part:'믹싱', company:'구직 · 김OO', logo:'K',
+   title:'Pro Tools 믹싱 8년 · Atmos 인증 — 서울/원격', tags:['믹싱','몰입형','경력 8년','원격 가능'], deadline:'협의', dday:'구직중',
+   rows:[['지역','서울 / 원격'],['파트','믹싱 · 몰입형'],['경력','8년'],['형태','프로젝트 · 상주 협의'],['상태','구직중']],
+   body:`<p>밴드·싱어송라이터 믹싱을 주로 해 왔습니다. 최근 3년은 Atmos 믹싱과 납품 검수를 함께 맡았습니다.</p>
+      <h4>포트폴리오</h4>
+      <p>요청 시 최근 프로젝트 3건의 크레딧과 세션 샘플을 보내 드립니다.</p>`},
+  {id:'s2', kind:'seek', status:'seek', region:'경기', part:'라이브', company:'구직 · 이OO', logo:'L',
+   title:'라이브 FOH 12년 · 페스티벌 다수 — 경기/전국', tags:['라이브','FOH','경력 12년','전국'], deadline:'협의', dday:'구직중',
+   rows:[['지역','경기 / 전국'],['파트','라이브 · FOH'],['경력','12년'],['형태','프로젝트 · 상주 협의'],['상태','구직중']],
+   body:`<p>야외 페스티벌과 실내 콘서트 FOH를 모두 해 왔습니다. 디지털 콘솔 세팅과 무대 리허설 진행을 맡습니다.</p>`},
+  {id:'s3', kind:'seek', status:'seek', region:'서울', part:'레코딩', company:'구직 · 박OO', logo:'P',
+   title:'레코딩 어시스턴트 신입 · 보컬 편집 강점 — 서울', tags:['레코딩','보컬','신입','서울'], deadline:'협의', dday:'구직중',
+   rows:[['지역','서울'],['파트','레코딩'],['경력','신입'],['형태','정규 · 계약'],['상태','구직중']],
+   body:`<p>음향 전공 후 1년간 개인 스튜디오에서 보컬 편집과 세션 정리를 했습니다. 배우면서 오래 일하고 싶습니다.</p>`}
+];
+</script>
+
+<footer id="company">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <span class="logo">Audioguys</span>
+        <p>하나의 이름 아래에서 소리를 만들고, 세계로 보내고, 현장에서 만납니다. 서울 서초의 사운드360과 종로 통의동 스튜디오, 2027년 옥인동의 공간까지.</p>
+        <p class="co">오디오가이 주식회사 · AUDIOGUY Inc.<br>대표이사 최정훈 · CEO &amp; Sound Engineer</p>
+        <p class="co">2000년부터 이어 온 커뮤니티 audioguy.co.kr</p>
+      </div>
+      <div>
+        <h4>Brand</h4>
+        <ul class="fs">
+          <li data-target="about">브랜드 소개</li>
+          <li data-target="direction">브랜드 방향</li>
+          <li data-target="ecosystem">사업 생태계</li>
+          <li data-target="house">옥인동 · House</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Business</h4>
+        <ul class="fs">
+          <li data-target="studio">스튜디오 (Create)</li>
+          <li data-target="music">뮤직 · 유통·레이블 (Release)</li>
+          <li data-target="community">커뮤니티</li>
+          <li data-target="jobs">구인·구직</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul class="fs">
+          <li><a href="mailto:audioguy@audioguyrecords.com">audioguy@audioguyrecords.com</a></li>
+          <li><a href="https://x.com/audioguy_jp" target="_blank" rel="noopener">X — @audioguy_jp ↗</a></li>
+          <li><a href="https://www.threads.net/@audioguyrecords" target="_blank" rel="noopener">Threads ↗</a></li>
+          <li><a href="https://www.instagram.com/sound360studio/" target="_blank" rel="noopener">Instagram ↗</a></li>
+          <li><a href="https://audioguys.jp" target="_blank" rel="noopener">audioguys.jp ↗</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="foot-src">
+      <b>브랜드 기준 자료</b> — Dovetail 《Audioguy Project — Immersion Report》 V1 (2026.08.12) · 《Audioguy Naming Decision》 V1 (2026.09.28) · 《Audioguys Music Website Plan》 V1 (2026.10.03) · 《Internal Alignment &amp; Brand Platform SoW》 V1 (2026.11.13) · 《Team Talk Session Guide》 V1 (2026.11.23)<br>
+      <b>인터뷰·세션</b> — Dovetail 《Socialization Session Insight》 V1 (2026.06.02) · 《Expert Interview 01 — Dr. Moon Dongwook》 (2026.06.29) · 《Expert Interview 02 — Yoo Daegeun》 · 《Seven Written Voices — Interviews 03–09》 (2026.07.04) · 2026.11.06 도브테일 미팅 회의록<br>
+      <b>레이아웃 참고</b> — Emil Berliner Studios(작품별 1줄 크레딧) · Abbey Road Studios(공간과 접이식 사양) · Polyhymnia International(공연 실황·영상 독립) · b-sharp(설립자·원스톱) · Teldex Studio Berlin(자체 홀+로케이션+Atmos+레이블)<br>
+      이 페이지는 디자인 검토용 프리뷰입니다. 게시물·공고·수치는 샘플이며, 배분율과 실적 수치는 공개 전 확인이 필요합니다.
+    </div>
+
+    <div class="foot-bot">
+      <span>© 2026 AUDIOGUY Inc. All rights reserved.</span>
+      <span>개편 프리뷰 v4 · 도브테일 브랜드 기반 · <a href="v1.html">1안</a> · <a href="v2.html">2안</a> · <a href="v3.html">3안</a></span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="switcher" role="navigation" aria-label="시안 전환">
+  <span class="lab">Preview</span>
+  <div class="seg2">
+    <a href="v1.html">1안 세이지</a>
+    <a href="v2.html">2안 포털</a>
+    <a href="v3.html">3안 JP형</a>
+    <a href="v4.html" aria-current="page">4안 도브테일</a>
+  </div>
+  <span class="note">샘플 데이터</span>
+</div>
+
+<div class="modal-bg" id="modalBg" role="presentation">
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle"></div>
+</div>
+
+<script>
+/* ════════════════ 공통 ════════════════ */
+const $ = (s,r=document)=>r.querySelector(s);
+const $$ = (s,r=document)=>[...r.querySelectorAll(s)];
+const body = document.body;
+const toastEl = $('#toast');
+let toastTimer;
+function toast(msg){
+  toastEl.textContent = msg;
+  toastEl.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>toastEl.classList.remove('on'), 2600);
+}
+
+/* 풀폭 밴드를 뷰포트 가장자리에 정확히 맞춤(스크롤바 폭 보정) */
+function syncBleed(){
+  const m = document.querySelector('main.wrap');
+  if(!m) return;
+  const r = m.getBoundingClientRect();
+  const pad = parseFloat(getComputedStyle(m).paddingLeft) || 0;
+  const cw = document.documentElement.clientWidth;
+  const l = -(r.left + pad);
+  const rt = -(cw - (r.right - pad));
+  document.querySelectorAll('.band-panel, .house').forEach(e=>{
+    e.style.marginLeft = l + 'px';
+    e.style.marginRight = rt + 'px';
+  });
+}
+window.addEventListener('resize', syncBleed);
+window.addEventListener('load', syncBleed);
+syncBleed();
+
+/* header / strip 높이 → 스크롤 오프셋 */
+function syncHeights(){
+  const h = $('#hd').getBoundingClientRect().height;
+  const s = $('#strip').getBoundingClientRect().height;
+  document.documentElement.style.setProperty('--header-h', Math.round(h)+'px');
+  document.documentElement.style.setProperty('--strip-h', Math.round(s)+'px');
+}
+window.addEventListener('resize', syncHeights);
+window.addEventListener('load', syncHeights);
+syncHeights();
+
+/* 섹션 이동 + 스크롤 스파이 */
+const stripEl = $('#strip');
+const stripPills = $$('#strip .pill');
+const spySections = ['about','direction','ecosystem','studio','music','magazine','community','jobs']
+  .map(id=>document.getElementById(id)).filter(Boolean);
+let spyTick = false;
+function setActive(id){
+  stripPills.forEach(p=>p.setAttribute('aria-current', String(p.dataset.target===id)));
+  $$('.nav a').forEach(a=>a.classList.toggle('is-on', a.getAttribute('href') === '#'+id));
+}
+function spy(){
+  spyTick = false;
+  const offset = $('#hd').getBoundingClientRect().height + stripEl.getBoundingClientRect().height + 90;
+  let cur = spySections[0].id;
+  for(const s of spySections){
+    if(s.getBoundingClientRect().top <= offset) cur = s.id;
+  }
+  if(window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4){
+    cur = spySections[spySections.length-1].id;
+  }
+  setActive(cur);
+}
+window.addEventListener('scroll', ()=>{
+  if(!spyTick){ spyTick = true; requestAnimationFrame(spy); }
+}, {passive:true});
+
+function goTo(id){
+  const el = document.getElementById(id);
+  if(!el) return;
+  el.scrollIntoView({behavior:'smooth', block:'start'});
+  setActive(id);
+  const p = stripPills.find(x=>x.dataset.target===id);
+  if(p){
+    const pr = p.getBoundingClientRect(), sr = stripEl.getBoundingClientRect();
+    if(pr.left < sr.left+8 || pr.right > sr.right-8){
+      p.scrollIntoView({behavior:'smooth', block:'nearest', inline:'center'});
+    }
+  }
+}
+stripPills.forEach(p=>p.addEventListener('click', ()=>goTo(p.dataset.target)));
+$$('footer [data-target]').forEach(b=>{
+  b.addEventListener('click', ()=>goTo(b.dataset.target));
+});
+$$('.nav a').forEach(a=>{
+  a.addEventListener('click', ()=>{
+    const id = a.getAttribute('href').slice(1);
+    if(document.getElementById(id)) setActive(id);
+  });
+});
+
+/* ════════════════ 모달 ════════════════ */
+const modalBg = $('#modalBg'), modalEl = $('#modal');
+let lastFocus = document.activeElement;
+
+function openModal(html, focusSel){
+  lastFocus = document.activeElement;
+  modalEl.innerHTML = html;
+  modalBg.classList.add('open');
+  body.classList.add('locked');
+  const f = focusSel ? modalEl.querySelector(focusSel) : modalEl.querySelector('.modal-close');
+  if(f) f.focus();
+}
+function closeModal(){
+  modalBg.classList.remove('open');
+  body.classList.remove('locked');
+  modalEl.innerHTML = '';
+  if(lastFocus && lastFocus.focus) lastFocus.focus();
+}
+modalBg.addEventListener('click', e=>{
+  if(e.target===modalBg || e.target.closest('[data-close]')) closeModal();
+});
+document.addEventListener('keydown', e=>{
+  if(e.key==='Escape' && modalBg.classList.contains('open')) closeModal();
+});
+
+/* 아티클 모달 */
+function articleHTML(a, extra){
+  return `<button class="modal-close" type="button" data-close>닫기 ✕</button>
+    <div class="m-k">${a.k}</div>
+    <h2 id="mTitle">${a.title}</h2>
+    <div class="m-meta">${a.meta.map(m=>`<span>${m}</span>`).join('')}</div>
+    <div class="m-body">${a.body}
+      <div class="m-tags">${(a.tags||[]).map(t=>`<span>${t}</span>`).join('')}</div>
+      ${extra||''}
+    </div>`;
+}
+document.addEventListener('click', e=>{
+  const b = e.target.closest('[data-article]');
+  if(!b) return;
+  const a = ARTICLES[b.dataset.article];
+  if(!a) return;
+  openModal(articleHTML(a, `<div class="m-notice">프리뷰입니다. 실제 사이트에서는 회원 로그인 후 북마크와 댓글이 연결됩니다.</div>`));
+});
+
+/* ════════════════ 커뮤니티 ════════════════ */
+const cpList = $('#cpList'), cpTabs = $('#cpTabs'), cpCount = $('#cpCount'), cpRank = $('#cpRank');
+let cpState = {board:'all', sort:'new'};
+
+function postRow(p){
+  const b = BOARDS[p.board];
+  return `<button class="crow" type="button" data-post="${p.id}">
+    <span class="board ${b.cls}">${p.pin?'공지 · ':''}${b.label}</span>
+    <span class="ti">
+      <span class="t">${p.title}</span>
+      <span class="sub"><span>${p.who}</span><span>·</span><span>${p.when}</span>${p.replies>=15?'<span>· HOT</span>':''}</span>
+    </span>
+    <span class="r${p.replies?'':' zero'}">${p.replies||0}</span>
+  </button>`;
+}
+function renderPosts(){
+  let list = POSTS.filter(p=>cpState.board==='all' || p.board===cpState.board);
+  if(cpState.sort==='reply') list = [...list].sort((a,b)=>b.replies-a.replies);
+  else list = [...list].sort((a,b)=> (b.pin?1:0)-(a.pin?1:0) || a.id-b.id);
+  cpList.innerHTML = list.length
+    ? list.map(postRow).join('')
+    : `<div class="cp-empty">아직 글이 없습니다. 첫 글을 남겨 보세요.</div>`;
+  const label = cpState.sort==='reply' ? '답변순' : '최신순';
+  cpCount.textContent = `표시 ${list.length}건 · ${label}`;
+}
+function renderRank(){
+  const top = [...POSTS].filter(p=>!p.pin).sort((a,b)=>b.replies-a.replies).slice(0,3);
+  cpRank.innerHTML = top.map((p,i)=>`<button class="rank" type="button" data-post="${p.id}">
+    <span class="n">0${i+1}</span><span class="t">${p.title}</span>
+  </button>`).join('');
+}
+cpTabs.addEventListener('click', e=>{
+  const t = e.target.closest('.cp-tab'); if(!t) return;
+  cpState.board = t.dataset.cp;
+  $$('.cp-tab', cpTabs).forEach(x=>x.setAttribute('aria-selected', String(x===t)));
+  renderPosts();
+});
+$$('.cp-sort button').forEach(b=>{
+  b.addEventListener('click', ()=>{
+    cpState.sort = b.dataset.sort;
+    $$('.cp-sort button').forEach(x=>x.setAttribute('aria-pressed', String(x===b)));
+    renderPosts();
+  });
+});
+
+function postHTML(p){
+  const b = BOARDS[p.board];
+  return `<button class="modal-close" type="button" data-close>닫기 ✕</button>
+    <div class="m-k">${b.label}${p.pin?' · NOTICE':''}</div>
+    <h2 id="mTitle">${p.title}</h2>
+    <div class="m-meta"><span>${p.who}</span><span>${p.when}</span><span>댓글 <b id="cNum">${p.comments.length}</b></span></div>
+    <div class="m-body"><p>${p.body}</p></div>
+    <div class="cmts">
+      <h4>댓글 <span id="cNum2">${p.comments.length}</span></h4>
+      <div id="cList">${p.comments.map(cmtHTML).join('')}</div>
+      <form class="cmt-form" id="cmtForm">
+        <textarea id="cmtText" placeholder="댓글을 남겨 주세요 (프리뷰 — 저장되지 않습니다)" aria-label="댓글"></textarea>
+        <button type="submit">등록</button>
+      </form>
+      <div class="m-notice">프리뷰입니다. 실제 사이트에서는 로그인 후 댓글이 저장되고 작성자에게 알림이 갑니다.</div>
+    </div>`;
+}
+function cmtHTML(c){
+  return `<div class="cmt"><span class="av">${c.who.slice(0,1)}</span><div class="b">
+    <div class="w">${c.who}<span class="tm">${c.when}</span></div>
+    <div class="x">${c.text}</div></div></div>`;
+}
+document.addEventListener('click', e=>{
+  const b = e.target.closest('[data-post]'); if(!b) return;
+  const p = POSTS.find(x=>x.id===Number(b.dataset.post)); if(!p) return;
+  openModal(postHTML(p), '#cmtText');
+  const form = $('#cmtForm');
+  form.addEventListener('submit', ev=>{
+    ev.preventDefault();
+    const ta = $('#cmtText');
+    const v = ta.value.trim();
+    if(!v){ ta.focus(); return; }
+    const c = {who:'나', when:'방금', text:v};
+    p.comments.push(c);
+    $('#cList').insertAdjacentHTML('beforeend', cmtHTML(c));
+    $('#cNum').textContent = p.comments.length;
+    $('#cNum2').textContent = p.comments.length;
+    ta.value='';
+    toast('댓글이 등록되었습니다 (프리뷰 — 저장되지 않습니다)');
+  });
+});
+
+/* ════════════════ 구인·구직 ════════════════ */
+const jobGrid = $('#jobGrid'), jobCount = $('#jobCount');
+let jobState = {kind:'hire', status:'all', region:'all', part:'all'};
+const STATUS_LABEL = {open:'모집중', soon:'마감임박', closed:'마감', seek:'구직중'};
+
+function jobCard(j){
+  const st = `<span class="st ${j.status}">${STATUS_LABEL[j.status]}</span>`;
+  const dl = j.status==='seek'
+    ? `<span class="dl">${j.deadline}</span>`
+    : `<span class="dl">마감 ${j.deadline} <span class="dday ${j.status}">${j.dday}</span></span>`;
+  return `<button class="job" type="button" data-job="${j.id}">
+    <div class="job-top">
+      <div class="job-co"><span class="job-logo">${j.logo}</span><span class="nm">${j.company}</span></div>
+      ${st}
+    </div>
+    <h3>${j.title}</h3>
+    <div class="tags">${j.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+    <div class="job-foot">${dl}<span class="go">${j.status==='seek'?'프로필 보기':'상세 보기'} →</span></div>
+  </button>`;
+}
+function renderJobs(){
+  let list = JOBS.filter(j=>{
+    if(j.kind !== jobState.kind) return false;
+    if(jobState.kind==='hire' && jobState.status!=='all' && j.status!==jobState.status) return false;
+    if(jobState.region!=='all' && j.region!==jobState.region) return false;
+    if(jobState.part!=='all' && j.part!==jobState.part) return false;
+    return true;
+  });
+  jobGrid.innerHTML = list.length
+    ? list.map(jobCard).join('')
+    : `<div class="cp-empty" style="grid-column:1/-1;padding:34px 20px">조건에 맞는 ${jobState.kind==='hire'?'공고':'프로필'}가 없습니다. 필터를 바꿔 보세요.</div>`;
+  if(jobState.kind==='hire'){
+    const open = JOBS.filter(j=>j.kind==='hire' && j.status==='open').length;
+    jobCount.textContent = `채용 공고 ${list.length}건 · 모집중 ${open}건`;
+  } else {
+    jobCount.textContent = `구직 프로필 ${list.length}건 · 협의 가능`;
+  }
+  $('#jfStatus').hidden = jobState.kind==='seek';
+}
+$('#jobKind').addEventListener('click', e=>{
+  const b = e.target.closest('button[data-kind]'); if(!b) return;
+  jobState = {kind:b.dataset.kind, status:'all', region:'all', part:'all'};
+  $$('#jobKind button').forEach(x=>x.setAttribute('aria-pressed', String(x===b)));
+  $$('.jfilters .pill').forEach(x=>x.setAttribute('aria-pressed', String(x.dataset.status==='all'||x.dataset.region==='all'||x.dataset.part==='all')));
+  renderJobs();
+});
+$('.jfilters').addEventListener('click', e=>{
+  const b = e.target.closest('.pill'); if(!b) return;
+  if(b.dataset.status){ jobState.status = b.dataset.status; $$('#jfStatus .pill').forEach(x=>x.setAttribute('aria-pressed', String(x===b))); }
+  if(b.dataset.region){ jobState.region = b.dataset.region; $$('[data-region]').forEach(x=>x.setAttribute('aria-pressed', String(x===b))); }
+  if(b.dataset.part){ jobState.part = b.dataset.part; $$('[data-part]').forEach(x=>x.setAttribute('aria-pressed', String(x===b))); }
+  renderJobs();
+});
+
+function jobHTML(j){
+  return `<button class="modal-close" type="button" data-close>닫기 ✕</button>
+    <div class="m-k">${j.kind==='hire'?'채용 공고':'구직 프로필'} · ${j.company}</div>
+    <h2 id="mTitle">${j.title}</h2>
+    <div class="m-meta"><span class="st ${j.status}" style="align-self:center">${STATUS_LABEL[j.status]}</span>${j.kind==='hire'?`<span>마감 ${j.deadline}</span><span>${j.dday}</span>`:`<span>${j.deadline}</span>`}</div>
+    <div class="m-body job-detail">
+      <div class="rows">${j.rows.map(r=>`<div><span class="k">${r[0]}</span><span>${r[1]}</span></div>`).join('')}</div>
+      ${j.body}
+      <div class="m-tags">${j.tags.map(t=>`<span>#${t}</span>`).join('')}</div>
+      <div class="m-actions">
+        <button class="primary" type="button" data-apply="${j.id}">${j.kind==='hire'?'지원하기':'연락하기'}</button>
+        <button class="ghost" type="button" data-close>닫기</button>
+      </div>
+      <div class="m-notice">프리뷰입니다. 실제 사이트에서는 로그인 후 지원서 제출·문의가 이어지고, 등록자에게 알림이 갑니다.</div>
+    </div>`;
+}
+document.addEventListener('click', e=>{
+  const b = e.target.closest('[data-job]'); if(!b) return;
+  const j = JOBS.find(x=>x.id===b.dataset.job); if(!j) return;
+  openModal(jobHTML(j), '.m-actions .primary');
+});
+document.addEventListener('click', e=>{
+  const b = e.target.closest('[data-apply]'); if(!b) return;
+  toast('프리뷰 — 지원서가 실제로 전송되지 않습니다');
+});
+
+/* ════════════════ 글쓰기 · 로그인 · 공고 등록 · 광고 문의 ════════════════ */
+const modals = {
+  write:()=>`<button class="modal-close" type="button" data-close>닫기 ✕</button>
+    <div class="m-k">Community · 글쓰기</div>
+    <h2 id="mTitle">커뮤니티에 글 남기기</h2>
+    <div class="m-meta"><span>회원 39,116명이 읽습니다</span><span>프리뷰 — 저장되지 않습니다</span></div>
+    <form id="wForm">
+      <div class="form-2">
+        <div class="field"><label for="wBoard">게시판</label>
+          <select id="wBoard"><option value="qna">질문·답변</option><option value="tips">장비·레코딩 팁</option><option value="free">자유게시판</option></select>
+        </div>
+        <div class="field"><label for="wWho">작성자</label><input id="wWho" value="최정훈" autocomplete="off"></div>
+      </div>
+      <div class="field"><label for="wTitle">제목</label><input id="wTitle" placeholder="무엇을 묻고 싶으신가요?" autocomplete="off"></div>
+      <div class="field"><label for="wBody">내용</label><textarea id="wBody" placeholder="상황과 조건을 함께 적으면 답이 빨라집니다."></textarea></div>
+      <div class="m-actions"><button class="primary" type="submit">등록</button><button class="ghost" type="button" data-close>취소</button></div>
+    </form>`,
+  login:()=>`<button class="modal-close" type="button" data-close>닫기 ✕</button>
+    <div class="m-k">Audioguys for Artists</div>
+    <h2 id="mTitle">26년 계정으로 이어서</h2>
+    <div class="m-meta"><span>기존 audioguy.co.kr 회원은 아이디 그대로 사용합니다</span><span>계약 후 발급</span></div>
+    <form id="lForm">
+      <div class="field"><label for="lId">아이디</label><input id="lId" autocomplete="username"></div>
+      <div class="field"><label for="lPw">비밀번호</label><input id="lPw" type="password" autocomplete="current-password"></div>
+      <div class="m-actions"><button class="primary" type="submit">로그인</button><button class="ghost" type="button" data-close>취소</button></div>
+    </form>
+    <div class="m-notice">프리뷰입니다. 실제 로그인·인증은 연결되지 않았습니다.</div>`,
+  release:()=>`<button class="modal-close" type="button" data-close>닫기 ✕</button>
+    <div class="m-k">Audioguys Music · 발매 접수</div>
+    <h2 id="mTitle">음악을 먼저 보내 주세요</h2>
+    <div class="m-meta"><span>정산 가입 없이 접수</span><span>검토 후 1:1 안내</span></div>
+    <div class="m-body">
+      <p>계약 조건이나 정산 구조를 아직 몰라도 괜찮습니다. 음원과 간단한 정보만 보내 주시면, 저희가 직접 듣고 발매 방식과 조건을 안내드립니다. 접수와 정산 계정은 분리해 운영합니다.</p>
+      <div class="rows">
+        <div><span class="k">필수</span><span>아티스트명 · 연락처 · 음원 링크(또는 파일)</span></div>
+        <div><span class="k">필수</span><span>발매 희망일 · 곡 수 · 장르</span></div>
+        <div><span class="k">선택</span><span>마스터 보유 여부 · 기존 유통 이력 · 앨범 아트워크</span></div>
+      </div>
+      <p style="font-size:13px;color:var(--grey)">접수는 audioguy@audioguyrecords.com으로 보내 주세요. 프리뷰에서는 실제 접수가 이루어지지 않습니다.</p>
+      <div class="m-actions"><a class="primary" href="mailto:audioguy@audioguyrecords.com?subject=%5B%EB%B0%9C%EB%A7%A4%20%EC%A0%91%EC%88%98%5D%20%EC%9D%8C%EC%9B%90%20%EC%A0%91%EC%88%98%20%EB%AC%B8%EC%9D%98">발매 접수 메일 보내기</a><button class="ghost" type="button" data-close>닫기</button></div>
+      <div class="m-notice">프리뷰입니다. 실제 접수·회신은 이루어지지 않습니다.</div>
+    </div>`,
+  jobpost:()=>`<button class="modal-close" type="button" data-close>닫기 ✕</button>
+    <div class="m-k">Jobs · 공고 등록</div>
+    <h2 id="mTitle">채용 공고 · 구직 프로필 등록</h2>
+    <div class="m-meta"><span>스튜디오·기업 담당자</span><span>등록은 운영팀 검토 후</span></div>
+    <div class="m-body">
+      <p>아래 항목을 <strong>audioguy@audioguyrecords.com</strong>으로 보내 주시면 운영팀이 확인 후 게시합니다. 등록은 무료이며, 프리뷰에서는 실제 접수가 되지 않습니다.</p>
+      <div class="rows">
+        <div><span class="k">필수</span><span>회사명 · 담당자 · 연락처</span></div>
+        <div><span class="k">필수</span><span>모집 파트 · 지역 · 경력 · 고용 형태</span></div>
+        <div><span class="k">선택</span><span>마감일 · 처우 · 포트폴리오 요건</span></div>
+      </div>
+      <div class="m-actions"><a class="primary" href="mailto:audioguy@audioguyrecords.com?subject=%5B%EA%B5%AC%EC%9D%B8%2F%EA%B5%AC%EC%A7%81%5D%20%EA%B3%B5%EA%B3%A0%20%EB%93%B1%EB%A1%9D%20%EB%AC%B8%EC%9D%98">메일로 문의</a><button class="ghost" type="button" data-close>닫기</button></div>
+    </div>`,
+  advertise:()=>`<button class="modal-close" type="button" data-close>닫기 ✕</button>
+    <div class="m-k">Advertise · 배너 광고</div>
+    <h2 id="mTitle">배너 광고 · 제휴 안내</h2>
+    <div class="m-meta"><span>오디오·음악 제작자를 만나는 자리</span><span>2026.12 기준</span></div>
+    <div class="m-body">
+      <p>audioguy.co.kr은 26년간 쌓인 오디오·음악 제작자 커뮤니티(회원 39,116명)와 매거진을 함께 운영합니다. 배너는 아래 세 자리에 게재되며, 이미지 파일만 교체하면 바로 반영되는 구조입니다.</p>
+      <table class="ad-table">
+        <thead><tr><th>자리</th><th>규격</th><th>위치</th></tr></thead>
+        <tbody>
+          <tr><td>상단 와이드</td><td>970 × 90<br><span style="color:var(--grey)">모바일 320 × 100</span></td><td>헤더·스티키 탭 바로 아래</td></tr>
+          <tr><td>중간 와이드</td><td>970 × 90<br><span style="color:var(--grey)">모바일 320 × 100</span></td><td>매거진과 커뮤니티 사이</td></tr>
+          <tr><td>사이드 스퀘어</td><td>300 × 250<br><span style="color:var(--grey)">모바일 320 × 100</span></td><td>우측 사이드바 최상단</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:13px;color:var(--grey)">단가·기간은 캠페인 성격에 따라 협의합니다. 소재는 JPG/PNG(200KB 이하) 기준입니다.</p>
+      <div class="m-actions"><a class="primary" href="mailto:audioguy@audioguyrecords.com?subject=%5B%EA%B4%91%EA%B3%A0%5D%20audioguy.co.kr%20%EB%B0%B0%EB%84%88%20%EB%AC%B8%EC%9D%98">광고 문의 메일</a><button class="ghost" type="button" data-close>닫기</button></div>
+      <div class="m-notice">프리뷰입니다. 실제 광고가 게재되거나 청약이 이루어지지 않습니다.</div>
+    </div>`
+};
+document.addEventListener('click', e=>{
+  const b = e.target.closest('[data-modal]'); if(!b) return;
+  const fn = modals[b.dataset.modal]; if(!fn) return;
+  openModal(fn(), b.dataset.modal==='write' ? '#wTitle' : null);
+});
+document.addEventListener('submit', e=>{
+  if(e.target.id==='wForm'){
+    e.preventDefault();
+    const t = $('#wTitle').value.trim();
+    if(!t){ $('#wTitle').focus(); return; }
+    closeModal();
+    toast('글이 등록되었습니다 (프리뷰 — 저장되지 않습니다)');
+    const c = document.getElementById('community');
+    if(c) c.scrollIntoView({behavior:'smooth', block:'start'});
+  }
+  if(e.target.id==='lForm'){
+    e.preventDefault();
+    closeModal();
+    toast('프리뷰 — 실제 로그인은 연결되지 않았습니다');
+  }
+});
+
+/* 초기 렌더 */
+renderPosts();
+renderRank();
+renderJobs();
+setActive('about');
+</script>
+</body>
+</html>
