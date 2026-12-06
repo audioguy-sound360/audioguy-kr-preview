@@ -63,9 +63,9 @@ nav.nav a:hover{color:var(--c1)}
 /* ── sticky section strip ─────────────── */
 .strip{position:-webkit-sticky;position:sticky;top:var(--header-h);z-index:20;border-bottom:1px solid var(--line);
   background:rgba(var(--bg-rgb),.97);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
-  padding:9px 0;display:flex;gap:8px;overflow-x:auto;align-items:center;scrollbar-width:none;-webkit-overflow-scrolling:touch;
   transition:box-shadow .2s}
-.strip::-webkit-scrollbar{display:none;height:0}
+.strip-in{max-width:1640px;margin:0 auto;padding:9px 32px;display:flex;gap:8px;overflow-x:auto;align-items:center;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.strip-in::-webkit-scrollbar{display:none;height:0}
 .strip.is-stuck{box-shadow:0 12px 22px -18px rgba(47,93,80,.55)}
 .pill{font-family:inherit;font-size:12px;font-weight:500;line-height:1.45;letter-spacing:inherit;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);white-space:nowrap;-webkit-appearance:none;appearance:none;transition:background .15s,border-color .15s;flex-shrink:0}
 .pill:hover{border-color:var(--ink)}
@@ -398,7 +398,7 @@ footer .fs li{margin:5px 0}
   .brand-sub{font-size:9.5px;letter-spacing:.06em}
   .nav-cta{font-size:11px;padding:8px 12px;min-height:34px}
   .nav-ghost{display:none}
-  .strip{padding:7px 0;gap:6px}
+  .strip-in{padding:7px 14px;gap:6px}
   .pill{font-size:11.5px;padding:7px 11px;min-height:34px}
   .strip .divider{display:none}
   .ad-top{margin:12px 0 0}
@@ -410,6 +410,8 @@ footer .fs li{margin:5px 0}
   .ad-slot .ad-cta{right:11px;bottom:7px;font-size:10px}
   .ad-slot .ad-corner{display:none}
   .ad-square{height:100px;aspect-ratio:auto}
+  .rail{grid-template-columns:1fr}
+  .rail .ad-square{height:100px}
   .page-grid{margin-top:14px;gap:18px}
   .hero{padding:0 0 18px}
   .hero-main{padding:20px 17px;border-radius:14px}
@@ -435,6 +437,7 @@ footer .fs li{margin:5px 0}
   .col-card h3{font-size:17px}
   #community,#jobs,#archive,.eco,.column-sec{margin-top:36px;padding-top:26px}
   .cp-tab{padding:10px 11px;font-size:12.5px;min-height:46px}
+  .head-write{display:none}
   .cp-sort button{min-height:34px;padding:6px 12px}
   .cp-list{border-radius:12px}
   .crow{padding:12px 13px;gap:9px;min-height:60px}
@@ -491,8 +494,8 @@ footer .fs li{margin:5px 0}
   </div>
 </header>
 
-<div class="wrap">
-  <div class="strip" id="strip" role="group" aria-label="섹션 이동">
+<div class="strip" id="strip" role="group" aria-label="섹션 이동">
+  <div class="strip-in">
     <button class="pill" type="button" data-target="magazine" aria-current="true">매거진</button>
     <button class="pill" type="button" data-target="news">AI·업계 뉴스</button>
     <button class="pill" type="button" data-target="column">음향 칼럼</button>
@@ -734,15 +737,15 @@ footer .fs li{margin:5px 0}
           <h2>커뮤니티</h2>
           <div class="head-right">
             <span class="sub">회원 39,116명 · 오늘 새 글 42 · 댓글 187</span>
-            <button class="link-more" type="button" data-modal="write">글쓰기 →</button>
+            <button class="link-more head-write" type="button" data-modal="write">글쓰기 →</button>
           </div>
         </div>
 
         <div class="cp-tabs" id="cpTabs" role="tablist" aria-label="커뮤니티 게시판">
           <button class="cp-tab" type="button" role="tab" data-cp="all" aria-selected="true">전체 <span class="n">13</span></button>
           <button class="cp-tab" type="button" role="tab" data-cp="qna" aria-selected="false">질문·답변 <span class="n">5</span></button>
-          <button class="cp-tab" type="button" role="tab" data-cp="tips" aria-selected="false">장비·레코딩 팁 <span class="n">4</span></button>
-          <button class="cp-tab" type="button" role="tab" data-cp="free" aria-selected="false">자유게시판 <span class="n">4</span></button>
+          <button class="cp-tab" type="button" role="tab" data-cp="tips" aria-selected="false" aria-label="장비·레코딩 팁"><span class="pc-only">장비·레코딩 팁</span><span class="mb-only">장비·팁</span> <span class="n">4</span></button>
+          <button class="cp-tab" type="button" role="tab" data-cp="free" aria-selected="false" aria-label="자유게시판"><span class="pc-only">자유게시판</span><span class="mb-only">자유</span> <span class="n">4</span></button>
         </div>
 
         <div class="cp-toolbar">
