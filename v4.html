@@ -308,6 +308,20 @@ section[id],div[id]{scroll-margin-top:132px}
 .house-open li:last-child{border-bottom:0}
 .house-open li b{color:#fff;font-weight:500}
 
+/* ── voices (outside-in interviews) ───────────────────── */
+.voices{padding-top:64px}
+.voice-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);margin-top:6px}
+.voice{padding:24px 24px 26px 0;border-right:1px solid var(--rule);display:flex;flex-direction:column;gap:12px;min-width:0}
+.voice:last-child{border-right:0}
+.voice:not(:first-child){padding-left:24px}
+.voice .mk{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--grey)}
+.voice blockquote{margin:0;font-family:var(--serif);font-weight:300;font-size:clamp(19px,1.55vw,24px);line-height:1.42;letter-spacing:-.01em;color:var(--ink)}
+.voice .who{margin-top:auto;font-size:11.5px;color:var(--ink-soft);line-height:1.6}
+.voice .who span{display:block;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--grey);margin-top:2px}
+.persona{margin-top:44px;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule);padding:30px 0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:44px;align-items:center}
+.persona .q{font-family:var(--serif);font-weight:300;font-size:clamp(24px,2.6vw,40px);line-height:1.35;letter-spacing:-.015em;margin:0}
+.persona p{margin:0;font-size:13px;line-height:1.9;color:var(--ink-soft)}
+
 /* ── studio / music ───────────────────────────────────── */
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:start}
 .works{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
@@ -551,6 +565,7 @@ footer a:hover{color:#fff}
 }
 @media(max-width:1180px){
   .nav a:nth-child(n+7){display:none}
+  .nav-write{display:none}
   .about-grid,.dirmid,.two,.house-grid{gap:44px}
   .eco-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
   .eco-card:nth-child(3){border-right:0}
@@ -560,6 +575,11 @@ footer a:hover{color:#fff}
   .jgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:1000px){
+  .voice-grid{grid-template-columns:1fr 1fr}
+  .voice:nth-child(2){border-right:0}
+  .voice:nth-child(n+3){border-top:1px solid var(--rule)}
+  .voice:nth-child(3){padding-left:0}
+  .persona{grid-template-columns:1fr;gap:18px}
   :root{--pad:32px}
   .hero-grid{grid-template-columns:1fr}
   .hero-main{border-right:0;border-bottom:1px solid var(--rule);padding:40px 0 38px}
@@ -625,6 +645,8 @@ footer a:hover{color:#fff}
   .house{margin-top:52px;padding:48px 0 52px}
   .works li{grid-template-columns:1fr;gap:6px}
   .works .role{text-align:left}
+  .voice-grid{grid-template-columns:1fr}
+  .voice{border-right:0;padding:18px 0!important;border-bottom:1px solid var(--rule)}
   .deal{grid-template-columns:1fr}
   .deal article{border-right:0}
   .artists-band{grid-template-columns:1fr;gap:16px;padding:22px}
@@ -691,7 +713,8 @@ footer a:hover{color:#fff}
     </nav>
     <div class="nav-right">
       <button class="btn-line" type="button" data-modal="login">for Artists 로그인</button>
-      <button class="btn-fill" type="button" data-modal="write">글쓰기</button>
+      <button class="btn-fill" type="button" data-modal="release">발매 접수</button>
+      <button class="btn-line nav-write" type="button" data-modal="write">글쓰기</button>
     </div>
   </div>
 </header>
@@ -822,6 +845,56 @@ footer a:hover{color:#fff}
         <blockquote>“오디오가이에서 최정훈을 빼도 남는 게 하나 있어요. 커뮤니티. 26년 전에 커뮤니티에서 시작했고, 30년이 되어 다시 커뮤니티로 돌아갑니다.”</blockquote>
         <span class="who">최정훈 · 대표이사 / CEO &amp; Sound Engineer — Immersion Phase 소셜라이제이션 세션</span>
       </div>
+    </div>
+  </section>
+
+
+  <!-- ═══ VOICES · 외부가 그린 우리 ═══ -->
+  <section class="sec voices" id="voices">
+    <div class="sec-head">
+      <div style="display:flex;gap:22px;align-items:flex-start">
+        <span class="num-block" aria-hidden="true">—</span>
+        <div>
+          <span class="label">Voices · Outside-In Interviews 01—09</span>
+          <h2>조용하지만 결정적인,<br>따뜻한 장인.</h2>
+        </div>
+      </div>
+      <div class="right"><span class="sub">대면 2인 · 서면 8인 · 내부 세션</span></div>
+    </div>
+
+    <p class="src" style="max-width:66em;margin:-4px 0 22px">
+      도브테일은 오디오가이를 둘러싼 열한 개의 시선을 만났습니다. 서로 만난 적 없는 사람들이 같은 질문에 답했을 때 — 마이킹과 자연 잔향, 소리를 대하는 태도, 기술을 음악가의 언어로 옮기는 능력 — 서로 다른 언어로 같은 것을 가리켰습니다. 이 사이트의 문장과 화면은 그 목소리에서 출발했습니다.
+    </p>
+
+    <div class="voice-grid">
+      <figure class="voice" style="margin:0">
+        <span class="mk">01 · 산업 구조의 언어</span>
+        <blockquote>“ECM을 능가할 수 있다.<br>단, 구조를 갖춰라.”</blockquote>
+        <figcaption class="who">박태용 <span>전 포니캐년 코리아 A&amp;R · 교수</span></figcaption>
+      </figure>
+      <figure class="voice" style="margin:0">
+        <span class="mk">02 · 커뮤니티의 언어</span>
+        <blockquote>“음향업계의 무신사.”</blockquote>
+        <figcaption class="who">서정훈 <span>사운드플랫폼 대표</span></figcaption>
+      </figure>
+      <figure class="voice" style="margin:0">
+        <span class="mk">03 · 창작자의 감각 언어</span>
+        <blockquote>“촉촉한 음향.<br>다른 스튜디오는 조금 건조합니다.”</blockquote>
+        <figcaption class="who">황성훈 <span>클래식 연주자 · 교육자</span></figcaption>
+      </figure>
+      <figure class="voice" style="margin:0">
+        <span class="mk">04 · 창작자의 감각 언어</span>
+        <blockquote>“기술을 음악가의 언어로 번역하는 능력.”</blockquote>
+        <figcaption class="who">라디 <span>싱어송라이터 · 프로듀서</span></figcaption>
+      </figure>
+    </div>
+
+    <div class="persona">
+      <p class="q">“<span class="mark">대중은 기술이 아니라, 기술이 만들어준 감정을 사랑합니다.</span>”</p>
+      <p>
+        여덟 개의 서면 인터뷰가 사실상 한 사람을 그렸습니다 — 조용하지만 결정적인 순간에 믿을 만한 판단을 하는, 따뜻한 장인. 그래서 이 사이트는 기술 스펙을 앞세우지 않고, 소리가 만들어내는 장면과 태도로 말합니다. 전문성의 아우라는 지키고, 문은 낮게.
+        <span style="display:block;margin-top:10px;color:var(--grey)">라디 · 《Seven Written Voices》 03–09 / 페르소나 수렴 · 《Expert Interviews》 종합</span>
+      </p>
     </div>
   </section>
 
@@ -1141,6 +1214,16 @@ footer a:hover{color:#fff}
         “Audioguys Music은 2000년부터 음악을 녹음하고 만들어 온 스튜디오가 운영하는 음원 유통·레이블이다. 맡긴 음악을 직접 듣고, 전곡을 Dolby Atmos로 제작해, 국내외 플랫폼에 발매하고, 정산을 공개한다.” — 《Website Plan V1》 p.5
       </p>
 
+      <div style="display:grid;grid-template-columns:minmax(0,1.25fr) auto;gap:32px;align-items:end;margin:0 0 30px;padding-bottom:22px;border-bottom:1px solid var(--rule)">
+        <p style="margin:0;font-family:var(--serif);font-weight:300;font-size:clamp(19px,1.7vw,26px);line-height:1.6;letter-spacing:-.01em">
+          하루 <b style="font-weight:400">29만 곡</b>이 발매되지만, 공간음향으로 제작되는 음원은 <span class="mark">0.12%</span>입니다. 수요는 늘고 공급은 부족한 시장에서, 스튜디오를 가진 유통사만이 할 수 있는 일이 있습니다.
+        </p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn-dark" type="button" data-modal="release">발매 접수</button>
+          <button class="btn-ghostl" type="button" data-modal="login">for Artists</button>
+        </div>
+      </div>
+
       <div class="deal">
         <article>
           <span class="k">Release with us · 유통</span>
@@ -1166,6 +1249,9 @@ footer a:hover{color:#fff}
         </article>
       </div>
       <p class="src" style="margin-top:12px">
+        발매 접수와 정산(Audioguys for Artists)은 분리해 운영합니다 — 신인 아티스트가 계약·정산 구조를 모른 채로도 먼저 음악을 보낼 수 있게. (2026.11.06 도브테일 미팅 결정)
+      </p>
+      <p class="src" style="margin-top:8px">
         배분율·제작비 조건은 《Website Plan V1》 p.10의 계약서 조항(유통형 70:30, 제작형 30%)에 근거합니다. <b>공개 페이지 게재 여부는 대표님 확인이 필요한 항목</b>으로, 이 프리뷰에서는 조건 확인용으로만 표기했습니다.
       </p>
 
@@ -1737,6 +1823,7 @@ const JOBS = [
 
     <div class="foot-src">
       <b>브랜드 기준 자료</b> — Dovetail 《Audioguy Project — Immersion Report》 V1 (2026.08.12) · 《Audioguy Naming Decision》 V1 (2026.09.28) · 《Audioguys Music Website Plan》 V1 (2026.10.03) · 《Internal Alignment &amp; Brand Platform SoW》 V1 (2026.11.13) · 《Team Talk Session Guide》 V1 (2026.11.23)<br>
+      <b>인터뷰·세션</b> — Dovetail 《Socialization Session Insight》 V1 (2026.06.02) · 《Expert Interview 01 — Dr. Moon Dongwook》 (2026.06.29) · 《Expert Interview 02 — Yoo Daegeun》 · 《Seven Written Voices — Interviews 03–09》 (2026.07.04) · 2026.11.06 도브테일 미팅 회의록<br>
       <b>레이아웃 참고</b> — Emil Berliner Studios(작품별 1줄 크레딧) · Abbey Road Studios(공간과 접이식 사양) · Polyhymnia International(공연 실황·영상 독립) · b-sharp(설립자·원스톱) · Teldex Studio Berlin(자체 홀+로케이션+Atmos+레이블)<br>
       이 페이지는 디자인 검토용 프리뷰입니다. 게시물·공고·수치는 샘플이며, 배분율과 실적 수치는 공개 전 확인이 필요합니다.
     </div>
@@ -2078,6 +2165,21 @@ const modals = {
       <div class="m-actions"><button class="primary" type="submit">로그인</button><button class="ghost" type="button" data-close>취소</button></div>
     </form>
     <div class="m-notice">프리뷰입니다. 실제 로그인·인증은 연결되지 않았습니다.</div>`,
+  release:()=>`<button class="modal-close" type="button" data-close>닫기 ✕</button>
+    <div class="m-k">Audioguys Music · 발매 접수</div>
+    <h2 id="mTitle">음악을 먼저 보내 주세요</h2>
+    <div class="m-meta"><span>정산 가입 없이 접수</span><span>검토 후 1:1 안내</span></div>
+    <div class="m-body">
+      <p>계약 조건이나 정산 구조를 아직 몰라도 괜찮습니다. 음원과 간단한 정보만 보내 주시면, 저희가 직접 듣고 발매 방식과 조건을 안내드립니다. 접수와 정산 계정은 분리해 운영합니다.</p>
+      <div class="rows">
+        <div><span class="k">필수</span><span>아티스트명 · 연락처 · 음원 링크(또는 파일)</span></div>
+        <div><span class="k">필수</span><span>발매 희망일 · 곡 수 · 장르</span></div>
+        <div><span class="k">선택</span><span>마스터 보유 여부 · 기존 유통 이력 · 앨범 아트워크</span></div>
+      </div>
+      <p style="font-size:13px;color:var(--grey)">접수는 audioguy@audioguyrecords.com으로 보내 주세요. 프리뷰에서는 실제 접수가 이루어지지 않습니다.</p>
+      <div class="m-actions"><a class="primary" href="mailto:audioguy@audioguyrecords.com?subject=%5B%EB%B0%9C%EB%A7%A4%20%EC%A0%91%EC%88%98%5D%20%EC%9D%8C%EC%9B%90%20%EC%A0%91%EC%88%98%20%EB%AC%B8%EC%9D%98">발매 접수 메일 보내기</a><button class="ghost" type="button" data-close>닫기</button></div>
+      <div class="m-notice">프리뷰입니다. 실제 접수·회신은 이루어지지 않습니다.</div>
+    </div>`,
   jobpost:()=>`<button class="modal-close" type="button" data-close>닫기 ✕</button>
     <div class="m-k">Jobs · 공고 등록</div>
     <h2 id="mTitle">채용 공고 · 구직 프로필 등록</h2>
