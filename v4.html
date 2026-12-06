@@ -308,6 +308,10 @@ section[id],div[id]{scroll-margin-top:132px}
 .house-open li:last-child{border-bottom:0}
 .house-open li b{color:#fff;font-weight:500}
 
+.music-cta{display:grid;grid-template-columns:minmax(0,1.25fr) auto;gap:32px;align-items:end;margin:0 0 30px;padding-bottom:22px;border-bottom:1px solid var(--rule)}
+.music-cta p{margin:0;font-family:var(--serif);font-weight:300;font-size:clamp(19px,1.7vw,26px);line-height:1.6;letter-spacing:-.01em}
+.music-cta .btns{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:900px){.music-cta{grid-template-columns:1fr;gap:16px}}
 /* ── voices (outside-in interviews) ───────────────────── */
 .voices{padding-top:64px}
 .voice-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);margin-top:6px}
@@ -647,6 +651,7 @@ footer a:hover{color:#fff}
   .works .role{text-align:left}
   .voice-grid{grid-template-columns:1fr}
   .voice{border-right:0;padding:18px 0!important;border-bottom:1px solid var(--rule)}
+  .persona{padding:22px 0}
   .deal{grid-template-columns:1fr}
   .deal article{border-right:0}
   .artists-band{grid-template-columns:1fr;gap:16px;padding:22px}
@@ -1214,11 +1219,11 @@ footer a:hover{color:#fff}
         “Audioguys Music은 2000년부터 음악을 녹음하고 만들어 온 스튜디오가 운영하는 음원 유통·레이블이다. 맡긴 음악을 직접 듣고, 전곡을 Dolby Atmos로 제작해, 국내외 플랫폼에 발매하고, 정산을 공개한다.” — 《Website Plan V1》 p.5
       </p>
 
-      <div style="display:grid;grid-template-columns:minmax(0,1.25fr) auto;gap:32px;align-items:end;margin:0 0 30px;padding-bottom:22px;border-bottom:1px solid var(--rule)">
+      <div class="music-cta">
         <p style="margin:0;font-family:var(--serif);font-weight:300;font-size:clamp(19px,1.7vw,26px);line-height:1.6;letter-spacing:-.01em">
           하루 <b style="font-weight:400">29만 곡</b>이 발매되지만, 공간음향으로 제작되는 음원은 <span class="mark">0.12%</span>입니다. 수요는 늘고 공급은 부족한 시장에서, 스튜디오를 가진 유통사만이 할 수 있는 일이 있습니다.
         </p>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <div class="btns">
           <button class="btn-dark" type="button" data-modal="release">발매 접수</button>
           <button class="btn-ghostl" type="button" data-modal="login">for Artists</button>
         </div>
