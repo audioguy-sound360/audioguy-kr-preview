@@ -24,6 +24,7 @@
   var q = new URLSearchParams(location.search);
   var page = q.get('p') === 'faq' ? 'faq' : 'index';
   var y = parseInt(q.get('y') || '0', 10);
+  var sec = q.get('sec') || '';          /* 섹션 id로 이동(각 판의 실제 위치) */
   var only = q.get('only');            /* 'before' | 'after' | '' */
   var w = parseInt(q.get('w') || '390', 10);
 
@@ -46,9 +47,21 @@
     frames.push(f);
   });
   document.getElementById('bar').textContent =
-    'audioguyrecords.com — ' + page + ' — ' + w + '×844 — scroll y=' + y;
+    'audioguyrecords.com — ' + page + ' — ' + w + '×844 — ' + (sec ? 'section ' + sec : 'scroll y=' + y);
 
-  function scrollAll(){ frames.forEach(function(f){ try{ f.contentWindow.scrollTo(0, y); }catch(e){} }); }
+  function scrollAll(){
+    frames.forEach(function(f){
+      try{
+        var w = f.contentWindow, d = f.contentDocument;
+        var top = y;
+        if (sec) {
+          var el = d.getElementById(sec);
+          if (el) top = el.getBoundingClientRect().top + w.scrollY - 10;
+        }
+        w.scrollTo(0, top);
+      }catch(e){}
+    });
+  }
   frames.forEach(function(f){ f.addEventListener('load', function(){ setTimeout(scrollAll, 60); }); });
   setTimeout(scrollAll, 400);
   setTimeout(scrollAll, 1200);
