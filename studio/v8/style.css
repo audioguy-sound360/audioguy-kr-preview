@@ -426,13 +426,16 @@ textarea.f-v{min-height:132px;resize:vertical;line-height:1.8}
   .studio-2 .tall picture{flex:1 0 auto;display:block;aspect-ratio:.95;min-height:0;overflow:hidden}
   .studio-2 .tall img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
   .studio-2 .tall figcaption{flex:0 0 auto}
-  /* 글 칸: 첫 줄은 사진 상단에 붙이고, 문단 사이는 칸 간격(열 gap)과 같은 56px까지만 벌린다.
-     남는 높이를 전부 문단 사이로 밀어 넣던 space-between은 1920에서 문단 사이가 100px까지 벌어져
-     BÖSENDORFER ↔ ACOUSTIC SOUND & AMBIENCE HALL이 따로 떠 보였다 → 아래 .stu-gap이 남는 높이를 문단이 아니라
-     칸 끝(마지막 영문 문단 아래)에 모은다. 사진·캡션 크기는 건드리지 않는다. */
+  /* 글 칸: 첫 줄은 사진 상단에 붙이고, 문단 사이 간격은 .stu-gap이 맡는다.
+     space-between으로 남는 높이를 전부 문단 사이에 밀어 넣던 방식은 1920에서 문단 사이가 100px까지 벌어져
+     BÖSENDORFER ↔ ACOUSTIC SOUND & AMBIENCE HALL이 따로 떠 보였다. 지금은 .stu-gap 두 칸이
+     남는 높이를 나눠 갖되 20~44px 안에서만 늘어나고, 그래도 남는 높이는 칸 끝(마지막 영문 문단 아래)에 모인다.
+     사진·캡션 크기는 건드리지 않는다. */
   .studio-txt{grid-column:1;grid-row:1;display:flex;flex-direction:column;justify-content:flex-start}
-  .stu-gap{display:block;flex:1 1 20px;min-height:20px;max-height:clamp(20px,3.8vw,56px)}
+  .stu-gap{display:block;flex:1 1 20px;min-height:20px;max-height:clamp(20px,2.4vw,44px)}
   .studio-txt p.lead{max-width:none;text-align:left;font-size:22px;line-height:1.8}
+  /* DSD 문단 아래 영문 — 글 칸 안에서는 한글 문단처럼 왼쪽 정렬로 붙인다 */
+  .studio-txt > p.en{max-width:none;text-align:left;margin:14px 0 0}
   .studio-txt .blk{max-width:none;margin:0;text-align:left}
   .studio-txt .blk h3{margin-bottom:4px}
   .studio-txt .blk p{font-size:22px;line-height:1.8}

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<title>v8 check — 1920 / 1440 / 390 STUDIO 정렬 측정</title>
+<style>
+  html,body{margin:0;background:#20262A;color:#D8E0E5;font:12px/1.4 monospace}
+  .row{display:flex;gap:16px;padding:10px;align-items:flex-start}
+  figure{margin:0}
+  figcaption{font-size:11px;padding:0 0 4px;color:#9FB0BA}
+  iframe{border:1px solid #465057;background:#fff;display:block}
+  #f1920{width:1920px;height:945px}
+  #f1440{width:1440px;height:900px}
+  #f390{width:390px;height:844px}
+</style>
+</head>
+<body>
+<div class="row">
+  <figure><figcaption>1920×945</figcaption><iframe id="f1920" src="studio/v8/?v=185#studio" title="1920"></iframe></figure>
+</div>
+<div class="row">
+  <figure><figcaption>1440×900</figcaption><iframe id="f1440" src="studio/v8/?v=185#studio" title="1440"></iframe></figure>
+  <figure><figcaption>390×844</figcaption><iframe id="f390" src="studio/v8/?v=185#studio" title="390"></iframe></figure>
+</div>
+<script>
+function measure(id){
+  var f=document.getElementById(id), d=f.contentDocument, w=f.contentWindow;
+  var r=function(el){ if(!el) return null; var b=el.getBoundingClientRect(); return {top:Math.round(b.top+w.scrollY),bottom:Math.round(b.bottom+w.scrollY),h:Math.round(b.height),w:Math.round(b.width)}; };
+  var pic=d.querySelector('.studio-2 .tall picture'), cap=d.querySelector('.studio-2 .tall figcaption'),
+      txt=d.querySelector('.studio-txt'), lead=d.querySelector('.studio-txt p.lead'),
+      en=d.querySelector('.studio-txt > p.en');
+  var gaps=[].map.call(d.querySelectorAll('.stu-gap'),r);
+  var blks=[].map.call(d.querySelectorAll('.studio-txt .blk'),r);
+  return {
+    id:id, inner:w.innerWidth, docW:d.documentElement.clientWidth, scrollW:d.documentElement.scrollWidth,
+    pic:r(pic), cap:r(cap), txt:r(txt), lead:r(lead), en:r(en), gaps:gaps, blks:blks,
+    gapMax:getComputedStyle(d.querySelector('.stu-gap')).maxHeight,
+    textBottomMinusPictureBottom: r(txt)&&r(pic)? r(txt).bottom - r(pic).bottom : null,
+    textBottomMinusCaptionBottom: r(txt)&&r(cap)? r(txt).bottom - r(cap).bottom : null,
+    overX: d.documentElement.scrollWidth - d.documentElement.clientWidth
+  };
+}
+function all(){ return {m1920:measure('f1920'), m1440:measure('f1440'), m390:measure('f390')}; }
+</script>
+</body>
+</html>
