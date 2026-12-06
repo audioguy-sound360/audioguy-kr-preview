@@ -97,6 +97,7 @@ nav.nav a:hover{color:var(--c1)}
 .page-grid{display:grid;grid-template-columns:minmax(0,1fr) 322px;gap:34px;align-items:start;margin-top:20px}
 .page-main{min-width:0}
 .rail{min-width:0;display:flex;flex-direction:column;gap:14px;position:-webkit-sticky;position:sticky;top:calc(var(--header-h) + var(--strip-h) + 18px)}
+@media(max-height:820px){.rail{position:static}}
 .rail .ad-slot .ad-body{padding:16px 14px}
 .rail-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 0 10px}
 .rail-head h3{margin:0;font-size:13px;font-weight:900;letter-spacing:.01em}
@@ -112,6 +113,10 @@ nav.nav a:hover{color:var(--c1)}
 .sbox .kv{display:flex;justify-content:space-between;gap:10px;font-size:12px;padding:5px 0;color:var(--muted);border-bottom:1px dashed var(--line)}
 .sbox .kv:last-child{border-bottom:none}
 .sbox .kv b{color:var(--ink);font-family:var(--latin);font-weight:700}
+.mini-stats{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.mini-stats div{background:var(--tint);border:1px solid var(--line);border-radius:9px;padding:8px 10px;min-width:0}
+.mini-stats b{display:block;font-family:var(--latin);font-size:16px;font-weight:700;color:var(--c1);line-height:1.25;white-space:nowrap}
+.mini-stats span{display:block;font-size:10.5px;color:var(--muted);line-height:1.4;white-space:nowrap}
 .rail-contact{border:1px dashed #C6D5CB;border-radius:12px;padding:13px 15px;background:rgba(255,255,255,.6);display:flex;align-items:center;justify-content:space-between;gap:10px}
 .rail-contact .t{font-size:12px;color:var(--muted);line-height:1.5}
 .rail-contact .t b{display:block;color:var(--ink);font-size:12.5px}
@@ -211,7 +216,7 @@ nav.nav a:hover{color:var(--c1)}
 .crow .board.tips{background:#F3EFE4;color:var(--c5)}
 .crow .board.free{background:#EAF1F1;color:var(--c6)}
 .crow .ti{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-.crow .t{font-size:14px;font-weight:500;line-height:1.5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.crow .t{font-size:14.5px;font-weight:500;line-height:1.5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .crow .sub{font-size:11px;color:var(--muted);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .crow .r{font-size:11px;font-weight:700;color:var(--c2);flex-shrink:0;font-family:var(--latin);min-width:38px;text-align:right}
 .crow .r.zero{color:#B9C6BF;font-weight:500}
@@ -895,18 +900,12 @@ footer .fs li{margin:5px 0}
 
       <div class="sbox">
         <div class="rail-head"><h3>26년 아카이브 현황</h3><span>ARCHIVE</span></div>
-        <div class="kv"><span>회원</span><b>39,116</b></div>
-        <div class="kv"><span>게시물</span><b>342,923</b></div>
-        <div class="kv"><span>댓글</span><b>193,874</b></div>
-        <div class="kv"><span>오늘 새 글</span><b>42</b></div>
-        <div class="kv"><span>지금 접속</span><b>249</b></div>
-      </div>
-
-      <div class="sbox">
-        <div class="rail-head"><h3>아카이브에서</h3><span>FROM 2000</span></div>
-        <button class="rank" type="button" data-article="ar1"><span class="n">’03</span><span class="t">스피커 배치, 방부터 보십시오</span></button>
-        <button class="rank" type="button" data-article="ar2"><span class="n">’09</span><span class="t">채용 게시판 — 스튜디오 실무자 구인</span></button>
-        <button class="rank" type="button" data-article="ar3"><span class="n">’15</span><span class="t">몰입형 오디오, 처음 만난 날</span></button>
+        <div class="mini-stats">
+          <div><b>39,116</b><span>회원</span></div>
+          <div><b>342,923</b><span>게시물</span></div>
+          <div><b>193,874</b><span>댓글</span></div>
+          <div><b>249</b><span>지금 접속</span></div>
+        </div>
       </div>
 
       <div class="rail-contact">
