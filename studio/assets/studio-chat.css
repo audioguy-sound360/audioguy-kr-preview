@@ -211,7 +211,7 @@
   .sc-intro h1{font-size:clamp(25px,7.2vw,31px);line-height:1.36;margin:13px 0 12px}
   .sc-intro p{font-size:16px;line-height:1.9}
   .sc-intro .facts{gap:6px;margin-top:16px}
-  .sc-intro .facts span{font-size:12.5px;padding:6px 9px}
+  .sc-intro .facts span{font-size:13px;padding:6px 9px}
   .sc-intro .meta{margin-top:18px;padding-top:14px;gap:8px}
   .sc-intro .meta div{font-size:14.5px;gap:12px}
   .sc-intro .meta b{font-size:11px;min-width:58px}
@@ -220,7 +220,7 @@
   .sc--full .sc-chip{font-size:15px;padding:10px 14px}
   .sc--full .sc-date{font-size:16px;padding:10px 12px}
   .sc--full .sc-form input{font-size:16px;padding:16px 15px 16px 16px}
-  .sc--full .sc-form button{font-size:13px;letter-spacing:.06em;padding:0 20px;min-width:86px}
+  .sc--full .sc-form button{font-size:14px;letter-spacing:.06em;padding:0 20px;min-width:86px}
 }
 
 /* ============================================================
