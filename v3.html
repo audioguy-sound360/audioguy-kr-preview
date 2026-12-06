@@ -511,7 +511,7 @@ footer .fs li{margin:5px 0}
     <span class="ad-k">AD · PARTNER</span>
     <span class="ad-body">
       <span class="ad-t">상단 배너 광고 영역</span>
-      <span class="ad-s"><b><span class="pc-only">970 × 90</span><span class="mb-only">320 × 100</span></b> · JPG/PNG · 이미지 교체만으로 게재</span>
+      <span class="ad-s"><b><span class="pc-only">970 × 90</span><span class="mb-only">320 × 100</span></b> · 폭에 맞춰 확장 · JPG/PNG</span>
     </span>
     <span class="ad-corner">AUDIOGUY MEDIA</span>
     <button class="ad-cta" type="button" data-modal="advertise">광고 문의 →</button>
@@ -723,7 +723,7 @@ footer .fs li{margin:5px 0}
         <span class="ad-k">AD · SPONSORED</span>
         <span class="ad-body">
           <span class="ad-t">중간 와이드 배너 영역</span>
-          <span class="ad-s"><b><span class="pc-only">970 × 90</span><span class="mb-only">320 × 100</span></b> · 칼럼과 커뮤니티 사이 · 파트너 브랜드</span>
+          <span class="ad-s"><b><span class="pc-only">970 × 90</span><span class="mb-only">320 × 100</span></b> · 칼럼과 커뮤니티 사이 · 폭에 맞춰 확장</span>
         </span>
         <button class="ad-cta" type="button" data-modal="advertise">광고 문의 →</button>
       </div>
@@ -1482,10 +1482,9 @@ function renderJobs(){
 }
 $('#jobKind').addEventListener('click', e=>{
   const b = e.target.closest('button[data-kind]'); if(!b) return;
-  jobState.kind = b.dataset.kind;
-  jobState.status = 'all';
+  jobState = {kind:b.dataset.kind, status:'all', region:'all', part:'all'};
   $$('#jobKind button').forEach(x=>x.setAttribute('aria-pressed', String(x===b)));
-  $$('#jfStatus .pill').forEach(x=>x.setAttribute('aria-pressed', String(x.dataset.status==='all')));
+  $$('.jfilters .pill').forEach(x=>x.setAttribute('aria-pressed', String(x.dataset.status==='all'||x.dataset.region==='all'||x.dataset.part==='all')));
   renderJobs();
 });
 $('.jfilters').addEventListener('click', e=>{
