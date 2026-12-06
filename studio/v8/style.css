@@ -223,12 +223,11 @@ figcaption{
 .iv-card .cap a:hover{color:var(--ink);border-color:var(--ink)}
 
 /* ---------- visit & contact ---------- */
-/* CONTACT US: 주소·문의폼(왼쪽) | 상시 열린 AI 상담(오른쪽) */
+/* CONTACT US: 문의폼 · 상시 열린 AI 상담 두 블록만 (주소·연락처는 맨 아래 푸터로 통합) */
 .visit{
-  display:grid;grid-template-columns:1fr;grid-template-areas:"addr" "chat" "form";
+  display:grid;grid-template-columns:1fr;grid-template-areas:"chat" "form";
   gap:34px;margin-top:24px;align-items:start;
 }
-.addr{grid-area:addr}
 .ai-side{grid-area:chat;min-width:0}
 .visit .inq{grid-area:form}
 
@@ -243,18 +242,6 @@ figcaption{
 /* 상담 창이 화면에 보이면 따라오는 버튼을 숨긴다 */
 .cb-btn{transition:transform .18s,background .18s,opacity .25s}
 .cb-btn.hide{opacity:0;pointer-events:none;transform:translateY(10px)}
-.addr dl{display:grid;grid-template-columns:auto 1fr;gap:0 18px}
-.addr dt{
-  font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--bronze);
-  padding:13px 0;border-top:1px solid var(--line);
-}
-.addr dd{font-size:15px;line-height:1.85;padding:12px 0;border-top:1px solid var(--line);color:var(--ink-2)}
-.addr dd span{display:block;font-size:13px;color:var(--sub);margin-top:4px}
-.addr dd a{border-bottom:1px solid var(--line-2)}
-.addr dd a:hover{border-color:var(--ink)}
-.map-links{display:flex;gap:16px;margin-top:18px;flex-wrap:wrap}
-.map-links a{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--bronze);border-bottom:1px solid rgba(155,105,85,.4);padding-bottom:2px}
-.map-links a:hover{color:var(--ink);border-color:var(--ink)}
 
 .inq-lead{font-size:15px;line-height:1.85;color:var(--sub);margin-bottom:20px;word-break:keep-all}
 /* CONTACT US · 4필드 행 폼 (원본 audioguyrecords.com 구조) */
@@ -315,9 +302,21 @@ textarea.f-v{min-height:132px;resize:vertical;line-height:1.8}
 }
 .f-note{font-size:13px;color:var(--sub);margin-top:10px;line-height:1.8}
 
-/* ---------- footer (맨 아래 한 줄) ---------- */
+/* ---------- footer (대표자·사업자 정보 + 저작권) ---------- */
 .foot{border-top:1px solid var(--line);padding:clamp(26px,3.4vw,38px) 0;background:#fff}
-.f-line{text-align:center;font-size:12.5px;letter-spacing:.02em;line-height:1.8;color:var(--sub)}
+.f-biz{
+  display:flex;flex-wrap:wrap;justify-content:center;
+  font-size:12.5px;line-height:1.95;letter-spacing:.01em;color:var(--sub);text-align:center;
+}
+.f-biz span{white-space:nowrap}
+.f-biz span + span::before{content:"·";margin:0 8px;color:#C9C4BA}
+.f-biz .f-nm{color:var(--ink-2)}
+.f-biz a{border-bottom:1px solid transparent}
+.f-biz a:hover{color:var(--ink)}
+.f-biz--sub{margin-top:4px;font-size:11.5px;color:var(--sub-2)}
+.f-biz--sub a{color:var(--bronze);border-bottom:1px solid rgba(155,105,85,.35)}
+.f-biz--sub a:hover{color:var(--ink);border-color:var(--ink)}
+.f-line{margin-top:10px;text-align:center;font-size:12.5px;letter-spacing:.02em;line-height:1.8;color:var(--sub)}
 
 /* ============================================================
    PC (861px 이상) : 원본보다 넓은 판과 큰 글자
@@ -397,10 +396,10 @@ textarea.f-v{min-height:132px;resize:vertical;line-height:1.8}
   .iv-card .cap b{font-size:13px}
   .iv-card .cap a{font-size:11.5px}
 
-  /* CONTACT : 주소·문의폼(왼쪽) | 상시 열린 AI 상담(오른쪽) */
+  /* CONTACT : 문의폼(왼쪽) | 상시 열린 AI 상담(오른쪽) */
   .visit{
     grid-template-columns:minmax(0,1fr) minmax(0,1fr);
-    grid-template-areas:"addr chat" "form chat";
+    grid-template-areas:"form chat";
     gap:clamp(20px,2vw,26px) clamp(24px,3.4vw,56px);
     margin-top:clamp(18px,2.2vw,28px);
   }
@@ -409,12 +408,6 @@ textarea.f-v{min-height:132px;resize:vertical;line-height:1.8}
   .ai-cap span{font-size:10.5px}
   .ai-inline{height:clamp(500px,58vh,620px)}
 
-  .addr dt{font-size:12px;padding:12px 0}
-  .addr dd{font-size:14px;padding:12px 0}
-  .addr dd span{font-size:12.5px;margin-top:3px}
-  .map-links{margin-top:18px;gap:18px}
-  .map-links a{font-size:12.5px}
-  .inq{padding-top:clamp(16px,1.8vw,22px);border-top:1px solid var(--line)}
   .inq-lead{font-size:15px;margin-bottom:16px}
   .f-row{grid-template-columns:104px 1fr;gap:20px;padding:11px 0}
   .f-k{font-size:12px}
@@ -427,6 +420,8 @@ textarea.f-v{min-height:132px;resize:vertical;line-height:1.8}
 
   .foot{padding:clamp(24px,2.6vw,32px) 0}
   .f-line{font-size:12px}
+  .f-biz{font-size:12px}
+  .f-biz--sub{font-size:11px}
 
   .hbtn{font-size:12px;padding:11px 18px}
 }
@@ -491,9 +486,12 @@ textarea.f-v{min-height:132px;resize:vertical;line-height:1.8}
   .f-k{font-size:11px;letter-spacing:.08em}
   .f-v{font-size:16px}
   textarea.f-v{min-height:120px}
-  .addr dl{grid-template-columns:1fr;gap:0}
-  .addr dt{padding-bottom:2px}
-  .addr dd{padding-top:0;border-top:0;padding-bottom:12px}
+  /* 푸터: 모바일은 항목을 한 줄씩 (가운뎃점 없이) */
+  .f-biz{display:block;font-size:11.5px;line-height:1.9}
+  .f-biz span{display:block}
+  .f-biz span + span::before{content:none}
+  .f-biz--sub{font-size:11px;margin-top:6px}
+  .f-line{font-size:11.5px;margin-top:8px}
   p.lead{font-size:18px;line-height:1.9}
   p.en{font-size:14px}
   .vid h3{font-size:18px}
