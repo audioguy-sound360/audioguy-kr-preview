@@ -356,9 +356,10 @@ textarea.f-v{min-height:132px;resize:vertical;line-height:1.8}
   background:#EDEAE3;border:1px solid var(--line-2);overflow:hidden;
 }
 .map-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
-@media (max-width:620px){
-  /* 390px에서는 주소 한 줄, 지도 링크 한 줄로 자연스럽게 갈라지게 */
-  .map-addr{gap:4px 16px;font-size:14px}
+@media (max-width:860px){
+  /* 폰에서는 주소가 한 줄을 다 쓰고, 지도 링크 2개가 그 아래 한 줄로 나란히 */
+  .map-addr{flex-direction:row;gap:8px 18px;font-size:14px}
+  .map-addr-t{flex:0 0 100%}
   .map-dot{display:none}
 }
 
