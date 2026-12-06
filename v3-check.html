@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>v3-check — 폭별 렌더·가로 오버플로 확인</title>
+<style>
+  html,body{margin:0;background:#22282B;color:#D8E0E5;font:12px/1.45 'Space Grotesk',-apple-system,'Noto Sans KR',monospace}
+  #bar{padding:8px 12px;border-bottom:1px solid #3A4348;display:flex;gap:14px;align-items:flex-start}
+  #out{margin:0;white-space:pre-wrap;font-size:11px;line-height:1.5;max-height:120px;overflow:auto;flex:1}
+</style>
+</head>
+<body>
+<div id="bar"><pre id="out">measuring…</pre></div>
+<iframe id="f" title="확인 프레임" style="border:0;background:#fff;display:block"></iframe>
+<script>
+  const p = new URLSearchParams(location.search);
+  const w = Number(p.get('w') || 1440);
+  const h = Number(p.get('h') || 900);
+  const y = Number(p.get('y') || 0);
+  const src = p.get('src') || 'v3.html';
+  const f = document.getElementById('f');
+  f.style.width = w + 'px';
+  f.style.height = h + 'px';
+  f.src = src + '?v=' + (p.get('v') || Date.now());
+
+  function clipped(el, win){
+    let n = el.parentElement;
+    while(n && n !== el.ownerDocument.body){
+      const ox = win.getComputedStyle(n).overflowX;
+      if(ox === 'auto' || ox === 'scroll' || ox === 'hidden') return true;
+      n = n.parentElement;
+    }
+    return false;
+  }
+
+  function measure(){
+    const d = f.contentDocument, win = f.contentWindow;
+    const de = d.documentElement;
+    const bad = [];
+    d.querySelectorAll('body *').forEach(el => {
+      const r = el.getBoundingClientRect();
+      if(r.width <= 0 || r.height <= 0) return;
+      const cs = win.getComputedStyle(el);
+      if(cs.position === 'fixed' || cs.display === 'none') return;
+      if(r.right > win.innerWidth + 1 || r.left < -1){
+        if(clipped(el, win)) return;
+        const cls = (typeof el.className === 'string' ? el.className : '').split(' ').filter(Boolean).slice(0,2).join('.');
+        bad.push(el.tagName.toLowerCase() + (cls ? '.' + cls : '') + ' [' + Math.round(r.left) + '~' + Math.round(r.right) + ']');
+      }
+    });
+    const res = {
+      frame: w + '×' + h,
+      innerW: win.innerWidth,
+      clientW: de.clientWidth,
+      scrollW: de.scrollWidth,
+      overflowX: de.scrollWidth - de.clientWidth,
+      scrollH: de.scrollHeight,
+      scrollY: Math.round(win.scrollY),
+      overflowing: bad.slice(0, 12),
+      overflowingCount: bad.length
+    };
+    document.getElementById('out').textContent = JSON.stringify(res, null, 1);
+    document.title = 'w' + w + ' · ovf ' + res.overflowX + ' · h' + res.scrollH;
+  }
+
+  f.addEventListener('load', () => {
+    setTimeout(() => {
+      try { f.contentWindow.scrollTo(0, y); } catch(e) {}
+      setTimeout(measure, 350);
+    }, 450);
+  });
+</script>
+</body>
+</html>
