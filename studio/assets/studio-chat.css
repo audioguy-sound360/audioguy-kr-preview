@@ -130,8 +130,9 @@
 .sc-intro p{max-width:38em;font-size:16px;line-height:1.95;letter-spacing:.01em;color:#333333;word-break:keep-all}
 .sc-intro .facts{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
 .sc-intro .facts span{
-  font-family:var(--sc-sans);font-size:12px;letter-spacing:.01em;color:#666666;
+  max-width:100%;font-family:var(--sc-sans);font-size:12px;letter-spacing:.01em;color:#666666;
   background:#fff;border:1px solid var(--sc-line2);padding:5px 9px;
+  white-space:normal;word-break:keep-all;overflow-wrap:anywhere;
 }
 .sc-intro .meta{margin-top:22px;padding-top:16px;border-top:1px solid var(--sc-line);display:grid;gap:7px}
 .sc-intro .meta div{display:flex;align-items:baseline;gap:14px;font-size:13.5px;line-height:1.6;color:#555555}
