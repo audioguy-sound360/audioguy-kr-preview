@@ -69,26 +69,13 @@ button{font:inherit;color:inherit}
 }
 .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 52%}
 
-/* 히어로 하단 바로가기 버튼 2개 */
-.hero-cta{
-  position:absolute;left:50%;bottom:clamp(20px,3vw,34px);transform:translateX(-50%);
-  display:flex;gap:10px;z-index:4;
-}
-.hbtn{
-  display:inline-flex;align-items:center;justify-content:center;
-  font-family:var(--sans);font-size:12px;letter-spacing:.06em;line-height:1;
-  padding:11px 18px;border:1px solid rgba(255,255,255,.72);color:#fff;
-  background:rgba(22,20,17,.34);white-space:nowrap;cursor:pointer;
-  transition:background .22s,color .22s,border-color .22s;
-}
-.hbtn:hover{background:#fff;color:#1B1B1B;border-color:#fff}
-.hbtn--solid{background:#fff;color:#1B1B1B;border-color:#fff}
-.hbtn--solid:hover{background:rgba(22,20,17,.34);color:#fff;border-color:rgba(255,255,255,.72)}
 
 /* ---------- section frame ---------- */
 .sec{padding:clamp(38px,5.4vw,58px) 0;background:var(--white)}
 .sec--paper{background:#FBF9F4;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .sec--panel{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+/* 마지막 CONTACT US : warm beige(--paper) 바탕 — 흰 폼·상담창이 또렷하게 뜨도록 */
+.sec--beige{background:var(--paper);border-top:1px solid #E9E2D2}
 
 .sec-head{text-align:center;margin-bottom:clamp(18px,2.2vw,28px)}
 .sec-head h2{
@@ -432,9 +419,12 @@ textarea.f-v{min-height:132px;resize:vertical;line-height:1.8}
   .studio-2 .tall{grid-column:2;grid-row:1;max-width:none;margin:0;display:flex;flex-direction:column;align-items:stretch}
   /* 피아노 사진: 위(천장)를 덜어내고 아래를 붙여 다리·바퀴·페달이 프레임 안에 온전히 들어오게.
      aspect-ratio 0.95 로 두어 판이 넓어져도(1920 등) 위쪽이 잘리지 않게 한다. */
-  .studio-2 .tall img{flex:1 0 auto;aspect-ratio:.95;min-height:0;height:auto;width:100%;object-fit:cover;object-position:50% 85%}
+  /* piano-hall-crop.jpg(1200×1222)는 천장 샹들리에를 잘라낸 크롭본이라 object-position 을 아래로 붙여도
+     위에 둥근 조명이 남지 않는다. */
+  .studio-2 .tall img{flex:1 0 auto;aspect-ratio:.982;min-height:0;height:auto;width:100%;object-fit:cover;object-position:50% 100%}
   .studio-2 .tall figcaption{flex:0 0 auto}
-  .studio-txt{grid-column:1;grid-row:1}
+  /* 글 칸: 사진(figure) 상·하단에 첫 줄과 마지막 줄을 정확히 붙인다(남는 높이는 문단 사이로 균등 배분) */
+  .studio-txt{grid-column:1;grid-row:1;display:flex;flex-direction:column;justify-content:space-between}
   .studio-txt p.lead{max-width:none;text-align:left;font-size:22px;line-height:1.8}
   .studio-txt .blk{max-width:none;margin:clamp(14px,1.6vw,20px) 0 0;text-align:left}
   .studio-txt .blk h3{margin-bottom:4px}
@@ -444,7 +434,10 @@ textarea.f-v{min-height:132px;resize:vertical;line-height:1.8}
   /* LOCATION : 한글·영문 문단을 좌우 2단으로 (원본 studio.php의 두 칸 배치) */
   .loc-txt{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,2.8vw,44px);align-items:start;margin-top:clamp(2px,0.4vw,6px)}
   .loc-txt p.lead,.loc-txt p.en{max-width:none;text-align:left;margin-top:0}
+  /* p.lead + p.en{14px} 보다 우선해서 두 칸이 같은 줄에서 시작하게 */
+  .loc-txt p.lead + p.en{margin-top:0}
   .loc-txt p.lead{font-size:22px}
+  /* 영문 칸의 줄간격은 아래 스크립트(balanceLocation)가 한글 칸 높이에 맞춰 px로 정한다 */
   .loc-txt p.en{font-size:22px;line-height:1.55}
 
   .vids{gap:28px}
@@ -504,7 +497,6 @@ textarea.f-v{min-height:132px;resize:vertical;line-height:1.8}
   .f-maps{gap:20px}
   .f-line{font-size:13.5px;margin-top:14px;line-height:1.8}
 
-  .hbtn{font-size:12px;padding:11px 18px}
 }
 
 /* ============================================================
@@ -514,7 +506,8 @@ textarea.f-v{min-height:132px;resize:vertical;line-height:1.8}
 @media (min-width:1025px){
   .visit{
     grid-template-columns:repeat(3,minmax(0,1fr));
-    grid-template-areas:"lead cap mapcap" "form chat map";
+    /* 지도 | AI 상담 | 문의 폼 (모바일 1열은 AI 상담 → 문의 폼 → 지도 그대로) */
+    grid-template-areas:"mapcap cap lead" "map chat form";
     grid-template-rows:auto minmax(520px,auto);
     align-items:stretch;
     gap:0 24px;
@@ -587,8 +580,6 @@ textarea.f-v{min-height:132px;resize:vertical;line-height:1.8}
   .m-nav a{font-size:11px;letter-spacing:.03em;padding-bottom:3px}
   .hero-img{position:relative;inset:auto;flex:1 1 auto;min-height:0;width:100%;height:100%;object-fit:cover;object-position:50% 54%}
   .hero::after{display:none}
-  .hero-cta{bottom:16px;gap:8px}
-  .hbtn{font-size:11.5px;padding:10px 14px;letter-spacing:.04em}
   .wide img{max-height:none}
   .gal3{grid-template-columns:1fr 1fr}
   .gal3 figure:first-child{grid-column:1 / -1}
