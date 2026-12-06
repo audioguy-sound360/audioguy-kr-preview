@@ -5,80 +5,114 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AUDIOGUY STUDIO — AI 상담 24시간 · 통의동 스튜디오 예약·요금</title>
 <meta name="description" content="오디오가이 통의동 스튜디오 AI 상담. 24시간 연중무휴 상담·예약 접수(녹음 운영 10:00~22:00). 위치와 주차, 요금, 피아노 조율, 공연 실황, 유통을 한국어·영어·일본어로 안내합니다. 예약은 용도와 희망 일시를 확인해 견적서 양식으로 넘겨 드립니다.">
-<meta name="theme-color" content="#23211E">
+<meta name="theme-color" content="#FFFFFF">
 <meta property="og:type" content="website">
 <meta property="og:title" content="AUDIOGUY STUDIO — AI 상담 (24시간)">
 <meta property="og:description" content="통의동 스튜디오 예약·요금·조율·실황 녹음 안내. AI 상담·예약 접수 24시간 · 녹음 운영 10:00~22:00. 한국어 / English / 日本語.">
 <meta property="og:image" content="https://audioguy-sound360.github.io/audioguy-kr-preview/studio/assets/hero-hall.jpg">
 <meta property="og:url" content="https://audioguy-sound360.github.io/audioguy-kr-preview/studio/chat/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%235A7564'/%3E%3Cpath d='M16 44V20h6l10 14 10-14h6v24h-6V30L32 44 22 30v14z' fill='%23F7F9F7'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231E1C19'/%3E%3Cpath d='M16 44V20h6l10 14 10-14h6v24h-6V30L32 44 22 30v14z' fill='%23F4F0E7'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/studio-chat.css?v=20261205z">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/studio-chat.css?v=20261206v8">
 <style>
+/* ============================================================
+   /studio/chat/ — audioguyrecords.com v8 껍데기
+   흰 바탕 · 잉크 #222 · 헤어라인 #EEE/#DDD · 브론즈 #9B6955
+   (챗 본문 스타일은 assets/studio-chat.css 의 .sc--full 블록)
+   ============================================================ */
 :root{
-  --sage:#5A7564; --sage-d:#465C4E; --sage-l:#E6EDE6;
-  --cream:#F2EEE2; --ink:#23211E; --sub:#6E6A62;
-  --line:#CFCBC2; --line-2:#BDB7A9; --gold:#C8A049; --gold-d:#A98428;
-  --sans:"Noto Sans KR","Hiragino Sans","Helvetica Neue",Arial,sans-serif;
-  --mono:"Space Grotesk","Noto Sans KR",ui-monospace,monospace;
+  --ink:#222222; --ink-2:#333333; --sub:#888888; --sub-2:#AAAAAA;
+  --paper:#F4F0E7; --bronze:#9B6955;
+  --line:#EEEEEE; --line-2:#DDDDDD;
+  --sans:"Montserrat","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
 }
 *{box-sizing:border-box}
 html,body{height:100%}
+html{-webkit-text-size-adjust:100%}
 body{
-  margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);
+  margin:0;background:#fff;color:var(--ink);
+  font-family:var(--sans);font-size:16px;line-height:1.85;letter-spacing:.01em;
   display:flex;flex-direction:column;height:100dvh;overflow:hidden;
   -webkit-font-smoothing:antialiased;
 }
 a{color:inherit;text-decoration:none}
-::selection{background:var(--sage);color:#fff}
-:focus-visible{outline:2px solid var(--sage);outline-offset:2px}
+::selection{background:#FFD200;color:#222}
+:focus-visible{outline:1px solid var(--ink);outline-offset:2px}
 
-/* ---------- header ---------- */
-.ch-head{flex:0 0 auto;background:rgba(242,238,226,.97);border-bottom:1px solid var(--sage);backdrop-filter:blur(8px)}
-.ch-in{max-width:860px;margin:0 auto;padding:10px 0;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;white-space:nowrap}
-.brand img{width:34px;height:22px;object-fit:contain}
-.brand b{font-family:var(--mono);font-weight:700;font-size:14px;letter-spacing:.24em;display:block;line-height:1.1}
-.brand small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.2em;color:var(--sub);margin-top:3px}
-.ch-nav{display:flex;align-items:center;gap:16px;margin-left:auto;font-family:var(--mono);font-size:11px;letter-spacing:.1em}
-.ch-nav a{padding:6px 0;border-bottom:1px solid transparent;color:var(--sub);white-space:nowrap}
-.ch-nav a:hover{border-color:var(--sage);color:var(--sage)}
-.ch-nav a.pri{border:1px solid var(--sage);color:var(--sage);padding:7px 12px;letter-spacing:.08em}
-.ch-nav a.pri:hover{background:var(--sage);color:#fff}
-.ch-nav a.tel{color:var(--gold-d)}
-#langHost{display:flex}
-#langHost .sc-lang{background:#fff}
+/* ---------- header : v8 사이트와 같은 워드마크 + 상단 메뉴 ---------- */
+.ch-head{flex:0 0 auto;background:#fff;border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0)}
+.ch-in{
+  max-width:1320px;margin:0 auto;padding:0 clamp(20px,4vw,48px);
+  min-height:72px;display:flex;align-items:center;gap:clamp(16px,2vw,34px);
+}
+.brand{flex:0 0 auto;display:flex;align-items:center}
+.brand img{width:146px;height:auto;display:block}
+.ch-tag{
+  flex:0 0 auto;padding-left:18px;border-left:1px solid var(--line-2);
+  font-size:9.5px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--bronze);white-space:nowrap;
+}
+.ch-nav{margin-left:auto;display:flex;align-items:center;gap:clamp(14px,1.9vw,30px);min-width:0}
+.ch-nav a{font-size:13px;letter-spacing:.04em;color:var(--ink-2);white-space:nowrap;transition:opacity .25s,color .25s}
+.ch-nav a:hover{opacity:.45}
+.ch-nav a.ext{color:var(--bronze)}
+.ch-nav a.ext span{font-size:11px}
+.head-tel{
+  flex:0 0 auto;padding-left:18px;border-left:1px solid var(--line-2);
+  font-size:12.5px;letter-spacing:.02em;color:var(--ink-2);white-space:nowrap;
+}
+.head-tel:hover{opacity:.6}
+#langHost{display:flex;flex:0 0 auto}
+#langHost .sc-lang{background:#fff;border:1px solid var(--line-2)}
+#langHost .sc-lang button{
+  border-right:1px solid var(--line);font-family:var(--sans);font-size:11px;
+  letter-spacing:.06em;color:var(--sub);padding:6px 10px;
+}
+#langHost .sc-lang button:hover{color:var(--ink)}
+#langHost .sc-lang button.on{background:var(--ink);color:#fff}
 
 /* ---------- main ---------- */
 .ch-main{flex:1 1 auto;min-height:0;display:flex}
 #chatMount{display:flex;flex:1 1 auto;min-height:0;width:100%}
-.sc--full .sc-log{padding-top:26px}
 
-/* ---------- mobile ---------- */
-@media(max-width:900px){
-  .ch-in{max-width:100%;padding:10px 16px}
+/* ---------- footer : 사업자 정보 한 줄 ---------- */
+.ch-foot{flex:0 0 auto;border-top:1px solid var(--line);background:#fff}
+.ch-foot-in{
+  max-width:1320px;margin:0 auto;padding:12px clamp(20px,4vw,48px);
+  display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:2px 22px;
+  font-size:11.5px;line-height:1.8;letter-spacing:.01em;color:var(--sub);text-align:center;
 }
-@media(max-width:720px){
-  .ch-in{padding:9px 14px;gap:10px}
-  .brand b{font-size:15px;letter-spacing:.16em}
-  .brand small{font-size:10.5px;letter-spacing:.12em;margin-top:2px}
-  .ch-nav{order:3;width:100%;margin-left:0;gap:0;justify-content:space-between;
-    border-top:1px solid var(--line);padding-top:9px;font-size:13px}
-  .ch-nav a{padding:4px 0}
-  .ch-nav a.pri{border:0;border-bottom:1px solid var(--gold);color:var(--sage);padding:4px 0}
-  .ch-nav a.pri:hover{background:none;color:var(--sage-d)}
+.ch-foot-in .f-nm{color:var(--ink-2)}
+.ch-foot-in a:hover{color:var(--ink)}
+
+/* ---------- 반응형 ---------- */
+@media(max-width:1180px){
+  .ch-tag{display:none}
+}
+@media(max-width:1024px){
+  .ch-in{gap:14px}
+  .brand img{width:132px}
+  .ch-nav{gap:16px}
+  .ch-nav a{font-size:12.5px}
+  .head-tel{padding-left:14px;font-size:12px}
+}
+@media(max-width:860px){
+  .ch-in{min-height:0;padding:12px 16px 0;gap:12px;flex-wrap:wrap}
+  .brand img{width:120px}
+  .head-tel{display:none}
   #langHost{margin-left:auto}
-  #langHost .sc-lang button{padding:6px 10px;font-size:12.5px}
-  .sc--full .sc-log{padding:18px 15px 12px}
-  .sc--full .sc-intro h1{font-size:26px}
-  .sc--full .sc-intro p{font-size:16px}
-  .sc--full .sc-intro .facts span{font-size:12px}
+  #langHost .sc-lang button{padding:7px 10px;font-size:12px}
+  .ch-nav{
+    order:3;width:100%;margin:10px 0 0;padding:9px 0 10px;
+    border-top:1px solid var(--line);gap:4px 18px;flex-wrap:wrap;
+  }
+  .ch-nav a{font-size:12.5px}
+  .ch-foot{display:none}
 }
-@media(max-width:400px){
-  .ch-nav{font-size:12.5px;gap:0}
-  .ch-nav a.tel{display:none}
+@media(max-width:380px){
+  .ch-nav a.ext{display:none}
 }
 </style>
 </head>
@@ -87,14 +121,15 @@ a{color:inherit;text-decoration:none}
 <header class="ch-head">
   <div class="ch-in">
     <a class="brand" href="../" aria-label="AUDIOGUY STUDIO 홈">
-      <img src="../assets/logo-mark.png" alt="" width="34" height="22">
-      <span><b>AUDIOGUY</b><small>STUDIO · 통의동 · 24H</small></span>
+      <img src="../assets/logo-word.png" alt="AUDIOGUY" width="577" height="90">
     </a>
+    <span class="ch-tag">AI Concierge · 24H</span>
     <nav class="ch-nav" aria-label="바로가기">
-      <a href="../" id="navStudio">스튜디오 전체 보기</a>
-      <a href="../#contact" class="pri" id="navForm">예약·견적 문의</a>
-      <a href="tel:027343348" class="tel">02·734·3348</a>
+      <a href="../" id="navStudio">스튜디오 홈</a>
+      <a href="../#contact" id="navForm">예약·견적 문의</a>
+      <a class="ext" href="https://audioguyrecords.com/" target="_blank" rel="noopener">audioguyrecords.com <span aria-hidden="true">↗</span></a>
     </nav>
+    <a class="head-tel" href="tel:+8227343348">+82 2 734 3348</a>
     <div id="langHost" aria-label="Language"></div>
   </div>
 </header>
@@ -102,6 +137,16 @@ a{color:inherit;text-decoration:none}
 <main class="ch-main">
   <div id="chatMount"></div>
 </main>
+
+<footer class="ch-foot">
+  <div class="ch-foot-in">
+    <span class="f-nm">오디오가이(주) · AUDIOGUY Inc.</span>
+    <span>대표 최정훈 · 사업자등록번호 824-88-01290</span>
+    <span>서울 종로구 효자로 23 지하1층</span>
+    <a href="tel:+8227343348">02-734-3348</a>
+    <a href="mailto:contact@audioguyrecords.com">contact@audioguyrecords.com</a>
+  </div>
+</footer>
 
 <script src="../assets/studio-bot-client.js?v=20261205h"></script>
 <script src="../assets/studio-chat.js?v=20261206c"></script>
@@ -128,9 +173,9 @@ a{color:inherit;text-decoration:none}
 
   /* header labels follow the chat language */
   var NAV = {
-    ko: { studio: '스튜디오 전체 보기', form: '예약·견적 문의' },
-    en: { studio: 'Studio page', form: 'Booking form' },
-    ja: { studio: 'スタジオページ', form: '予約・見積フォーム' }
+    ko: { studio: '스튜디오 홈', form: '예약·견적 문의' },
+    en: { studio: 'Studio', form: 'Booking' },
+    ja: { studio: 'スタジオ', form: '予約・見積' }
   };
   document.addEventListener('studio-chat:lang', function(e){
     var l = (e.detail && e.detail.lang) || 'ko';
