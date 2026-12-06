@@ -186,3 +186,12 @@
 - **히어로 바로가기 버튼 삭제**: `.hero-cta`(24시간 AI 상담·예약 문의)와 `#heroAI` 스크립트·`.hbtn` 규칙을 걷어냈다. 히어로는 사진만으로 100svh를 채운다(1920 1,905×945, 390 375×844). 상단 내비·CONTACT의 AI 상담·우하단 플로팅 버튼은 유지.
 - **표기·문구**: 최정훈 영문 표기 `Jeonghun Choi → Junghoon Choi`, 푸터 문구 `연주자의 호흡과 공간의 울림을 온전히 기록합니다. → 기술을 통해서 예술의 가치를 높입니다.`
 - **결과**: 1920 문서 높이 7,568px, 가로 넘침 없음(1,905). 섹션 바탕 순서 COMPANY 흰색 → STUDIO #FBF9F4 → LOCATION 흰색 → LISTEN #F2F3F4 → ENGINEERS #FBF9F4 → INTERVIEW 흰색 → CONTACT #F4F0E7.
+
+### `/studio/v8/` — 2026-12-06 STUDIO 문단 간격 미세 조정 · 페이지 제목/설명 메타 통일 (`style.css?v=18.4`)
+
+대표 지적(STUDIO 글 칸 문단 사이가 벌어져 보임)과 추가 지시(페이지 제목·설명 메타 통일, og:image 확인)를 반영했다. 검증 스크린샷: `reports/v8-2026-12-06-pc-fix9/`.
+
+- **문단 간격**: `justify-content:space-between`을 `flex-start`로 바꾸고, 문단 사이에 `.stu-gap`(빈 칸)을 넣어 남는 높이를 **문단 사이가 아니라 칸 끝**에 모았다. `.stu-gap{flex:1 1 20px; min-height:20px; max-height:clamp(20px,3.8vw,56px)}` — 최소 20px(종전 `.blk` 윗여백)은 그대로 두고, 남는 높이가 있을 때만 **최대 56px(= 2단 열 gap과 같은 값)** 까지 벌린다. 1920에서 문단 사이 **100px → 56px**, 마지막 영문 문단은 사진 하단에서 56px 위(캡션 포함 figure 하단에서 88px 위)에서 끝난다. 문단 사이 간격과 칸 끝 여백이 같은 56px이라 리듬이 맞는다.
+- **사진·캡션은 그대로**: `picture`/`img`/`figcaption` 규칙은 손대지 않았고, `.stu-gap`은 남는 높이만 먹으므로 사진이 늘어나지 않는다. 실측 1920 **figure 770×817(t 1,556 / b 2,372) · picture 770×784(t 1,556 / b 2,340) · caption 770×22** — 수정 전과 완전히 동일. 1440(글 칸이 높이를 결정하는 구간)은 `.stu-gap`이 최소 20px에 머물러 **figure 621×731 · picture 621×698 · caption 22** 로 종전과 동일, 390 모바일은 `.stu-gap{display:none}`이라 문단 여백(26px)도 그대로다.
+- **페이지 제목·설명 통일**: `<title>`·`og:title` = `오디오가이 스튜디오 — 2000년부터 이어온 클래식·실황 레코딩`, `description`·`og:description`·`twitter:description` = `1,500+ 음반 · 톤마이스터 · 서울 통의동 뵈젠도르퍼 · 피아노·성악·합창·입시·콩쿨 영상 녹음 · 24시간 AI 상담`. 없던 `twitter:title`·`twitter:card`(`summary_large_image`)·`twitter:image`·`og:url`·`og:site_name`·`og:image:width/height/alt`를 추가했다.
+- **og:image**: 히어로와 같은 **피아노 홀 대표 이미지** `studio/assets/hero-hall-full.jpg`(2200×1203, 1.83:1)를 **절대 URL**로 지정 — 상대 경로(`../assets/…`)는 공유 카드에서 해석되지 않는다. 배포본에서 HTTP 200 `image/jpeg`(274,979 bytes) 확인. 프로덕션(audioguy.co.kr) 이관 시 `og:url`·`og:image`·`twitter:image`의 호스트와 `noindex` 메타를 함께 바꿔야 한다.
