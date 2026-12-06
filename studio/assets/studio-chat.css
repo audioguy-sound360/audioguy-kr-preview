@@ -159,9 +159,10 @@
 .sc--full .sc-chip.sc-chip--primary{background:var(--sc-ink);border-color:var(--sc-ink);color:#fff}
 .sc--full .sc-chip.sc-chip--primary:hover{background:var(--sc-gold);border-color:var(--sc-gold);color:#fff}
 .sc--full .sc-date{
-  flex:0 0 auto;font-family:var(--sc-sans);font-size:14px;padding:9px 11px;
+  flex:0 0 auto;height:38px;font-family:var(--sc-sans);font-size:14px;padding:0 11px;
   border:1px solid var(--sc-line2);background:#fff;color:var(--sc-ink);
 }
+.sc--full .sc-date:focus{outline:none;border-color:var(--sc-ink)}
 
 /* ---------- composer ---------- */
 .sc--full .sc-form{
@@ -218,7 +219,7 @@
   .sc--full .sc-quick{padding:10px 15px;gap:0}
   .sc--full .sc-quick-lbl{display:none}
   .sc--full .sc-chip{font-size:15px;padding:10px 14px}
-  .sc--full .sc-date{font-size:16px;padding:10px 12px}
+  .sc--full .sc-date{height:44px;font-size:16px;padding:0 12px}
   .sc--full .sc-form input{font-size:16px;padding:16px 15px 16px 16px}
   .sc--full .sc-form button{font-size:14px;letter-spacing:.06em;padding:0 20px;min-width:86px}
 }
