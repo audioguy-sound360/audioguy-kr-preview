@@ -440,8 +440,12 @@ footer .fs li{margin:5px 0}
   .head-write{display:none}
   .cp-sort button{min-height:34px;padding:6px 12px}
   .cp-list{border-radius:12px}
-  .crow{padding:12px 13px;gap:9px;min-height:60px}
-  .crow .t{white-space:normal;font-size:13.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  .crow{display:grid;grid-template-columns:1fr auto;column-gap:10px;row-gap:5px;align-items:start;padding:12px 14px;min-height:0}
+  .crow .board{grid-column:1;grid-row:1;justify-self:start}
+  .crow .r{grid-column:2;grid-row:1;align-self:center;min-width:0}
+  .crow .ti{display:contents}
+  .crow .t{grid-column:1/-1;grid-row:2;white-space:normal;font-size:14px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .crow .sub{grid-column:1/-1;grid-row:3;font-size:11px}
   .jfilters{padding:9px 11px}
   .jf .lab{width:46px;font-size:10.5px}
   .jf .opts .pill{min-height:32px;padding:5px 11px}
