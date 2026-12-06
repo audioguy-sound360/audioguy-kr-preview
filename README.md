@@ -150,3 +150,15 @@
 - **찾아오시는 길(지도)**: CONTACT US 아래 `#visit` 섹션 추가. Google Maps iframe 임베드(`www.google.com/maps?...&output=embed`, API 키 불필요) 1224×414(모바일 350×338), 주소 한 줄, `네이버 지도`·`Google Maps` 바로 열기 버튼(모바일은 140px 두 버튼이 한 줄).
 - **푸터 확대**: PC 글자 12 → **15.5px**(저작권 13.5px), `.f-in`으로 바꿔 `max-width` 제약을 풀고(1440에서 폭 1440, 좌우 49px) 항목을 `flex-wrap`으로 넓게 펼침 → 정보 2줄 + 저작권 1줄(높이 178px). 모바일은 항목 한 줄씩 12.5px(지도 링크 2개는 한 줄).
 - 1440 문서 높이 8,290px, 1440·390 모두 가로 넘침 없음(scrollWidth 1440 / 390). 캐시버스트 `style.css?v=16.1`.
+
+### `/studio/v8/` — 2026-12-06 STUDIO 영문 복원 · LOCATION 풀폭 · CONTACT US + 찾아오시는 길 통합 (`style.css?v=17.0`)
+
+대표 최종 지시(영문 복원·로케이션 풀폭·상담창 통일·주소 한 줄)와, 확정된 **CONTACT US + VISIT US 통합안**을 반영했다. 검증 스크린샷: `reports/v8-2026-12-06-pc-fix6/`.
+
+- **STUDIO 영문 복원**: `Acoustic Sound & Ambience Hall` 아래 문단을 `594ec3b` 삭제 전 원문 그대로 되살렸다(`Audioguy’s studio has about 2.7 seconds of natural reverberation time that requires no additional artificial processes and provides more musical and natural sounds for acoustic music recordings.`). PC 2단은 사진을 `flex:1 1 0` + `object-fit:cover`로 칼럼 높이에 맞춰 채워, 글 칼럼과 사진 figure가 1440에서 **둘 다 739px**(t 1,571 / b 2,309)로 끝난다. 사진 621×706 + 캡션 22px.
+- **LOCATION 풀폭**: `#location .wrap`에 `wrap--wide` — 1440 콘텐츠 폭 **1,224 → 1,376px**(성당 사진 1,376×716, 갤러리 4장 1,376px, 한글·영문 2단 유지).
+- **CONTACT US + 찾아오시는 길 통합**: `#visit` 섹션(제목 `Visit Us`)을 없애고 `#contact` 하나를 `wrap--wide`로 넓혔다. 구성 = ① 제목 `CONTACT US` ② 2단(왼쪽 문의 폼 ↔ 오른쪽 AI 상담창) ③ 풀폭 `주소 · 네이버 지도 · Google Maps` 한 줄 + Google Maps iframe(1,376×450). `#visit` id는 지도 블록에 남겼다.
+- **AI 상담창을 문의 폼과 같은 디자인으로**: `studio-chat.css`는 손대지 않고 `v8/style.css`의 `.ai-inline .sc` 범위에서만 세이지 그린·베이지·골드를 걷어내 **흰 바탕 + 1px 가는 선 + 다크 포인트(#222)** 로 바꿨다(헤더·아바타·언어 버튼·말풍선·칩·보내기 버튼). 플로팅 위젯과 단독 `/studio/chat/`은 그대로다.
+- **높이·열 맞춤**: `.visit`을 `"lead cap" / "form chat"` 2행 그리드로 바꾸고 두 안내 문구에 `min-height:56px`를 주어 상자 시작선을 맞췄다(1440: 둘 다 t 6,752 / b 6,808 → 상자 t 6,824). 폼은 행 높이만큼 늘어나며 남는 높이를 `COMMENTS`가 가져가(140 → 283px) `SEND` 하단과 상담창 하단이 **둘 다 7,384**로 끝난다. 칼럼은 664 + 49 + 664.
+- **주소 한 줄**: `서울특별시 종로구 효자로 23 지하1층 · 네이버 지도 ↗ · Google Maps ↗` — 1440·1280·1024·900·861px 모두 한 줄, 860px 이하에서는 주소 한 줄 + 링크 2개 한 줄(가운뎃점 숨김). 지도 아래 버튼 2개는 이 줄로 합쳤다.
+- 1440 문서 높이 8,290 → **8,210px**, 1440·390 모두 가로 넘침 없음(scrollWidth 1,425 / 375). 캐시버스트 `style.css?v=17.0`.
