@@ -91,7 +91,7 @@
 }
 
 /* ---------- log ---------- */
-.sc--full .sc-log{background:#fff;padding:26px 30px 16px;gap:14px}
+.sc--full .sc-log{background:#FAF8F2;padding:26px 30px 16px;gap:14px}
 .sc--full .sc-log.is-empty{justify-content:flex-start}
 .sc--full .sc-msg{
   max-width:min(86%,640px);padding:13px 16px;
