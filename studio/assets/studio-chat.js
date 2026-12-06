@@ -704,6 +704,8 @@
 
   function chips(items) {
     dom.chipBox.innerHTML = '';
+    /* 추천 질문이 바뀌면 가로 스크롤을 처음으로 되돌린다 */
+    try { dom.chipBox.scrollLeft = 0; } catch (e) {}
     (items || []).forEach(function (it) {
       var b = el('button', 'sc-chip' + (it.primary ? ' sc-chip--primary' : ''), it.label);
       b.type = 'button';
