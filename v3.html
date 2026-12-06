@@ -125,7 +125,15 @@ nav.nav a:hover{color:var(--c1)}
 .link-more:hover{color:var(--c1)}
 
 /* ── cards ────────────────────────────── */
-.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.feat{display:grid;grid-template-columns:1.12fr 1fr;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--card-shadow);margin:0 0 22px;transition:border-color .15s}
+.feat:hover{border-color:#C9D8CF}
+.feat .card-fig{border-bottom:0;border-right:1px solid var(--line);padding:18px 20px;display:flex;align-items:center;background:var(--tint)}
+.feat .card-fig svg{width:100%;height:auto}
+.feat .card-body{padding:26px 28px;justify-content:space-between}
+.feat h3{font-size:21px;line-height:1.45;margin:8px 0 10px;font-weight:900;letter-spacing:-.01em}
+.feat p{font-size:13px;line-height:1.75}
+.feat .card-foot{margin-top:14px}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;align-items:start}
 .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,border-color .15s;box-shadow:var(--card-shadow);min-width:0}
 .card:hover{transform:translateY(-2px);border-color:#C9D8CF}
@@ -317,6 +325,9 @@ footer a:hover,footer li:hover{color:var(--gold-ink)}
 }
 @media(max-width:900px){
   .hero,.grid-2,.grid-3,.eco-grid,.foot-grid,.col-grid{grid-template-columns:1fr}
+  .feat{grid-template-columns:1fr}
+  .feat .card-fig{border-right:0;border-bottom:1px solid var(--line)}
+  .feat h3{font-size:19px}
   nav.nav{display:none}
   .hero-main h1{font-size:22px}
   .modal{padding:26px 20px}
@@ -509,6 +520,7 @@ footer a:hover,footer li:hover{color:var(--gold-ink)}
       <h2>AI 뮤직 뉴스</h2>
       <span class="sub">플랫폼 정책 · 저작권 · 도구 · 창작자 · 매주 업데이트</span>
     </div>
+    <div id="featWrap"></div>
     <div class="grid-2" id="newsGrid" aria-live="polite"></div>
   </section>
 
@@ -1107,7 +1119,11 @@ const NEWS = [
   {id:'a-credit', cat:'creator', label:'창작자 · 차트', en:'CREATOR & CREDIT', color:'var(--c5)',
    date:'2026.12.01', read:'읽기 5분',
    title:'혼자 만든 곡의 크레딧 — “AI 보조”를 어떻게 적을까',
-   dek:'가사·멜로디는 사람이, 편곡·보컬은 AI로. 유통사 신고 항목과 메타데이터에 남길 네 가지를 정리합니다.'}
+   dek:'가사·멜로디는 사람이, 편곡·보컬은 AI로. 유통사 신고 항목과 메타데이터에 남길 네 가지를 정리합니다.'},
+  {id:'a-contract', cat:'biz', label:'산업 · 계약', en:'CONTRACT', color:'var(--c1)',
+   date:'2026.11.30', read:'읽기 6분',
+   title:'유통 계약서에서 AI 조항만 따로 읽기 — 테이크다운·이의제기·정산',
+   dek:'AI 관련 조항은 계약서 전체에 흩어져 있습니다. 창작자가 실제로 확인해야 할 세 줄을 짚습니다.'}
 ];
 
 /* ── 커뮤니티 ── */
@@ -1686,7 +1702,7 @@ const newsGrid = $('#newsGrid'), soundGrid = $('#soundGrid');
 function cardHTML(n, kind){
   return `<article class="card">
     <div class="card-band" style="background:${n.color}"></div>
-    ${n.fig ? `<div class="card-fig">${FIG[n.fig].svg}</div>` : ''}
+    ${n.fig ? `<div class="card-fig">${figSVG(n.fig)}</div>` : ''}
     <div class="card-body">
       <div>
         <span class="cat" style="color:${n.color}">${n.en || n.cat}${n.badge ? ` <span class="badge-new">${n.badge}</span>` : ''}</span>
@@ -1700,7 +1716,25 @@ function cardHTML(n, kind){
     </div>
   </article>`;
 }
-function renderNews(){ newsGrid.innerHTML = NEWS.map(n=>cardHTML(n)).join(''); }
+function renderNews(){
+  const feat = NEWS[0];
+  $('#featWrap').innerHTML = `<article class="feat">
+    <div class="card-fig">${figSVG(feat.fig)}</div>
+    <div class="card-body">
+      <div>
+        <span class="cat" style="color:${feat.color}">${feat.en}${feat.badge ? ` <span class="badge-new">${feat.badge}</span>` : ''}</span>
+        <h3>${feat.title}</h3>
+        <p>${feat.dek}</p>
+      </div>
+      <div class="card-foot">
+        <span>${feat.date} · ${feat.read}</span>
+        <button class="read-btn" type="button" data-article="${feat.id}">기사 읽기 →</button>
+      </div>
+    </div>
+  </article>`;
+  newsGrid.innerHTML = NEWS.slice(1).map(n=>cardHTML(n)).join('');
+}
+function figSVG(k){ return (FIG[k] && FIG[k].svg) || ''; }
 function renderSound(){ soundGrid.innerHTML = SOUND.map(n=>cardHTML(n,'sound')).join(''); }
 
 /* ════════════════ 커뮤니티 ════════════════ */
@@ -1801,6 +1835,10 @@ function jobCard(j){
   </button>`;
 }
 function renderJobs(){
+  $$('#jobKind button[data-kind]').forEach(b=>{
+    const n = b.querySelector('.n');
+    if(n) n.textContent = JOBS.filter(j=>j.kind===b.dataset.kind).length;
+  });
   const list = JOBS.filter(j=>j.kind===jobState.kind);
   jobGrid.innerHTML = list.length
     ? list.map(jobCard).join('')
