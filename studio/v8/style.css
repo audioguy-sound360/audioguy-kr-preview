@@ -116,6 +116,8 @@ p.lead br + span{display:inline-block;margin-top:6px;font-size:12.5px;letter-spa
 figure img{width:100%;height:auto}
 /* STUDIO 2단·LOCATION 2단은 PC 블록에서만 그리드로 바뀐다(모바일은 지금처럼 세로) */
 .studio-2,.studio-txt,.loc-txt{display:block}
+/* 861px 이상에서만 쓰는 문단 사이 여백용 빈 칸(아래 .stu-gap) — 좁은 화면은 기존 문단 여백대로 */
+.stu-gap{display:none}
 figcaption{
   margin-top:10px;text-align:center;font-size:12px;letter-spacing:.08em;
   text-transform:uppercase;color:var(--sub-2);
@@ -424,10 +426,14 @@ textarea.f-v{min-height:132px;resize:vertical;line-height:1.8}
   .studio-2 .tall picture{flex:1 0 auto;display:block;aspect-ratio:.95;min-height:0;overflow:hidden}
   .studio-2 .tall img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
   .studio-2 .tall figcaption{flex:0 0 auto}
-  /* 글 칸: 사진(figure) 상·하단에 첫 줄과 마지막 줄을 정확히 붙인다(남는 높이는 문단 사이로 균등 배분) */
-  .studio-txt{grid-column:1;grid-row:1;display:flex;flex-direction:column;justify-content:space-between}
+  /* 글 칸: 첫 줄은 사진 상단에 붙이고, 문단 사이는 칸 간격(열 gap)과 같은 56px까지만 벌린다.
+     남는 높이를 전부 문단 사이로 밀어 넣던 space-between은 1920에서 문단 사이가 100px까지 벌어져
+     BÖSENDORFER ↔ ACOUSTIC SOUND & AMBIENCE HALL이 따로 떠 보였다 → 아래 .stu-gap이 남는 높이를 문단이 아니라
+     칸 끝(마지막 영문 문단 아래)에 모은다. 사진·캡션 크기는 건드리지 않는다. */
+  .studio-txt{grid-column:1;grid-row:1;display:flex;flex-direction:column;justify-content:flex-start}
+  .stu-gap{display:block;flex:1 1 20px;min-height:20px;max-height:clamp(20px,3.8vw,56px)}
   .studio-txt p.lead{max-width:none;text-align:left;font-size:22px;line-height:1.8}
-  .studio-txt .blk{max-width:none;margin:clamp(14px,1.6vw,20px) 0 0;text-align:left}
+  .studio-txt .blk{max-width:none;margin:0;text-align:left}
   .studio-txt .blk h3{margin-bottom:4px}
   .studio-txt .blk p{font-size:22px;line-height:1.8}
   .studio-txt .blk .en{font-size:22px;line-height:1.55;margin:8px 0 0;max-width:none;text-align:left}
