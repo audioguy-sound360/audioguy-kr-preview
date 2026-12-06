@@ -216,7 +216,7 @@ section[id],div[id]{scroll-margin-top:132px}
 .quote-band .who{display:block;margin-top:18px;font-family:var(--sans);font-size:12px;letter-spacing:.04em;color:#9a9a9a}
 
 /* ── direction ────────────────────────────────────────── */
-.band-panel{background:var(--panel);margin-top:0;padding:70px 0 78px;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw)}
+.band-panel{background:var(--panel);margin-top:0;padding:70px 0 78px}
 .found{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--ink)}
 .found article{padding:26px 30px 30px 0;border-right:1px solid var(--rule);min-width:0}
 .found article:last-child{border-right:0;padding-right:0}
@@ -289,7 +289,7 @@ section[id],div[id]{scroll-margin-top:132px}
 .cycle p{margin:0;font-size:12.5px;line-height:1.8;color:var(--grey)}
 
 /* ── house (black) ────────────────────────────────────── */
-.house{background:var(--black);color:#fff;margin-top:76px;padding:72px 0 76px;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw)}
+.house{background:var(--black);color:#fff;margin-top:76px;padding:72px 0 76px}
 .house .sec-head h2{color:#fff}
 .house .label{color:#8f8f8f}
 .house-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:64px;border-top:1px solid #3a3a3a;padding-top:34px}
@@ -1870,6 +1870,24 @@ function toast(msg){
   clearTimeout(toastTimer);
   toastTimer = setTimeout(()=>toastEl.classList.remove('on'), 2600);
 }
+
+/* 풀폭 밴드를 뷰포트 가장자리에 정확히 맞춤(스크롤바 폭 보정) */
+function syncBleed(){
+  const m = document.querySelector('main.wrap');
+  if(!m) return;
+  const r = m.getBoundingClientRect();
+  const pad = parseFloat(getComputedStyle(m).paddingLeft) || 0;
+  const cw = document.documentElement.clientWidth;
+  const l = -(r.left + pad);
+  const rt = -(cw - (r.right - pad));
+  document.querySelectorAll('.band-panel, .house').forEach(e=>{
+    e.style.marginLeft = l + 'px';
+    e.style.marginRight = rt + 'px';
+  });
+}
+window.addEventListener('resize', syncBleed);
+window.addEventListener('load', syncBleed);
+syncBleed();
 
 /* header / strip 높이 → 스크롤 오프셋 */
 function syncHeights(){
