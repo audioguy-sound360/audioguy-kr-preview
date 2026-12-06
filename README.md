@@ -139,3 +139,14 @@
 - **푸터 대표자·사업자 정보 통합(검색등록 심사 대응)**: `오디오가이(주) · AUDIOGUY Inc. · 대표 최정훈 · 사업자등록번호 824-88-01290`(1줄), `서울특별시 종로구 효자로 23 지하1층 · 02-734-3348 · audioguy@audioguyrecords.com · 매일 10:00 – 22:00`(2줄), `SOUND360 · 서울 서초구 효령로 52길 57 지하1층 · 네이버 지도 · Google Maps`(3줄, 작은 글씨), `© AUDIOGUY Inc. …`(4줄). 전화·메일은 `tel:`/`mailto:` 링크.
 - **모바일 푸터**: 가운뎃점 없이 항목별 줄, 지도 링크 2개는 한 줄. 대표자·사업자번호 / 전화·메일을 각각 묶어 푸터 높이 376 → **313px**. `word-break:keep-all`로 저작권 문구 단어 중간 끊김 방지. 390 가로 넘침 없음(scrollWidth 375).
 - 1440 문서 높이 7,464px 유지, 1440·390 모두 가로 넘침 없음. 캐시버스트 `style.css?v=15.3`.
+
+### `/studio/v8/` — 2026-12-06 STUDIO 풀폭 · COMPANY SACD 삭제 · 인터뷰 문구 · 지도 · 푸터 확대 (`style.css?v=16.1`)
+
+대표 스크린샷 피드백 5건(풀폭·SACD·인터뷰 문구·지도·푸터 확대)을 반영했다. 검증 스크린샷: `reports/v8-2026-12-06-pc-fix5/`.
+
+- **STUDIO 풀폭**: `#studio`의 `.wrap`에 `wrap--wide`를 주어 PC에서만 `max-width:1760px`·좌우 여백 `clamp(16px,1.7vw,34px)`. 1440에서 콘텐츠 폭 **1224 → 1392px**(다른 섹션은 1320 컨테이너 그대로). 글 칼럼 708 · 피아노 사진 628(4:5) · 하단 갤러리 1391px, 갤러리 높이 `clamp(250px,20vw,344px)`.
+- **COMPANY `SACD` 삭제**: 5개 항목(`Recording`·`Location Recording`·`Mastering for Vinyl`·`Audio for Video`·`Immersive Audio`). PC는 `grid-template-columns:repeat(5,1fr)`로 5열 균등(각 245×50px, 15px 글자), 861~1100px에서는 글자 13px로 줄여 한 줄 유지. 모바일은 2열×2행 + 마지막 항목이 전체 폭(1열 병합, 오른쪽 괘선 없음).
+- **INTERVIEW 문구**: `오디오가이 스튜디오 엔지니어들의 음악과 음향에 관련된 이야기를 들어 보세요.`로 교체.
+- **찾아오시는 길(지도)**: CONTACT US 아래 `#visit` 섹션 추가. Google Maps iframe 임베드(`www.google.com/maps?...&output=embed`, API 키 불필요) 1224×414(모바일 350×338), 주소 한 줄, `네이버 지도`·`Google Maps` 바로 열기 버튼(모바일은 140px 두 버튼이 한 줄).
+- **푸터 확대**: PC 글자 12 → **15.5px**(저작권 13.5px), `.f-in`으로 바꿔 `max-width` 제약을 풀고(1440에서 폭 1440, 좌우 49px) 항목을 `flex-wrap`으로 넓게 펼침 → 정보 2줄 + 저작권 1줄(높이 178px). 모바일은 항목 한 줄씩 12.5px(지도 링크 2개는 한 줄).
+- 1440 문서 높이 8,290px, 1440·390 모두 가로 넘침 없음(scrollWidth 1440 / 390). 캐시버스트 `style.css?v=16.1`.
