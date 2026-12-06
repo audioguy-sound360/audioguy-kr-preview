@@ -1602,7 +1602,8 @@ function syncHeights(){
   document.documentElement.style.setProperty('--strip-h', Math.round(s)+'px');
 }
 window.addEventListener('resize', syncHeights);
-window.addEventListener('load', syncHeights);
+window.addEventListener('load', ()=>{ syncHeights(); spy(); });
+window.addEventListener('hashchange', ()=>{ setTimeout(spy, 80); });
 syncHeights();
 
 /* sticky shadow */
