@@ -1,0 +1,191 @@
+/* ============================================================
+   AUDIOGUY STUDIO — AI concierge (shared by /studio/ widget
+   and /studio/chat/ full screen page)
+   sage #5A7564 · cream #F2EEE2 · champagne gold #C8A049
+   ============================================================ */
+.sc{
+  --sc-sage:#5A7564; --sc-sage-d:#465C4E; --sc-sage-l:#E6EDE6;
+  --sc-cream:#F2EEE2; --sc-line:#CFCBC2; --sc-line2:#BDB7A9;
+  --sc-ink:#23211E; --sc-sub:#6E6A62; --sc-gold:#C8A049; --sc-gold-d:#A98428;
+  --sc-sans:"Noto Sans KR","Hiragino Sans","Helvetica Neue",Arial,sans-serif;
+  --sc-mono:"Space Grotesk","Noto Sans KR",ui-monospace,monospace;
+  display:flex;flex-direction:column;height:100%;min-height:0;min-width:0;flex:1 1 auto;
+  background:#fff;color:var(--sc-ink);font-family:var(--sc-sans);
+  font-size:14px;line-height:1.7;text-align:left;
+}
+.sc *,.sc *::before,.sc *::after{box-sizing:border-box}
+.sc button{font-family:inherit;color:inherit}
+
+/* ---------- header (widget) ---------- */
+.sc-head{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--sc-sage);color:#fff;flex:0 0 auto}
+.sc-av{width:32px;height:32px;border:1px solid rgba(255,255,255,.5);display:flex;align-items:center;justify-content:center;
+  font-family:var(--sc-mono);font-size:10.5px;letter-spacing:.06em;color:#E8D9AE;flex:0 0 auto}
+.sc-id{min-width:0}
+.sc-id b{display:block;font-size:13px;font-weight:500;line-height:1.3;white-space:nowrap}
+.sc-id small{display:block;font-family:var(--sc-mono);font-size:8.5px;letter-spacing:.14em;color:#C9C3B4;margin-top:2px}
+.sc-x{margin-left:auto;background:none;border:0;color:#D8D2C4;font-size:22px;line-height:1;cursor:pointer;padding:2px 6px}
+.sc-x:hover{color:#fff}
+
+/* ---------- language switch ---------- */
+.sc-lang{display:flex;gap:0;border:1px solid var(--sc-line2,#BDB7A9);flex:0 0 auto;background:#fff}
+.sc-head .sc-lang{border-color:rgba(255,255,255,.4);margin-left:auto}
+.sc-lang button{background:transparent;border:0;border-right:1px solid var(--sc-line2,#BDB7A9);padding:4px 8px;cursor:pointer;
+  font-family:var(--sc-mono,"Space Grotesk",ui-monospace,monospace);font-size:10px;letter-spacing:.08em;color:var(--sc-sub,#5F6B66)}
+.sc-lang button:last-child{border-right:0}
+.sc-lang button.on{background:var(--sc-sage,#23211E);color:#fff}
+.sc-head .sc-lang button{border-right-color:rgba(255,255,255,.28);color:#C9C3B4}
+.sc-head .sc-lang button.on{background:#E8D9AE;color:var(--sc-sage-d,#16150F)}
+.sc-head .sc-lang + .sc-x{margin-left:6px}
+
+/* ---------- log ---------- */
+.sc-log{flex:1 1 auto;min-height:0;min-width:0;overflow-y:auto;overscroll-behavior:contain;
+  background:var(--sc-cream);padding:16px 14px 10px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
+.sc-msg{max-width:88%;padding:10px 13px;border:1px solid var(--sc-line);background:#fff;color:#2C3934;
+  font-size:13px;line-height:1.72;white-space:pre-wrap;overflow-wrap:anywhere;align-self:flex-start}
+.sc-msg.is-bot{border-left:2px solid var(--sc-gold)}
+.sc-msg.is-me{align-self:flex-end;background:var(--sc-sage);color:#fff;border-color:var(--sc-sage)}
+.sc-msg a.sc-link{display:inline-block;margin-top:8px;font-family:var(--sc-mono);font-size:10.5px;letter-spacing:.06em;
+  color:var(--sc-gold-d);border-bottom:1px solid var(--sc-gold);text-decoration:none}
+.sc-msg .sc-note{display:block;margin-top:8px;padding-top:8px;border-top:1px dashed var(--sc-line2);
+  font-size:11.5px;color:var(--sc-sub);line-height:1.65}
+.sc-typing{align-self:flex-start;display:flex;gap:4px;padding:11px 14px;border:1px solid var(--sc-line);background:#fff}
+.sc-typing i{width:5px;height:5px;border-radius:50%;background:var(--sc-line2);animation:sc-blink 1s infinite}
+.sc-typing i:nth-child(2){animation-delay:.16s}
+.sc-typing i:nth-child(3){animation-delay:.32s}
+@keyframes sc-blink{0%,60%,100%{opacity:.25;transform:translateY(0)}30%{opacity:1;transform:translateY(-2px)}}
+
+/* ---------- quick replies ---------- */
+.sc-quick{flex:0 0 auto;display:flex;align-items:center;gap:10px;min-width:0;padding:9px 12px;background:#fff;border-top:1px solid var(--sc-line)}
+.sc-quick-lbl{font-family:var(--sc-mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--sc-sub);white-space:nowrap}
+.sc-chipbox{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 auto;min-width:0}
+.sc-chip{background:var(--sc-cream);border:1px solid var(--sc-line2);padding:6px 10px;cursor:pointer;
+  font-size:11.5px;color:#33413B;line-height:1.35;text-align:left;transition:border-color .15s,color .15s,background .15s}
+.sc-chip:hover{border-color:var(--sc-sage);color:var(--sc-sage);background:var(--sc-sage-l)}
+.sc-chip.sc-chip--primary{background:var(--sc-sage);border-color:var(--sc-sage);color:#fff}
+.sc-chip.sc-chip--primary:hover{background:var(--sc-sage-d);color:#fff}
+.sc-date{border:1px solid var(--sc-line2);background:#fff;font-family:var(--sc-sans);font-size:11.5px;padding:5px 8px;color:var(--sc-ink)}
+
+/* ---------- composer ---------- */
+.sc-form{flex:0 0 auto;display:flex;align-items:stretch;border-top:1px solid var(--sc-line);background:#fff}
+.sc-form input{flex:1 1 auto;min-width:0;border:0;padding:14px;font-family:var(--sc-sans);font-size:13px;
+  background:transparent;color:var(--sc-ink)}
+.sc-form input:focus{outline:none}
+.sc-form button{border:0;background:var(--sc-sage);color:#fff;padding:0 16px;cursor:pointer;
+  font-family:var(--sc-mono);font-size:11px;letter-spacing:.1em}
+.sc-form button:hover{background:var(--sc-sage-d)}
+
+/* ============================================================
+   FULL SCREEN MODE (/studio/chat/)
+   ============================================================ */
+.sc--full{height:100%;background:var(--sc-cream)}
+.sc--full .sc-log{padding:22px max(16px,calc((100% - 860px) / 2)) 14px;gap:12px;background:var(--sc-cream)}
+.sc--full .sc-msg{font-size:14px;line-height:1.8;max-width:min(88%,620px);padding:12px 15px}
+.sc--full .sc-quick{padding:10px max(16px,calc((100% - 860px) / 2));gap:12px}
+.sc--full .sc-chipbox{gap:8px}
+.sc--full .sc-chip{font-size:12.5px;padding:8px 12px}
+.sc--full .sc-form{padding:0 max(16px,calc((100% - 860px) / 2));padding-bottom:env(safe-area-inset-bottom,0)}
+.sc--full .sc-form input{font-size:14px;padding:16px 4px}
+.sc--full .sc-form button{padding:0 20px;font-size:11.5px}
+
+/* a defined column on wide screens, so the empty start reads as a page */@media(min-width:900px){
+  .sc--full{background:#fff}
+  .sc--full .sc-log,.sc--full .sc-quick,.sc--full .sc-form{
+    max-width:860px;margin:0 auto;width:100%;
+    border-left:1px solid var(--sc-line);border-right:1px solid var(--sc-line);
+  }
+  .sc--full .sc-log{padding:30px 32px 20px}
+  .sc--full .sc-quick{padding:12px 32px}
+  .sc--full .sc-form{padding:0 32px}
+}
+
+/* intro block */
+.sc-intro{padding:6px 0 16px;border-bottom:1px solid var(--sc-line)}
+.sc-intro .k{font-family:var(--sc-mono);font-size:10px;letter-spacing:.2em;color:var(--sc-gold-d);text-transform:uppercase}
+.sc-intro h1{font-size:clamp(23px,4.6vw,32px);line-height:1.32;letter-spacing:-.03em;font-weight:700;
+  color:var(--sc-sage-d);margin:8px 0 10px;font-family:var(--sc-sans)}
+.sc-intro p{font-size:13.5px;line-height:1.82;color:#3B4843;max-width:34em}
+.sc-intro .facts{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.sc-intro .facts span{font-family:var(--sc-mono);font-size:9.5px;letter-spacing:.06em;color:var(--sc-sub);
+  border:1px solid var(--sc-line2);background:#fff;padding:3px 7px}
+.sc-intro .meta{margin-top:18px;padding-top:14px;border-top:1px solid var(--sc-line);display:grid;gap:5px}
+.sc-intro .meta div{display:flex;gap:12px;align-items:baseline;font-size:12px;color:var(--sc-sub)}
+.sc-intro .meta b{font-family:var(--sc-mono);font-size:9px;letter-spacing:.16em;color:var(--sc-gold-d);min-width:46px;font-weight:500}
+.sc--full .sc-log.is-empty{justify-content:center}
+
+@media(max-width:560px){
+  .sc--full .sc-chipbox{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+  .sc--full .sc-chipbox::-webkit-scrollbar{display:none}
+  .sc--full .sc-chip{white-space:nowrap}
+  .sc--full .sc-quick{padding:8px 14px}
+}
+
+/* ============================================================
+   WIDGET SHELL (floating button + panel on /studio/)
+   ============================================================ */
+.cb-btn{position:fixed;right:22px;bottom:22px;z-index:90;width:58px;height:58px;border-radius:50%;
+  background:#5A7564;color:#fff;border:1px solid #5A7564;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:transform .18s,background .18s}
+.cb-btn:hover{background:#465C4E;transform:translateY(-2px)}
+.cb-btn svg{width:26px;height:26px}
+.cb-btn .dot{position:absolute;right:3px;top:3px;width:11px;height:11px;background:#C8A049;border-radius:50%;border:2px solid #F2EEE2}
+.cb{position:fixed;right:22px;bottom:92px;z-index:95;width:min(392px,calc(100vw - 32px));height:min(620px,calc(100dvh - 120px));
+  background:#fff;border:1px solid #5A7564;display:flex;flex-direction:column;overflow:hidden;
+  transform:translateY(10px);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s}
+.cb.open{opacity:1;transform:none;pointer-events:auto}
+.cb-mount{display:flex;flex:1 1 auto;min-height:0;min-width:0}
+/* the widget keeps one scrollable row of quick replies to save height */
+.cb .sc-quick{padding:8px 12px}
+.cb .sc-chipbox{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.cb .sc-chipbox::-webkit-scrollbar{display:none}
+.cb .sc-chip{white-space:nowrap}
+@media(max-width:560px){
+  .cb{right:10px;left:10px;bottom:84px;width:auto;height:min(76dvh,640px)}
+  .cb-btn{right:14px;bottom:14px}
+}
+@media(max-width:420px){
+  .cb{right:0;left:0;bottom:0;width:auto;height:100dvh;border:0}
+  .cb-btn{right:14px;bottom:14px}
+}
+
+/* ============================================================
+   MOBILE TYPE — 2026-12-05
+   AI 상담 위젯·단독 페이지도 폰에서 한 단계 크게. 입력창은
+   iOS가 화면을 확대하지 않도록 16px로 둔다.
+   ============================================================ */
+@media(max-width:768px){
+  .sc{font-size:15px}
+  .sc-head{padding:12px 14px;gap:10px}
+  .sc-av{width:34px;height:34px;font-size:11.5px}
+  .sc-id b{font-size:15px}
+  .sc-id small{font-size:10.5px;letter-spacing:.1em}
+  .sc-lang button{font-size:12.5px;padding:6px 10px}
+  .sc-log{padding:14px 14px 10px;gap:12px}
+  .sc-msg{max-width:92%;padding:12px 14px;font-size:15px;line-height:1.75}
+  .sc-msg a.sc-link{font-size:13px}
+  .sc-msg .sc-note{font-size:13.5px;line-height:1.65}
+  .sc-quick{padding:10px 12px}
+  .sc-quick-lbl{font-size:12px;letter-spacing:.1em}
+  .sc-chip{font-size:14.5px;padding:9px 13px;line-height:1.4}
+  .sc-date{font-size:15px;padding:8px 10px}
+  .sc-form input{font-size:16px;padding:15px 14px}
+  .sc-form button{font-size:13px;padding:0 18px;letter-spacing:.06em}
+
+  /* 단독 페이지 */
+  .sc--full .sc-log{padding:16px 15px 12px;gap:12px}
+  .sc--full .sc-msg{font-size:16.5px;line-height:1.8;padding:13px 15px;max-width:min(92%,620px)}
+  .sc--full .sc-quick{padding:10px 14px}
+  .sc--full .sc-chip{font-size:15px;padding:9px 13px}
+  .sc--full .sc-form{padding:0 14px}
+  .sc--full .sc-form input{font-size:16px;padding:17px 2px}
+  .sc--full .sc-form button{font-size:13px;padding:0 18px}
+  .sc-intro .k{font-size:12.5px;letter-spacing:.14em}
+  .sc-intro h1{font-size:clamp(25px,7.2vw,32px);line-height:1.34}
+  .sc-intro p{font-size:16px;line-height:1.82}
+  .sc-intro .facts span{font-size:12px;letter-spacing:.02em;padding:4px 9px}
+  .sc-intro .meta{margin-top:16px;padding-top:12px;gap:7px}
+  .sc-intro .meta div{font-size:14.5px;gap:10px;line-height:1.5}
+  .sc-intro .meta b{font-size:12px;letter-spacing:.1em;min-width:52px}
+}
+@media(max-width:420px){
+  .cb .sc-msg{font-size:15px}
+}

@@ -1,0 +1,775 @@
+/* ============================================================
+   AUDIOGUY — v8
+   기존 audioguyrecords.com 과 같은 서체(몽세라·노토산스), 같은
+   크기대(본문 13~15px, 제목 19~34px), 같은 1080px 중앙 정렬 배치.
+   ============================================================ */
+
+/* 라틴 서체는 자체 호스팅(원본 사이트와 같은 몬세라), 한글은 노토산스/시스템 */
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:400;font-display:swap;src:url('/assets/fonts/montserrat-400.woff') format('woff')}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:500;font-display:swap;src:url('/assets/fonts/montserrat-500.woff') format('woff')}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:700;font-display:swap;src:url('/assets/fonts/montserrat-700.woff') format('woff')}
+
+:root{
+  --ink:#222222;
+  --ink-2:#333333;
+  --sub:#888888;
+  --sub-2:#aaaaaa;
+  --white:#ffffff;
+  --paper:#F4F0E7;
+  --panel:#F2F3F4;
+  --bronze:#9B6955;
+  --line:#EEEEEE;
+  --line-2:#DDDDDD;
+  --sans:'Montserrat','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  /* PC 판 폭: 원본 1080px → 1320px (모바일은 화면 폭을 그대로 쓰므로 영향 없음) */
+  --col:1320px;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--white);color:var(--ink);
+  font-family:var(--sans);font-weight:400;font-size:16px;line-height:1.85;
+  letter-spacing:.01em;overflow-x:hidden;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none;transition:color .25s,opacity .25s}
+h1,h2,h3,h4,h5,p,figure,dl,dd{margin:0}
+ul{margin:0;padding:0;list-style:none}
+button{font:inherit;color:inherit}
+::selection{background:#FFD200;color:#222}
+
+.wrap{width:100%;max-width:var(--col);margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+
+/* ---------- header (원본처럼 히어로 위에) ---------- */
+.head{position:absolute;left:0;right:0;top:0;z-index:50;padding:34px 0 0}
+.head-in{
+  max-width:var(--col);margin:0 auto;padding:0 clamp(20px,4vw,48px);
+  display:flex;align-items:center;gap:40px;
+}
+.brand{flex:0 0 auto;display:block}
+.brand img{width:160px;height:auto;display:block}
+.nav{margin-left:auto;display:flex;gap:40px;align-items:center}
+.nav a{
+  font-family:var(--sans);font-size:18px;font-weight:400;letter-spacing:.04em;
+  line-height:1.5;color:#1B1B1B;text-transform:uppercase;
+}
+.nav a:hover{opacity:.45}
+.head-tel{
+  font-size:12px;letter-spacing:.04em;color:var(--ink-2);
+  padding-left:26px;border-left:1px solid rgba(34,34,34,.2);white-space:nowrap;
+}
+.head-tel:hover{opacity:.6}
+.m-nav{display:none}
+
+/* ---------- hero : 원본 첫 화면 그대로, 홀 사진만 ---------- */
+.hero{
+  position:relative;height:100svh;min-height:520px;max-height:1100px;
+  overflow:hidden;background:#DAD4C6;
+}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 52%}
+
+
+/* ---------- section frame ---------- */
+.sec{padding:clamp(38px,5.4vw,58px) 0;background:var(--white)}
+.sec--paper{background:#FBF9F4;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sec--panel{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+/* 마지막 CONTACT US : warm beige(--paper) 바탕 — 흰 폼·상담창이 또렷하게 뜨도록 */
+.sec--beige{background:var(--paper);border-top:1px solid #E9E2D2}
+
+.sec-head{text-align:center;margin-bottom:clamp(18px,2.2vw,28px)}
+.sec-head h2{
+  font-family:var(--sans);font-size:clamp(20px,1.9vw,24px);font-weight:700;
+  letter-spacing:.02em;line-height:1.4;color:var(--bronze);text-transform:uppercase;
+}
+.sec-head--sub{margin:clamp(40px,5vw,64px) 0 clamp(14px,2vw,20px)}
+.sec-head--sub h2{font-size:clamp(18px,1.8vw,22px);color:var(--ink)}
+
+/* ---------- text ---------- */
+p.lead{
+  max-width:800px;margin:0 auto;text-align:center;
+  font-size:clamp(17px,1.75vw,19.5px);line-height:1.95;letter-spacing:.01em;
+  color:var(--ink);word-break:keep-all;
+}
+p.lead--sub{font-size:clamp(16px,1.5vw,18px);color:var(--ink-2);line-height:1.95}
+p.en{
+  max-width:800px;margin:22px auto 0;text-align:center;
+  font-size:14.5px;line-height:1.95;color:var(--sub);letter-spacing:.01em;
+}
+p.lead + p.en{margin-top:18px}
+p.lead br + span{display:inline-block;margin-top:6px;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--bronze)}
+
+/* ---------- disciplines ---------- */
+/* 서비스 5개(RECORDING·LOCATION·VINYL·VIDEO·IMMERSIVE)를 같은 폭 셀로 나란히 */
+.disc{
+  display:grid;grid-template-columns:repeat(5,1fr);margin:clamp(28px,3.6vw,44px) auto 0;max-width:1040px;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+}
+.disc li{
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  padding:14px clamp(6px,1.2vw,16px);font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-2);
+  border-right:1px solid var(--line);word-break:keep-all;
+}
+.disc li:last-child{border-right:0}
+
+/* ---------- figures ---------- */
+figure img{width:100%;height:auto}
+/* STUDIO 2단·LOCATION 2단은 PC 블록에서만 그리드로 바뀐다(모바일은 지금처럼 세로) */
+.studio-2,.studio-txt,.loc-txt{display:block}
+/* 861px 이상에서만 쓰는 문단 사이 여백용 빈 칸(아래 .stu-gap) — 좁은 화면은 기존 문단 여백대로 */
+.stu-gap{display:none}
+figcaption{
+  margin-top:10px;text-align:center;font-size:12px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--sub-2);
+}
+.wide{margin:0 0 clamp(28px,3.6vw,44px)}
+.tall{max-width:660px;margin:0 auto clamp(28px,3.6vw,44px)}
+.tall img{width:100%;height:auto}
+.wide img{width:100%;max-height:76vh;object-fit:cover;object-position:50% 50%}
+
+.blk{max-width:800px;margin:clamp(26px,3.4vw,40px) auto 0;text-align:center}
+.blk h3{
+  font-size:clamp(14px,1.3vw,16px);font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--ink);margin-bottom:10px;
+}
+.blk p{font-size:18.5px;line-height:1.95;color:var(--ink-2);word-break:keep-all}
+.blk .en{margin-top:10px;font-size:14px;color:var(--sub)}
+
+.gal3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:clamp(30px,4vw,48px)}
+.gal4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:clamp(22px,3vw,32px)}
+.gal3 img,.gal4 img{width:100%;aspect-ratio:4/3;object-fit:cover}
+
+
+/* ---------- listen (원본 홈의 회색 판 + 흰 카드) ---------- */
+.vids{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.vid{
+  background:#fff;padding:14px 14px 18px;transition:box-shadow .3s;
+}
+.vid:hover{box-shadow:0 6px 24px rgba(0,0,0,.07)}
+.vid .frame{
+  position:relative;display:block;width:100%;aspect-ratio:16/10;overflow:hidden;
+  background:#111;border:0;padding:0;cursor:pointer;
+}
+.vid .frame img{width:100%;height:100%;object-fit:cover;transition:transform .7s ease,opacity .3s;opacity:.96}
+.vid .frame:hover img{transform:scale(1.03);opacity:1}
+.vid .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.play{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:52px;height:52px;border:1px solid rgba(247,244,236,.9);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;color:#F7F4EC;
+  background:rgba(20,18,15,.3);transition:background .2s,border-color .2s;
+}
+.play svg{width:15px;height:15px;margin-left:2px}
+.vid .frame:hover .play{background:rgba(155,105,85,.9);border-color:transparent}
+.vid h3{font-size:19px;font-weight:400;letter-spacing:.01em;margin-top:16px;color:var(--ink)}
+.vid p{font-size:14px;color:var(--sub);line-height:1.8;margin-top:6px;word-break:keep-all}
+.vsub{display:block;margin-top:10px;font-size:12.5px;letter-spacing:.02em;color:var(--sub-2)}
+
+/* ---------- records ---------- */
+.rel{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(20px,3vw,34px) clamp(14px,2.2vw,26px);margin-top:clamp(28px,4vw,46px)}
+.rel-item{display:block;min-width:0;text-align:left}
+.rel-item .cv{display:block;position:relative;overflow:hidden;background:#EFEDE7}
+.rel-item .cv img{width:100%;aspect-ratio:1;object-fit:cover;transition:transform .7s ease}
+.rel-item:hover .cv img{transform:scale(1.035)}
+.rel-item b{display:block;margin-top:12px;font-size:13px;font-weight:500;letter-spacing:.01em;line-height:1.5}
+.rel-item b span{display:block;font-size:10.5px;letter-spacing:.02em;color:var(--sub);font-weight:400;margin-top:2px}
+.rel-item em{display:block;font-style:normal;font-size:12px;color:var(--ink-2);line-height:1.7;margin-top:6px;word-break:break-word}
+.rel-item i{display:inline-block;margin-top:8px;font-style:normal;font-size:9.5px;letter-spacing:.14em;color:var(--bronze);border:1px solid var(--line-2);padding:2px 6px}
+.lab-cta{margin-top:clamp(30px,4vw,44px);text-align:center}
+
+/* ---------- team ---------- */
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(34px,4.4vw,58px) clamp(20px,3vw,38px);margin-top:clamp(30px,4vw,48px)}
+.tm{min-width:0;text-align:center}
+.tm .ph{background:var(--paper);overflow:hidden;aspect-ratio:4/5;position:relative}
+.tm .ph img{
+  width:100%;height:100%;object-fit:cover;object-position:50% 50%;
+  mix-blend-mode:multiply;
+}
+.tm h3{margin-top:18px;font-size:16px;font-weight:500;letter-spacing:.01em;line-height:1.5;color:var(--ink)}
+.tm h3 span{display:block;font-size:11px;letter-spacing:.02em;color:var(--sub);font-weight:400;margin-top:4px}
+.tm .role{margin-top:8px;font-size:14px;color:var(--bronze);letter-spacing:.01em}
+.tm .lang{margin-top:5px;font-size:12px;letter-spacing:.04em;color:var(--sub)}
+.tm .bio{max-width:320px;margin:10px auto 0;font-size:14px;line-height:1.9;color:var(--ink-2);word-break:keep-all}
+
+/* ---------- interview ---------- */
+.iv-three{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2.2vw,26px);margin-top:clamp(20px,2.6vw,30px)}
+.iv-card .frame{position:relative;aspect-ratio:16/10;background:#15130F;overflow:hidden}
+.iv-card video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%;display:block}
+.ivplay{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  background:rgba(20,18,15,.18);border:0;cursor:pointer;color:#F7F4EC;z-index:2;
+}
+.ivplay:hover{background:rgba(20,18,15,.04)}
+.ivplay i{
+  width:52px;height:52px;border:1px solid rgba(247,244,236,.9);border-radius:50%;
+  background:rgba(30,28,25,.5);display:flex;align-items:center;justify-content:center;
+  font-style:normal;transition:background .2s;
+}
+.ivplay:hover i{background:var(--bronze)}
+.ivplay svg{width:14px;height:14px;margin-left:2px}
+.ivplay.hide{display:none}
+.iv-card .cap{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:10px;flex-wrap:wrap}
+.iv-card .cap b{font-size:12px;font-weight:500;letter-spacing:.01em}
+.iv-card .cap a{font-size:10.5px;letter-spacing:.02em;color:var(--bronze);border-bottom:1px solid rgba(155,105,85,.4)}
+.iv-card .cap a:hover{color:var(--ink);border-color:var(--ink)}
+
+/* ---------- visit & contact ---------- */
+/* CONTACT US : 문의폼 | 상시 열린 AI 상담 (위) + 찾아오시는 길 지도 (아래) — 한 섹션 */
+.visit{
+  display:grid;grid-template-columns:1fr;
+  grid-template-areas:"cap" "chat" "lead" "form" "map";
+  gap:0;margin-top:20px;align-items:start;
+}
+.visit .ai-cap{grid-area:cap}
+.visit .ai-side{grid-area:chat;min-width:0}
+.visit .inq-lead{grid-area:lead}
+.visit .inq{grid-area:form;min-width:0}
+.visit .map-cap{display:none}
+.visit .map-col{grid-area:map;min-width:0}
+
+.ai-cap,.map-cap{margin:0 0 10px;font-size:15px;line-height:1.85;letter-spacing:.01em;color:var(--sub);word-break:keep-all}
+.ai-cap span,.map-cap span{display:inline-block;margin-right:8px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--bronze)}
+.ai-inline{
+  display:flex;flex-direction:column;height:min(72vh,560px);min-height:420px;overflow:hidden;
+  border:1px solid var(--line-2);background:#fff;
+}
+.ai-inline-mount{display:flex;flex:1 1 auto;min-height:0;min-width:0}
+.ai-inline-mount .sc{height:100%}
+
+/* 인라인 AI 상담창을 문의 폼과 같은 흰 바탕 · 가는 선 · 모노톤으로 통일
+   (플로팅 위젯과 단독 /studio/chat/ 페이지는 이 규칙의 영향을 받지 않는다) */
+.ai-inline .sc{
+  --sc-sage:#222222;--sc-sage-d:#000000;--sc-sage-l:#F5F5F5;
+  --sc-cream:#FFFFFF;--sc-line:#EAEAEA;--sc-line2:#DDDDDD;
+  --sc-ink:#222222;--sc-sub:#888888;--sc-gold:#222222;--sc-gold-d:#9B6955;
+}
+.ai-inline .sc-head{background:#fff;color:var(--ink);border-bottom:1px solid var(--line-2);padding:13px 16px;gap:10px}
+.ai-inline .sc-av{width:30px;height:30px;border:1px solid var(--line-2);color:var(--bronze);font-size:9.5px;letter-spacing:.06em}
+.ai-inline .sc-id b{font-size:13px;font-weight:500;letter-spacing:.01em;color:var(--ink)}
+.ai-inline .sc-id small{font-size:9px;letter-spacing:.14em;color:var(--sub-2);margin-top:3px}
+.ai-inline .sc-head .sc-lang{border-color:var(--line-2);margin-left:auto}
+.ai-inline .sc-head .sc-lang button{border-right-color:var(--line);color:var(--sub);padding:4px 9px}
+.ai-inline .sc-head .sc-lang button.on{background:var(--ink);color:#fff}
+.ai-inline .sc-log{background:#fff;padding:16px 16px 12px;gap:12px}
+.ai-inline .sc-msg{max-width:86%;padding:11px 14px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:13.5px;line-height:1.75}
+.ai-inline .sc-msg.is-bot{border-left:1px solid var(--line)}
+.ai-inline .sc-msg.is-me{background:var(--ink);border-color:var(--ink);color:#fff}
+.ai-inline .sc-msg a.sc-link{color:var(--bronze);border-bottom:1px solid rgba(155,105,85,.45);font-family:var(--sans);font-size:11.5px;letter-spacing:.02em}
+.ai-inline .sc-msg .sc-note{border-top-color:var(--line);font-size:11.5px;color:var(--sub)}
+.ai-inline .sc-typing{border-color:var(--line);background:#fff}
+.ai-inline .sc-typing i{background:var(--sub-2)}
+.ai-inline .sc-quick{border-top:1px solid var(--line);background:#fff;padding:10px 16px}
+.ai-inline .sc-chip{background:#fff;border:1px solid var(--line-2);color:var(--ink-2);font-size:12px;padding:7px 11px}
+.ai-inline .sc-chip:hover{border-color:var(--ink);color:var(--ink);background:#fff}
+.ai-inline .sc-chip.sc-chip--primary{background:var(--ink);border-color:var(--ink);color:#fff}
+.ai-inline .sc-chip.sc-chip--primary:hover{background:#000;color:#fff}
+.ai-inline .sc-date{border:1px solid var(--line-2);background:#fff;color:var(--ink)}
+.ai-inline .sc-form{border-top:1px solid var(--line-2);background:#fff}
+.ai-inline .sc-form input{font-size:14px;padding:15px 16px;color:var(--ink)}
+.ai-inline .sc-form input::placeholder{color:#A9A49B}
+.ai-inline .sc-form button{background:var(--ink);color:#fff;font-family:var(--sans);font-size:11.5px;letter-spacing:.1em;padding:0 22px}
+.ai-inline .sc-form button:hover{background:var(--bronze)}
+/* 상담 창이 화면에 보이면 따라오는 버튼은 숨긴다 */
+.cb-btn{transition:transform .18s,background .18s,opacity .25s}
+.cb-btn.hide{opacity:0;pointer-events:none;transform:translateY(10px)}
+
+.inq-lead{font-size:15px;line-height:1.85;color:var(--sub);margin:34px 0 20px;word-break:keep-all}
+/* CONTACT US · 4필드 행 폼 (원본 audioguyrecords.com 구조) */
+.f-rows{border-top:1px solid var(--line)}
+.f-row{
+  display:grid;grid-template-columns:96px 1fr;gap:18px;align-items:center;
+  padding:12px 0;border-bottom:1px solid var(--line);
+}
+.f-row--top{align-items:start}
+.f-k{
+  font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--bronze);font-weight:500;line-height:1.6;padding-top:2px;
+}
+.f-v{
+  width:100%;font-family:var(--sans);font-size:15.5px;color:var(--ink);
+  background:#fff;border:1px solid var(--line-2);border-radius:0;padding:10px 12px;
+  transition:border-color .2s;appearance:none;
+}
+textarea.f-v{min-height:132px;resize:vertical;line-height:1.8}
+.f-v:focus{outline:0;border-color:var(--ink)}
+.f-v::placeholder{color:#A9A49B}
+.f-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
+.f{display:block;min-width:0}
+.f--full{grid-column:1 / -1}
+.f span{display:block;font-size:13px;letter-spacing:.02em;color:var(--sub);margin-bottom:6px}
+.f span b{color:var(--bronze);font-weight:500}
+.f input,.f select,.f textarea{
+  width:100%;font-family:var(--sans);font-size:15.5px;color:var(--ink);
+  background:#fff;border:1px solid var(--line-2);border-radius:0;padding:10px 12px;
+  transition:border-color .2s;appearance:none;
+}
+.f select{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23888888'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 12px center;padding-right:30px;
+}
+.f textarea{min-height:110px;resize:vertical;line-height:1.8}
+.f input:focus,.f select:focus,.f textarea:focus{outline:0;border-color:var(--ink)}
+.err{display:none;font-size:12px;color:#9D4F39;margin-top:14px}
+.err.on{display:block}
+.f-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.inq .f-actions .btn{flex:1 1 auto}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;
+  padding:14px 24px;border:1px solid var(--ink);background:transparent;color:var(--ink);
+  cursor:pointer;transition:background .25s,color .25s,border-color .25s;line-height:1;
+}
+.btn:hover{background:var(--ink);color:#fff}
+.btn--fill{background:var(--ink);color:#fff}
+.btn--fill:hover{background:var(--bronze);border-color:var(--bronze);color:#fff}
+.btn[disabled]{opacity:.5;cursor:default}
+.result{display:none;margin-top:22px;border-top:1px solid var(--line);padding-top:18px}
+.result.on{display:block}
+.result h4{font-size:13px;font-weight:500;letter-spacing:.01em}
+.result pre{
+  margin:10px 0 0;padding:14px;background:#FBF9F4;border:1px solid var(--line);
+  font-family:var(--sans);font-size:11.5px;line-height:1.8;white-space:pre-wrap;word-break:break-word;color:var(--ink-2);
+}
+.f-note{font-size:13px;color:var(--sub);margin-top:10px;line-height:1.8}
+
+/* ---------- 찾아오시는 길 (CONTACT US 세 번째 칸: 지도 + 주소 한 줄) ---------- */
+.map-col{
+  display:flex;flex-direction:column;min-width:0;
+  margin-top:clamp(30px,4vw,42px);border-top:1px solid var(--line);padding-top:clamp(20px,2.6vw,28px);
+}
+.map-addr{
+  display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:5px 10px;
+  order:-1;margin:0 0 clamp(12px,1.6vw,18px);text-align:center;
+  font-size:clamp(13px,1.1vw,14.5px);line-height:1.7;letter-spacing:.02em;color:var(--ink-2);word-break:keep-all;
+}
+.map-addr a{color:var(--bronze);border-bottom:1px solid rgba(155,105,85,.35);white-space:nowrap}
+.map-addr a:hover{color:var(--ink);border-color:var(--ink)}
+.map-dot{color:var(--sub-2)}
+.map-box{
+  position:relative;width:100%;height:clamp(300px,40vh,520px);
+  background:#EDEAE3;border:1px solid var(--line-2);overflow:hidden;
+}
+.map-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+@media (max-width:1024px){
+  /* 폰·태블릿에서는 주소가 한 줄을 다 쓰고, 지도 링크 2개가 그 아래 한 줄로 나란히 */
+  .map-addr{flex-direction:row;gap:8px 18px;font-size:14px}
+  .map-addr-t{flex:0 0 100%}
+  .map-dot{display:none}
+}
+
+/* ---------- footer (대표자·사업자 정보 + 저작권) ---------- */
+.foot{border-top:1px solid var(--line);padding:clamp(26px,3.4vw,38px) 0;background:#fff}
+.f-in{width:100%;max-width:var(--col);margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+.f-biz{
+  display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:2px 26px;
+  font-size:13px;line-height:1.95;letter-spacing:.01em;color:var(--sub);text-align:center;
+  word-break:keep-all;
+}
+.f-biz > span{white-space:nowrap}
+.f-biz .f-nm{color:var(--ink-2)}
+.f-biz a{border-bottom:1px solid transparent}
+.f-biz a:hover{color:var(--ink)}
+.f-s360{color:var(--sub-2)}
+.f-maps{display:inline-flex;align-items:baseline;gap:14px}
+.f-maps a{color:var(--bronze);border-bottom:1px solid rgba(155,105,85,.35)}
+.f-maps a:hover{color:var(--ink);border-color:var(--ink)}
+.f-line{margin-top:12px;text-align:center;font-size:13px;letter-spacing:.02em;line-height:1.8;color:var(--sub);word-break:keep-all}
+
+/* ============================================================
+   PC (861px 이상) : 원본보다 넓은 판과 큰 글자
+   · 모바일(<=860px) 규격은 그대로 두고 PC에서만 키운다.
+   · 1080px 이하 그리드 규칙은 아래 responsive 블록이 덮어쓴다.
+   ============================================================ */
+@media (min-width:861px){
+  .head{padding-top:38px}
+  .head-in{gap:48px}
+  .brand img{width:176px}
+  .nav{gap:48px}
+  .nav a{font-size:19px}
+  .head-tel{font-size:13px}
+
+  /* 섹션 세로 리듬: 56px → 32~40px (섹션 사이 여백 축소) */
+  .sec{padding:clamp(30px,2.8vw,40px) 0}
+  .sec-head{margin-bottom:clamp(16px,1.5vw,22px)}
+  /* 제목·본문 모두 원본과 같은 22px (원본 studio.php: h3 22 / p 22) */
+  .sec-head h2{font-size:22px;line-height:1.5;letter-spacing:.045em}
+  .sec-head--sub{margin:clamp(26px,2.4vw,32px) 0 clamp(10px,1.1vw,14px)}
+  .sec-head--sub h2{font-size:22px}
+
+  p.lead{max-width:960px;font-size:22px;line-height:1.8}
+  p.lead--sub{font-size:22px;line-height:1.7}
+  p.en{max-width:960px;font-size:22px;line-height:1.55}
+  p.lead + p.en{margin-top:14px}
+  p.lead br + span{font-size:13px}
+
+  .disc{max-width:1320px;margin-top:clamp(18px,2vw,24px)}
+  .disc li{padding:15px 14px;font-size:15px;line-height:1.35;letter-spacing:.045em}
+
+  figcaption{margin-top:10px;font-size:12px}
+  .tall{max-width:720px;margin-bottom:clamp(16px,1.8vw,24px)}
+  .wide{margin-bottom:clamp(16px,1.8vw,24px)}
+  .blk{max-width:960px;margin-top:clamp(14px,1.6vw,20px)}
+  .blk h3{font-size:22px;line-height:1.5;letter-spacing:1px;margin-bottom:6px}
+  .blk p{font-size:22px;line-height:1.8}
+  .blk .en{font-size:22px;line-height:1.55;margin-top:8px}
+  .gal3{gap:14px;margin-top:clamp(16px,2vw,24px)}
+  .gal3 img{aspect-ratio:auto;height:clamp(250px,20vw,344px);object-fit:cover}
+  .gal4{gap:12px;margin-top:clamp(12px,1.4vw,18px)}
+
+  /* STUDIO : 글 왼쪽 · 피아노 오른쪽 (원본 studio.php와 같은 2단) — 사진이 글 높이에 맞춰 채운다 */
+  .studio-2{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:clamp(32px,3.8vw,56px);align-items:stretch}
+  .studio-2 .tall{grid-column:2;grid-row:1;max-width:none;margin:0;display:flex;flex-direction:column;align-items:stretch}
+  /* 피아노 사진: 위(천장)를 덜어내고 아래를 붙여 다리·바퀴·페달이 프레임 안에 온전히 들어오게.
+     · 1400px 이상: 천장 샹들리에를 잘라낸 크롭본(piano-hall-crop.jpg 1200×1222, picture source) — 비율 .982
+     · 1400px 미만: 세로 원본(piano-tall.jpg 1200×1800) 그대로 — 좁은 폭은 글 칼럼이 길어 사진이 세로로 늘어나는데,
+       가로가 긴 크롭본을 늘리면 피아노 좌우가 잘리기 때문에 원본을 쓴다. */
+  .studio-2 .tall picture{flex:1 0 auto;display:block;aspect-ratio:.95;min-height:0;overflow:hidden}
+  .studio-2 .tall img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+  .studio-2 .tall figcaption{flex:0 0 auto}
+  /* 글 칸: 첫 줄은 사진 상단에 붙이고, 문단 사이 간격은 .stu-gap이 맡는다.
+     space-between으로 남는 높이를 전부 문단 사이에 밀어 넣던 방식은 1920에서 문단 사이가 100px까지 벌어져
+     BÖSENDORFER ↔ ACOUSTIC SOUND & AMBIENCE HALL이 따로 떠 보였다. 지금은 .stu-gap 두 칸이
+     남는 높이를 나눠 갖되 20~44px 안에서만 늘어나고, 그래도 남는 높이는 칸 끝(마지막 영문 문단 아래)에 모인다.
+     사진·캡션 크기는 건드리지 않는다. */
+  .studio-txt{grid-column:1;grid-row:1;display:flex;flex-direction:column;justify-content:flex-start}
+  .stu-gap{display:block;flex:1 1 20px;min-height:20px;max-height:clamp(20px,2.4vw,44px)}
+  .studio-txt p.lead{max-width:none;text-align:left;font-size:22px;line-height:1.8}
+  /* DSD 문단 아래 영문 — 글 칸 안에서는 한글 문단처럼 왼쪽 정렬로 붙인다 */
+  .studio-txt > p.en{max-width:none;text-align:left;margin:14px 0 0}
+  .studio-txt .blk{max-width:none;margin:0;text-align:left}
+  .studio-txt .blk h3{margin-bottom:4px}
+  .studio-txt .blk p{font-size:22px;line-height:1.8}
+  .studio-txt .blk .en{font-size:22px;line-height:1.55;margin:8px 0 0;max-width:none;text-align:left}
+
+  /* LOCATION : 한글·영문 문단을 좌우 2단으로 (원본 studio.php의 두 칸 배치) */
+  .loc-txt{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,2.8vw,44px);align-items:start;margin-top:clamp(2px,0.4vw,6px)}
+  .loc-txt p.lead,.loc-txt p.en{max-width:none;text-align:left;margin-top:0}
+  /* p.lead + p.en{14px} 보다 우선해서 두 칸이 같은 줄에서 시작하게 */
+  .loc-txt p.lead + p.en{margin-top:0}
+  .loc-txt p.lead{font-size:22px}
+  /* 영문 칸의 줄간격은 아래 스크립트(balanceLocation)가 한글 칸 높이에 맞춰 px로 정한다 */
+  .loc-txt p.en{font-size:22px;line-height:1.55}
+
+  .vids{gap:28px}
+  .vid{padding:14px 14px 18px}
+  .vid .frame{aspect-ratio:16/10}
+  .vid h3{font-size:22px;margin-top:14px}
+  .vid p{font-size:15px}
+  .vsub{font-size:13px;margin-top:10px}
+
+  /* ENGINEERS : 인물 사진이 과하게 커지지 않도록 판을 좁혀 3열 (사진 한 장 약 290px) */
+  .team{max-width:960px;margin:clamp(18px,2vw,26px) auto 0;gap:clamp(28px,2.6vw,40px) clamp(22px,2.2vw,34px)}
+  .tm h3{margin-top:14px;font-size:20px;line-height:1.45}
+  .tm h3 span{font-size:12.5px;margin-top:4px}
+  .tm .role{font-size:16px;margin-top:7px}
+  .tm .lang{font-size:13px;margin-top:5px}
+  .tm .bio{max-width:300px;margin-top:10px;font-size:16px;line-height:1.8}
+
+  .iv-three{gap:24px;margin-top:clamp(14px,1.6vw,20px)}
+  .iv-card .cap{margin-top:10px}
+  .iv-card .cap b{font-size:13px}
+  .iv-card .cap a{font-size:11.5px}
+
+  /* CONTACT : 안내 문구·상담창·폼 높이 기준 (3열 배치는 아래 1025px 블록) */
+  .visit{margin-top:clamp(16px,2vw,24px)}
+  /* 세 안내 문구가 같은 높이에서 끝나야 아래 칸들이 같은 줄에서 시작한다 */
+  .visit .inq-lead,.visit .ai-cap,.visit .map-cap{min-height:50px;margin:0 0 14px;font-size:14px;line-height:1.75}
+  .visit .ai-cap span,.visit .map-cap span{font-size:10px;letter-spacing:.13em;margin-right:8px}
+  .visit .ai-side{display:flex;flex-direction:column;min-height:560px}
+  .visit .ai-inline{flex:1 1 auto;height:auto;min-height:0}
+  /* 폼은 칸 높이에 맞춰 늘어나고, 남는 높이는 COMMENTS 칸이 가져간다 → SEND 버튼이 상담창 하단과 같은 줄 */
+  .visit .inq{display:flex;flex-direction:column;min-height:0}
+  .visit .f-rows{display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
+  .visit .f-row--top{flex:1 1 auto;align-items:stretch}
+  .visit .f-row--top .f-k{padding-top:12px}
+
+  .inq-lead{font-size:15px}
+  .f-row{grid-template-columns:104px 1fr;gap:20px;padding:11px 0}
+  .f-k{font-size:12px}
+  .f-v{font-size:15px;padding:10px 13px}
+  textarea.f-v{min-height:140px}
+  .f span{font-size:13px}
+  .f-actions{margin-top:18px}
+  .btn{font-size:13px;padding:14px 24px}
+  .f-note{font-size:13px}
+
+  /* STUDIO · LOCATION · CONTACT US 섹션만 판을 풀폭으로 (다른 섹션은 1320px 그대로) */
+  .wrap--wide{max-width:1760px;padding-left:clamp(16px,1.7vw,34px);padding-right:clamp(16px,1.7vw,34px)}
+
+  /* VISIT : 지도 (1열로 내려가는 폭에서는 높이만 잡아 준다) */
+  .map-box{height:clamp(380px,46vh,520px)}
+
+  /* 푸터 : 글자를 키우고(15.5px) 폭 제한 없이 넓게 펼침 */
+  .foot{padding:clamp(26px,2.6vw,38px) 0}
+  .f-in{max-width:none;padding:0 clamp(24px,3.4vw,60px)}
+  .f-biz{gap:2px 34px;font-size:15.5px;line-height:1.95}
+  .f-s360{font-size:14.5px}
+  .f-maps{gap:20px}
+  .f-line{font-size:13.5px;margin-top:14px;line-height:1.8}
+
+}
+
+/* ============================================================
+   1400px 이상 : STUDIO 피아노 사진을 천장 샹들리에를 제거한 크롭본으로 (비율도 크롭본에 맞춤)
+   ============================================================ */
+@media (min-width:1400px){
+  .studio-2 .tall picture{aspect-ratio:.982}
+}
+
+/* ============================================================
+   CONTACT US 3단(문의 폼 | AI 상담 | 지도) — 1025px 이상에서 한 줄
+   1024px 이하에서는 1열 스택(AI 상담 → 문의 폼 → 지도)
+   ============================================================ */
+@media (min-width:1025px){
+  .visit{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    /* 지도 | AI 상담 | 문의 폼 (모바일 1열은 AI 상담 → 문의 폼 → 지도 그대로) */
+    grid-template-areas:"mapcap cap lead" "map chat form";
+    grid-template-rows:auto minmax(520px,auto);
+    align-items:stretch;
+    gap:0 24px;
+  }
+  .visit .map-cap{display:block}
+  .visit .ai-side{min-height:0;height:100%}
+  .visit .inq{height:100%}
+  .visit .map-col{margin-top:0;border-top:0;padding-top:0;height:100%}
+  .visit .map-box{flex:1 1 auto;height:auto;min-height:0}
+  .visit .map-addr{
+    order:0;margin:12px 0 0;flex-wrap:nowrap;justify-content:flex-start;text-align:left;
+    gap:0 5px;font-size:11.5px;line-height:1.6;white-space:nowrap;
+  }
+  .visit .map-addr a{white-space:nowrap}
+  /* 칸 폭이 442px 안쪽이라 라벨을 좁혀 입력칸을 넓게 */
+  .visit .f-row{grid-template-columns:76px minmax(0,1fr);gap:12px;padding:10px 0}
+  .visit .f-k{font-size:11px;letter-spacing:.08em}
+  .visit .f-v{font-size:14.5px;padding:9px 11px}
+  .visit .inq-lead{font-size:14px}
+  /* 442px 폭에서 빠른질문 칩은 한 줄 가로 스크롤로 두어 대화 자리를 지킨다 */
+  .visit .ai-inline .sc-head{padding:11px 14px}
+  .visit .ai-inline .sc-log{padding:14px 14px 10px;gap:11px}
+  .visit .ai-inline .sc-msg{max-width:92%;font-size:13px;padding:10px 13px}
+  .visit .ai-inline .sc-quick{padding:9px 12px;gap:8px}
+  /* 443px 폭에서는 칩이 잘리지 않도록 두 줄로 접는다(한 줄 4개는 폭 초과) */
+  .visit .ai-inline .sc-chipbox{flex-wrap:wrap;gap:6px;overflow:visible}
+  .visit .ai-inline .sc-chip{font-size:11.5px;padding:6px 10px}
+  .visit .ai-inline .sc-form input{font-size:13.5px;padding:14px 14px}
+  .visit .ai-inline .sc-form button{font-size:11px;padding:0 18px}
+}
+
+/* 1025~1219px : 세 칸이 310~375px로 좁아지므로 라벨·간격을 한 단계 줄이고
+   주소 한 줄은 두 줄로 접어 넘칩니다(넘침 방지) */
+@media (min-width:1025px) and (max-width:1219px){
+  .visit{gap:0 16px}
+  .visit .f-row{grid-template-columns:64px minmax(0,1fr);gap:10px}
+  .visit .f-k{font-size:10.5px;letter-spacing:.06em}
+  .visit .inq-lead,.visit .ai-cap,.visit .map-cap{font-size:13px}
+  .visit .map-addr{white-space:normal;flex-wrap:wrap;gap:2px 4px;font-size:11px}
+}
+
+/* 721~1024px : 1열로 내리되 선을 760px로 잡아 읽기 좋은 폭 유지 */
+@media (min-width:721px) and (max-width:1024px){
+  .visit{max-width:760px;margin-left:auto;margin-right:auto}
+}
+
+/* ---------- responsive ---------- */
+@media (min-width:861px) and (max-width:1100px){
+  /* 5개 셀이 좁아지는 중간 폭에서는 글자를 한 단계 줄여 한 줄에 넣는다 */
+  .disc li{font-size:13px;padding:14px 8px;letter-spacing:.03em}
+}
+@media (max-width:1080px){
+  .rel{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:860px){
+  .nav,.head-tel{display:none}
+  .m-nav{
+    display:flex;flex-wrap:wrap;gap:8px 14px;overflow:visible;
+    padding:12px clamp(20px,4vw,40px) 0;margin-top:10px;
+    max-width:var(--col);margin-left:auto;margin-right:auto;
+  }
+  .m-nav a{font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;padding-bottom:4px;border-bottom:1px solid rgba(34,34,34,.25);color:var(--ink)}
+  /* 모바일 첫 화면: 로고·메뉴는 사진 위가 아니라 종이 띠 위에 두고,
+     홀 사진은 남은 화면 높이를 정확히 채운다(잘림·겹침 없이 한 화면). */
+  .hero{display:flex;flex-direction:column;height:100svh;min-height:0}
+  .head{position:static;padding:16px 0 0;background:#fff}
+  .head-in{padding:0 clamp(20px,4vw,40px)}
+  .brand img{width:132px}
+  .m-nav{padding:10px clamp(20px,4vw,40px) 12px;margin-top:6px;row-gap:6px;border-bottom:1px solid var(--line)}
+  .m-nav a{font-size:11px;letter-spacing:.03em;padding-bottom:3px}
+  .hero-img{position:relative;inset:auto;flex:1 1 auto;min-height:0;width:100%;height:100%;object-fit:cover;object-position:50% 54%}
+  .hero::after{display:none}
+  .wide img{max-height:none}
+  .gal3{grid-template-columns:1fr 1fr}
+  .gal3 figure:first-child{grid-column:1 / -1}
+  .gal3 img{aspect-ratio:16/10}
+  .gal4{grid-template-columns:1fr 1fr}
+  .vids{grid-template-columns:1fr;gap:20px}
+  .team{grid-template-columns:1fr 1fr;gap:32px 18px}
+  .iv-three{grid-template-columns:1fr;gap:22px}
+  .visit{grid-template-columns:1fr}
+  .ai-inline{height:min(64vh,540px);min-height:380px}
+  /* 폰에서는 인라인 상담창 글자를 한 단계 크게 (같은 흰 바탕·가는 선 디자인은 그대로) */
+  .ai-inline .sc-head{padding:12px 14px}
+  .ai-inline .sc-av{width:34px;height:34px;font-size:11px}
+  .ai-inline .sc-id b{font-size:15px}
+  .ai-inline .sc-id small{font-size:10.5px;letter-spacing:.1em}
+  .ai-inline .sc-head .sc-lang button{font-size:12.5px;padding:6px 10px}
+  .ai-inline .sc-log{padding:14px 14px 10px;gap:12px}
+  .ai-inline .sc-msg{max-width:92%;padding:12px 14px;font-size:15px;line-height:1.75}
+  .ai-inline .sc-msg .sc-note{font-size:13.5px}
+  .ai-inline .sc-quick{padding:10px 12px}
+  .ai-inline .sc-chip{font-size:14.5px;padding:9px 13px}
+  .ai-inline .sc-form input{font-size:16px;padding:15px 14px}
+  .ai-inline .sc-form button{font-size:13px;padding:0 18px;letter-spacing:.06em}
+  /* 인라인 상담창은 폰에서 빠른질문을 한 줄로 가로 스크롤해 대화 자리를 남긴다 */
+  .ai-inline .sc-chipbox{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .ai-inline .sc-chipbox::-webkit-scrollbar{display:none}
+  .ai-inline .sc-chip{white-space:nowrap}
+  /* 푸터 한 줄이 띄워진 상담 버튼에 가리지 않도록 */
+  .foot{padding-bottom:78px}
+  /* 서비스 항목: 모바일에서는 2열 × 3행 표 형태로 낮게 정리 (세로 5줄 → 3줄) */
+  .disc{
+    display:grid;grid-template-columns:1fr 1fr;margin-top:24px;
+  }
+  .disc li{
+    min-width:0;display:flex;align-items:center;justify-content:center;text-align:center;
+    padding:11px 8px;font-size:11.5px;line-height:1.3;letter-spacing:.045em;
+    border-right:0;border-bottom:1px solid var(--line);
+  }
+  .disc li:nth-child(odd){border-right:1px solid var(--line)}
+  .disc li:nth-child(n+5){border-bottom:0}
+  /* 5번째 항목은 한 줄을 다 쓰고 오른쪽 괘선 없이 */
+  .disc li:last-child{grid-column:1 / -1;border-right:0}
+}
+@media (max-width:620px){
+  body{font-size:17px}
+  .rel{grid-template-columns:1fr 1fr;gap:22px 14px}
+  .f-grid{grid-template-columns:1fr}
+  .f-row{grid-template-columns:74px 1fr;gap:12px;padding:10px 0}
+  .f-k{font-size:11px;letter-spacing:.08em}
+  .f-v{font-size:16px}
+  textarea.f-v{min-height:120px}
+  /* 푸터: 모바일은 항목을 한 줄씩 (가운뎃점 없이) */
+  .f-biz{display:block;font-size:12.5px;line-height:1.95}
+  .f-biz > span{display:block;white-space:normal}
+  .f-biz > span + span{margin-top:1px}
+  .f-biz > .f-maps{display:flex;justify-content:center;gap:16px;margin-top:4px}
+  .f-s360{font-size:12px}
+  .f-line{font-size:12px;margin-top:10px}
+  p.lead{font-size:18px;line-height:1.9}
+  p.en{font-size:14px}
+  .vid h3{font-size:18px}
+  .tm .bio{font-size:14px}
+  .tm .ph{aspect-ratio:4/5}
+}
+@media (max-width:380px){
+  .team{grid-template-columns:1fr}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+
+/* ---------- FAQ (SEO·GEO 섹션) ---------- */
+.faq .lead--sub{max-width:820px}
+.faq-list{max-width:900px;margin:clamp(26px,3.4vw,40px) auto 0;border-top:1px solid var(--line-2)}
+.faq-row{border-bottom:1px solid var(--line-2);padding:clamp(16px,2vw,22px) 0}
+.faq-row dt{
+  position:relative;padding-left:30px;font-weight:700;
+  font-size:clamp(15px,1.45vw,17px);line-height:1.6;color:var(--ink);letter-spacing:.01em;
+}
+.faq-row dt::before{
+  content:"Q";position:absolute;left:0;top:0;
+  font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--bronze);line-height:2.2;
+}
+.faq-row dd{
+  position:relative;margin:8px 0 0;padding-left:30px;
+  font-size:clamp(14.5px,1.3vw,16px);line-height:1.9;color:var(--ink-2);
+  word-break:keep-all;
+}
+.faq-row dd::before{
+  content:"A";position:absolute;left:0;top:0;
+  font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--sub-2);line-height:2.35;
+}
+@media(max-width:860px){
+  .faq-row dt{padding-left:24px;font-size:15px}
+  .faq-row dd{padding-left:24px;font-size:14.5px;line-height:1.85}
+}
+
+/* ============================================================
+   모바일 글자 크기 확대 (2026-12-06)
+   폰(768px 이하)에서 본문·리드문·섹션 설명·FAQ·메뉴·푸터가 한눈에
+   읽히도록 글자 크기와 줄간격만 올린다. 판 폭·여백·이미지 배치는 그대로.
+   (위쪽 860·620px 규격을 이 블록이 덮어쓴다 — 가로 오버플로 0 유지)
+   ============================================================ */
+@media (max-width:768px){
+  body{font-size:18px}
+
+  /* 헤더 메뉴 */
+  .m-nav a{font-size:13.5px;letter-spacing:.04em;padding-bottom:4px}
+
+  /* 섹션 제목 */
+  .sec-head h2{font-size:23px;line-height:1.45}
+  .sec-head--sub h2{font-size:20px}
+
+  /* 리드문·본문 */
+  p.lead{font-size:19.5px;line-height:1.85}
+  p.lead--sub{font-size:18.5px;line-height:1.85}
+  p.en{font-size:16px;line-height:1.8}
+  p.lead br + span{font-size:14px}
+  .blk h3{font-size:16.5px;letter-spacing:.05em}
+  .blk p{font-size:20px;line-height:1.85}
+  .blk .en{font-size:16px;line-height:1.75}
+  figcaption{font-size:13px}
+  .disc li{font-size:13px}
+
+  /* RECORDS */
+  .rel-item b{font-size:15.5px;line-height:1.45}
+  .rel-item b span{font-size:12.5px}
+  .rel-item em{font-size:14px;line-height:1.6}
+  .rel-item i{font-size:11.5px}
+
+  /* ENGINEERS */
+  .tm h3{font-size:19px}
+  .tm h3 span{font-size:13px}
+  .tm .role{font-size:16px}
+  .tm .lang{font-size:13.5px}
+  .tm .bio{font-size:16px;line-height:1.8}
+
+  /* INTERVIEW */
+  .iv-card .cap b{font-size:13.5px}
+  .iv-card .cap a{font-size:12px}
+
+  /* LISTEN */
+  .vid h3{font-size:20px}
+  .vid p{font-size:16px}
+  .vsub{font-size:14px}
+
+  /* CONTACT US */
+  .inq-lead,.ai-cap,.map-cap{font-size:17px;line-height:1.8}
+  .ai-cap span,.map-cap span{font-size:12px}
+  .f-row{grid-template-columns:84px minmax(0,1fr);gap:12px}
+  .f-k{font-size:12.5px;letter-spacing:.04em}
+  .f-v{font-size:17px;padding:12px 14px}
+  .f span{font-size:15px}
+  .f-note{font-size:15px}
+  .btn{font-size:14px;padding:15px 26px}
+  .map-addr{font-size:15.5px}
+
+  /* AI 상담창 */
+  .ai-inline .sc-id b{font-size:16px}
+  .ai-inline .sc-id small{font-size:11.5px}
+  .ai-inline .sc-msg{font-size:16px;line-height:1.75}
+  .ai-inline .sc-msg .sc-note{font-size:14.5px}
+  .ai-inline .sc-chip{font-size:15px;padding:9px 13px}
+  .ai-inline .sc-form input{font-size:16px}
+
+  /* 푸터 */
+  .f-biz{font-size:14.5px;line-height:1.9}
+  .f-s360{font-size:13.5px}
+  .f-line{font-size:14px;line-height:1.75}
+
+  /* FAQ */
+  .faq-row dt{font-size:17.5px;line-height:1.55;padding-left:26px}
+  .faq-row dd{font-size:16.5px;line-height:1.85;padding-left:26px}
+}
