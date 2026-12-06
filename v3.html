@@ -125,7 +125,7 @@ nav.nav a:hover{color:var(--c1)}
 .link-more:hover{color:var(--c1)}
 
 /* ── cards ────────────────────────────── */
-.feat{display:grid;grid-template-columns:1.12fr 1fr;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--card-shadow);margin:0 0 22px;transition:border-color .15s}
+.feat{display:grid;grid-template-columns:1.2fr 1fr;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--card-shadow);margin:0 0 22px;transition:border-color .15s}
 .feat:hover{border-color:#C9D8CF}
 .feat .card-fig{border-bottom:0;border-right:1px solid var(--line);padding:18px 20px;display:flex;align-items:center;background:var(--tint)}
 .feat .card-fig svg{width:100%;height:auto}
@@ -133,7 +133,7 @@ nav.nav a:hover{color:var(--c1)}
 .feat h3{font-size:21px;line-height:1.45;margin:8px 0 10px;font-weight:900;letter-spacing:-.01em}
 .feat p{font-size:13px;line-height:1.75}
 .feat .card-foot{margin-top:14px}
-.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;align-items:start}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
 .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,border-color .15s;box-shadow:var(--card-shadow);min-width:0}
 .card:hover{transform:translateY(-2px);border-color:#C9D8CF}
@@ -199,7 +199,8 @@ nav.nav a:hover{color:var(--c1)}
 .crow .ti{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
 .crow .t{font-size:14px;font-weight:500;line-height:1.5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .crow .sub{font-size:11px;color:var(--muted);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.crow .r{font-family:var(--latin);font-size:11px;font-weight:700;color:var(--c2);flex-shrink:0;min-width:26px;text-align:right}
+.crow .r{font-family:var(--latin);font-size:11px;font-weight:700;color:var(--c2);flex-shrink:0;min-width:44px;text-align:right}
+.crow .r::before{content:"댓글 ";font-family:var(--sans);font-size:10px;font-weight:500;color:var(--muted)}
 .crow .r.zero{color:#B9C6BF;font-weight:500}
 .crow.pin{background:#FCFAF4}
 .crow.pin .t{font-weight:700}
@@ -266,7 +267,7 @@ footer a:hover,footer li:hover{color:var(--gold-ink)}
 .modal h2{font-size:22px;line-height:1.45;margin:8px 0 10px;font-weight:900;letter-spacing:-.01em}
 .m-meta{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:0 0 16px;border-bottom:1px solid var(--line);padding-bottom:13px;align-items:center}
 .m-body p{font-size:14.5px;line-height:1.95;margin:0 0 15px}
-.m-body h4{font-size:15.5px;margin:22px 0 8px;color:var(--c2);font-weight:700}
+.m-body h4{font-size:16px;margin:26px 0 8px;color:var(--c1);font-weight:900;letter-spacing:-.01em}
 .m-body blockquote{margin:16px 0;padding:13px 18px;border-left:3px solid var(--c3);background:var(--tint);font-family:var(--serif);font-size:14px;line-height:1.85;color:var(--ink)}
 .m-tags{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 0}
 .m-tags span{font-size:11px;color:var(--c6);background:var(--tint-strong);border-radius:4px;padding:2px 8px}
