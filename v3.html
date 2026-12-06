@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>3안 · JP형 + 커뮤니티·구인구직 — AUDIOGUY 한국 오디오 · AI 뮤직 매거진</title>
-<meta name="description" content="audioguy.co.kr 개편 3안 — audioguys.jp의 매거진 구조에 커뮤니티·구인구직·배너 광고 자리를 더한 라이브 프리뷰. 세이지 그린 × 크림 × 샴페인 골드.">
+<title>3안 · JP형 + AI 뮤직 매거진·크리에이터 커뮤니티 — AUDIOGUY 한국</title>
+<meta name="description" content="audioguy.co.kr 개편 3안 — 26년 음향 커뮤니티를 AI 뮤직 크리에이터 커뮤니티로. audioguys.jp의 매거진 골격에 드라이브 AI 매거진 기획안의 발행 포맷과 크리에이터 게시판·구인구직·배너 3자리를 결합한 라이브 프리뷰. 세이지 그린 × 크림 × 샴페인 골드.">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#2F5D50">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -468,6 +468,132 @@ footer .fs li{margin:5px 0}
   footer{padding-bottom:92px}
   .toast{bottom:86px}
 }
+/* ══════════════════════════════════════════════════════════
+   2026-12-06 · AI 뮤직 크리에이터 커뮤니티 전환 반영
+   (드라이브 AI 매거진 기획안 00·v5 + 커뮤니티 결합)
+   ══════════════════════════════════════════════════════════ */
+
+/* ── 히어로 정체성 ───────────────────── */
+.hero-acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn-ghost-light{background:transparent;border:1px solid rgba(255,255,255,.32);color:var(--hero-soft);font-weight:700;padding:8px 16px;border-radius:999px;font-size:12.5px;white-space:nowrap;min-height:36px}
+.btn-ghost-light:hover{background:rgba(255,255,255,.08);border-color:var(--gold-ink);color:#fff}
+.hero-main h1{text-wrap:balance}
+.hero-main .hero-kicker{display:block;font-family:var(--sans);font-size:11.5px;letter-spacing:.02em;color:var(--gold-ink);font-weight:700;margin:-4px 0 10px}
+
+/* ── 뉴스 분류 칩 ─────────────────────── */
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 16px}
+.chips .pill{font-size:11.5px;padding:5px 12px;min-height:30px;background:var(--surface)}
+.chips .pill[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* ── 매거진 발행 포맷 ─────────────────── */
+#format{margin-top:48px;padding:34px 0 8px;border-top:2px solid var(--ink)}
+.fmt-lead{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--c3);border-radius:0 12px 12px 0;padding:15px 20px;margin:0 0 20px;box-shadow:var(--card-shadow)}
+.fmt-lead p{margin:0;font-size:13.5px;color:var(--ink);line-height:1.85}
+.fmt-lead strong{color:var(--c1);font-weight:700}
+.fmt-cols{display:grid;grid-template-columns:1.52fr 1fr;gap:24px;align-items:start}
+.fmt-h{font-size:13px;font-weight:900;letter-spacing:.02em;margin:0 0 12px;color:var(--ink);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.fmt-h span{font-family:var(--latin);font-size:10px;letter-spacing:.1em;color:var(--muted);font-weight:600}
+ol.fmt-grid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fmt-item{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-width:0}
+.fmt-item .no{font-family:var(--latin);font-size:10.5px;font-weight:700;color:var(--c3);letter-spacing:.12em}
+.fmt-item h4{margin:3px 0 5px;font-size:13.5px;font-weight:700;line-height:1.45}
+.fmt-item p{margin:0;font-size:11.5px;color:var(--muted);line-height:1.65}
+.fmt-item.hi{background:var(--tint-strong);border-color:#CFDDD4}
+.figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px 10px}
+.figure svg{width:100%;height:auto;display:block}
+.figure figcaption{font-size:10.5px;color:var(--muted);line-height:1.6;margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+.fmt-note{font-size:11.5px;color:var(--muted);line-height:1.7;margin:10px 0 0}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:22px 0 4px}
+.week div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 11px;min-width:0}
+.week .d{font-family:var(--latin);font-size:10px;font-weight:700;letter-spacing:.1em;color:var(--c3);display:block}
+.week .c{font-size:11.5px;font-weight:700;display:block;margin-top:2px;line-height:1.4}
+.week .e{font-size:10.5px;color:var(--muted);display:block;margin-top:3px;line-height:1.45}
+.week-cap{font-size:11px;color:var(--muted);margin:6px 0 0}
+
+/* 카드 5장 (1080×1350 규칙) */
+.deck{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:0}
+.deck-card{aspect-ratio:4/5;background:#FFFFFF;color:#111111;border:1px solid #D3D0CA;border-radius:8px;padding:13px 12px 10px;display:flex;flex-direction:column;justify-content:space-between;min-width:0;overflow:hidden;position:relative}
+.deck-card.beige{background:#ECE5DA}
+.deck-card .eyebrow{font-family:var(--latin);font-size:7.5px;letter-spacing:.14em;color:#8A8A8A;font-weight:700}
+.deck-card .rule{height:1px;background:#111;opacity:.85;margin:5px 0 9px}
+.deck-card .ttl{font-family:var(--serif);font-weight:700;font-size:13.5px;line-height:1.45;letter-spacing:-.01em}
+.deck-card .sub{font-size:10px;color:#555555;line-height:1.55;margin-top:7px}
+.deck-card .hl{background:#F4F07A;padding:0 1px}
+.deck-card .big{font-family:var(--latin);font-size:29px;font-weight:700;line-height:1;letter-spacing:-.02em}
+.deck-card .bigs{font-size:9.5px;color:#555555;line-height:1.5;margin-top:5px}
+.deck-card table.rows{width:100%;border-collapse:collapse;font-size:8.5px;margin-top:2px}
+.deck-card table.rows th,.deck-card table.rows td{border-bottom:1px solid #D3D0CA;padding:3px 2px;text-align:left;vertical-align:top;line-height:1.35}
+.deck-card table.rows th{color:#8A8A8A;font-weight:700}
+.deck-card .chk{display:flex;gap:5px;align-items:flex-start;font-size:9.5px;line-height:1.4;margin-top:6px;color:#111}
+.deck-card .chk i{width:8px;height:8px;background:#F4F07A;border:1px solid #111;flex-shrink:0;margin-top:2px}
+.deck-card .ft{font-size:7px;letter-spacing:.08em;color:#8A8A8A;border-top:1px solid #D3D0CA;padding-top:5px;margin-top:8px;display:flex;justify-content:space-between;gap:4px}
+
+/* 발행 리듬·채널·소스 */
+.fmt-bottom{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.fmt-box{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:15px 17px;min-width:0}
+.fmt-box h4{margin:0 0 9px;font-size:12px;letter-spacing:.05em;color:var(--c1);font-weight:700}
+.kv2{display:flex;gap:10px;font-size:11.5px;padding:4px 0;border-bottom:1px dashed var(--line);line-height:1.55}
+.kv2:last-child{border-bottom:none}
+.kv2 b{font-family:var(--latin);color:var(--c1);flex-shrink:0;width:42px;font-weight:700}
+.kv2 span{color:var(--muted)}
+.flow{display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:11px;color:var(--muted);line-height:1.9}
+.flow em{font-style:normal;background:var(--tint-strong);color:var(--c1);font-weight:700;border-radius:5px;padding:2px 7px;white-space:nowrap}
+.flow i{color:#B9C6BF;font-style:normal}
+.fmt-fixed{margin:14px 0 0;font-size:11.5px;color:var(--muted);background:var(--tint);border:1px dashed var(--line);border-radius:9px;padding:9px 13px;line-height:1.6}
+.fmt-fixed b{color:var(--c1)}
+
+/* ── 커뮤니티 게시판 색 ──────────────── */
+.crow .board.ai{background:#E7F0EA;color:#2F5D50}
+.crow .board.vocal{background:#F5EFE1;color:#7E6C4F}
+.crow .board.master{background:#E8EFEF;color:#3F7273}
+.crow .board.rights{background:#EFEAE5;color:#8A5B45}
+.crow .board.show{background:#F7F1DC;color:#7A6420}
+.crow .board.gear{background:#EDF1F0;color:#55705F}
+.crow .board.free{background:#EDF1F3;color:#4A6470}
+
+/* ── 쇼케이스 ─────────────────────────── */
+.show-block{margin-top:22px}
+.show-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.trk{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 16px 12px;display:flex;flex-direction:column;gap:7px;text-align:left;box-shadow:var(--card-shadow);min-width:0;transition:transform .15s,border-color .15s}
+.trk:hover{transform:translateY(-2px);border-color:#C9D8CF}
+.trk-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.trk .genre{font-size:10.5px;font-weight:700;color:var(--c3);letter-spacing:.04em}
+.trk .len{font-family:var(--latin);font-size:10.5px;color:var(--muted)}
+.trk h4{margin:0;font-size:15.5px;line-height:1.4;font-family:var(--serif);font-weight:700}
+.trk .tools{font-size:11px;color:var(--muted);line-height:1.55}
+.wave{display:flex;align-items:flex-end;gap:2px;height:32px;margin:2px 0}
+.wave i{flex:1;background:var(--c2);opacity:.5;border-radius:1px}
+.trk:hover .wave i{opacity:.75}
+.trk-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--line);padding-top:9px;font-size:11px;color:var(--muted)}
+.trk .play{font-weight:700;color:var(--c1);font-size:11.5px}
+
+/* ── 반응형 ───────────────────────────── */
+@media(max-width:1080px){
+  .fmt-cols{grid-template-columns:1fr;gap:18px}
+  .week{grid-template-columns:repeat(4,1fr)}
+  .deck{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:900px){
+  .fmt-bottom{grid-template-columns:1fr}
+  .show-grid{grid-template-columns:1fr}
+  .week{grid-template-columns:repeat(3,1fr)}
+  .deck{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:640px){
+  #format{margin-top:36px;padding-top:26px}
+  ol.fmt-grid{grid-template-columns:1fr}
+  .fmt-lead{padding:13px 15px}
+  .fmt-lead p{font-size:12.5px}
+  .week{grid-template-columns:repeat(2,1fr);gap:6px}
+  .week div{padding:8px 9px}
+  .deck{display:flex;overflow-x:auto;gap:10px;padding:2px 0 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .deck::-webkit-scrollbar{display:none}
+  .deck-card{flex:0 0 146px;aspect-ratio:4/5}
+  .fmt-bottom{gap:10px;margin-top:14px}
+  .show-grid{gap:10px}
+  .trk{padding:14px}
+}
+
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}
@@ -484,8 +610,9 @@ footer .fs li{margin:5px 0}
       <span class="brand-sub">AI MUSIC &amp; SOUND CREATION MAGAZINE · KOREA</span>
     </a>
     <nav class="nav" aria-label="주요 메뉴">
+      <a href="#magazine">매거진</a>
+      <a href="#format">발행 포맷</a>
       <a href="#news">AI·업계 뉴스</a>
-      <a href="#column">음향 칼럼</a>
       <a href="#community">커뮤니티</a>
       <a href="#jobs">구인·구직</a>
       <a href="#archive">26년 아카이브</a>
@@ -501,6 +628,7 @@ footer .fs li{margin:5px 0}
 <div class="strip" id="strip" role="group" aria-label="섹션 이동">
   <div class="strip-in">
     <button class="pill" type="button" data-target="magazine" aria-current="true">매거진</button>
+    <button class="pill" type="button" data-target="format">발행 포맷</button>
     <button class="pill" type="button" data-target="news">AI·업계 뉴스</button>
     <button class="pill" type="button" data-target="column">음향 칼럼</button>
     <span class="divider" aria-hidden="true"></span>
@@ -532,57 +660,56 @@ footer .fs li{margin:5px 0}
       <section class="hero" id="magazine">
         <article class="hero-main">
           <div>
-            <span class="hero-tag">COVER STORY · ISSUE 04 · 2026.12.06</span>
-            <h1>유통의 입구에서 선을 긋다 — CD Baby의 AI 심사와, DistroKid가 묻는 “이중 기준”</h1>
-            <p>12월 3일 CD Baby가 자동 검사와 사람의 심사를 결합한 유통 기준을 내놓았습니다. 다음 날 DistroKid는 UMG의 소송 각하를 요구하며 “UMG가 CD Baby와 FUGA를 보유하고 있다”고 되받습니다. 유통사 앞에서 그어지는 선을 정리합니다.</p>
+            <span class="hero-tag">SINCE 2000 · SEOUL — AI MUSIC CREATOR COMMUNITY</span>
+            <h1>26년 음향 커뮤니티가,<br>AI 뮤직 크리에이터의 자리로</h1>
+            <p>2000년부터 쌓인 34만 건의 기록 위에, 매일 아침 8시의 AI 음악 매거진과 만드는 사람의 게시판을 엽니다. Suno·Udio로 시작한 곡이 프롬프트·보컬·마스터링·저작권·유통을 지나 발매까지 — 혼자 하던 작업을 여기서 나눕니다.</p>
             <ul class="hero-points">
-              <li>CD Baby는 메타데이터·아트워크·오디오를 자동 검사하고, 판단이 필요한 건은 사람이 심사. “100% 생성 AI 음악은 유통하지 않는다”고 명시(12/3)</li>
-              <li>DistroKid는 12월 4일 27쪽 각하 신청서를 제출. “400만 명 중 극소수”, “수천만 곡 중 5건”이라는 규모의 비대칭을 지적</li>
-              <li>숫자로 본 입구 — Deezer는 하루 약 9만 곡의 완전 AI 생성곡(피크일에는 신규 납품의 50% 초과), TIDAL은 최근 90일 납품의 43%를 완전 AI로 판정</li>
+              <li>매일 08:00, 해외 AI 음악 소식을 우리 말로 — 무엇이 발표됐나 · 숫자로 보면 · 내 곡은 어떻게 되나 · 엔지니어의 시선</li>
+              <li>AI 작곡·프롬프트 · 보컬 워크플로 · 마스터링·후가공 · 저작권·유통 · 쇼케이스까지 7개 게시판</li>
+              <li>26년 아카이브(회원 39,116 · 게시물 342,923)와 기존 계정은 그대로 이어집니다</li>
             </ul>
           </div>
           <div class="hero-meta">
-            <span>AUDIOGUY 편집부 · 2026.12.06 · 읽기 9분</span>
-            <button class="btn-light" type="button" data-article="a-cover">기사 읽기 →</button>
+            <span>오늘의 매거진 · ISSUE 04 · 2026.12.06</span>
+            <span class="hero-acts">
+              <button class="btn-light" type="button" data-article="a-cover">오늘의 기사 →</button>
+              <button class="btn-ghost-light" type="button" data-target="community">커뮤니티 둘러보기</button>
+            </span>
           </div>
         </article>
 
         <div class="hero-side">
           <div class="side-box" style="flex:1.25;">
             <div>
-              <span class="side-label">AI 뮤직 뉴스 · 이번 주 헤드라인</span>
-              <div style="margin-top:8px;">
-                <button class="news-item" type="button" data-article="a-cover">
-                  <span class="d">12.06</span>
-                  <span class="t">CD Baby, AI 심사 붙인 유통 기반으로 개편<span class="badge-new">TOP</span></span>
-                </button>
-                <button class="news-item" type="button" data-article="a-yt">
-                  <span class="d">12.05</span>
-                  <span class="t">YouTube, 완전 AI 생성곡 수익 풀에서 분리</span>
-                </button>
-                <button class="news-item" type="button" data-article="a-tidal">
-                  <span class="d">12.09</span>
-                  <span class="t">TIDAL, 완전 AI 생성 음악 전면 금지 발효</span>
-                </button>
-                <button class="news-item" type="button" data-article="a-prs">
-                  <span class="d">12.04</span>
-                  <span class="t">PRS, Koda의 Suno 소송에 참여</span>
-                </button>
-                <button class="news-item" type="button" data-article="a-deezer">
-                  <span class="d">12.03</span>
-                  <span class="t">Deezer “검색에서 숨기기” 스위치 공개</span>
-                </button>
-              </div>
+              <span class="side-label">오늘의 매거진 · COVER STORY</span>
+              <h3>유통의 입구에서 선을 긋다<br>— CD Baby의 AI 심사</h3>
+              <p>12월 3일 CD Baby가 자동 검사와 사람의 심사를 붙인 유통 기준을 내놓았습니다. 다음 날의 DistroKid 각하 신청. 유통사 앞에서 그어지는 선을 숫자로 정리했습니다.</p>
             </div>
-            <button class="side-link" type="button" data-target="news">AI·업계 뉴스 모아 보기 →</button>
+            <button class="side-link" type="button" data-article="a-cover">기사 읽기 →</button>
           </div>
           <div class="side-box">
             <div>
-              <span class="side-label">음향 칼럼 · 제5회</span>
-              <h3>모니터 음량과 청취 시간의 설계<br>— 큰 소리가 판단을 흐릴 때</h3>
-              <p>뉴스 옆에서 읽는 현장의 소리. 저서 『밸런스 엔지니어의 수첩』에서 매회 발췌해 전합니다.</p>
+              <span class="side-label">창작자 게시판 · 지금 올라온 글</span>
+              <div style="margin-top:8px;">
+                <button class="news-item" type="button" data-post="2">
+                  <span class="d">3분</span>
+                  <span class="t">Suno 한국어 발음, 프롬프트 어디를 고치나요</span>
+                </button>
+                <button class="news-item" type="button" data-post="3">
+                  <span class="d">12분</span>
+                  <span class="t">AI 보컬, 튠은 어디까지 손대세요?</span>
+                </button>
+                <button class="news-item" type="button" data-post="4">
+                  <span class="d">28분</span>
+                  <span class="t">쇼케이스 — 하이쿠로 쓴 한국어 가사, 새벽 시티팝<span class="badge-new badge-hot">HOT</span></span>
+                </button>
+                <button class="news-item" type="button" data-post="5">
+                  <span class="d">41분</span>
+                  <span class="t">TIDAL 12/9 이후, 유통사별 AI 고지 항목 정리</span>
+                </button>
+              </div>
             </div>
-            <button class="side-link" type="button" data-article="c5">칼럼 읽기 →</button>
+            <button class="side-link" type="button" data-target="community">커뮤니티 전체 →</button>
           </div>
         </div>
       </section>
@@ -621,67 +748,226 @@ footer .fs li{margin:5px 0}
         <div class="section-head">
           <h2>AI · 업계 뉴스</h2>
           <div class="head-right">
-            <span class="sub">플랫폼 정책 · 유통 · 저작권 · 매주 업데이트</span>
+            <span class="sub">발견 → 확인 → 보강 → 해설 · 매일 08:00</span>
             <button class="link-more" type="button" data-target="archive">지난 호 보기 →</button>
           </div>
         </div>
 
-        <div class="grid-2">
-          <article class="card">
-            <div class="card-band" style="background:var(--c1)"></div>
-            <div class="card-body">
-              <div>
-                <span class="cat" style="color:var(--c1)">DISTRIBUTION &amp; POLICY <span class="badge-new">COVER</span></span>
-                <h3>유통의 입구에서 선을 긋다 — CD Baby의 AI 심사와 DistroKid의 “이중 기준”</h3>
-                <p>CD Baby가 12월 3일 유통 기반을 새로 짜고 자동 검사와 사람의 심사로 완전 AI 생성곡을 받지 않겠다는 방침을 밝혔습니다. 다음 날의 DistroKid 각하 신청과 Deezer·TIDAL의 숫자를 나란히 놓습니다.</p>
-              </div>
-              <div class="card-foot"><span>2026.12.06 · 읽기 9분</span><button class="read-btn" type="button" data-article="a-cover">전문 읽기 →</button></div>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="card-band" style="background:var(--c1)"></div>
-            <div class="card-body">
-              <div>
-                <span class="cat" style="color:var(--c1)">PLATFORM POLICY</span>
-                <h3>YouTube, 완전 AI 생성곡을 수익 풀에서 분리 — 1.5억 구독료와 음성 딥페이크 탐지</h3>
-                <p>12월 4일 전해진 YouTube의 방침과 같은 주에 발표된 Sonilo×Symphonic의 옵트인 계약. 배제·표시·허락이라는 세 갈래를 조건과 숫자로 정리합니다.</p>
-              </div>
-              <div class="card-foot"><span>2026.12.05 · 읽기 9분</span><button class="read-btn" type="button" data-article="a-yt">전문 읽기 →</button></div>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="card-band" style="background:var(--c1)"></div>
-            <div class="card-body">
-              <div>
-                <span class="cat" style="color:var(--c1)">COPYRIGHT &amp; LEGAL</span>
-                <h3>PRS가 Koda의 Suno 소송에 참여, 미국에서는 Udio에 로그 제출 명령</h3>
-                <p>PRS가 Koda의 Suno 소송에 합류한 12월 2일의 발표와, 같은 주 미국에서 진행된 Udio 로그 제출 명령. 두 법정의 움직임에서 제작자가 지금 남겨야 할 기록을 뽑습니다.</p>
-              </div>
-              <div class="card-foot"><span>2026.12.04 · 읽기 7분</span><button class="read-btn" type="button" data-article="a-prs">전문 읽기 →</button></div>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="card-band" style="background:var(--c1)"></div>
-            <div class="card-body">
-              <div>
-                <span class="cat" style="color:var(--c1)">PLATFORM POLICY</span>
-                <h3>TIDAL은 삭제, Deezer는 검색에서 숨김, Spotify는 표시 — 갈라지는 기준</h3>
-                <p>TIDAL의 약 2,700만 곡 삭제 발표를 시작으로 세 플랫폼의 기준·숫자·창작자 영향. 이번 주 가장 많이 읽은 글입니다.</p>
-              </div>
-              <div class="card-foot"><span>2026.12.03 · 읽기 8분</span><button class="read-btn" type="button" data-article="a-tidal">전문 읽기 →</button></div>
-            </div>
-          </article>
+        <div class="chips" id="newsChips" role="group" aria-label="뉴스 분류">
+          <button class="pill" type="button" data-cat="all" aria-pressed="true">전체</button>
+          <button class="pill" type="button" data-cat="biz" aria-pressed="false">산업·계약</button>
+          <button class="pill" type="button" data-cat="policy" aria-pressed="false">플랫폼 정책</button>
+          <button class="pill" type="button" data-cat="tool" aria-pressed="false">AI 도구·기술</button>
+          <button class="pill" type="button" data-cat="rights" aria-pressed="false">저작권·법률</button>
+          <button class="pill" type="button" data-cat="creator" aria-pressed="false">창작자·차트</button>
+          <button class="pill" type="button" data-cat="jp" aria-pressed="false">일본 소식</button>
         </div>
+
+        <div class="grid-2" id="newsGrid" aria-live="polite"></div>
       </section>
+
+      <!-- MAGAZINE FORMAT -->
+      <section id="format">
+        <div class="section-head" style="margin-top:0">
+          <h2>AI 뮤직 매거진 — 매일 아침 8시의 형식</h2>
+          <div class="head-right"><span class="sub">해외 소식을 우리 말로 다시 씀 · 사이트·네이버·인스타·스레드 4채널</span></div>
+        </div>
+
+        <div class="fmt-lead">
+          <p>매일 한 편, 해외 AI 음악 뉴스를 골라 <strong>공식 원문으로 확인하고 오디오가이 문장으로 다시 씁니다.</strong> 기사는 여섯 블록으로 고정되어 있고, 같은 날의 카드 5장이 인스타그램과 네이버로 나갑니다. 창작자가 읽고 바로 자기 곡에 적용할 수 있는 것 — 그 한 가지를 남기는 것이 이 매거진의 기준입니다.</p>
+        </div>
+
+        <div class="fmt-cols">
+          <div>
+            <h3 class="fmt-h">데일리 기사 · 여섯 블록 <span>DAILY FORMAT</span></h3>
+            <ol class="fmt-grid">
+              <li class="fmt-item">
+                <span class="no">01</span>
+                <h4>무엇이 발표됐나</h4>
+                <p>누가·언제·무엇을. 공식 원문 링크와 발표일을 함께 둡니다. 원문 캡처에는 출처 캡션을 붙입니다.</p>
+              </li>
+              <li class="fmt-item">
+                <span class="no">02</span>
+                <h4>숫자로 보면</h4>
+                <p>핵심 수치 하나와 비교표. 추정치에는 ‘추정’과 환산 기준일을 적고, 표 아래에 출처를 답니다.</p>
+              </li>
+              <li class="fmt-item hi">
+                <span class="no">03</span>
+                <h4>내 곡은 어떻게 되나</h4>
+                <p>창작자가 가장 헷갈리는 질문을 별도 블록으로. “전부 사라지는 걸까요? 그건 아닙니다”로 열고 해당·비해당 사례를 나눕니다.</p>
+              </li>
+              <li class="fmt-item hi">
+                <span class="no">04</span>
+                <h4>엔지니어의 시선</h4>
+                <p>아티팩트·음질·후반 작업 관점의 해설. 다른 매체가 쓸 수 없는 오디오가이 고유 블록입니다.</p>
+              </li>
+              <li class="fmt-item">
+                <span class="no">05</span>
+                <h4>주의할 점</h4>
+                <p>추정치의 한계, 지역 차이, 아직 정해지지 않은 것. 사실과 해석을 문장 단위로 구분합니다.</p>
+              </li>
+              <li class="fmt-item">
+                <span class="no">06</span>
+                <h4>마무리</h4>
+                <p>한 줄 요약과 전망, 독자 질문. 편집자 서명과 출처 3단(공식 원문·해외 매체·국내 매체)으로 닫습니다.</p>
+              </li>
+            </ol>
+          </div>
+
+          <div>
+            <h3 class="fmt-h">엔지니어의 시선 · 도해 <span>04 BLOCK</span></h3>
+            <figure class="figure">
+              <svg viewBox="0 0 420 196" role="img" aria-labelledby="figT">
+                <title id="figT">스펙트럼 개념도 — AI 생성 음원의 주기적 흔적</title>
+                <g font-family="'Space Grotesk','Noto Sans KR',sans-serif">
+                  <text x="0" y="9" font-size="7.5" letter-spacing="1.4" fill="#8A8A8A">SPECTRUM · CONCEPT</text>
+                  <line x1="0" y1="15" x2="420" y2="15" stroke="#DCE5DE" stroke-width="1"/>
+                  <text x="0" y="31" font-size="8.5" fill="#68746E">사람이 연주·믹싱한 곡</text>
+                  <text x="210" y="31" font-size="8.5" fill="#68746E">AI 생성 의심 — 규칙적인 흔적</text>
+
+                  <path d="M0 138 C14 136 20 118 32 112 C44 106 50 126 62 122 C76 117 82 96 96 90 C108 85 114 108 128 104 C142 100 150 120 164 124 C178 128 186 136 196 138"
+                        fill="none" stroke="#2F5D50" stroke-width="1.6" stroke-linecap="round"/>
+
+                  <path d="M210 138 C224 136 230 118 242 112 C254 106 260 126 272 122 C286 117 292 96 306 90 C318 85 324 108 338 104 C352 100 360 120 374 124 C388 128 396 136 406 138"
+                        fill="none" stroke="#B9C6BF" stroke-width="1.4" stroke-linecap="round"/>
+
+                  <g fill="#7E6C4F" opacity=".7">
+                    <rect x="226" y="121" width="2" height="17"/>
+                    <rect x="244" y="116" width="2" height="22"/>
+                    <rect x="262" y="123" width="2" height="15"/>
+                    <rect x="280" y="118" width="2" height="20"/>
+                    <rect x="298" y="125" width="2" height="13"/>
+                    <rect x="316" y="119" width="2" height="19"/>
+                    <rect x="334" y="122" width="2" height="16"/>
+                    <rect x="352" y="117" width="2" height="21"/>
+                    <rect x="370" y="124" width="2" height="14"/>
+                    <rect x="388" y="120" width="2" height="18"/>
+                  </g>
+
+                  <line x1="0" y1="138" x2="196" y2="138" stroke="#DCE5DE" stroke-width="1"/>
+                  <line x1="210" y1="138" x2="406" y2="138" stroke="#DCE5DE" stroke-width="1"/>
+                  <line x1="226" y1="158" x2="390" y2="158" stroke="#C3A46B" stroke-width="1" stroke-dasharray="3 3"/>
+                  <path d="M226 154 L226 162 M390 154 L390 162" stroke="#C3A46B" stroke-width="1"/>
+                  <text x="252" y="171" font-size="7.5" fill="#8A8A8A">간격이 일정 = 업샘플링 흔적</text>
+
+                  <text x="0" y="158" font-size="7" fill="#8A8A8A">20 Hz</text>
+                  <text x="168" y="158" font-size="7" fill="#8A8A8A">20 kHz</text>
+                  <text x="210" y="158" font-size="7" fill="#8A8A8A">20 Hz</text>
+                  <text x="380" y="158" font-size="7" fill="#8A8A8A">20 kHz</text>
+                  <text x="0" y="185" font-size="7.5" fill="#B9C6BF">도해 · 설명용 개념도 (실측 그래프 아님)</text>
+                </g>
+              </svg>
+              <figcaption>AI 생성 모델은 소리를 만드는 마지막 단계에서 신호를 늘려 붙이며, 주파수 축에 일정 간격의 흔적을 남깁니다. 검출기는 이 흔적과 납품 메타데이터를 함께 봅니다. 다만 새 모델이나 사람이 편집한 리믹스에서는 정확도가 떨어집니다.</figcaption>
+            </figure>
+            <p class="fmt-note">04번 블록은 엔지니어가 쓰는 자리입니다. 검출 기술, 아티팩트, 스템·마스터링처럼 오디오가이만 쓸 수 있는 해설을 넣고, 끝에 ‘기술 검수 · 오디오가이 엔지니어팀’을 남깁니다.</p>
+          </div>
+        </div>
+
+        <h3 class="fmt-h" style="margin-top:24px;">주간 편성 <span>WEEKLY</span></h3>
+        <div class="week">
+          <div><span class="d">MON</span><span class="c">산업·계약</span><span class="e">레이블 라이선스·실적</span></div>
+          <div><span class="d">TUE</span><span class="c">플랫폼 정책</span><span class="e">AI 표기·테이크다운·정산</span></div>
+          <div><span class="d">WED</span><span class="c">AI 도구·기술</span><span class="e">모델·기능·플러그인</span></div>
+          <div><span class="d">THU</span><span class="c">저작권·법률</span><span class="e">소송 진행·제도</span></div>
+          <div><span class="d">FRI</span><span class="c">창작자·차트</span><span class="e">사례·인터뷰</span></div>
+          <div><span class="d">SAT</span><span class="c">주간 정리</span><span class="e">5줄 요약·일본 소식</span></div>
+          <div><span class="d">SUN</span><span class="c">휴재·예약</span><span class="e">다음 주 준비</span></div>
+        </div>
+        <p class="week-cap">큰 소식이 있으면 요일 편성보다 우선합니다. 주제가 한쪽으로 쏠리지 않게 요일을 나눠 둔 것입니다.</p>
+
+        <h3 class="fmt-h" style="margin-top:24px;">같은 날 나가는 카드 5장 <span>1080 × 1350 · 흰색·베이지 교차 · 강조 노랑</span></h3>
+        <div class="deck">
+          <div class="deck-card">
+            <div>
+              <div class="eyebrow">AI MUSIC MAGAZINE · 2026.12.03</div>
+              <div class="rule"></div>
+              <div class="ttl">AI 음악,<br>플랫폼마다<br>기준이 다릅니다</div>
+              <div class="sub">TIDAL은 삭제, Deezer는 숨김,<br><span class="hl">Spotify는 표시</span></div>
+            </div>
+            <div class="ft"><span>AUDIOGUYS AI MUSIC MAGAZINE</span><span>1/5</span></div>
+          </div>
+
+          <div class="deck-card beige">
+            <div>
+              <div class="eyebrow">02 · 핵심 사실</div>
+              <div class="rule"></div>
+              <div class="ttl">12월 9일부터,<br>완전 AI 생성 음악은<br>유통되지 않습니다</div>
+              <div class="sub">판별 · IRCAM Amplify 기술<br>+ 납품 메타데이터 신고</div>
+            </div>
+            <div class="ft"><span>AUDIOGUYS AI MUSIC MAGAZINE</span><span>2/5</span></div>
+          </div>
+
+          <div class="deck-card">
+            <div>
+              <div class="eyebrow">03 · 숫자</div>
+              <div class="rule"></div>
+              <div class="big">2,700만</div>
+              <div class="bigs">곡 · TIDAL 카탈로그의 <span class="hl">6.3%</span><br>그중 96%는 최근 3개월 재생 0회</div>
+            </div>
+            <div class="ft"><span>AUDIOGUYS AI MUSIC MAGAZINE</span><span>3/5</span></div>
+          </div>
+
+          <div class="deck-card beige">
+            <div>
+              <div class="eyebrow">04 · 비교</div>
+              <div class="rule"></div>
+              <table class="rows">
+                <tr><th>플랫폼</th><th>완전 AI</th></tr>
+                <tr><td>TIDAL</td><td>납품 거부·삭제</td></tr>
+                <tr><td>Deezer</td><td>태그·검색 제외</td></tr>
+                <tr><td>Spotify</td><td>금지 없이 표기</td></tr>
+              </table>
+              <div class="sub">AI를 도구로 쓴 음악은<br>세 곳 모두 허용</div>
+            </div>
+            <div class="ft"><span>AUDIOGUYS AI MUSIC MAGAZINE</span><span>4/5</span></div>
+          </div>
+
+          <div class="deck-card">
+            <div>
+              <div class="eyebrow">05 · 지금 할 일</div>
+              <div class="rule"></div>
+              <div class="chk"><i></i><span>어디에 AI를 썼는지 곡마다 기록</span></div>
+              <div class="chk"><i></i><span>DAW·MIDI·프롬프트 로그 보관</span></div>
+              <div class="chk"><i></i><span>유통사에 정확히 신고</span></div>
+            </div>
+            <div class="ft"><span>AUDIOGUYS AI MUSIC MAGAZINE</span><span>5/5</span></div>
+          </div>
+        </div>
+
+        <div class="fmt-bottom">
+          <div class="fmt-box">
+            <h4>발행 리듬</h4>
+            <div class="kv2"><b>06:00</b><span>해외 RSS·뉴스룸 수집, 중복 묶기</span></div>
+            <div class="kv2"><b>07:30</b><span>점수화된 후보 중 1편 선택</span></div>
+            <div class="kv2"><b>08:00</b><span>사이트 발행 · 네이버 재구성판</span></div>
+            <div class="kv2"><b>상시</b><span>대표 확인 후 게시 · 정정 기록</span></div>
+          </div>
+          <div class="fmt-box">
+            <h4>나가는 곳 4</h4>
+            <div class="kv2"><b>사이트</b><span>자유게시판에 전문 (원본)</span></div>
+            <div class="kv2"><b>네이버</b><span>도입·표·마무리 중심 재구성판</span></div>
+            <div class="kv2"><b>인스타</b><span>카드 5장 캐러셀 · 짧은 캡션</span></div>
+            <div class="kv2"><b>스레드</b><span>3~5문장 요약 · 사이트 안내</span></div>
+          </div>
+          <div class="fmt-box">
+            <h4>소스 4층</h4>
+            <p class="flow"><em>발견</em><i>→</i><em>확인</em><i>→</i><em>보강</em><i>→</i><em>해설</em></p>
+            <div class="kv2"><b>발견</b><span>MBW·DMN·Music Ally·Billboard</span></div>
+            <div class="kv2"><b>확인</b><span>공식 발표·뉴스룸·공시</span></div>
+            <div class="kv2"><b>보강</b><span>해외 2차 매체 · 국내 보도</span></div>
+            <div class="kv2"><b>해설</b><span>오디오가이 엔지니어 블록</span></div>
+          </div>
+        </div>
+
+        <p class="fmt-fixed"><b>기사 하단 고정 문구</b> — 이 글은 AI 번역·요약 초안을 편집자가 원문과 대조해 고쳐 썼습니다. 원문 직접 인용은 짧게 1회, 출처 링크는 필수입니다.</p>
+      </section>
+
 
       <!-- COLUMN -->
       <section class="column-sec" id="column">
         <div class="section-head" style="margin-top:0">
           <h2>음향 칼럼 · 밸런스 엔지니어의 수첩</h2>
-          <div class="head-right"><span class="sub">저서 연재 · 칼럼 331편</span><button class="link-more" type="button" data-target="archive">아카이브 칼럼 →</button></div>
+          <div class="head-right"><span class="sub">저서 연재 331편 + AI 워크플로 연재</span><button class="link-more" type="button" data-target="archive">아카이브 칼럼 →</button></div>
         </div>
 
         <div class="col-grid">
@@ -696,11 +982,11 @@ footer .fs li{margin:5px 0}
 
           <article class="col-card">
             <div>
-              <span class="series">COLUMN 02 · DEPTH</span>
-              <h3>거리와 리버브, 깊이를 만드는 두 개의 축</h3>
-              <p>같은 리버브를 써도 어떤 트랙은 앞에 서고 어떤 트랙은 뒤로 물러납니다. 프리딜레이·어택·저역의 관계로 깊이를 설명합니다.</p>
+              <span class="series">COLUMN · AI VOCAL</span>
+              <h3>AI 보컬, 어디까지 고칠 것인가<br>— 편집의 경계</h3>
+              <p>AI 보컬은 이미 정리되어 있습니다. 손을 대면 대개 나빠집니다. 문제는 고치는 일이 아니라, 고치지 않을 곳을 정하는 일입니다.</p>
             </div>
-            <div class="col-foot"><span class="byline">최정훈 · 읽기 6분</span><button class="read-btn" type="button" data-article="c2">읽기 →</button></div>
+            <div class="col-foot"><span class="byline">최정훈 · 읽기 6분</span><button class="read-btn" type="button" data-article="c6">읽기 →</button></div>
           </article>
 
           <article class="col-card">
@@ -714,11 +1000,11 @@ footer .fs li{margin:5px 0}
 
           <article class="col-card">
             <div>
-              <span class="series">COLUMN 05 · LISTENING</span>
-              <h3>모니터 음량과 청취 시간의 설계<br>— 큰 소리가 판단을 흐릴 때</h3>
-              <p>큰 소리는 정확해 보이지만 판단을 흐립니다. 기준 음량을 정하고 그 레벨에서만 결정하는 습관, 그리고 청취 시간을 나누는 방법.</p>
+              <span class="series">COLUMN · AI SPECTRUM</span>
+              <h3>AI 음원의 고역을 듣는 법<br>— 아티팩트와 공간감</h3>
+              <p>처음엔 깨끗하게 들리고, 오래 들으면 피곤합니다. 8~12kHz의 규칙적인 거친 느낌과 메워진 빈 공간을 나눠 듣는 방법.</p>
             </div>
-            <div class="col-foot"><span class="byline">최정훈 · 읽기 5분</span><button class="read-btn" type="button" data-article="c5">읽기 →</button></div>
+            <div class="col-foot"><span class="byline">최정훈 · 읽기 7분</span><button class="read-btn" type="button" data-article="c7">읽기 →</button></div>
           </article>
         </div>
 
@@ -740,20 +1026,24 @@ footer .fs li{margin:5px 0}
         <div class="section-head">
           <h2>커뮤니티</h2>
           <div class="head-right">
-            <span class="sub">회원 39,116명 · 오늘 새 글 42 · 댓글 187</span>
+            <span class="sub">AI 뮤직 크리에이터 게시판 7개 · 회원 39,116명 · 오늘 새 글 42</span>
             <button class="link-more head-write" type="button" data-modal="write">글쓰기 →</button>
           </div>
         </div>
 
         <div class="cp-tabs" id="cpTabs" role="tablist" aria-label="커뮤니티 게시판">
-          <button class="cp-tab" type="button" role="tab" data-cp="all" aria-selected="true">전체 <span class="n">13</span></button>
-          <button class="cp-tab" type="button" role="tab" data-cp="qna" aria-selected="false">질문·답변 <span class="n">5</span></button>
-          <button class="cp-tab" type="button" role="tab" data-cp="tips" aria-selected="false" aria-label="장비·레코딩 팁"><span class="pc-only">장비·레코딩 팁</span><span class="mb-only">장비·팁</span> <span class="n">4</span></button>
-          <button class="cp-tab" type="button" role="tab" data-cp="free" aria-selected="false" aria-label="자유게시판"><span class="pc-only">자유게시판</span><span class="mb-only">자유</span> <span class="n">4</span></button>
+          <button class="cp-tab" type="button" role="tab" data-cp="all" aria-selected="true">전체 <span class="n">18</span></button>
+          <button class="cp-tab" type="button" role="tab" data-cp="ai" aria-selected="false" aria-label="AI 작곡·프롬프트"><span class="pc-only">AI 작곡·프롬프트</span><span class="mb-only">AI 작곡</span> <span class="n">3</span></button>
+          <button class="cp-tab" type="button" role="tab" data-cp="vocal" aria-selected="false" aria-label="보컬·워크플로"><span class="pc-only">보컬·워크플로</span><span class="mb-only">보컬</span> <span class="n">2</span></button>
+          <button class="cp-tab" type="button" role="tab" data-cp="master" aria-selected="false" aria-label="마스터링·후가공"><span class="pc-only">마스터링·후가공</span><span class="mb-only">마스터링</span> <span class="n">3</span></button>
+          <button class="cp-tab" type="button" role="tab" data-cp="rights" aria-selected="false" aria-label="저작권·유통"><span class="pc-only">저작권·유통</span><span class="mb-only">저작권</span> <span class="n">3</span></button>
+          <button class="cp-tab" type="button" role="tab" data-cp="show" aria-selected="false">쇼케이스 <span class="n">3</span></button>
+          <button class="cp-tab" type="button" role="tab" data-cp="gear" aria-selected="false" aria-label="장비·스튜디오"><span class="pc-only">장비·스튜디오</span><span class="mb-only">장비</span> <span class="n">2</span></button>
+          <button class="cp-tab" type="button" role="tab" data-cp="free" aria-selected="false" aria-label="자유게시판"><span class="pc-only">자유게시판</span><span class="mb-only">자유</span> <span class="n">2</span></button>
         </div>
 
         <div class="cp-toolbar">
-          <span class="cp-count" id="cpCount">표시 13건 · 최신순</span>
+          <span class="cp-count" id="cpCount">표시 18건 · 최신순</span>
           <div style="display:flex;gap:8px;align-items:center;">
             <div class="cp-sort" role="group" aria-label="정렬">
               <button type="button" data-sort="new" aria-pressed="true">최신순</button>
@@ -764,7 +1054,18 @@ footer .fs li{margin:5px 0}
         </div>
 
         <div class="cp-list" id="cpList" aria-live="polite"></div>
-        <p class="cp-foot-note">질문에는 답을 아는 사람이 먼저 답합니다. 장비·레코딩 팁은 현장에서 확인한 것만, 자유게시판은 서로의 이름을 존중해 주세요. 2000년부터 쌓인 글은 아카이브에서 그대로 이어집니다.</p>
+        <p class="cp-foot-note">질문에는 답을 아는 사람이 먼저 답합니다. AI 작곡·프롬프트는 실제로 써 본 설정을, 마스터링·후가공은 원본과 결과를 함께 남겨 주세요. 2000년부터 쌓인 장비·레코딩 이야기는 아카이브에서 그대로 이어집니다.</p>
+
+        <div class="show-block">
+          <div class="section-head" style="margin:24px 0 12px;">
+            <h2 style="font-size:18px;">이번 주 쇼케이스</h2>
+            <div class="head-right">
+              <span class="sub">자작 AI 음악 · 피드백은 게시판에서</span>
+              <button class="link-more" type="button" data-cp-jump="show">쇼케이스 전체 →</button>
+            </div>
+          </div>
+          <div class="show-grid" id="showGrid"></div>
+        </div>
       </section>
 
       <!-- JOBS -->
@@ -772,7 +1073,7 @@ footer .fs li{margin:5px 0}
         <div class="section-head">
           <h2>구인 · 구직</h2>
           <div class="head-right">
-            <span class="sub">스튜디오 · 엔지니어 채용과 구직 프로필</span>
+            <span class="sub">AI 뮤직 프로듀서 · 프롬프트 디렉터 · 엔지니어 · 세션·보컬 협업</span>
             <button class="link-more" type="button" data-modal="jobpost">공고 등록 문의 →</button>
           </div>
         </div>
@@ -807,10 +1108,11 @@ footer .fs li{margin:5px 0}
             <span class="lab">파트</span>
             <div class="opts" role="group" aria-label="파트">
               <button class="pill" type="button" data-part="all" aria-pressed="true">전체</button>
-              <button class="pill" type="button" data-part="믹싱" aria-pressed="false">믹싱</button>
-              <button class="pill" type="button" data-part="마스터링" aria-pressed="false">마스터링</button>
-              <button class="pill" type="button" data-part="레코딩" aria-pressed="false">레코딩</button>
-              <button class="pill" type="button" data-part="몰입형" aria-pressed="false">몰입형·Atmos</button>
+              <button class="pill" type="button" data-part="AI 프로듀싱" aria-pressed="false">AI 프로듀싱</button>
+              <button class="pill" type="button" data-part="프롬프트·워크플로" aria-pressed="false">프롬프트·워크플로</button>
+              <button class="pill" type="button" data-part="보컬·세션" aria-pressed="false">보컬·세션</button>
+              <button class="pill" type="button" data-part="믹싱·마스터링" aria-pressed="false">믹싱·마스터링</button>
+              <button class="pill" type="button" data-part="몰입형·Atmos" aria-pressed="false">몰입형·Atmos</button>
               <button class="pill" type="button" data-part="라이브" aria-pressed="false">라이브</button>
               <button class="pill" type="button" data-part="운영" aria-pressed="false">운영·행정</button>
             </div>
@@ -927,15 +1229,16 @@ footer .fs li{margin:5px 0}
   <div class="wrap foot-grid">
     <div>
       <h4>AUDIOGUY Inc. / SOUND360</h4>
-      <p>서울 서초구 사운드360과 종로구 통의동 스튜디오를 거점으로 Dolby Atmos 제작, 자체 플러그인 개발, AI 음악 레이블 운영을 합니다.</p>
+      <p>서울 서초 사운드360과 종로 통의동 스튜디오를 거점으로 Dolby Atmos 제작, 자체 플러그인 개발, AI 음악 레이블과 AI 음악 매거진을 운영합니다.</p>
       <p style="margin-top:10px;">대표 : 최정훈 (CEO &amp; Sound Engineer)</p>
-      <p>2000년부터 이어 온 커뮤니티 audioguy.co.kr</p>
+      <p>2000년부터 이어 온 커뮤니티 audioguy.co.kr — 2026년, AI 뮤직 크리에이터 커뮤니티로.</p>
     </div>
     <div>
       <h4>Navigation</h4>
       <ul class="fs">
-        <li data-target="magazine">매거진 (AI &amp; Sound)</li>
-        <li data-target="column">음향 칼럼 (저서 연재)</li>
+        <li data-target="magazine">매거진 (AI Music)</li>
+        <li data-target="format">발행 포맷</li>
+        <li data-target="column">칼럼 (저서·AI 워크플로)</li>
         <li data-target="community">커뮤니티</li>
         <li data-target="jobs">구인·구직</li>
         <li data-target="archive">26년 아카이브</li>
@@ -960,7 +1263,7 @@ footer .fs li{margin:5px 0}
   </div>
   <div class="wrap foot-bottom">
     <span>© 2026 AUDIOGUY Inc. All rights reserved.</span>
-    <span class="sw">개편 프리뷰 v3 · JP형 + 커뮤니티·구인구직 · <a href="v1.html">1안</a> · <a href="v2.html">2안</a> · 샘플 데이터</span>
+    <span class="sw">개편 프리뷰 v3 · JP형 + AI 뮤직 매거진·크리에이터 커뮤니티 · <a href="v1.html">1안</a> · <a href="v2.html">2안</a> · 샘플 데이터</span>
   </div>
 </footer>
 
@@ -1048,6 +1351,63 @@ const ARTICLES = {
       <h4>제작자가 확인할 것</h4>
       <p>탐지 결과보다 신고 절차를 먼저 확인하는 편이 안전합니다. 표시 방식이 바뀌면 아티스트 페이지 문안도 함께 바뀝니다.</p>`
   },
+  'a-tool':{
+    k:'AI TOOLS · WORKFLOW',
+    title:'스템을 내려받아 Pro Tools로 — AI 곡 후반 작업의 순서',
+    meta:['AUDIOGUY 엔지니어팀','2026.12.02','읽기 6분'],
+    tags:['#스템','#ProTools','#후반작업','#아티팩트'],
+    body:`<p>Suno나 Udio에서 스템을 내려받으면 트랙 이름과 순서가 뒤섞여 옵니다. 이 단계에서 무엇을 먼저 정리하느냐가 뒤의 판단을 절반쯤 결정합니다.</p>
+      <h4>1. 이름을 먼저 맞춘다</h4>
+      <p>드럼·베이스·보컬·신스·FX 순으로 번호를 붙이고, 원본 스템은 손대지 않은 채 따로 보관합니다. 나중에 “AI가 만든 부분”을 설명할 때 원본이 기준이 됩니다.</p>
+      <h4>2. 게인을 통일한다</h4>
+      <p>스템마다 레벨이 달라 페이더를 만지기 전에 이미 판단이 흔들립니다. -18dBFS 기준으로 게인만 먼저 맞추고, 그 다음에 밸런스를 잡습니다.</p>
+      <h4>3. 고역의 흔적을 확인한다</h4>
+      <p>8~12kHz에 규칙적으로 서는 거친 느낌은 한 대역을 크게 누르는 것으로 해결되지 않습니다. 3~6kHz와 10kHz를 나눠 아주 조금씩, 두 번에 나눠 만집니다.</p>
+      <blockquote>AI가 만든 소리를 지우는 것이 아니라, 사람이 어디를 만졌는지 설명할 수 있게 만드는 작업입니다.</blockquote>`
+  },
+  'a-credit':{
+    k:'CREATOR · CREDIT',
+    title:'혼자 만든 곡의 크레딧 — “AI 보조”를 어떻게 적을까',
+    meta:['AUDIOGUY 편집부','2026.12.01','읽기 5분'],
+    tags:['#크레딧','#AI보조','#DDEX','#메타데이터'],
+    body:`<p>가사를 쓰고 멜로디를 정한 뒤 AI로 편곡과 보컬을 만든 곡은 어디에 적어야 할까요. 유통사마다 항목 이름은 달라도, 요구하는 것은 비슷합니다.</p>
+      <h4>사람이 한 일을 먼저 적는다</h4>
+      <p>작사·작곡·편곡·연주·믹싱·마스터링 가운데 사람이 직접 한 항목을 먼저 채웁니다. AI는 그 다음, ‘사용 도구’와 ‘사용 범위’로 적습니다.</p>
+      <h4>도구 이름보다 범위</h4>
+      <p>“Suno 사용”보다 “Suno로 편곡·보컬 생성, 가사·멜로디·믹싱은 직접”이 훨씬 정확합니다. 메타데이터(DDEX)에 AI 사용 사실을 신고하는 항목이 늘고 있습니다.</p>
+      <h4>남겨 둘 것</h4>
+      <p>가사 원고, 멜로디 MIDI, 프롬프트 로그, 사람이 편집한 구간의 타임스탬프. 네 가지면 대부분의 질문에 답할 수 있습니다.</p>`
+  },
+  'a-contract':{
+    k:'INDUSTRY · CONTRACT',
+    title:'유통 계약서에서 AI 조항만 따로 읽기 — 테이크다운·이의제기·정산',
+    meta:['AUDIOGUY 편집부','2026.11.30','읽기 6분'],
+    tags:['#유통계약','#테이크다운','#이의제기','#정산'],
+    body:`<p>AI 관련 조항은 계약서 전체에 흩어져 있습니다. 창작자가 실제로 확인해야 할 것은 세 가지입니다.</p>
+      <h4>1. 테이크다운 통지</h4>
+      <p>플랫폼이 곡을 내렸을 때 유통사가 언제, 어떤 방식으로 알려 주는지. 통지 없이 정산만 멈추는 조항은 피해야 합니다.</p>
+      <h4>2. 이의제기 대행</h4>
+      <p>판별 결과에 이의를 제기할 창구가 유통사인지, 창작자가 직접인지. 배급사를 끼는 구조라면 대행 의무를 명시합니다.</p>
+      <h4>3. 정산 처리</h4>
+      <p>내려간 곡의 이전 정산분을 어떻게 처리하는지, 재납품이 가능한지. 이 세 줄이 계약서에 없으면 릴리스 때마다 다시 협의하게 됩니다.</p>`
+  },
+  'a-jp':{
+    k:'JAPAN · WEEKLY',
+    title:'이번 주 일본 AI 음악 소식 5줄 — 音楽ナタリー·Billboard JAPAN에서',
+    meta:['AUDIOGUY 편집부','2026.11.29','읽기 4분'],
+    tags:['#일본','#JASRAC','#AI음악','#audioguysjp'],
+    body:`<p>일본어판 audioguys.jp와 함께 보는 주간 정리입니다. 현지 매체에 실린 소식 중 국내 창작자에게 의미가 있는 것만 다섯 줄로 골랐습니다.</p>
+      <h4>1. 저작권 단체의 AI 등록 기준</h4>
+      <p>JASRAC를 비롯한 단체들이 AI 생성 음악의 등록 기준을 두고 실무 논의를 이어가고 있습니다. 확정된 기준은 아직 공표되지 않았습니다.</p>
+      <h4>2. 레이블의 AI 계약</h4>
+      <p>일본 레이블과 AI 서비스 사이의 라이선스 논의가 이어지고 있습니다. 계약 구조는 아직 공개된 사례가 적습니다.</p>
+      <h4>3. 현지 창작자 반응</h4>
+      <p>“도구로 쓴 AI”와 “AI가 만든 곡”을 나눠 이야기하는 흐름이 뚜렷합니다.</p>
+      <h4>4. 도구 업데이트</h4>
+      <p>일본어 가사 처리를 겨냥한 기능 개선 소식이 있었습니다.</p>
+      <h4>5. audioguys.jp</h4>
+      <p>일본어 매거진은 같은 주제를 일본 창작자 관점에서 다시 씁니다. 원문과 일본어판을 함께 두고 읽으면 차이가 보입니다.</p>`
+  },
   'c1':{
     k:'음향 칼럼 · 제1회',
     title:'볼륨을 올리기 전에 정하는 것 — 게인 스테이징과 헤드룸',
@@ -1095,6 +1455,34 @@ const ARTICLES = {
       <p>90분 작업에 10분 휴식을 붙입니다. 귀는 피로를 알려주지 않으므로 시간으로 관리해야 합니다.</p>
       <blockquote>좋은 판단은 좋은 귀에서 나오고, 좋은 귀는 관리에서 나옵니다.</blockquote>`
   },
+  'c6':{
+    k:'AI 칼럼 · 보컬',
+    title:'AI 보컬, 어디까지 고칠 것인가 — 편집의 경계',
+    meta:['최정훈','2026.12.04','읽기 6분'],
+    tags:['#AI보컬','#튠','#편집','#워크플로'],
+    body:`<p>AI로 만든 보컬은 이미 음정과 타이밍이 정리되어 있습니다. 그래서 손을 대면 대개 나빠집니다. 문제는 “안 다듬는 것”이 아니라 “어디까지 다듬을지 정하는 것”입니다.</p>
+      <h4>먼저 확인할 세 가지</h4>
+      <p>발음이 뭉개진 구간, 숨이 붙지 않은 구간, 감정이 평평한 구간. 이 셋만 골라 봅니다. 나머지는 원본이 더 낫습니다.</p>
+      <h4>음정보다 타이밍</h4>
+      <p>음정을 반음 단위로 고치면 곧바로 티가 납니다. 반대로 자음의 시작을 몇 밀리초 옮기는 것만으로 말이 또렷해집니다.</p>
+      <h4>사람이 한 일을 남긴다</h4>
+      <p>어느 구간을 다시 불렀고, 어느 테이크를 골랐는지 타임스탬프로 남깁니다. 유통 신고와 크레딧에서 이 기록이 그대로 쓰입니다.</p>
+      <blockquote>AI 보컬을 잘 다루는 일은 많이 고치는 일이 아니라, 고치지 않을 곳을 아는 일입니다.</blockquote>`
+  },
+  'c7':{
+    k:'AI 칼럼 · 스펙트럼',
+    title:'AI 음원의 고역을 듣는 법 — 아티팩트와 공간감',
+    meta:['최정훈','2026.12.02','읽기 7분'],
+    tags:['#아티팩트','#고역','#스펙트럼','#마스터링'],
+    body:`<p>AI로 만든 곡을 처음 들으면 “깨끗하다”는 인상이 먼저 옵니다. 그런데 오래 들으면 피곤합니다. 소리가 지나치게 고르게 채워져 있어서, 귀가 쉴 곳이 없기 때문입니다.</p>
+      <h4>무엇을 듣고 있는가</h4>
+      <p>8~12kHz의 규칙적인 거친 느낌, 그리고 악기 사이의 빈 공간이 메워진 느낌. 둘은 다른 문제이고 대응도 다릅니다.</p>
+      <h4>한 대역을 크게 누르지 않는다</h4>
+      <p>거친 대역을 한 번에 눌러내면 그 옆이 상대적으로 솟아 어색해집니다. 나눠서, 아주 조금씩, 두 번에 나눠 만집니다.</p>
+      <h4>공간은 남긴다</h4>
+      <p>모든 트랙에 같은 리버브가 걸려 있으면 깊이가 사라집니다. 앞에 세울 트랙의 리버브를 줄이고, 뒤에 둘 트랙만 남깁니다.</p>
+      <blockquote>깨끗함은 정보가 없는 것이 아니라, 필요한 정보만 남은 상태입니다.</blockquote>`
+  },
   'ar1':{
     k:'아카이브 · 2003.11',
     title:'스피커 배치, 방부터 보십시오',
@@ -1125,68 +1513,141 @@ const ARTICLES = {
   }
 };
 
+/* ── 매거진 기사 목록 (주간 편성 분류) ── */
+const NEWS = [
+  {id:'a-cover', cat:'biz', label:'산업 · 계약', en:'DISTRIBUTION & POLICY', color:'var(--c1)', badge:'COVER',
+   date:'2026.12.06', read:'읽기 9분', cover:true,
+   title:'유통의 입구에서 선을 긋다 — CD Baby의 AI 심사와 DistroKid의 “이중 기준”',
+   dek:'CD Baby가 12월 3일 자동 검사와 사람의 심사를 붙인 유통 기준을 내놓았습니다. 다음 날의 DistroKid 각하 신청과 Deezer·TIDAL의 숫자를 나란히 놓습니다.'},
+  {id:'a-yt', cat:'policy', label:'플랫폼 정책', en:'PLATFORM POLICY', color:'var(--c1)',
+   date:'2026.12.05', read:'읽기 9분',
+   title:'YouTube, 완전 AI 생성곡을 수익 풀에서 분리 — 1.5억 구독료와 음성 딥페이크 탐지',
+   dek:'12월 4일 전해진 YouTube의 방침과 같은 주에 발표된 Sonilo×Symphonic의 옵트인 계약. 배제·표시·허락이라는 세 갈래를 조건과 숫자로 정리합니다.'},
+  {id:'a-prs', cat:'rights', label:'저작권 · 법률', en:'COPYRIGHT & LEGAL', color:'var(--c1)',
+   date:'2026.12.04', read:'읽기 7분',
+   title:'PRS가 Koda의 Suno 소송에 참여, 미국에서는 Udio에 로그 제출 명령',
+   dek:'PRS의 합류 발표와 미국 법원의 Udio 로그 제출 명령. 두 법정의 움직임에서 제작자가 지금 남겨야 할 기록을 뽑습니다.'},
+  {id:'a-tidal', cat:'policy', label:'플랫폼 정책', en:'PLATFORM POLICY', color:'var(--c1)',
+   date:'2026.12.03', read:'읽기 8분', hot:true,
+   title:'TIDAL은 삭제, Deezer는 검색에서 숨김, Spotify는 표시 — 갈라지는 기준',
+   dek:'TIDAL의 약 2,700만 곡 삭제 발표를 시작으로 세 플랫폼의 기준·숫자·창작자 영향. 이번 주 가장 많이 읽은 글입니다.'},
+  {id:'a-tool', cat:'tool', label:'AI 도구 · 기술', en:'TOOLS & WORKFLOW', color:'var(--c6)',
+   date:'2026.12.02', read:'읽기 6분',
+   title:'스템을 내려받아 Pro Tools로 — AI 곡 후반 작업의 순서',
+   dek:'이름 규칙, 게인 통일, 고역의 흔적 확인까지. AI로 만든 곡을 받아 후반 작업을 시작하는 순서를 정리했습니다.'},
+  {id:'a-credit', cat:'creator', label:'창작자 · 차트', en:'CREATOR & CREDIT', color:'var(--c5)',
+   date:'2026.12.01', read:'읽기 5분',
+   title:'혼자 만든 곡의 크레딧 — “AI 보조”를 어떻게 적을까',
+   dek:'가사·멜로디는 사람이, 편곡·보컬은 AI로. 유통사 신고 항목과 메타데이터에 남길 네 가지를 정리합니다.'},
+  {id:'a-contract', cat:'biz', label:'산업 · 계약', en:'CONTRACT', color:'var(--c1)',
+   date:'2026.11.30', read:'읽기 6분',
+   title:'유통 계약서에서 AI 조항만 따로 읽기 — 테이크다운·이의제기·정산',
+   dek:'AI 관련 조항은 계약서 전체에 흩어져 있습니다. 창작자가 실제로 확인해야 할 세 줄을 짚습니다.'},
+  {id:'a-jp', cat:'jp', label:'일본 소식', en:'JAPAN · WEEKLY', color:'var(--c3)',
+   date:'2026.11.29', read:'읽기 4분',
+   title:'이번 주 일본 AI 음악 소식 5줄 — 音楽ナタリー·Billboard JAPAN에서',
+   dek:'일본어판 audioguys.jp와 함께 보는 주간 정리. 현지 매체 소식 중 국내 창작자에게 의미가 있는 것만 다섯 줄로 골랐습니다.'}
+];
+
+/* ── 커뮤니티 ── */
 const BOARDS = {
-  qna:{label:'질문·답변', cls:'qna'},
-  tips:{label:'장비·레코딩 팁', cls:'tips'},
+  ai:{label:'AI 작곡·프롬프트', cls:'ai'},
+  vocal:{label:'보컬·워크플로', cls:'vocal'},
+  master:{label:'마스터링·후가공', cls:'master'},
+  rights:{label:'저작권·유통', cls:'rights'},
+  show:{label:'쇼케이스', cls:'show'},
+  gear:{label:'장비·스튜디오', cls:'gear'},
   free:{label:'자유게시판', cls:'free'}
 };
 
 const POSTS = [
-  {id:1, board:'free', pin:true, title:'26년 된 커뮤니티를 다시 시작하며 — 매거진과 게시판을 한 화면에', when:'오늘 09:12', who:'운영자', replies:34,
-   body:'2000년에 문을 연 게시판을 매거진 형식으로 다시 엮습니다. 질문·답변, 장비·레코딩 팁, 자유게시판은 그대로 두고, 읽는 자리와 묻는 자리를 한 화면에 놓았습니다. 34만 건의 글은 지우지 않습니다.',
-   comments:[{who:'김도현',when:'오늘 09:40',text:'오래된 글 링크가 그대로 살아 있는 게 가장 중요합니다. 잘 부탁드립니다.'},
-             {who:'한지수',when:'오늘 10:02',text:'질문 게시판이 눈에 잘 띄니 좋네요. 26년 치 답변이 다시 읽히면 좋겠습니다.'}]},
-  {id:2, board:'qna', title:'천장 스피커 각도, 45도가 정답인가요?', when:'3분 전', who:'정재훈', replies:6,
-   body:'7.1.4를 처음 세팅합니다. 천장 4개를 45도로 두라는 글을 많이 봤는데, 방마다 다르다는 말도 있어서요. 좌석 폭 1.4m, 천장고 2.4m입니다.',
-   comments:[{who:'이승현',when:'2분 전',text:'45도는 근사치입니다. top front/back은 L/R 스피커 각도와 좌석 폭으로 결정하세요. 렌더러 레이아웃과 실측이 어긋나는 게 더 큰 문제입니다.'},
-             {who:'김도현',when:'1분 전',text:'저는 측정 마이크로 각도 확인하고 리포트에 배치도 남깁니다. 나중에 클라이언트가 물어보면 그게 제일 빠릅니다.'}]},
-  {id:3, board:'qna', title:'Atmos 믹싱에서 LFE와 베드 저역, 분리 기준을 어떻게 잡으세요?', when:'12분 전', who:'박준영', replies:4,
-   body:'80Hz 크로스오버를 그대로 쓰는데 객체 쪽 저역이 뭉개지는 느낌입니다. 베드와 LFE를 나누는 기준이 궁금합니다.',
-   comments:[{who:'이승현',when:'8분 전',text:'객체에 저역을 너무 많이 남기면 다운믹스에서 문제가 됩니다. 베드는 80~100Hz 사이에서 트랙 성격에 따라 정하세요.'}]},
-  {id:4, board:'tips', title:'드럼 오버헤드 — 심벌보다 몸통을 먼저 잡는 마이킹', when:'28분 전', who:'오세훈', replies:9,
-   body:'오버헤드를 심벌용으로만 쓰면 믹스에서 몸통이 비어 보입니다. 스네어와 톰을 먼저 겨냥하고 심벌은 그 다음에 오도록 배치한 기록입니다.',
-   comments:[{who:'한지수',when:'20분 전',text:'저는 오버헤드 두 개를 거의 정삼각형으로 두고, 심벌은 살짝 뒤로 뺍니다. 심벌이 커지면 전체가 가벼워지죠.'},
-             {who:'정재훈',when:'15분 전',text:'하이햇 쪽을 조금 더 가까이 두면 스네어 중심이 잡힙니다. 좋은 글 감사합니다.'}]},
-  {id:5, board:'free', title:'새 앨범 마스터링을 마치고 — 짧은 기록', when:'41분 전', who:'한지수', replies:11,
-   body:'6개월 작업을 어제 마쳤습니다. 마지막 날에는 결국 0.3dB를 두고 두 시간을 썼네요. 마무리 기준을 어디에 두시는지 궁금합니다.',
-   comments:[{who:'이승현',when:'32분 전',text:'축하합니다. 저는 “더 이상 바꿀 이유를 설명할 수 없을 때” 끝냅니다.'},
-             {who:'오세훈',when:'25분 전',text:'0.3dB로 두 시간이면 건강한 마무리입니다. 저는 하루 자고 다시 듣습니다.'}]},
-  {id:6, board:'qna', title:'큐베이스 14로 넘어가면 플러그인 호환은 어떤가요?', when:'52분 전', who:'문지훈', replies:7,
-   body:'13에서 14로 넘어가려는데 플러그인 호환이 걱정입니다. VST3만 쓰면 문제 없을까요.',
-   comments:[{who:'박준영',when:'44분 전',text:'VST3는 대체로 무난합니다. 오래된 번들은 한 세션씩 검증하세요.'}]},
-  {id:7, board:'tips', title:'Pro Tools 템플릿 정리 — 세션 열기 전 3분', when:'1시간 전', who:'김도현', replies:12,
-   body:'템플릿이 무거워지면 세션 여는 시간이 길어집니다. 쓰지 않는 트랙과 플러그인을 정리하고, 입고용 템플릿을 따로 두는 방식입니다.',
-   comments:[{who:'이승현',when:'50분 전',text:'입고용과 믹스용을 나누는 게 핵심이네요. 저도 이번 주에 정리합니다.'}]},
-  {id:8, board:'tips', title:'Neumann MT 48 2주 사용기 — 모니터 컨트롤러로 쓸 때', when:'2시간 전', who:'이승현', replies:8,
-   body:'프리앰프보다 라우팅과 모니터 섹션이 이 제품의 성격을 결정합니다. 스피커 두 조를 쓰는 방에서 특히 편했습니다.',
-   comments:[{who:'오세훈',when:'1시간 전',text:'스피커 전환과 딤이 손 닿는 곳에 있는 게 생각보다 큽니다.'}]},
-  {id:9, board:'qna', title:'룸 측정을 처음 시작합니다. REW와 Sonarworks 중 무엇부터?', when:'2시간 전', who:'최민서', replies:5,
-   body:'스튜디오를 새로 꾸미는데 측정을 직접 해 보려 합니다. 두 도구의 성격 차이를 알고 싶습니다.',
-   comments:[{who:'김도현',when:'2시간 전',text:'REW로 문제를 보고, 보정은 나중에 결정하세요. 측정을 먼저 익히면 판단이 남습니다.'}]},
-  {id:10, board:'free', title:'올해 스튜디오에서 가장 많이 튼 음반', when:'3시간 전', who:'오세훈', replies:19,
-   body:'연말이라 정리해 봅니다. 올해 스튜디오에서 가장 많이 재생한 음반은 무엇인가요.',
-   comments:[{who:'이승현',when:'2시간 전',text:'올해는 재즈 트리오를 가장 많이 틀었습니다. 저역 판단 기준이 되어 줍니다.'}]},
-  {id:11, board:'tips', title:'스템 납품 전 체크리스트 (Atmos 7.1.4)', when:'4시간 전', who:'정재훈', replies:15,
-   body:'납품 직전에 확인하는 항목을 정리했습니다. 베드 레벨, 객체 이동의 스무딩, 라우드니스, 그리고 리포트에 남길 측정값입니다.',
-   comments:[{who:'한지수',when:'3시간 전',text:'리포트에 배치도까지 넣으면 클라이언트 질문이 줄어듭니다. 좋은 목록입니다.'}]},
-  {id:12, board:'free', title:'플러그인 정리, 다들 기준이 있으신가요', when:'5시간 전', who:'박준영', replies:6,
-   body:'10년치 플러그인이 쌓였습니다. 안 쓰는 것 정리하는 기준이 있으신지 궁금합니다.',
-   comments:[{who:'김도현',when:'4시간 전',text:'1년에 한 번도 안 열었으면 지웁니다. 세션 백업에는 남겨 둡니다.'}]},
-  {id:13, board:'qna', title:'보컬 편집, 호흡을 살리는 기준이 있나요?', when:'6시간 전', who:'문지훈', replies:3,
-   body:'Melodyne로 편집하다 보면 호흡이 기계적으로 들립니다. 어디까지 남기는지 궁금합니다.',
-   comments:[{who:'한지수',when:'5시간 전',text:'숨소리는 남기고, 클릭만 정리합니다. 판단이 어려우면 한 소절만 원본으로 들어보세요.'}]}
+  {id:1, board:'free', pin:true, title:'26년 음향 커뮤니티에서 AI 뮤직 크리에이터 커뮤니티로 — 게시판을 다시 엽니다', when:'오늘 09:12', who:'운영자', replies:42,
+   body:'2000년에 문을 연 게시판을 AI 뮤직 크리에이터 커뮤니티로 다시 엽니다. AI 작곡·프롬프트, 보컬·워크플로, 마스터링·후가공, 저작권·유통, 쇼케이스 다섯 게시판을 새로 열고, 장비·스튜디오와 자유게시판은 그대로 두었습니다. 34만 건의 글과 기존 계정은 지우지 않습니다. AI를 어디에 썼는지 밝히는 것만 지켜 주세요.',
+   comments:[{who:'김도현',when:'오늘 09:40',text:'장비·스튜디오 게시판이 남아 있어서 다행입니다. 26년 치 질문이 그대로 검색되나요?'},
+             {who:'윤서',when:'오늘 10:02',text:'AI 작곡 게시판 기다렸습니다. 프롬프트 올릴 곳이 없어서 매번 다른 앱에서 물었어요.'}]},
+  {id:2, board:'ai', title:'Suno 한국어 발음, 프롬프트 어디를 고치면 좋아지나요?', when:'3분 전', who:'정재훈', replies:7,
+   body:'한국어 곡을 만드는데 받침이 자주 뭉개집니다. 장르 태그를 바꾸면 나아진다는 글도 있고, 가사를 음절로 끊어 적으라는 글도 있어서요. v5에서 실제로 효과 본 방법이 궁금합니다.',
+   comments:[{who:'이승현',when:'2분 전',text:'가사를 한 줄에 너무 많이 넣지 않는 게 제일 큽니다. 저는 8음절 안쪽으로 끊고, 괄호로 발음 힌트를 붙입니다.'},
+             {who:'한지수',when:'1분 전',text:'보컬 스타일 태그에 clear articulation 계열을 넣고, 키를 반음 올리면 또렷해지는 경우도 있습니다.'}]},
+  {id:3, board:'vocal', title:'AI 보컬, 튠은 어디까지 손대세요?', when:'12분 전', who:'박준영', replies:5,
+   body:'Suno로 뽑은 보컬을 Melodyne로 옮겨 콤프하고 있는데, 다듬을수록 오히려 생기가 없어집니다. 다들 어디까지 만지시나요.',
+   comments:[{who:'최민서',when:'8분 전',text:'음정은 살짝, 타이밍은 거의 그대로 둡니다. AI 보컬은 숨소리가 이미 정리되어 있어서 과하게 다듬으면 금방 티가 납니다.'},
+             {who:'정재훈',when:'5분 전',text:'자음 시작만 조금 옮기는 것도 효과가 큽니다. 모음은 건드리지 않습니다.'}]},
+  {id:4, board:'show', title:'쇼케이스 — 하이쿠로 쓴 한국어 가사, 새벽 시티팝', when:'28분 전', who:'윤서', replies:12,
+   body:'일본 하이쿠를 한국어로 옮겨 가사를 만들고 Suno로 곡을 뽑았습니다. 베이스와 드럼은 직접 다시 연주했고, 마스터는 오디오가이 플러그인으로 마무리했습니다. 2절 브릿지의 여백을 특히 봐 주세요. 피드백 부탁드립니다.',
+   comments:[{who:'김도현',when:'20분 전',text:'2절 브릿지의 여백이 좋습니다. 다만 후반 30초 고역이 조금 피곤하게 들립니다.'},
+             {who:'오세훈',when:'14분 전',text:'가사가 5·7·5로 끊기는 느낌이 살아 있어서 좋네요. 보컬이 조금 더 뒤에 있어도 좋겠습니다.'}]},
+  {id:5, board:'rights', title:'TIDAL 12/9 이후, 유통사별 AI 고지 항목 정리해 봤습니다', when:'41분 전', who:'이승현', replies:9,
+   body:'CD Baby·DistroKid·FUGA의 AI 관련 고지 항목과 이의제기 절차를 표로 정리했습니다. 완전 AI와 AI 보조를 나누는 기준이 회사마다 다릅니다. 표는 댓글에 링크로 붙입니다.',
+   comments:[{who:'정재훈',when:'32분 전',text:'정리 감사합니다. DistroKid는 신고 후 수정이 어렵다는 얘도 있던데 확인되면 알려 주세요.'},
+             {who:'최민서',when:'25분 전',text:'저는 납품 전에 곡별 이력표를 만들어 두는 쪽으로 바꿨습니다.'}]},
+  {id:6, board:'master', title:'AI 음원 고역, 마스터에서 얼마나 눌러야 할까요', when:'1시간 전', who:'문지훈', replies:8,
+   body:'AI로 만든 곡을 마스터링하면 8~12kHz가 거칠게 들립니다. 디에서로 조금 눌러 주는데, 눌러도 남는 느낌이 있어서요.',
+   comments:[{who:'이승현',when:'50분 전',text:'한 대역만 누르면 오히려 어색해집니다. 3~6kHz와 10kHz를 나눠서 아주 조금씩, 두 번에 나눠 만지세요.'},
+             {who:'한지수',when:'44분 전',text:'원본 스템 단계에서 한 번 정리하고, 마스터에서는 결정만 하는 편이 낫습니다.'}]},
+  {id:7, board:'ai', title:'프롬프트에 BPM·키·레퍼런스를 넣는 순서', when:'2시간 전', who:'오세훈', replies:11,
+   body:'같은 문장도 순서에 따라 결과가 달라 보입니다. 저는 장르 → 분위기 → 악기 → BPM → 보컬 순으로 씁니다. 다들 어떤 순서로 쓰시나요.',
+   comments:[{who:'최민서',when:'1시간 전',text:'레퍼런스 곡 이름은 뒤에 두는 게 결과가 안정적이었습니다. 앞에 두면 곡을 그대로 따라 하려는 경향이 있습니다.'},
+             {who:'윤서',when:'1시간 전',text:'부정 조건(no drums 같은)은 마지막 줄에 모아 둡니다.'}]},
+  {id:8, board:'gear', title:'AI 보컬 받아 주는 모니터, 홈레코딩에서 무엇이 무리 없나요', when:'2시간 전', who:'김도현', replies:6,
+   body:'10평 이하 방에서 5인치로 시작하려 합니다. AI 보컬의 고역 피로를 잡아 주는 쪽으로 보고 있습니다. 예산은 100만 원 안쪽입니다.',
+   comments:[{who:'이승현',when:'1시간 전',text:'이 방 크기면 5인치로 충분합니다. 스피커보다 책상 배치와 뒤 벽 처리가 먼저입니다.'}]},
+  {id:9, board:'rights', title:'제 곡은 “완전 AI”인가요, “AI 보조”인가요', when:'3시간 전', who:'최민서', replies:10,
+   body:'가사·멜로디는 제가 쓰고 Suno로 편곡과 보컬을 만들었습니다. 이 경우 유통사 신고는 어디에 가까운가요. 사람이 쓴 부분의 비중을 어떻게 증명해야 할지도 궁금합니다.',
+   comments:[{who:'이승현',when:'2시간 전',text:'사람이 쓴 부분을 기록으로 남기는 게 먼저입니다. 가사 원고, 멜로디 MIDI, 프롬프트 로그를 함께 보관하세요.'},
+             {who:'정재훈',when:'2시간 전',text:'유통사마다 질문 항목이 달라서, 신고 화면을 캡처해 두면 나중에 도움이 됩니다.'}]},
+  {id:10, board:'show', title:'쇼케이스 — 808과 가야금, 국악 샘플로 만든 트랩', when:'4시간 전', who:'이승현', replies:15,
+   body:'가야금 샘플을 직접 녹음해서 넣었습니다. AI는 드럼과 베드에만 썼고, 가야금과 베이스는 직접 연주했습니다. 저역 정리가 어려웠는데 피드백 부탁드립니다.',
+   comments:[{who:'박준영',when:'3시간 전',text:'샘플 녹음이 살아 있어서 좋습니다. 808 글라이드가 조금 길게 느껴집니다.'},
+             {who:'한지수',when:'3시간 전',text:'가야금의 어택을 살리려면 808을 살짝 비켜 주는 것도 방법입니다.'}]},
+  {id:11, board:'free', title:'AI로 만든 곡, 발매 첫 주에 무엇을 확인하세요?', when:'5시간 전', who:'한지수', replies:14,
+   body:'발매하고 나면 스트리밍 외에 어디를 보시나요. 저는 첫 주에 플랫폼별 표기와 크레딧만 확인하고 있습니다.',
+   comments:[{who:'김도현',when:'4시간 전',text:'유통사 대시보드의 반려·보류 항목을 먼저 봅니다. 표기 문제는 대개 거기서 먼저 나옵니다.'}]},
+  {id:12, board:'vocal', title:'AI 보컬과 직접 부른 보컬을 한 곡에 섞을 때', when:'6시간 전', who:'정재훈', replies:7,
+   body:'1절은 직접, 2절은 AI로 했습니다. 같은 곡처럼 들리게 하려면 어떤 순서로 작업하시나요. 톤을 맞추는 게 제일 어렵습니다.',
+   comments:[{who:'한지수',when:'5시간 전',text:'같은 마이크·같은 방 느낌을 주는 게 핵심입니다. AI 쪽에 짧은 룸 리버브를 걸고 직접 녹음과 톤을 맞춥니다.'},
+             {who:'오세훈',when:'5시간 전',text:'먼저 직접 녹음을 기준으로 잡고, AI 쪽을 그쪽에 맞춥니다. 반대로 하면 계속 어긋납니다.'}]},
+  {id:13, board:'master', title:'스템 내려받아 Pro Tools로 옮길 때 정리 순서', when:'7시간 전', who:'박준영', replies:9,
+   body:'Suno 스템을 받으면 트랙이 뒤섞여 옵니다. 이름 규칙과 정리 순서를 공유합니다. 원본은 따로 보관하고 작업용 사본만 씁니다.',
+   comments:[{who:'김도현',when:'6시간 전',text:'원본 보관이 정말 중요합니다. 나중에 AI 사용 범위를 설명할 때 기준이 됩니다.'}]},
+  {id:14, board:'ai', title:'Udio 인페인트로 브릿지 다시 만들기, 8번 시도 기록', when:'8시간 전', who:'윤서', replies:13,
+   body:'브릿지만 다시 뽑고 싶은데 전체가 바뀌어 버립니다. 구간 지정과 프롬프트를 어떻게 주셨는지 궁금합니다. 8번 중 2번만 쓸 만했습니다.',
+   comments:[{who:'오세훈',when:'7시간 전',text:'인페인트 구간을 4마디 단위로 자르고, 앞뒤 1마디를 겹쳐서 요청하면 이어붙이기가 쉽습니다.'},
+             {who:'최민서',when:'6시간 전',text:'브릿지 앞뒤 코드를 프롬프트에 명시하면 이탈이 줄어듭니다.'}]},
+  {id:15, board:'gear', title:'26년 전 글 — 스피커 배치, 방부터 보십시오', when:'어제', who:'김도현', replies:62,
+   body:'아카이브에서 가장 많이 링크된 글을 다시 올립니다. AI로 곡을 만드는 분들도 결국 같은 방에서 듣습니다. 모니터를 바꾸기 전에 방을 먼저 보세요.',
+   comments:[{who:'이승현',when:'어제',text:'지금 읽어도 틀린 말이 없습니다. AI 보컬의 고역 피로도 방에서 증폭되는 경우가 많습니다.'}]},
+  {id:16, board:'master', title:'라우드니스 -14 LUFS, AI 음원에도 그대로 맞추나요', when:'어제', who:'문지훈', replies:8,
+   body:'스트리밍 기준으로 -14를 맞추는데, AI 원곡이 원래 크게 뽑혀서 다운시키면 펀치가 죽습니다. 원곡을 다시 뽑는 게 나을까요.',
+   comments:[{who:'최민서',when:'어제',text:'원곡을 조금 낮게 다시 뽑고 마스터에서만 올리는 편이 낫습니다. 다운시키면 이미 눌린 소리를 다시 누르는 셈입니다.'}]},
+  {id:17, board:'rights', title:'유통 계약서에서 AI 조항만 따로 읽기', when:'어제', who:'최민서', replies:5,
+   body:'테이크다운 통지, 이의제기 대행, 정산 처리 — 세 가지만 확인하면 된다고 들었습니다. 실제 계약서에 어떻게 적혀 있는지 공유 부탁드립니다.',
+   comments:[{who:'이승현',when:'어제',text:'세 가지에 더해 재납품 가능 여부도 확인하세요. 내려간 곡을 다시 올릴 수 있는지가 의외로 비어 있습니다.'}]},
+  {id:18, board:'show', title:'쇼케이스 — 혼자 만든 뉴에이지 피아노, 12곡 중 3곡', when:'어제', who:'한지수', replies:6,
+   body:'겨울에 만든 피아노 곡 12곡 중 3곡을 먼저 올립니다. 피아노는 직접 연주했고, 현악 베드는 AI로 만들었습니다. 녹음 환경이 좋지 않아 잔향이 많습니다.',
+   comments:[{who:'박준영',when:'어제',text:'잔향이 오히려 곡에 맞습니다. 다만 저역이 조금 뭉쳐서 200Hz 부근을 확인해 보세요.'}]}
+];
+
+/* ── 이번 주 쇼케이스 ── */
+const SHOW = [
+  {post:4, title:'새벽의 하이쿠', genre:'시티팝', len:'3:42', fb:12,
+   tools:'Suno v5 · 직접 베이스·드럼 · AG De-Artifact Mastering'},
+  {post:10, title:'가야금 트랩', genre:'국악 크로스오버', len:'3:05', fb:15,
+   tools:'Udio · 직접 가야금 녹음 · 808 프로그래밍'},
+  {post:18, title:'겨울 피아노', genre:'뉴에이지', len:'4:18', fb:6,
+   tools:'Suno · 직접 피아노 연주 · 현악 베드 AI'}
 ];
 
 const JOBS = [
-  {id:'j1', kind:'hire', status:'open', region:'서울', part:'믹싱', company:'SOUND360', logo:'S360',
+  {id:'j1', kind:'hire', status:'open', region:'서울', part:'믹싱·마스터링', company:'SOUND360', logo:'S360',
    title:'[SOUND360] Pro Tools 엔지니어 (정규)', tags:['믹싱','몰입형','경력 3년+','정규직'], deadline:'12.28', dday:'D-22',
    rows:[['지역','서울 서초 · 사운드360'],['파트','믹싱 / 몰입형(Atmos)'],['경력','3년 이상'],['고용','정규직 (수습 3개월)'],['마감','2026.12.28']],
    body:`<p>서초 사운드360에서 함께할 Pro Tools 엔지니어를 찾습니다. 국내외 음반 믹싱과 Dolby Atmos 작업을 함께 합니다.</p>
       <h4>하는 일</h4>
-      <p>세션 정리와 편집, 믹싱 보조에서 시작해 담당 프로젝트의 메인 엔지니어까지. 몰입형 작업 경험이 있으면 바로 프로젝트에 들어갑니다.</p>
+      <p>세션 정리와 편집, 믹싱 보조에서 시작해 담당 프로젝트의 메인 엔지니어까지. AI로 만든 스템을 받아 후반 작업하는 프로젝트도 늘고 있습니다.</p>
       <h4>요구 사항</h4>
       <p>Pro Tools 실무 3년 이상, 납품 포맷에 대한 이해, 커뮤니케이션. 포트폴리오 링크를 함께 보내 주세요.</p>`},
-  {id:'j2', kind:'hire', status:'soon', region:'서울', part:'몰입형', company:'AUDIOGUY', logo:'AG',
+  {id:'j2', kind:'hire', status:'soon', region:'서울', part:'몰입형·Atmos', company:'AUDIOGUY', logo:'AG',
    title:'[AUDIOGUY] Dolby Atmos 어시스턴트 (계약 6개월)', tags:['몰입형','Atmos','신입~2년','계약직'], deadline:'12.12', dday:'D-6',
    rows:[['지역','서울 종로 · 통의동 스튜디오'],['파트','몰입형 / Atmos'],['경력','신입~2년'],['고용','계약직 6개월 (연장 가능)'],['마감','2026.12.12']],
    body:`<p>통의동 스튜디오에서 Atmos 작업을 함께할 어시스턴트를 찾습니다. 베드·오브젝트 정리와 세션 준비, 납품 리포트 작성을 맡습니다.</p>
@@ -1194,55 +1655,74 @@ const JOBS = [
       <p>7.1.4 세션 구성, 렌더러 운용, 납품 검수 절차. 6개월 뒤에는 단독으로 어시스트 세션을 맡을 수 있는 수준을 목표로 합니다.</p>
       <h4>우대</h4>
       <p>Pro Tools 운용 경험, 음향 관련 전공, 측정 장비 사용 경험.</p>`},
-  {id:'j3', kind:'hire', status:'open', region:'경기', part:'라이브', company:'블루사운드', logo:'BS',
+  {id:'j3', kind:'hire', status:'open', region:'서울', part:'AI 프로듀싱', company:'AUDIOGUYS', logo:'AGS',
+   title:'[AUDIOGUYS] AI 뮤직 프로듀서 (레이블)', tags:['AI 작곡','Suno','경력 2년+','정규직'], deadline:'12.30', dday:'D-24',
+   rows:[['지역','서울 종로 / 원격 협의'],['파트','AI 프로듀싱'],['경력','2년 이상'],['고용','정규직'],['마감','2026.12.30']],
+   body:`<p>AI 음악 레이블 AUDIOGUYS에서 곡을 기획하고 완성할 프로듀서를 찾습니다. Suno·Udio로 초안을 만들고, 사람의 연주와 후반 작업으로 완성하는 과정을 함께 합니다.</p>
+      <h4>하는 일</h4>
+      <p>월 단위 앨범 기획, 프롬프트 설계, 세션 뮤지션·엔지니어와의 협업, 발매 크레딧 정리. 일본어판 레이블과의 공동 작업도 있습니다.</p>
+      <h4>우대</h4>
+      <p>직접 작곡·편곡이 가능한 분, DAW 실무, AI 사용 범위를 설명할 수 있는 기록 습관.</p>`},
+  {id:'j4', kind:'hire', status:'open', region:'원격', part:'프롬프트·워크플로', company:'AUDIOGUYS', logo:'AGS',
+   title:'[AUDIOGUYS] 프롬프트·워크플로 디렉터 (원격)', tags:['프롬프트','워크플로','경력 무관','계약직'], deadline:'12.27', dday:'D-21',
+   rows:[['지역','원격 (월 1회 서울 미팅)'],['파트','프롬프트 · 워크플로'],['경력','경력 무관'],['고용','계약직 12개월'],['마감','2026.12.27']],
+   body:`<p>AI 음악 제작의 프롬프트와 워크플로를 설계하고 문서화할 디렉터를 찾습니다. 곡을 직접 만드는 사람보다, 만드는 과정을 정리하고 표준으로 만드는 사람이 필요합니다.</p>
+      <h4>하는 일</h4>
+      <p>도구별 프롬프트 라이브러리 구축, 제작 이력 템플릿 운영, 크리에이터 대상 워크숍 자료 제작.</p>
+      <h4>요구 사항</h4>
+      <p>문서화 습관, 도구를 바꿔 가며 비교해 본 경험. 포트폴리오 대신 실제로 쓰는 프롬프트 노트를 보내 주세요.</p>`},
+  {id:'j5', kind:'hire', status:'open', region:'서울', part:'보컬·세션', company:'스튜디오 온', logo:'ON',
+   title:'[스튜디오 온] 보컬 세션·탑라인 협업 (프로젝트)', tags:['보컬','탑라인','경력 무관','프로젝트'], deadline:'12.24', dday:'D-18',
+   rows:[['지역','서울 마포 · 합정'],['파트','보컬 · 세션'],['경력','경력 무관'],['고용','프로젝트 단위'],['마감','2026.12.24']],
+   body:`<p>AI로 만든 곡에 사람의 보컬을 얹는 프로젝트가 늘고 있습니다. 가이드 보컬을 듣고 자기 해석으로 다시 부를 수 있는 보컬리스트, 탑라인을 쓰는 분을 찾습니다.</p>
+      <h4>진행 방식</h4>
+      <p>가이드 트랙과 키·템포를 먼저 받고, 1차 테이크를 들은 뒤 방향을 정합니다. 세션은 합정 스튜디오에서 진행합니다.</p>`},
+  {id:'j6', kind:'hire', status:'open', region:'경기', part:'라이브', company:'블루사운드', logo:'BS',
    title:'[블루사운드] 라이브 사운드 엔지니어', tags:['라이브','FOH','경력 5년+','정규직'], deadline:'12.31', dday:'D-25',
    rows:[['지역','서울 / 경기 (현장 이동)'],['파트','라이브 / FOH'],['경력','5년 이상'],['고용','정규직'],['마감','2026.12.31']],
    body:`<p>공연·행사 현장의 FOH와 모니터를 맡을 엔지니어를 찾습니다. 콘서트와 기업 행사가 중심입니다.</p>
       <h4>요구 사항</h4>
       <p>디지털 콘솔 운용, 무대 리허설 진행 경험, 장비 반입·반출 관리. 야간·주말 근무가 있습니다.</p>`},
-  {id:'j4', kind:'hire', status:'open', region:'서울', part:'레코딩', company:'스튜디오 온', logo:'ON',
-   title:'[스튜디오 온] 레코딩 엔지니어 (주 4일)', tags:['레코딩','보컬','경력 2년+','주 4일'], deadline:'12.24', dday:'D-18',
-   rows:[['지역','서울 마포 · 합정'],['파트','레코딩'],['경력','2년 이상'],['고용','계약직 (주 4일)'],['마감','2026.12.24']],
-   body:`<p>합정의 레코딩 스튜디오에서 보컬·악기 레코딩을 담당할 엔지니어를 찾습니다. 주 4일 근무입니다.</p>
-      <h4>하는 일</h4>
-      <p>세션 준비, 마이크 세팅, 보컬 편집, 세션 정리. 프로젝트 단위로 담당 아티스트를 이어서 맡습니다.</p>`},
-  {id:'j5', kind:'hire', status:'closed', region:'서울', part:'마스터링', company:'마스터링룸', logo:'MR',
-   title:'[마스터링룸] 마스터링 엔지니어', tags:['마스터링','경력 4년+','정규직'], deadline:'12.01', dday:'마감',
-   rows:[['지역','서울 강남'],['파트','마스터링'],['경력','4년 이상'],['고용','정규직'],['마감','2026.12.01 (마감)']],
-   body:`<p>마스터링 전문 스튜디오에서 엔지니어를 모집했습니다. 해당 공고는 마감되었습니다.</p>
-      <h4>비고</h4>
-      <p>다음 공고는 2027년 1월에 열릴 예정입니다. 지원 문의는 스튜디오로 직접 연락해 주세요.</p>`},
-  {id:'j6', kind:'hire', status:'open', region:'원격', part:'운영', company:'오디오가이', logo:'AG',
+  {id:'j7', kind:'hire', status:'open', region:'원격', part:'운영', company:'오디오가이', logo:'AG',
    title:'[AUDIOGUY] 음악IP 정산·저작권 담당 (원격 가능)', tags:['운영','저작권','경력 무관','정규직'], deadline:'12.30', dday:'D-24',
    rows:[['지역','서울 종로 / 원격 협의'],['파트','운영 · 저작권'],['경력','경력 무관'],['고용','정규직'],['마감','2026.12.30']],
-   body:`<p>음악IP 정산과 저작권 관리 업무를 맡을 담당자를 찾습니다. 원격 근무를 협의할 수 있습니다.</p>
+   body:`<p>음악IP 정산과 저작권 관리 업무를 맡을 담당자를 찾습니다. AI 음원의 크레딧·신고 내역을 정리하는 일이 함께 들어갑니다.</p>
       <h4>하는 일</h4>
-      <p>정산 내역 대조, 권리자 커뮤니케이션, 계약서 정리. 스프레드시트와 문서 작업이 많습니다.</p>`},
-  {id:'j7', kind:'hire', status:'open', region:'부산', part:'운영', company:'부산 사운드랩', logo:'BSL',
-   title:'[부산 사운드랩] 레코딩 스튜디오 매니저', tags:['운영','레코딩','경력 1년+','정규직'], deadline:'12.26', dday:'D-20',
-   rows:[['지역','부산 해운대'],['파트','운영 / 레코딩'],['경력','1년 이상'],['고용','정규직'],['마감','2026.12.26']],
-   body:`<p>부산의 레코딩 스튜디오 운영을 맡을 매니저를 찾습니다. 예약 관리, 장비 점검, 간단한 레코딩 보조를 함께 합니다.</p>`},
+      <p>정산 내역 대조, 권리자 커뮤니케이션, 계약서 정리, 납품 크레딧 검수. 스프레드시트와 문서 작업이 많습니다.</p>`},
   {id:'j8', kind:'hire', status:'soon', region:'서울', part:'라이브', company:'K-컬처 공연팀', logo:'KC',
    title:'[K-컬처] 공연 음향 스태프 (12/13~14, 일당)', tags:['라이브','단기','경력 무관','일당'], deadline:'12.10', dday:'D-4',
    rows:[['지역','서울 (공연장)'],['파트','라이브 / 스태프'],['경력','경력 무관'],['고용','단기 2일 (12/13~14)'],['마감','2026.12.10']],
    body:`<p>이틀간 공연장 음향 스태프 2명을 구합니다. 무대 보조와 모니터 담당입니다.</p>
       <h4>조건</h4>
       <p>일당 협의, 식사 제공. 안전교육 이수 가능자 우대. 가능한 시간대를 적어 지원해 주세요.</p>`},
-  {id:'s1', kind:'seek', status:'seek', region:'서울', part:'믹싱', company:'구직 · 김OO', logo:'K',
+  {id:'j9', kind:'hire', status:'closed', region:'서울', part:'믹싱·마스터링', company:'마스터링룸', logo:'MR',
+   title:'[마스터링룸] 마스터링 엔지니어', tags:['마스터링','경력 4년+','정규직'], deadline:'12.01', dday:'마감',
+   rows:[['지역','서울 강남'],['파트','마스터링'],['경력','4년 이상'],['고용','정규직'],['마감','2026.12.01 (마감)']],
+   body:`<p>마스터링 전문 스튜디오에서 엔지니어를 모집했습니다. 해당 공고는 마감되었습니다.</p>
+      <h4>비고</h4>
+      <p>다음 공고는 2027년 1월에 열릴 예정입니다. 지원 문의는 스튜디오로 직접 연락해 주세요.</p>`},
+  {id:'s1', kind:'seek', status:'seek', region:'서울', part:'AI 프로듀싱', company:'구직 · 김OO', logo:'K',
+   title:'AI 뮤직 프로듀서 3년 · 200곡 발매 — 서울/원격', tags:['AI 작곡','Suno','경력 3년','원격 가능'], deadline:'협의', dday:'구직중',
+   rows:[['지역','서울 / 원격'],['파트','AI 프로듀싱'],['경력','3년'],['형태','정규 · 프로젝트'],['상태','구직중']],
+   body:`<p>Suno와 Udio로 만든 곡을 직접 편곡·믹싱해 200곡 넘게 발매했습니다. AI가 만든 부분과 직접 한 부분을 곡마다 기록해 두는 방식으로 일합니다.</p>
+      <h4>포트폴리오</h4>
+      <p>요청 시 최근 발매 5곡의 크레딧과 제작 이력표를 보내 드립니다.</p>`},
+  {id:'s2', kind:'seek', status:'seek', region:'원격', part:'프롬프트·워크플로', company:'구직 · 이OO', logo:'L',
+   title:'프롬프트 디렉터 · 워크플로 설계 — 원격', tags:['프롬프트','문서화','경력 4년','원격'], deadline:'협의', dday:'구직중',
+   rows:[['지역','원격'],['파트','프롬프트 · 워크플로'],['경력','4년'],['형태','계약 · 프로젝트'],['상태','구직중']],
+   body:`<p>AI 음악 도구 6종의 프롬프트 라이브러리를 만들어 운영했습니다. 제작팀이 같은 결과를 다시 낼 수 있게 문서화하는 일을 주로 합니다.</p>`},
+  {id:'s3', kind:'seek', status:'seek', region:'서울', part:'보컬·세션', company:'구직 · 박OO', logo:'P',
+   title:'보컬리스트 · 탑라인 — 서울, 프로젝트', tags:['보컬','탑라인','경력 6년','서울'], deadline:'협의', dday:'구직중',
+   rows:[['지역','서울'],['파트','보컬 · 세션'],['경력','6년'],['형태','프로젝트'],['상태','구직중']],
+   body:`<p>가이드 보컬을 듣고 자기 해석으로 다시 부르는 작업을 해 왔습니다. AI 곡의 보컬을 사람 목소리로 바꾸는 프로젝트를 선호합니다.</p>`},
+  {id:'s4', kind:'seek', status:'seek', region:'서울', part:'믹싱·마스터링', company:'구직 · 정OO', logo:'J',
    title:'Pro Tools 믹싱 8년 · Atmos 인증 — 서울/원격', tags:['믹싱','몰입형','경력 8년','원격 가능'], deadline:'협의', dday:'구직중',
    rows:[['지역','서울 / 원격'],['파트','믹싱 · 몰입형'],['경력','8년'],['형태','프로젝트 · 상주 협의'],['상태','구직중']],
-   body:`<p>밴드·싱어송라이터 믹싱을 주로 해 왔습니다. 최근 3년은 Atmos 믹싱과 납품 검수를 함께 맡았습니다.</p>
+   body:`<p>밴드·싱어송라이터 믹싱을 주로 해 왔습니다. 최근 3년은 AI 스템을 받아 믹싱하고 Atmos로 넘기는 작업을 함께 맡았습니다.</p>
       <h4>포트폴리오</h4>
-      <p>요청 시 최근 프로젝트 3건의 크레딧과 세션 샘플을 보내 드립니다.</p>`},
-  {id:'s2', kind:'seek', status:'seek', region:'경기', part:'라이브', company:'구직 · 이OO', logo:'L',
-   title:'라이브 FOH 12년 · 페스티벌 다수 — 경기/전국', tags:['라이브','FOH','경력 12년','전국'], deadline:'협의', dday:'구직중',
-   rows:[['지역','경기 / 전국'],['파트','라이브 · FOH'],['경력','12년'],['형태','프로젝트 · 상주 협의'],['상태','구직중']],
-   body:`<p>야외 페스티벌과 실내 콘서트 FOH를 모두 해 왔습니다. 디지털 콘솔 세팅과 무대 리허설 진행을 맡습니다.</p>`},
-  {id:'s3', kind:'seek', status:'seek', region:'서울', part:'레코딩', company:'구직 · 박OO', logo:'P',
-   title:'레코딩 어시스턴트 신입 · 보컬 편집 강점 — 서울', tags:['레코딩','보컬','신입','서울'], deadline:'협의', dday:'구직중',
-   rows:[['지역','서울'],['파트','레코딩'],['경력','신입'],['형태','정규 · 계약'],['상태','구직중']],
-   body:`<p>음향 전공 후 1년간 개인 스튜디오에서 보컬 편집과 세션 정리를 했습니다. 배우면서 오래 일하고 싶습니다.</p>`}
+      <p>요청 시 최근 프로젝트 3건의 크레딧과 세션 샘플을 보내 드립니다.</p>`}
 ];
+
 </script>
 <script>
 /* ════════════════ 공통 ════════════════ */
@@ -1277,7 +1757,7 @@ window.addEventListener('scroll', ()=>{
 
 /* 섹션 이동 + 스크롤 스파이 */
 const stripPills = $$('#strip .pill');
-const spySections = ['magazine','news','column','community','jobs','archive']
+const spySections = ['magazine','format','news','column','community','jobs','archive']
   .map(id=>document.getElementById(id)).filter(Boolean);
 let spyTick = false;
 function setActive(id){
@@ -1385,6 +1865,7 @@ function renderPosts(){
     : `<div class="cp-empty">아직 글이 없습니다. 첫 글을 남겨 보세요.</div>`;
   const label = cpState.sort==='reply' ? '답변순' : '최신순';
   cpCount.textContent = `표시 ${list.length}건 · ${label}`;
+  updateTabCounts();
 }
 function renderRank(){
   const top = [...POSTS].filter(p=>!p.pin).sort((a,b)=>b.replies-a.replies).slice(0,3);
@@ -1538,7 +2019,7 @@ const modals = {
     <form id="wForm">
       <div class="form-2">
         <div class="field"><label for="wBoard">게시판</label>
-          <select id="wBoard"><option value="qna">질문·답변</option><option value="tips">장비·레코딩 팁</option><option value="free">자유게시판</option></select>
+          <select id="wBoard"><option value="ai">AI 작곡·프롬프트</option><option value="vocal">보컬·워크플로</option><option value="master">마스터링·후가공</option><option value="rights">저작권·유통</option><option value="show">쇼케이스</option><option value="gear">장비·스튜디오</option><option value="free">자유게시판</option></select>
         </div>
         <div class="field"><label for="wWho">작성자</label><input id="wWho" value="최정훈" autocomplete="off"></div>
       </div>
@@ -1609,10 +2090,74 @@ document.addEventListener('submit', e=>{
   }
 });
 
+/* ════════════════ 매거진 뉴스 (주간 편성 분류) ════════════════ */
+const newsGrid = $('#newsGrid'), newsChips = $('#newsChips');
+let newsState = {cat:'all'};
+
+function newsCard(n){
+  return `<article class="card">
+    <div class="card-band" style="background:${n.color}"></div>
+    <div class="card-body">
+      <div>
+        <span class="cat" style="color:${n.color}">${n.en}<span class="pc-only"> · ${n.label}</span>${n.badge?` <span class="badge-new">${n.badge}</span>`:''}${n.hot?` <span class="badge-new badge-hot">HOT</span>`:''}</span>
+        <h3>${n.title}</h3>
+        <p>${n.dek}</p>
+      </div>
+      <div class="card-foot"><span>${n.date} · ${n.read}</span><button class="read-btn" type="button" data-article="${n.id}">전문 읽기 →</button></div>
+    </div>
+  </article>`;
+}
+function renderNews(){
+  const list = NEWS.filter(n=>newsState.cat==='all' || n.cat===newsState.cat);
+  newsGrid.innerHTML = list.length
+    ? list.map(newsCard).join('')
+    : `<div class="cp-empty" style="grid-column:1/-1;background:var(--surface);border:1px dashed var(--line);border-radius:12px;">이 분류의 기사가 아직 없습니다. 다른 분류를 눌러 보세요.</div>`;
+}
+newsChips.addEventListener('click', e=>{
+  const b = e.target.closest('.pill'); if(!b) return;
+  newsState.cat = b.dataset.cat;
+  $$('.pill', newsChips).forEach(x=>x.setAttribute('aria-pressed', String(x===b)));
+  renderNews();
+});
+
+/* ════════════════ 이번 주 쇼케이스 ════════════════ */
+const showGrid = $('#showGrid');
+const WAVE = [6,9,14,11,18,24,16,12,20,28,22,15,11,17,25,30,21,14,9,13,19,26,18,12,8,11,16,22,15,10];
+function trkCard(t){
+  return `<button class="trk" type="button" data-post="${t.post}">
+    <div class="trk-top"><span class="genre">${t.genre}</span><span class="len">${t.len}</span></div>
+    <h4>${t.title}</h4>
+    <div class="wave" aria-hidden="true">${WAVE.map(h=>`<i style="height:${h}px"></i>`).join('')}</div>
+    <span class="tools">${t.tools}</span>
+    <div class="trk-foot"><span>피드백 ${t.fb}</span><span class="play">듣고 의견 남기기 →</span></div>
+  </button>`;
+}
+function renderShow(){ showGrid.innerHTML = SHOW.map(trkCard).join(''); }
+
+/* 탭 건수·게시판 이동 */
+function updateTabCounts(){
+  $$('#cpTabs .cp-tab').forEach(t=>{
+    const k = t.dataset.cp;
+    const n = k==='all' ? POSTS.length : POSTS.filter(p=>p.board===k).length;
+    const el = t.querySelector('.n'); if(el) el.textContent = n;
+  });
+}
+document.addEventListener('click', e=>{
+  const b = e.target.closest('[data-cp-jump]'); if(!b) return;
+  const k = b.dataset.cpJump;
+  cpState.board = k;
+  $$('.cp-tab', cpTabs).forEach(x=>x.setAttribute('aria-selected', String(x.dataset.cp===k)));
+  renderPosts();
+  document.getElementById('community')?.scrollIntoView({behavior:'smooth', block:'start'});
+});
+
 /* 초기 렌더 */
+renderNews();
+renderShow();
 renderPosts();
 renderRank();
 renderJobs();
+updateTabCounts();
 setActive('magazine');
 </script>
 </body>
