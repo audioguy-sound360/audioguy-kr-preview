@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=17.0">
+<link rel="stylesheet" href="style.css?v=18.0">
 <link rel="stylesheet" href="../assets/studio-chat.css?v=20261205z">
 </head>
 <body>
@@ -307,6 +307,8 @@
 
         <p class="ai-cap"><span>AI Concierge · 24H</span>24시간 AI 스튜디오 상담 — 바로 질문하세요.</p>
 
+        <p class="map-cap"><span>Visit · Tongui-dong</span>통의동 스튜디오는 지하 1층에 있습니다.</p>
+
         <!-- 24시간 AI 스튜디오 상담 : 버튼 없이 처음부터 펼쳐진 인라인 상담 -->
         <div class="ai-side" id="aiSide">
           <div class="ai-inline" id="aiInline">
@@ -349,23 +351,22 @@
             </div>
           </div>
         </form>
-      </div>
 
-      <!-- 찾아오시는 길 : 주소·지도 링크 한 줄 + 지도 -->
-      <div class="map-wrap" id="visit">
-        <p class="map-addr">
-          <span class="map-addr-t">서울특별시 종로구 효자로 23 지하1층</span>
-          <span class="map-dot" aria-hidden="true">·</span>
-          <a href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%A2%85%EB%A1%9C%EA%B5%AC%20%ED%9A%A8%EC%9E%90%EB%A1%9C%2023" target="_blank" rel="noopener">네이버 지도 <span aria-hidden="true">↗</span></a>
-          <span class="map-dot" aria-hidden="true">·</span>
-          <a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%A2%85%EB%A1%9C%EA%B5%AC%20%ED%9A%A8%EC%9E%90%EB%A1%9C%2023" target="_blank" rel="noopener">Google Maps <span aria-hidden="true">↗</span></a>
-        </p>
-
-        <div class="map-box">
-          <iframe
-            src="https://www.google.com/maps?q=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%A2%85%EB%A1%9C%EA%B5%AC%20%ED%9A%A8%EC%9E%90%EB%A1%9C%2023&z=17&hl=ko&output=embed"
-            title="오디오가이 스튜디오 찾아오시는 길 — 서울특별시 종로구 효자로 23 지하 1층"
-            loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <!-- 찾아오시는 길 : 지도(높이 채움) + 주소·지도 링크 한 줄 -->
+        <div class="map-col" id="visit">
+          <div class="map-box">
+            <iframe
+              src="https://www.google.com/maps?q=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%A2%85%EB%A1%9C%EA%B5%AC%20%ED%9A%A8%EC%9E%90%EB%A1%9C%2023&z=17&hl=ko&output=embed"
+              title="오디오가이 스튜디오 찾아오시는 길 — 서울특별시 종로구 효자로 23 지하 1층"
+              loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          </div>
+          <p class="map-addr">
+            <span class="map-addr-t">서울특별시 종로구 효자로 23 지하1층</span>
+            <span class="map-dot" aria-hidden="true">·</span>
+            <a href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%A2%85%EB%A1%9C%EA%B5%AC%20%ED%9A%A8%EC%9E%90%EB%A1%9C%2023" target="_blank" rel="noopener">네이버 지도 <span aria-hidden="true">↗</span></a>
+            <span class="map-dot" aria-hidden="true">·</span>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%A2%85%EB%A1%9C%EA%B5%AC%20%ED%9A%A8%EC%9E%90%EB%A1%9C%2023" target="_blank" rel="noopener">Google Maps <span aria-hidden="true">↗</span></a>
+          </p>
         </div>
       </div>
     </div>

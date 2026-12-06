@@ -86,11 +86,11 @@ button{font:inherit;color:inherit}
 .hbtn--solid:hover{background:rgba(22,20,17,.34);color:#fff;border-color:rgba(255,255,255,.72)}
 
 /* ---------- section frame ---------- */
-.sec{padding:clamp(56px,7vw,96px) 0;background:var(--white)}
+.sec{padding:clamp(38px,5.4vw,58px) 0;background:var(--white)}
 .sec--paper{background:#FBF9F4;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .sec--panel{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 
-.sec-head{text-align:center;margin-bottom:clamp(26px,3.4vw,44px)}
+.sec-head{text-align:center;margin-bottom:clamp(18px,2.2vw,28px)}
 .sec-head h2{
   font-family:var(--sans);font-size:clamp(20px,1.9vw,24px);font-weight:700;
   letter-spacing:.02em;line-height:1.4;color:var(--bronze);text-transform:uppercase;
@@ -228,16 +228,18 @@ figcaption{
 /* CONTACT US : 문의폼 | 상시 열린 AI 상담 (위) + 찾아오시는 길 지도 (아래) — 한 섹션 */
 .visit{
   display:grid;grid-template-columns:1fr;
-  grid-template-areas:"cap" "chat" "lead" "form";
-  gap:0;margin-top:24px;align-items:start;
+  grid-template-areas:"cap" "chat" "lead" "form" "map";
+  gap:0;margin-top:20px;align-items:start;
 }
 .visit .ai-cap{grid-area:cap}
 .visit .ai-side{grid-area:chat;min-width:0}
 .visit .inq-lead{grid-area:lead}
 .visit .inq{grid-area:form;min-width:0}
+.visit .map-cap{display:none}
+.visit .map-col{grid-area:map;min-width:0}
 
-.ai-cap{margin:0 0 10px;font-size:15px;line-height:1.85;letter-spacing:.01em;color:var(--sub);word-break:keep-all}
-.ai-cap span{display:inline-block;margin-right:8px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--bronze)}
+.ai-cap,.map-cap{margin:0 0 10px;font-size:15px;line-height:1.85;letter-spacing:.01em;color:var(--sub);word-break:keep-all}
+.ai-cap span,.map-cap span{display:inline-block;margin-right:8px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--bronze)}
 .ai-inline{
   display:flex;flex-direction:column;height:min(72vh,560px);min-height:420px;overflow:hidden;
   border:1px solid var(--line-2);background:#fff;
@@ -341,12 +343,15 @@ textarea.f-v{min-height:132px;resize:vertical;line-height:1.8}
 }
 .f-note{font-size:13px;color:var(--sub);margin-top:10px;line-height:1.8}
 
-/* ---------- 찾아오시는 길 (CONTACT US 아래 지도) ---------- */
-.map-wrap{margin-top:clamp(38px,4.4vw,60px);border-top:1px solid var(--line);padding-top:clamp(24px,3vw,34px)}
+/* ---------- 찾아오시는 길 (CONTACT US 세 번째 칸: 지도 + 주소 한 줄) ---------- */
+.map-col{
+  display:flex;flex-direction:column;min-width:0;
+  margin-top:clamp(30px,4vw,42px);border-top:1px solid var(--line);padding-top:clamp(20px,2.6vw,28px);
+}
 .map-addr{
   display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:5px 10px;
-  margin:0 0 clamp(14px,1.8vw,20px);text-align:center;
-  font-size:clamp(13.5px,1.2vw,15.5px);line-height:1.7;letter-spacing:.02em;color:var(--ink-2);word-break:keep-all;
+  order:-1;margin:0 0 clamp(12px,1.6vw,18px);text-align:center;
+  font-size:clamp(13px,1.1vw,14.5px);line-height:1.7;letter-spacing:.02em;color:var(--ink-2);word-break:keep-all;
 }
 .map-addr a{color:var(--bronze);border-bottom:1px solid rgba(155,105,85,.35);white-space:nowrap}
 .map-addr a:hover{color:var(--ink);border-color:var(--ink)}
@@ -356,8 +361,8 @@ textarea.f-v{min-height:132px;resize:vertical;line-height:1.8}
   background:#EDEAE3;border:1px solid var(--line-2);overflow:hidden;
 }
 .map-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
-@media (max-width:860px){
-  /* 폰에서는 주소가 한 줄을 다 쓰고, 지도 링크 2개가 그 아래 한 줄로 나란히 */
+@media (max-width:1024px){
+  /* 폰·태블릿에서는 주소가 한 줄을 다 쓰고, 지도 링크 2개가 그 아래 한 줄로 나란히 */
   .map-addr{flex-direction:row;gap:8px 18px;font-size:14px}
   .map-addr-t{flex:0 0 100%}
   .map-dot{display:none}
@@ -394,12 +399,12 @@ textarea.f-v{min-height:132px;resize:vertical;line-height:1.8}
   .nav a{font-size:19px}
   .head-tel{font-size:13px}
 
-  /* 섹션 세로 리듬: 원본(섹션 블록 padding 40~80px)에 맞춰 106px → 56px */
-  .sec{padding:clamp(44px,3.9vw,56px) 0}
-  .sec-head{margin-bottom:clamp(20px,1.9vw,26px)}
+  /* 섹션 세로 리듬: 56px → 32~40px (섹션 사이 여백 축소) */
+  .sec{padding:clamp(30px,2.8vw,40px) 0}
+  .sec-head{margin-bottom:clamp(16px,1.5vw,22px)}
   /* 제목·본문 모두 원본과 같은 22px (원본 studio.php: h3 22 / p 22) */
   .sec-head h2{font-size:22px;line-height:1.5;letter-spacing:.045em}
-  .sec-head--sub{margin:clamp(32px,3vw,40px) 0 clamp(12px,1.3vw,16px)}
+  .sec-head--sub{margin:clamp(26px,2.4vw,32px) 0 clamp(10px,1.1vw,14px)}
   .sec-head--sub h2{font-size:22px}
 
   p.lead{max-width:960px;font-size:22px;line-height:1.8}
@@ -408,28 +413,29 @@ textarea.f-v{min-height:132px;resize:vertical;line-height:1.8}
   p.lead + p.en{margin-top:14px}
   p.lead br + span{font-size:13px}
 
-  .disc{max-width:1320px;margin-top:clamp(22px,2.4vw,28px)}
+  .disc{max-width:1320px;margin-top:clamp(18px,2vw,24px)}
   .disc li{padding:15px 14px;font-size:15px;line-height:1.35;letter-spacing:.045em}
 
   figcaption{margin-top:10px;font-size:12px}
-  .tall{max-width:720px;margin-bottom:clamp(22px,2.4vw,32px)}
-  .wide{margin-bottom:clamp(22px,2.4vw,32px)}
-  .blk{max-width:960px;margin-top:clamp(20px,2vw,26px)}
+  .tall{max-width:720px;margin-bottom:clamp(16px,1.8vw,24px)}
+  .wide{margin-bottom:clamp(16px,1.8vw,24px)}
+  .blk{max-width:960px;margin-top:clamp(14px,1.6vw,20px)}
   .blk h3{font-size:22px;line-height:1.5;letter-spacing:1px;margin-bottom:6px}
   .blk p{font-size:22px;line-height:1.8}
   .blk .en{font-size:22px;line-height:1.55;margin-top:8px}
-  .gal3{gap:14px;margin-top:clamp(24px,2.6vw,34px)}
+  .gal3{gap:14px;margin-top:clamp(16px,2vw,24px)}
   .gal3 img{aspect-ratio:auto;height:clamp(250px,20vw,344px);object-fit:cover}
-  .gal4{gap:12px;margin-top:clamp(16px,1.8vw,24px)}
+  .gal4{gap:12px;margin-top:clamp(12px,1.4vw,18px)}
 
   /* STUDIO : 글 왼쪽 · 피아노 오른쪽 (원본 studio.php와 같은 2단) — 사진이 글 높이에 맞춰 채운다 */
   .studio-2{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:clamp(32px,3.8vw,56px);align-items:stretch}
   .studio-2 .tall{grid-column:2;grid-row:1;max-width:none;margin:0;display:flex;flex-direction:column;align-items:stretch}
-  .studio-2 .tall img{flex:1 1 0;min-height:0;height:auto;width:100%;object-fit:cover;object-position:50% 46%}
+  /* 피아노 사진: 위(천장)를 덜어내고 아래를 붙여 다리·바퀴·페달이 프레임 안에 온전히 들어오게 */
+  .studio-2 .tall img{flex:1 1 0;min-height:0;height:auto;width:100%;object-fit:cover;object-position:50% 85%}
   .studio-2 .tall figcaption{flex:0 0 auto}
   .studio-txt{grid-column:1;grid-row:1}
   .studio-txt p.lead{max-width:none;text-align:left;font-size:22px;line-height:1.8}
-  .studio-txt .blk{max-width:none;margin:clamp(18px,1.9vw,24px) 0 0;text-align:left}
+  .studio-txt .blk{max-width:none;margin:clamp(14px,1.6vw,20px) 0 0;text-align:left}
   .studio-txt .blk h3{margin-bottom:4px}
   .studio-txt .blk p{font-size:22px;line-height:1.8}
   .studio-txt .blk .en{font-size:22px;line-height:1.55;margin:8px 0 0;max-width:none;text-align:left}
@@ -448,34 +454,28 @@ textarea.f-v{min-height:132px;resize:vertical;line-height:1.8}
   .vsub{font-size:13px;margin-top:10px}
 
   /* ENGINEERS : 인물 사진이 과하게 커지지 않도록 판을 좁혀 3열 (사진 한 장 약 290px) */
-  .team{max-width:960px;margin:clamp(22px,2.6vw,34px) auto 0;gap:clamp(28px,2.6vw,40px) clamp(22px,2.2vw,34px)}
+  .team{max-width:960px;margin:clamp(18px,2vw,26px) auto 0;gap:clamp(28px,2.6vw,40px) clamp(22px,2.2vw,34px)}
   .tm h3{margin-top:14px;font-size:20px;line-height:1.45}
   .tm h3 span{font-size:12.5px;margin-top:4px}
   .tm .role{font-size:16px;margin-top:7px}
   .tm .lang{font-size:13px;margin-top:5px}
   .tm .bio{max-width:300px;margin-top:10px;font-size:16px;line-height:1.8}
 
-  .iv-three{gap:24px;margin-top:clamp(18px,2vw,24px)}
+  .iv-three{gap:24px;margin-top:clamp(14px,1.6vw,20px)}
   .iv-card .cap{margin-top:10px}
   .iv-card .cap b{font-size:13px}
   .iv-card .cap a{font-size:11.5px}
 
-  /* CONTACT : 문의폼(왼쪽) | 상시 열린 AI 상담(오른쪽) — 안내 문구 시작선·상담창 높이·열을 맞춘다 */
-  .visit{
-    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
-    grid-template-areas:"lead cap" "form chat";
-    align-items:stretch;
-    gap:0 clamp(24px,3.4vw,56px);
-    margin-top:clamp(18px,2.2vw,28px);
-  }
-  /* 두 안내 문구가 같은 높이에서 끝나야 아래 폼·상담창이 같은 줄에서 시작한다 */
-  .visit .inq-lead,.visit .ai-cap{min-height:56px;margin:0 0 16px;font-size:15px;line-height:1.85}
-  .visit .ai-cap span{font-size:10.5px;letter-spacing:.14em;margin-right:10px}
+  /* CONTACT : 안내 문구·상담창·폼 높이 기준 (3열 배치는 아래 1025px 블록) */
+  .visit{margin-top:clamp(16px,2vw,24px)}
+  /* 세 안내 문구가 같은 높이에서 끝나야 아래 칸들이 같은 줄에서 시작한다 */
+  .visit .inq-lead,.visit .ai-cap,.visit .map-cap{min-height:50px;margin:0 0 14px;font-size:14px;line-height:1.75}
+  .visit .ai-cap span,.visit .map-cap span{font-size:10px;letter-spacing:.13em;margin-right:8px}
   .visit .ai-side{display:flex;flex-direction:column;min-height:560px}
   .visit .ai-inline{flex:1 1 auto;height:auto;min-height:0}
-  /* 폼은 행 높이에 맞춰 늘어나고, 남는 높이는 COMMENTS 칸이 가져간다 → SEND 버튼이 상담창 하단과 같은 줄 */
-  .visit .inq{display:flex;flex-direction:column}
-  .visit .f-rows{display:flex;flex-direction:column;flex:1 1 auto}
+  /* 폼은 칸 높이에 맞춰 늘어나고, 남는 높이는 COMMENTS 칸이 가져간다 → SEND 버튼이 상담창 하단과 같은 줄 */
+  .visit .inq{display:flex;flex-direction:column;min-height:0}
+  .visit .f-rows{display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
   .visit .f-row--top{flex:1 1 auto;align-items:stretch}
   .visit .f-row--top .f-k{padding-top:12px}
 
@@ -492,8 +492,8 @@ textarea.f-v{min-height:132px;resize:vertical;line-height:1.8}
   /* STUDIO · LOCATION · CONTACT US 섹션만 판을 풀폭으로 (다른 섹션은 1320px 그대로) */
   .wrap--wide{max-width:1760px;padding-left:clamp(16px,1.7vw,34px);padding-right:clamp(16px,1.7vw,34px)}
 
-  /* VISIT : 지도 */
-  .map-box{height:clamp(400px,50vh,600px)}
+  /* VISIT : 지도 (1열로 내려가는 폭에서는 높이만 잡아 준다) */
+  .map-box{height:clamp(380px,46vh,520px)}
 
   /* 푸터 : 글자를 키우고(15.5px) 폭 제한 없이 넓게 펼침 */
   .foot{padding:clamp(26px,2.6vw,38px) 0}
@@ -504,6 +504,45 @@ textarea.f-v{min-height:132px;resize:vertical;line-height:1.8}
   .f-line{font-size:13.5px;margin-top:14px;line-height:1.8}
 
   .hbtn{font-size:12px;padding:11px 18px}
+}
+
+/* ============================================================
+   CONTACT US 3단(문의 폼 | AI 상담 | 지도) — 1025px 이상에서 한 줄
+   1024px 이하에서는 1열 스택(AI 상담 → 문의 폼 → 지도)
+   ============================================================ */
+@media (min-width:1025px){
+  .visit{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    grid-template-areas:"lead cap mapcap" "form chat map";
+    grid-template-rows:auto minmax(520px,auto);
+    align-items:stretch;
+    gap:0 24px;
+  }
+  .visit .map-cap{display:block}
+  .visit .ai-side{min-height:0;height:100%}
+  .visit .inq{height:100%}
+  .visit .map-col{margin-top:0;border-top:0;padding-top:0;height:100%}
+  .visit .map-box{flex:1 1 auto;height:auto;min-height:0}
+  .visit .map-addr{
+    order:0;margin:12px 0 0;flex-wrap:nowrap;justify-content:flex-start;text-align:left;
+    gap:0 5px;font-size:11.5px;line-height:1.6;white-space:nowrap;
+  }
+  .visit .map-addr a{white-space:nowrap}
+  /* 칸 폭이 442px 안쪽이라 라벨을 좁혀 입력칸을 넓게 */
+  .visit .f-row{grid-template-columns:76px minmax(0,1fr);gap:12px;padding:10px 0}
+  .visit .f-k{font-size:11px;letter-spacing:.08em}
+  .visit .f-v{font-size:14.5px;padding:9px 11px}
+  .visit .inq-lead{font-size:14px}
+  /* 442px 폭에서 빠른질문 칩은 한 줄 가로 스크롤로 두어 대화 자리를 지킨다 */
+  .visit .ai-inline .sc-head{padding:11px 14px}
+  .visit .ai-inline .sc-log{padding:14px 14px 10px;gap:11px}
+  .visit .ai-inline .sc-msg{max-width:92%;font-size:13px;padding:10px 13px}
+  .visit .ai-inline .sc-quick{padding:9px 12px;gap:8px}
+  .visit .ai-inline .sc-chipbox{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+  .visit .ai-inline .sc-chipbox::-webkit-scrollbar{display:none}
+  .visit .ai-inline .sc-chip{white-space:nowrap;font-size:11.5px}
+  .visit .ai-inline .sc-form input{font-size:13.5px;padding:14px 14px}
+  .visit .ai-inline .sc-form button{font-size:11px;padding:0 18px}
 }
 
 /* ---------- responsive ---------- */
