@@ -579,6 +579,17 @@ ol.fmt-grid{list-style:none;padding:0;margin:0;display:grid;grid-template-column
   .week{grid-template-columns:repeat(3,1fr)}
   .deck{grid-template-columns:repeat(2,1fr)}
 }
+@media(max-width:1500px){
+  .cp-tab{padding:10px 10px 11px;font-size:13px}
+  .cp-tab .n{padding:1px 6px}
+}
+@media(max-width:640px){
+  .deck-card{flex:0 0 164px}
+  .deck-card .ttl{font-size:12.5px}
+  .deck-card .big{font-size:25px}
+  .deck-card .sub{font-size:9.5px}
+  .deck-card .chk{font-size:9px}
+}
 @media(max-width:640px){
   #format{margin-top:36px;padding-top:26px}
   ol.fmt-grid{grid-template-columns:1fr}
@@ -846,14 +857,12 @@ ol.fmt-grid{list-style:none;padding:0;margin:0;display:grid;grid-template-column
 
                   <line x1="0" y1="138" x2="196" y2="138" stroke="#DCE5DE" stroke-width="1"/>
                   <line x1="210" y1="138" x2="406" y2="138" stroke="#DCE5DE" stroke-width="1"/>
-                  <line x1="226" y1="158" x2="390" y2="158" stroke="#C3A46B" stroke-width="1" stroke-dasharray="3 3"/>
-                  <path d="M226 154 L226 162 M390 154 L390 162" stroke="#C3A46B" stroke-width="1"/>
-                  <text x="252" y="171" font-size="7.5" fill="#8A8A8A">간격이 일정 = 업샘플링 흔적</text>
+                  <line x1="226" y1="152" x2="390" y2="152" stroke="#C3A46B" stroke-width="1" stroke-dasharray="3 3"/>
+                  <path d="M226 148 L226 156 M390 148 L390 156" stroke="#C3A46B" stroke-width="1"/>
+                  <text x="244" y="166" font-size="7.5" fill="#8A8A8A">간격이 일정 = 업샘플링 흔적</text>
 
-                  <text x="0" y="158" font-size="7" fill="#8A8A8A">20 Hz</text>
-                  <text x="168" y="158" font-size="7" fill="#8A8A8A">20 kHz</text>
-                  <text x="210" y="158" font-size="7" fill="#8A8A8A">20 Hz</text>
-                  <text x="380" y="158" font-size="7" fill="#8A8A8A">20 kHz</text>
+                  <text x="0" y="156" font-size="7" fill="#8A8A8A">20 Hz</text>
+                  <text x="160" y="156" font-size="7" fill="#8A8A8A">20 kHz</text>
                   <text x="0" y="185" font-size="7.5" fill="#B9C6BF">도해 · 설명용 개념도 (실측 그래프 아님)</text>
                 </g>
               </svg>
@@ -1961,6 +1970,12 @@ function renderJobs(){
   jobGrid.innerHTML = list.length
     ? list.map(jobCard).join('')
     : `<div class="cp-empty" style="grid-column:1/-1;background:var(--surface);border:1px dashed var(--line);border-radius:12px;">조건에 맞는 ${jobState.kind==='hire'?'공고':'프로필'}가 없습니다. 필터를 바꿔 보세요.</div>`;
+  const hireN = JOBS.filter(j=>j.kind==='hire').length;
+  const seekN = JOBS.filter(j=>j.kind==='seek').length;
+  $$('#jobKind button[data-kind]').forEach(b=>{
+    const n = b.querySelector('.n');
+    if(n) n.textContent = b.dataset.kind==='hire' ? hireN : seekN;
+  });
   if(jobState.kind==='hire'){
     const open = JOBS.filter(j=>j.kind==='hire' && j.status==='open').length;
     jobCount.textContent = `채용 공고 ${list.length}건 · 모집중 ${open}건`;
