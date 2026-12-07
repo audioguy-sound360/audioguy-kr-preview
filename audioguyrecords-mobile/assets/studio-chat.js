@@ -181,9 +181,9 @@
       id: 'payment',
       kw: ["예약금", "입금", "계좌", "세금계산서", "현금영수증", "카드", "결제", "deposit", "payment", "account", "invoice", "card", "予約金", "振込", "税金計算書", "領収書", "カード", "支払"],
       a: {
-        ko: "예약금은 총액의 50%(부가세 포함 금액 기준)이고, 입금이 확인되면 일정이 확정됩니다. 잔금은 작업·공연 일정에 따라 안내드립니다.\n카드·계좌이체 모두 가능하고, 계좌이체는 예약자 성함과 입금자명을 같게 해 주세요. 결제 방법과 계좌 안내, 확정 처리는 스튜디오 매니저가 맡아 안내드립니다.\n세금계산서는 사업자등록증(또는 고유번호증)과 받으실 이메일, 현금영수증은 국세청에 등록된 전화번호를 주시면 발행합니다.",
-        en: "A 50% deposit (on the VAT-inclusive total) confirms the booking once the payment is verified; the balance is guided by the session or concert schedule.\nCard and bank transfer are both available — for transfers please use the same name as the booking. The studio manager handles payment methods, account details and confirmation.\nFor a tax invoice send your business registration certificate (or corporate number) and receiving email; for a cash receipt, the phone number registered with the tax office.",
-        ja: "予約金は総額の50％（VAT込の金額基準）で、ご入金の確認をもって日程が確定します。残金は作業・公演の日程に応じてご案内します。\nカード・振込のどちらも可能で、振込の場合はご予約者名と同じ名義でお願いします。お支払い方法・口座のご案内・確定処理はスタジオマネージャーが担当します。\n税金計算書は事業者登録証（または固有番号証）と受信用メール、現金領収書は国税庁に登録された電話番号をお知らせいただければ発行します。"
+        ko: "예약금은 총액의 50%(부가세 포함 금액 기준)이고, 입금이 확인되면 일정이 확정됩니다. 잔금은 작업·공연 일정에 따라 안내드립니다.\n카드·계좌이체 모두 가능하고, 계좌이체는 예약자 성함과 입금자명을 같게 해 주세요.\n카드·간편결제(카카오페이·네이버페이·애플페이·토스페이 등)는 예약금 결제 링크 https://www.payapp.kr/L/z4pu9A 에서 금액을 입력해 바로 낼 수 있습니다(결제메모에 접수번호나 예약자 성함).\n계좌 안내와 확정 처리는 스튜디오 매니저가 접수 안내 메일로 드립니다.\n세금계산서는 사업자등록증(또는 고유번호증)과 받으실 이메일, 현금영수증은 국세청에 등록된 전화번호를 주시면 발행합니다.",
+        en: "A 50% deposit (on the VAT-inclusive total) confirms the booking once the payment is verified; the balance is guided by the session or concert schedule.\nCard and bank transfer are both available — for transfers please use the same name as the booking.\nFor card or easy pay (KakaoPay, NaverPay, Apple Pay, Toss Pay and more) you can pay the deposit directly at https://www.payapp.kr/L/z4pu9A by entering the amount (please add the receipt number or booking name in the payment memo).\nFor a tax invoice send your business registration certificate (or corporate number) and receiving email; for a cash receipt, the phone number registered with the tax office.",
+        ja: "予約金は総額の50％（VAT込の金額基準）で、ご入金の確認をもって日程が確定します。残金は作業・公演の日程に応じてご案内します。\nカード・振込のどちらも可能で、振込の場合はご予約者名と同じ名義でお願いします。\nカード・簡単決済（カカオペイ・ネイバーペイ・Apple Pay・トスペイなど）は予約金決済リンク https://www.payapp.kr/L/z4pu9A で金額を入力してそのままお支払いいただけます（決済メモに受付番号またはご予約者名）。\n税金計算書は事業者登録証（または固有番号証）と受信用メール、現金領収書は国税庁に登録された電話番号をお知らせいただければ発行します。"
       }
     },
     {
@@ -704,6 +704,8 @@
 
   function chips(items) {
     dom.chipBox.innerHTML = '';
+    /* 추천 질문이 바뀌면 가로 스크롤을 처음으로 되돌린다 */
+    try { dom.chipBox.scrollLeft = 0; } catch (e) {}
     (items || []).forEach(function (it) {
       var b = el('button', 'sc-chip' + (it.primary ? ' sc-chip--primary' : ''), it.label);
       b.type = 'button';

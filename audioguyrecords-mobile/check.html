@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=1200">
 <meta name="robots" content="noindex,nofollow">
-<title>audioguyrecords.com 모바일 확인 — 390×844</title>
+<title>audioguyrecords.com 모바일 여백·간격 확인 — 390×844</title>
 <style>
   body{margin:0;background:#2A2F33;font:12px/1.5 'Malgun Gothic',sans-serif;color:#D8E0E5}
   .bar{padding:10px 14px;font-size:12px;color:#9FB0BA;letter-spacing:.04em}
@@ -17,15 +17,15 @@
 <body>
 <div class="bar" id="bar">audioguyrecords.com — 390×844</div>
 <div class="row" id="row">
-  <figure><figcaption id="cap0">BEFORE</figcaption><iframe id="f0" title="before"></iframe></figure>
-  <figure><figcaption id="cap1">AFTER</figcaption><iframe id="f1" title="after"></iframe></figure>
+  <figure><figcaption id="cap0">BEFORE · v19.0</figcaption><iframe id="f0" title="before"></iframe></figure>
+  <figure><figcaption id="cap1">AFTER · v20.0</figcaption><iframe id="f1" title="after"></iframe></figure>
 </div>
 <script>
   var q = new URLSearchParams(location.search);
   var page = q.get('p') === 'faq' ? 'faq' : 'index';
   var y = parseInt(q.get('y') || '0', 10);
-  var sec = q.get('sec') || '';          /* 섹션 id로 이동(각 판의 실제 위치) */
-  var only = q.get('only');            /* 'before' | 'after' | '' */
+  var sec = q.get('sec') || '';          /* 섹션 id 또는 'foot'(푸터)로 이동 */
+  var only = q.get('only');              /* 'before' | 'after' | '' */
   var w = parseInt(q.get('w') || '390', 10);
 
   var frames = [];
@@ -35,8 +35,8 @@
   if (only === 'after')  { document.getElementById('f0').parentNode.remove(); }
 
   var specs = [
-    {id:'f0', cap:'cap0', name:'BEFORE', src: page + '-before.html'},
-    {id:'f1', cap:'cap1', name:'AFTER',  src: page + '-after.html'}
+    {id:'f0', cap:'cap0', name:'BEFORE · v19.0', src: page + '-before.html'},
+    {id:'f1', cap:'cap1', name:'AFTER · v20.0',  src: page + '-after.html'}
   ];
   specs.forEach(function(s){
     var f = document.getElementById(s.id);
@@ -52,13 +52,13 @@
   function scrollAll(){
     frames.forEach(function(f){
       try{
-        var w = f.contentWindow, d = f.contentDocument;
+        var win = f.contentWindow, d = f.contentDocument;
         var top = y;
         if (sec) {
-          var el = d.getElementById(sec);
-          if (el) top = el.getBoundingClientRect().top + w.scrollY - 10;
+          var el = sec === 'foot' ? d.querySelector('footer.foot') : d.getElementById(sec);
+          if (el) top = el.getBoundingClientRect().top + win.scrollY - 10;
         }
-        w.scrollTo(0, top);
+        win.scrollTo(0, top);
       }catch(e){}
     });
   }
@@ -66,7 +66,7 @@
   setTimeout(scrollAll, 400);
   setTimeout(scrollAll, 1200);
 
-  /* 측정: 넘침·글자 크기 */
+  /* 측정: 넘침·글자 크기·여백 */
   window.measure = function(){
     var out = {};
     frames.forEach(function(f){
@@ -87,37 +87,69 @@
           });
         }
       });
-      /* 연속 구간이 같은 요소의 자식이면 요약이 어렵다 → 앞 12개만, skip 표시 */
       var fs = function(sel){
         var el = d.querySelector(sel);
         return el ? parseFloat(d.defaultView.getComputedStyle(el).fontSize) : null;
       };
+      var px = function(sel, prop){
+        var el = d.querySelector(sel);
+        if (!el) return null;
+        var v = d.defaultView.getComputedStyle(el)[prop];
+        return v ? Math.round(parseFloat(v) * 10) / 10 : null;
+      };
+      var gap = function(a){
+        var els = d.querySelectorAll(a);
+        if (els.length < 2) return null;
+        var r1 = els[0].getBoundingClientRect(), r2 = els[1].getBoundingClientRect();
+        return Math.round(r2.top - r1.bottom);
+      };
+      /* 푸터: 각 줄이 자기 칸 안에서 넘치는지 */
+      var foot = [];
+      d.querySelectorAll('.f-biz > span, .f-line').forEach(function(el){
+        foot.push({
+          txt: (el.textContent || '').trim().slice(0, 42),
+          clientW: Math.round(el.clientWidth), scrollW: Math.round(el.scrollWidth),
+          over: Math.round(el.scrollWidth - el.clientWidth),
+          right: Math.round(el.getBoundingClientRect().right),
+          whiteSpace: d.defaultView.getComputedStyle(el).whiteSpace
+        });
+      });
       out[f.dataset.name] = {
         clientWidth: cw,
         scrollWidth: de.scrollWidth,
         overflowX: de.scrollWidth - cw,
         scrollHeight: de.scrollHeight,
-        innerWidth: f.contentWindow.innerWidth,
         fonts: {
-          navLink: fs('.m-nav a'),
-          secH2: fs('.sec-head h2'),
-          lead: fs('p.lead'),
-          en: fs('p.en'),
-          blkP: fs('.blk p'),
-          disc: fs('.disc li'),
-          teamName: fs('.tm h3'),
-          teamBio: fs('.tm .bio'),
-          relTitle: fs('.rel-item b'),
-          vidH3: fs('.vid h3'),
-          inqLead: fs('.inq-lead'),
-          fk: fs('.f-k'),
-          fv: fs('.f-v'),
-          scMsg: fs('.ai-inline .sc-msg'),
-          faqDt: fs('.faq-row dt'),
-          faqDd: fs('.faq-row dd'),
-          footer: fs('.f-biz'),
-          footerLine: fs('.f-line')
+          navLink: fs('.m-nav a'), secH2: fs('.sec-head h2'), lead: fs('p.lead'), en: fs('p.en'),
+          blkP: fs('.blk p'), disc: fs('.disc li'), teamName: fs('.tm h3'), teamBio: fs('.tm .bio'),
+          vidH3: fs('.vid h3'), inqLead: fs('.inq-lead'), fk: fs('.f-k'), fv: fs('.f-v'),
+          scMsg: fs('.ai-inline .sc-msg'), faqDt: fs('.faq-row dt'), faqDd: fs('.faq-row dd'),
+          footer: fs('.f-biz'), footerLine: fs('.f-line')
         },
+        spacing: {
+          secPadTop: px('.sec', 'paddingTop'),
+          secPadBottom: px('.sec', 'paddingBottom'),
+          secHeadGap: gap('.sec-head, p.lead'),
+          leadEnGap: gap('p.lead, p.en'),
+          enDiscGap: gap('p.en, .disc'),
+          blkMarginTop: px('.blk', 'marginTop'),
+          wideMarginBottom: px('.wide', 'marginBottom'),
+          teamRowGap: px('.team', 'rowGap'),
+          teamColGap: px('.team', 'columnGap'),
+          inqLeadMarginTop: px('.inq-lead', 'marginTop'),
+          mapColMarginTop: px('.map-col', 'marginTop'),
+          fRowCols: px('.f-row', 'gridTemplateColumns'),
+          fRowPad: px('.f-row', 'paddingTop'),
+          fRowH: (function(){ var a=d.querySelector('.f-row'), b=d.querySelector('.f-v');
+            return (a&&b)? Math.round(b.getBoundingClientRect().width):null; })(),
+          fvPad: px('.f-v', 'paddingLeft'),
+          footPadTop: px('.foot', 'paddingTop'),
+          footPadBottom: px('.foot', 'paddingBottom'),
+          fBizLineHeight: px('.f-biz', 'lineHeight'),
+          faqRowPad: px('.faq-row', 'paddingTop'),
+          faqDdGap: gap('.faq-row dt, .faq-row dd')
+        },
+        foot: foot,
         offenders: offenders.slice(0, 14),
         offenderCount: offenders.length
       };

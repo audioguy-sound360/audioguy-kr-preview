@@ -695,3 +695,82 @@ textarea.f-v{min-height:132px;resize:vertical;line-height:1.8}
   .faq-row dt{padding-left:24px;font-size:15px}
   .faq-row dd{padding-left:24px;font-size:14.5px;line-height:1.85}
 }
+
+/* ============================================================
+   모바일 글자 크기 확대 (2026-12-06)
+   폰(768px 이하)에서 본문·리드문·섹션 설명·FAQ·메뉴·푸터가 한눈에
+   읽히도록 글자 크기와 줄간격만 올린다. 판 폭·여백·이미지 배치는 그대로.
+   (위쪽 860·620px 규격을 이 블록이 덮어쓴다 — 가로 오버플로 0 유지)
+   ============================================================ */
+@media (max-width:768px){
+  body{font-size:18px}
+
+  /* 헤더 메뉴 — 6개 항목을 3+3 두 줄로 가지런히 (글자를 키워도 한 줄에 억지로 넣지 않는다) */
+  .m-nav{display:grid;grid-template-columns:repeat(3,1fr);justify-items:start;align-items:baseline;gap:9px 8px}
+  .m-nav a{font-size:13.5px;letter-spacing:.04em;padding-bottom:4px}
+
+  /* 섹션 제목 */
+  .sec-head h2{font-size:23px;line-height:1.45}
+  .sec-head--sub h2{font-size:20px}
+
+  /* 리드문·본문 */
+  p.lead{font-size:19.5px;line-height:1.85}
+  p.lead--sub{font-size:18.5px;line-height:1.85}
+  p.en{font-size:16px;line-height:1.8}
+  p.lead br + span{font-size:14px}
+  .blk h3{font-size:16.5px;letter-spacing:.05em}
+  .blk p{font-size:20px;line-height:1.85}
+  .blk .en{font-size:16px;line-height:1.75}
+  figcaption{font-size:13px}
+  .disc li{font-size:13px}
+
+  /* RECORDS */
+  .rel-item b{font-size:15.5px;line-height:1.45}
+  .rel-item b span{font-size:12.5px}
+  .rel-item em{font-size:14px;line-height:1.6}
+  .rel-item i{font-size:11.5px}
+
+  /* ENGINEERS */
+  .tm h3{font-size:19px}
+  .tm h3 span{font-size:13px}
+  .tm .role{font-size:16px}
+  .tm .lang{font-size:13.5px}
+  .tm .bio{font-size:16px;line-height:1.8}
+
+  /* INTERVIEW */
+  .iv-card .cap b{font-size:13.5px}
+  .iv-card .cap a{font-size:12px}
+
+  /* LISTEN */
+  .vid h3{font-size:20px}
+  .vid p{font-size:16px}
+  .vsub{font-size:14px}
+
+  /* CONTACT US */
+  .inq-lead,.ai-cap,.map-cap{font-size:17px;line-height:1.8}
+  .ai-cap span,.map-cap span{font-size:12px}
+  .f-row{grid-template-columns:84px minmax(0,1fr);gap:12px}
+  .f-k{font-size:12.5px;letter-spacing:.04em}
+  .f-v{font-size:17px;padding:12px 14px}
+  .f span{font-size:15px}
+  .f-note{font-size:15px}
+  .btn{font-size:14px;padding:15px 26px}
+  .map-addr{font-size:15.5px}
+
+  /* AI 상담창 */
+  .ai-inline .sc-id b{font-size:16px}
+  .ai-inline .sc-id small{font-size:11.5px}
+  .ai-inline .sc-msg{font-size:16px;line-height:1.75}
+  .ai-inline .sc-msg .sc-note{font-size:14.5px}
+  .ai-inline .sc-chip{font-size:15px;padding:9px 13px}
+  .ai-inline .sc-form input{font-size:16px}
+
+  /* 푸터 */
+  .f-biz{font-size:14.5px;line-height:1.9}
+  .f-s360{font-size:13.5px}
+  .f-line{font-size:14px;line-height:1.75}
+
+  /* FAQ */
+  .faq-row dt{font-size:17.5px;line-height:1.55;padding-left:26px}
+  .faq-row dd{font-size:16.5px;line-height:1.85;padding-left:26px}
+}
