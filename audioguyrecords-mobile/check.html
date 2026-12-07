@@ -24,6 +24,7 @@
   var q = new URLSearchParams(location.search);
   var page = q.get('p') === 'faq' ? 'faq' : 'index';
   var y = parseInt(q.get('y') || '0', 10);
+  var dy = parseInt(q.get('dy') || '0', 10);   /* 섹션 위치 + 추가 스크롤 */
   var sec = q.get('sec') || '';          /* 섹션 id 또는 'foot'(푸터)로 이동 */
   var only = q.get('only');              /* 'before' | 'after' | '' */
   var w = parseInt(q.get('w') || '390', 10);
@@ -56,7 +57,7 @@
         var top = y;
         if (sec) {
           var el = sec === 'foot' ? d.querySelector('footer.foot') : d.getElementById(sec);
-          if (el) top = el.getBoundingClientRect().top + win.scrollY - 10;
+          if (el) top = el.getBoundingClientRect().top + win.scrollY - 10 + dy;
         }
         win.scrollTo(0, top);
       }catch(e){}
