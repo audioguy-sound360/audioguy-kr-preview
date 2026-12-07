@@ -6,6 +6,7 @@ after  = v21.0 (work/audioguyrecords-deploy/mobile-compact-ga4/style.css)
 HTML은 after 쪽(v21)을 쓰고, 스타일 링크만 style-before/after로 바꾼다.
 (HTML 차이는 ?v=20.0 → ?v=21.0 뿐이라 두 판의 마크업은 동일하다.)
 """
+import hashlib
 import pathlib
 import re
 import shutil
@@ -19,8 +20,15 @@ shutil.copyfile(BEFORE_DIR / "style.css", HERE / "style-before.css")
 shutil.copyfile(AFTER_DIR / "style.css", HERE / "style-after.css")
 
 
+def css_tag(path: pathlib.Path) -> str:
+    """CSS 내용이 바뀌면 URL도 바뀌게 해 브라우저·CDN 캐시를 피한다."""
+    return hashlib.md5(path.read_bytes()).hexdigest()[:6]
+
+
 def convert(html: str, variant: str, ver: str) -> str:
-    t = re.sub(r"style\.css\?v=[\d.]+", f"style-{variant}.css?v={ver}", html)
+    cb = css_tag(HERE / f"style-{variant}.css")
+    t = re.sub(r"style\.css\?v=[\d.]+",
+               f"style-{variant}.css?v={ver}&b={cb}", html)
     t = t.replace('="/assets/', '="assets/')
     t = t.replace('href="/#', 'href="#')
     t = t.replace('href="/faq.html"', f'href="faq-{variant}.html"')
