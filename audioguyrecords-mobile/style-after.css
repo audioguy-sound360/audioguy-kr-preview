@@ -857,6 +857,8 @@ textarea.f-v{min-height:132px;resize:vertical;line-height:1.8}
 }
 /* 좁은 폰(620px 이하) : 푸터는 한 줄에 한 항목씩, 전화·메일 줄은 '·'에서 자연스럽게 접힌다 */
 @media (max-width:620px){
+  /* 320px 폰에서 FAQ 답변의 긴 영문·숫자 토큰이 4px 넘치던 것 방지 */
+  .faq-row dd{overflow-wrap:anywhere}
   .f-biz{font-size:14.5px;line-height:1.75}
   .f-biz > span{display:block;white-space:normal}
   .f-biz > span + span{margin-top:3px}
