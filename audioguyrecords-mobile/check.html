@@ -28,6 +28,7 @@
   var sec = q.get('sec') || '';          /* 섹션 id 또는 'foot'(푸터)로 이동 */
   var only = q.get('only');              /* 'before' | 'after' | '' */
   var w = parseInt(q.get('w') || '390', 10);
+  var cb = q.get('cb') || '';            /* 캐시 무시(iframe·CSS까지 새로 받기) */
 
   var frames = [];
   document.querySelectorAll('iframe').forEach(function(f){ f.style.width = w + 'px'; });
@@ -44,7 +45,7 @@
     if (!f) return;
     document.getElementById(s.cap).textContent = s.name + ' · ' + page + ' · ' + w + 'px';
     f.dataset.name = s.name;
-    f.src = s.src;
+    f.src = cb ? s.src + '?cb=' + encodeURIComponent(cb) : s.src;
     frames.push(f);
   });
   document.getElementById('bar').textContent =
