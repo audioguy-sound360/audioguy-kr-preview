@@ -865,3 +865,80 @@ textarea.f-v{min-height:132px;resize:vertical;line-height:1.8}
   .f-biz > span:last-child{margin-top:6px}
   .f-line{font-size:14px;margin-top:16px}
 }
+
+/* ============================================================
+   모바일 칸 간격 축소 (2026-12-07 · v21.0)
+   v20.0 모바일 여백이 "각 칸마다 간격이 길다"는 대표 피드백에 따라
+   @media (max-width:860px) 안의 세로 여백만 30~35% 줄인다.
+   · 값은 전부 위 v20.0 블록을 덮어쓰는 방식(파일 맨 끝)으로만 적용.
+   · PC(861px 이상) 규칙은 한 줄도 바꾸지 않는다.
+   · 글자 크기·줄간격(가독성)·가로 폭·푸터 문구(© AUDIOGUY Inc.)는 그대로.
+   ============================================================ */
+@media (max-width:860px){
+  /* 1. 헤더 · 메뉴 : 로고–메뉴 사이 숨통만 살짝 */
+  .head{padding:14px 0 0}
+  .m-nav{margin-top:7px;padding:8px clamp(20px,4vw,40px) 10px;row-gap:8px}
+  .m-nav a{padding-bottom:3px}
+
+  /* 2. 섹션 리듬 : 섹션 상하 30px · 제목 아래 16px · 문단 사이 15px */
+  .sec{padding:30px 0}
+  .sec-head{margin-bottom:16px}
+  .sec-head--sub{margin:26px 0 12px}
+  p.lead + p.en{margin-top:15px}
+  .disc{margin-top:19px}
+  .disc li{padding:9px 8px}
+  .wide{margin-bottom:21px}
+  .tall{margin-bottom:21px}
+  .blk{margin-top:22px}
+  .blk h3{margin-bottom:8px}
+  .blk .en{margin-top:8px}
+  .gal3{margin-top:21px;gap:10px}
+  .gal4{margin-top:15px;gap:9px}
+
+  /* 3. RECORDS */
+  .rel{margin-top:21px;gap:19px 12px}
+  .rel-item em{margin-top:5px}
+  .rel-item i{margin-top:6px}
+  .lab-cta{margin-top:22px}
+
+  /* 4. ENGINEERS : 카드 사이 행 25px · 열 14px */
+  .team{gap:25px 14px}
+  .tm h3{margin-top:12px}
+  .tm .role{margin-top:6px}
+  .tm .lang{margin-top:4px}
+  .tm .bio{margin-top:8px}
+
+  /* 5. LISTEN */
+  .vids{gap:16px}
+  .vid h3{margin-top:11px}
+  .vid p{margin-top:5px}
+
+  /* 6. INTERVIEW */
+  .iv-three{gap:16px}
+  .iv-card .cap{margin-top:8px}
+
+  /* 7. CONTACT US : 안내문 → AI 상담 → 폼 → 지도 */
+  .visit{margin-top:16px}
+  .ai-cap{margin:0 0 8px}
+  .inq-lead{margin:24px 0 12px}
+  .f-row{gap:10px;padding:10px 0}
+  .f-row--top{padding-top:11px}
+  .f-v{padding:11px 14px}
+  textarea.f-v{min-height:112px}
+  .f-actions{margin-top:14px}
+  .btn{padding:12px 22px}
+  .f-note{margin-top:8px}
+  .map-col{margin-top:24px;padding-top:15px}
+  .map-addr{margin-bottom:10px}
+
+  /* 8. FAQ : 행 사이 13px · 질문/답변 사이 7px */
+  .faq-list{margin-top:20px}
+  .faq-row{padding:13px 0}
+  .faq-row dd{margin-top:7px}
+
+  /* 9. 푸터 : 위 여백만 줄인다. 아래 84px는 띄운 상담 버튼 자리라 그대로 둔다. */
+  .foot{padding:20px 0 84px}
+  .f-line{margin-top:10px}
+  .f-biz > span + span{margin-top:2px}
+  .f-biz > span:last-child{margin-top:4px}
+}

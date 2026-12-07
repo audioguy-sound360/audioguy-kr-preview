@@ -17,8 +17,8 @@
 <body>
 <div class="bar" id="bar">audioguyrecords.com — 390×844</div>
 <div class="row" id="row">
-  <figure><figcaption id="cap0">BEFORE · v19.0</figcaption><iframe id="f0" title="before"></iframe></figure>
-  <figure><figcaption id="cap1">AFTER · v20.0</figcaption><iframe id="f1" title="after"></iframe></figure>
+  <figure><figcaption id="cap0">BEFORE · v20.0</figcaption><iframe id="f0" title="before"></iframe></figure>
+  <figure><figcaption id="cap1">AFTER · v21.0</figcaption><iframe id="f1" title="after"></iframe></figure>
 </div>
 <script>
   var q = new URLSearchParams(location.search);
@@ -36,8 +36,8 @@
   if (only === 'after')  { document.getElementById('f0').parentNode.remove(); }
 
   var specs = [
-    {id:'f0', cap:'cap0', name:'BEFORE · v19.0', src: page + '-before.html'},
-    {id:'f1', cap:'cap1', name:'AFTER · v20.0',  src: page + '-after.html'}
+    {id:'f0', cap:'cap0', name:'BEFORE · v20.0', src: page + '-before.html'},
+    {id:'f1', cap:'cap1', name:'AFTER · v21.0',  src: page + '-after.html'}
   ];
   specs.forEach(function(s){
     var f = document.getElementById(s.id);
