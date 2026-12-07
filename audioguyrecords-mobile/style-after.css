@@ -939,6 +939,9 @@ textarea.f-v{min-height:132px;resize:vertical;line-height:1.8}
   /* 9. 푸터 : 위 여백만 줄인다. 아래 84px는 띄운 상담 버튼 자리라 그대로 둔다. */
   .foot{padding:20px 0 84px}
   .f-line{margin-top:10px}
+}
+/* 좁은 폰(620px 이하)에서만 한 줄에 한 항목 — 줄 사이 숨통도 조금 줄인다 */
+@media (max-width:620px){
   .f-biz > span + span{margin-top:2px}
   .f-biz > span:last-child{margin-top:4px}
 }
