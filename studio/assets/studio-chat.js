@@ -980,6 +980,8 @@
       });
     });
 
+    card.appendChild(form);
+
     cardState.refs = { title: title, lead: lead, nameIn: nameIn, contactIn: contactIn, noteIn: noteIn,
       btn: btn, msg: msg, priv: priv, x: x };
     return card;
