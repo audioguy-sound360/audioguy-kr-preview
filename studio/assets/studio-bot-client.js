@@ -98,6 +98,16 @@
     return post('/inquiry', body);
   }
 
+  /**
+   * 인라인 연락처 카드 제출 (POST /contact-card) — 성함 + 연락처(휴대폰 또는 이메일) + 메모(선택)
+   * @param {object} payload { name, contact, note, locale, page, question, answer }
+   */
+  function contactCard(payload) {
+    var body = Object.assign({ sessionId: sessionId() }, payload);
+    if (!body.locale) body.locale = detectLocale(body.contact || body.note || '');
+    return post('/contact-card', body);
+  }
+
   function reset() { history = []; }
 
   global.StudioBot = {
@@ -105,6 +115,7 @@
     chat: chat,
     availability: availability,
     inquiry: inquiry,
+    contactCard: contactCard,
     reset: reset,
     sessionId: sessionId,
     detectLocale: detectLocale,

@@ -61,6 +61,66 @@
   };
 
   /* ----------------------------------------------------------
+     1b. Inline contact card — 첫 실질 답변 아래 [성함 / 연락처 / 메모] 폼 (2026-12-30)
+     ---------------------------------------------------------- */
+  var CARD = {
+    ko: {
+      title: '견적·시간 안내',
+      lead: '가능한 시간과 상세 견적서를 바로 문자·메일로 보내드려요.',
+      namePh: '성함',
+      contactPh: '휴대폰 또는 이메일',
+      notePh: '메모 (선택) — 원하시는 날짜·용도',
+      submit: '견적·시간 안내 받기',
+      sending: '보내는 중…',
+      done: '접수되었어요! 확인 후 빠르게 연락드릴게요.',
+      receipt: '접수번호',
+      close: '닫기',
+      needName: '성함을 입력해 주세요.',
+      needContact: '휴대폰 번호나 이메일을 입력해 주세요.',
+      badContact: '휴대폰 번호나 이메일 형식을 확인해 주세요.',
+      fail: '전송하지 못했습니다. 잠시 후 다시 시도해 주시거나 02-734-3348로 전화 주세요.',
+      rate: '잠시 후 다시 시도해 주세요.',
+      priv: '남겨 주신 정보는 상담·견적 안내에만 사용합니다.'
+    },
+    en: {
+      title: 'Times & quote',
+      lead: 'We’ll send you available times and a detailed quote by text or email.',
+      namePh: 'Name',
+      contactPh: 'Phone or email',
+      notePh: 'Note (optional) — preferred date or purpose',
+      submit: 'Get times & quote',
+      sending: 'Sending…',
+      done: 'Received! We’ll get back to you shortly.',
+      receipt: 'Ref.',
+      close: 'Close',
+      needName: 'Please enter your name.',
+      needContact: 'Please enter a phone number or email.',
+      badContact: 'Please check your phone number or email format.',
+      fail: 'Could not send. Please try again in a moment or call 02-734-3348.',
+      rate: 'Please try again in a moment.',
+      priv: 'Your details are used only for this enquiry and quote.'
+    },
+    ja: {
+      title: '空き時間・お見積り',
+      lead: '空き時間と詳細なお見積りを、SMS・メールですぐにお送りします。',
+      namePh: 'お名前',
+      contactPh: '電話番号またはメールアドレス',
+      notePh: 'メモ（任意）— ご希望の日時・用途など',
+      submit: '空き時間・見積りを受け取る',
+      sending: '送信中…',
+      done: '受付しました！確認のうえ、すぐにご連絡いたします。',
+      receipt: '受付番号',
+      close: '閉じる',
+      needName: 'お名前をご入力ください。',
+      needContact: '電話番号またはメールアドレスをご入力ください。',
+      badContact: '電話番号またはメールアドレスの形式をご確認ください。',
+      fail: '送信できませんでした。しばらくしてからお試しいただくか、02-734-3348 までお電話ください。',
+      rate: 'しばらくしてから再度お試しください。',
+      priv: 'ご入力いただいた情報は、お問い合わせ・お見積りのご案内にのみ使用します。'
+    }
+  };
+
+  /* ----------------------------------------------------------
      2. Knowledge base
      ---------------------------------------------------------- */
   var KB = [
@@ -434,6 +494,8 @@
   var state = { step: null, purpose: null, date: null, time: null };
   var dom = {};
   var introEl = null;
+  var lastQ = '';
+  var cardState = { shown: false, el: null, refs: null, ctx: null, sending: false, done: false, receiptId: '' };
 
   /* Backend (Cloudflare Worker) — see assets/studio-bot-client.js.
      Live calendar slots, AI replies, inquiry receipt. When it is absent or
@@ -754,6 +816,208 @@
   }
 
   /* ----------------------------------------------------------
+     5b. Inline contact card (2026-12-30)
+     ---------------------------------------------------------- */
+  var CARD_KEY = 'agstudio_contact_card_v1';
+  var CARD_DISMISS_KEY = 'agstudio_contact_card_dismissed_v1';
+
+  function cardSubmitted() {
+    try { return !!localStorage.getItem(CARD_KEY); } catch (e) { return false; }
+  }
+  function cardDismissed() {
+    try { return sessionStorage.getItem(CARD_DISMISS_KEY) === '1'; } catch (e) { return false; }
+  }
+  function markCardSubmitted(info) {
+    try {
+      localStorage.setItem(CARD_KEY, JSON.stringify({
+        v: 1, submitted: true, ts: Date.now(),
+        receiptId: (info && info.receiptId) || ''
+      }));
+    } catch (e) {}
+  }
+  function normContact(s) {
+    var v = String(s || '').trim();
+    if (!v) return { ok: false, kind: '' };
+    if (v.indexOf('@') !== -1) {
+      return { ok: /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v), kind: 'email' };
+    }
+    var digits = v.replace(/[^\d]/g, '');
+    return { ok: digits.length >= 8 && digits.length <= 15 && /^[+\d][\d\s\-().]*$/.test(v), kind: 'phone' };
+  }
+
+  function renderCardDone(card, r) {
+    var t = CARD[lang] || CARD.ko;
+    cardState.done = true;
+    cardState.receiptId = (r && r.receiptId) || '';
+    card.innerHTML = '';
+    card.classList.add('is-done');
+    var wrap = el('div', 'sc-card-done');
+    wrap.appendChild(el('span', 'sc-card-check', '✓'));
+    var box = el('div');
+    box.appendChild(el('b', 'sc-card-done-t', t.done));
+    if (cardState.receiptId) box.appendChild(el('small', 'sc-card-receipt', t.receipt + ' ' + cardState.receiptId));
+    wrap.appendChild(box);
+    card.appendChild(wrap);
+    cardState.refs = null;
+    scrollLog();
+  }
+
+  function syncCardLang() {
+    if (!cardState.el) return;
+    var t = CARD[lang] || CARD.ko;
+    if (cardState.done) {
+      var dt = cardState.el.querySelector('.sc-card-done-t');
+      if (dt) dt.textContent = t.done;
+      var rc = cardState.el.querySelector('.sc-card-receipt');
+      if (rc) rc.textContent = t.receipt + ' ' + cardState.receiptId;
+      return;
+    }
+    var r = cardState.refs;
+    if (!r) return;
+    r.title.textContent = t.title;
+    r.lead.textContent = t.lead;
+    r.nameIn.placeholder = t.namePh; r.nameIn.setAttribute('aria-label', t.namePh);
+    r.contactIn.placeholder = t.contactPh; r.contactIn.setAttribute('aria-label', t.contactPh);
+    r.noteIn.placeholder = t.notePh; r.noteIn.setAttribute('aria-label', t.notePh);
+    if (!cardState.sending) r.btn.textContent = t.submit;
+    r.x.setAttribute('aria-label', t.close);
+    r.priv.textContent = t.priv;
+    r.msg.textContent = '';
+  }
+
+  function buildContactCard() {
+    var t = CARD[lang] || CARD.ko;
+    var card = el('div', 'sc-card');
+    card.setAttribute('role', 'group');
+    card.setAttribute('aria-label', t.title);
+
+    var head = el('div', 'sc-card-head');
+    var title = el('b', 'sc-card-title', t.title);
+    head.appendChild(title);
+    var x = el('button', 'sc-card-x', '×');
+    x.type = 'button';
+    x.setAttribute('aria-label', t.close);
+    x.addEventListener('click', function () {
+      try { sessionStorage.setItem(CARD_DISMISS_KEY, '1'); } catch (e) {}
+      if (card.parentNode) card.parentNode.removeChild(card);
+      cardState.el = null; cardState.refs = null;
+    });
+    head.appendChild(x);
+    card.appendChild(head);
+
+    var lead = el('p', 'sc-card-lead', t.lead);
+    card.appendChild(lead);
+
+    var form = el('form', 'sc-card-form');
+    form.noValidate = true;
+
+    var nameIn = el('input', 'sc-card-in');
+    nameIn.type = 'text'; nameIn.name = 'name'; nameIn.maxLength = 40;
+    nameIn.autocomplete = 'name'; nameIn.placeholder = t.namePh;
+    nameIn.setAttribute('aria-label', t.namePh);
+
+    var contactIn = el('input', 'sc-card-in');
+    contactIn.type = 'text'; contactIn.name = 'contact'; contactIn.maxLength = 120;
+    contactIn.setAttribute('inputmode', 'email'); contactIn.autocomplete = 'on';
+    contactIn.placeholder = t.contactPh;
+    contactIn.setAttribute('aria-label', t.contactPh);
+
+    var noteIn = el('input', 'sc-card-in');
+    noteIn.type = 'text'; noteIn.name = 'note'; noteIn.maxLength = 200;
+    noteIn.placeholder = t.notePh;
+    noteIn.setAttribute('aria-label', t.notePh);
+
+    var btn = el('button', 'sc-card-btn', t.submit);
+    btn.type = 'submit';
+    var msg = el('p', 'sc-card-msg');
+    msg.setAttribute('role', 'alert');
+    var priv = el('p', 'sc-card-priv', t.priv);
+
+    form.appendChild(nameIn); form.appendChild(contactIn); form.appendChild(noteIn);
+    form.appendChild(btn); form.appendChild(msg); form.appendChild(priv);
+
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var tl = CARD[lang] || CARD.ko;
+      var name = nameIn.value.replace(/\s+/g, ' ').trim();
+      var contact = contactIn.value.trim();
+      var note = noteIn.value.replace(/\s+/g, ' ').trim();
+      var nc = normContact(contact);
+      msg.textContent = '';
+      if (!name) { msg.textContent = tl.needName; try { nameIn.focus(); } catch (e) {} return; }
+      if (!contact) { msg.textContent = tl.needContact; try { contactIn.focus(); } catch (e) {} return; }
+      if (!nc.ok) { msg.textContent = tl.badContact; try { contactIn.focus(); } catch (e) {} return; }
+      if (cardState.sending) return;
+      cardState.sending = true;
+      btn.disabled = true;
+      btn.textContent = tl.sending;
+      var ctx = cardState.ctx || {};
+      var payload = {
+        name: name, contact: contact, note: note, locale: lang,
+        page: (typeof location !== 'undefined' ? location.pathname : ''),
+        question: ctx.q || '', answer: ctx.a || ''
+      };
+      var call = (global.StudioBot && typeof global.StudioBot.contactCard === 'function')
+        ? global.StudioBot.contactCard(payload)
+        : Promise.reject(new Error('no_contact_card_client'));
+      call.then(function (r) {
+        cardState.sending = false;
+        if (r && r.ok) {
+          markCardSubmitted(r);
+          renderCardDone(card, r);
+          return;
+        }
+        var t2 = CARD[lang] || CARD.ko;
+        btn.disabled = false;
+        btn.textContent = t2.submit;
+        msg.textContent = (r && r.error === 'rate_limited') ? t2.rate : t2.fail;
+      }).catch(function () {
+        cardState.sending = false;
+        var t2 = CARD[lang] || CARD.ko;
+        btn.disabled = false;
+        btn.textContent = t2.submit;
+        msg.textContent = t2.fail;
+      });
+    });
+
+    cardState.refs = { title: title, lead: lead, nameIn: nameIn, contactIn: contactIn, noteIn: noteIn,
+      btn: btn, msg: msg, priv: priv, x: x };
+    return card;
+  }
+
+  function showContactCard(ctx) {
+    if (cardState.shown) return;
+    if (cardSubmitted() || cardDismissed()) { cardState.shown = true; return; }
+    cardState.shown = true;
+    cardState.ctx = ctx || {};
+    cardState.el = buildContactCard();
+    if (dom.log) { dom.log.appendChild(cardState.el); scrollLog(); }
+  }
+
+  /* 실질 답변 판별: 요금·일정·견적·예약 관련이면 카드를 띄운다 (인사·위치·주차 등에는 띄우지 않음) */
+  var CARD_TOOLS = ['quote', 'quote_studio', 'quote_hall', 'check_availability', 'request_live_quote', 'request_atmos_quote', 'handoff'];
+  function substantiveBackend(d) {
+    if (!d) return false;
+    var tools = d.tools || [];
+    for (var i = 0; i < tools.length; i++) { if (CARD_TOOLS.indexOf(tools[i]) !== -1) return true; }
+    if (d.usedAvailability || d.handoff || d.liveQuote || d.atmosQuote) return true;
+    var r = String(d.reply || '');
+    if (/₩|\d[\d,.]*\s*(원|만\s*원|won|KRW|ウォン|万円)/i.test(r)) return true;
+    if (/(부가세|VAT|예약금|견적|요금|가능한\s*시간|빈\s*시간|available|availability|quote|deposit|予約金|見積|料金|空き)/i.test(r)) return true;
+    return false;
+  }
+  var CARD_INTENTS = ['audition', 'album', 'hall', 'live', 'atmos', 'price', 'surcharge', 'takes', 'payment', 'release', 'discount', 'procedure'];
+  function localCardAfter(hits) {
+    if (!hits || !hits.length) return;
+    for (var i = 0; i < hits.length; i++) {
+      if (CARD_INTENTS.indexOf(hits[i].id) !== -1) {
+        showContactCard({ q: lastQ, a: hits[i].a[lang] || hits[i].a.ko || '' });
+        return;
+      }
+    }
+  }
+
+  /* ----------------------------------------------------------
      6. Answers
      ---------------------------------------------------------- */
   function answerIntents(list) {
@@ -855,6 +1119,7 @@
       if (day && day.slots && day.slots.length) {
         say(fmtDate(d) + ' ' + UI[lang].slotHead);
         chips(timeSlotChips(day));
+        showContactCard({ q: lastQ, a: fmtDate(d) + ' ' + UI[lang].slotHead });
         return;
       }
       if (day && day.status !== 'past') {
@@ -997,6 +1262,7 @@
     var text = String(raw == null ? '' : raw).replace(/\s+/g, ' ').trim();
     if (!text) return;
     me(text);
+    lastQ = text;
     dom.input.value = '';
 
     var lg = detectLang(text);
@@ -1027,8 +1293,9 @@
       startFlow();
       return;
     }
-    if (hits.length) { answerIntents(hits); return; }
+    if (hits.length) { answerIntents(hits); localCardAfter(hits); return; }
     fallback();
+    showContactCard({ q: text, a: '' });
   }
 
   var busy = false;
@@ -1049,6 +1316,7 @@
       if (d.lang && UI[d.lang] && d.lang !== lang) { lang = d.lang; syncLangButtons(); }
       var open = openDays(d.availability, 5);
       say(d.reply, open.length ? { note: UI[lang].calNote } : null);
+      if (substantiveBackend(d)) showContactCard({ q: text, a: d.reply });
 
       var items = open.map(function (day) {
         return { label: dayLabel(day), action: 'reserve', day: day, slot: day.slots[0] };
@@ -1075,6 +1343,7 @@
     if (dom.send) dom.send.textContent = UI[lang].send;
     if (dom.quickLbl) dom.quickLbl.textContent = UI[lang].quickLabel;
     if (dom.closeBtn) dom.closeBtn.setAttribute('aria-label', UI[lang].close);
+    syncCardLang();
     if (opts.mode === 'full') renderIntro();
     else if (dom.title) { dom.title.textContent = UI[lang].title; dom.sub.textContent = UI[lang].sub; }
     try {
@@ -1138,6 +1407,8 @@
     opts = options || {};
     opts.mode = opts.mode || 'widget';
     lang = opts.lang && UI[opts.lang] ? opts.lang : 'ko';
+    cardState = { shown: false, el: null, refs: null, ctx: null, sending: false, done: false, receiptId: '' };
+    lastQ = '';
 
     backend = (opts.backend && opts.backend.url) ? { url: String(opts.backend.url).replace(/\/+$/, '') } : null;
     if (botReady() && global.StudioBot.configure) global.StudioBot.configure({ baseUrl: backend.url });
@@ -1221,6 +1492,7 @@
       close: function () { if (typeof opts.onClose === 'function') opts.onClose(); },
       reset: function () {
         state = { step: null, purpose: null, date: null, time: null };
+        cardState = { shown: false, el: null, refs: null, ctx: null, sending: false, done: false, receiptId: '' };
         if (botReady() && global.StudioBot.reset) global.StudioBot.reset();
         dom.log.innerHTML = '';
         if (opts.mode === 'full') {
